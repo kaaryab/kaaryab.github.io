@@ -1,0 +1,1841 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1D3F8C">
+<title>کاریاب | Kaaryab</title>
+<meta name="description" content="کار نزدیک شما در کابل. رایگان و بدون واسطه. Free daily work near you in Kabul.">
+<meta property="og:title" content="کاریاب | Kaaryab">
+<meta property="og:description" content="کار نزدیک شما. رایگان و بدون واسطه. ستاسو نږدې کار. وړیا او بې واسطې.">
+<meta property="og:type" content="website">
+<!-- AFTER GOING LIVE: replace og-image.png below with your full address, e.g. https://yourname.github.io/kaaryab/og-image.png -->
+<meta property="og:image" content="og-image.png">
+<link rel="icon" href="icons/icon-192.png">
+<style id="fontfaces">
+@font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn-800.woff2") format("woff2");font-weight:700 900;font-display:swap}
+</style>
+<style>
+:root{
+  --brand:#1D3F8C; --on-brand:#FFFFFF;
+  --accent:#F2A900; --on-accent:#2B1D00;
+  --tile:#3FA7B5;
+  --bg:#EEF2F8; --surface:#FFFFFF; --surface-2:#F4F6FB;
+  --ink:#14213D; --ink-soft:#4B5A7A; --line:#D3DBE9;
+  --link:#1D3F8C;
+  --danger:#B3263B; --danger-bg:#FBE8EB;
+  --ok:#17704A; --ok-bg:#E2F3EA;
+  --warn:#7A5300; --warn-bg:#FFF2CC;
+  --chip-bg:#E3EAF6; --chip-ink:#1F3566;
+  --focus:#F2A900;
+  --r-l:22px; --r-m:14px; --r-s:10px;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --brand:#2D55AD; --on-brand:#FFFFFF;
+    --accent:#F5B82E; --on-accent:#261900;
+    --bg:#0D1524; --surface:#162135; --surface-2:#1C2A42;
+    --ink:#E9EEF8; --ink-soft:#A7B4CC; --line:#2B3B57;
+    --link:#9DB8F5;
+    --danger:#FF8A9A; --danger-bg:#3A1A22;
+    --ok:#7FD8A8; --ok-bg:#15352A;
+    --warn:#FFD27A; --warn-bg:#3A2E10;
+    --chip-bg:#22324F; --chip-ink:#D3DEF5;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --brand:#2D55AD; --on-brand:#FFFFFF;
+  --accent:#F5B82E; --on-accent:#261900;
+  --bg:#0D1524; --surface:#162135; --surface-2:#1C2A42;
+  --ink:#E9EEF8; --ink-soft:#A7B4CC; --line:#2B3B57;
+  --link:#9DB8F5;
+  --danger:#FF8A9A; --danger-bg:#3A1A22;
+  --ok:#7FD8A8; --ok-bg:#15352A;
+  --warn:#FFD27A; --warn-bg:#3A2E10;
+  --chip-bg:#22324F; --chip-ink:#D3DEF5;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Vazirmatn","Noto Sans Arabic UI","Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  font-size:18px;line-height:1.75;
+}
+html[lang="en"] body,.admin{line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--link)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:34rem;margin:0 auto;padding:0 16px}
+
+/* header with a thin tile band, a nod to Herat and Mazar tilework */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface)}
+header.top::after{content:"";display:block;height:7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='7' viewBox='0 0 28 7'%3E%3Crect width='28' height='7' fill='%231D3F8C'/%3E%3Cpath d='M7 0.5l3 3-3 3-3-3z' fill='%23F2A900'/%3E%3Cpath d='M21 0.5l3 3-3 3-3-3z' fill='%233FA7B5'/%3E%3C/svg%3E") repeat-x}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);min-width:0}
+.brand-icon{width:34px;height:34px;border-radius:9px;flex:none}
+.brand-name{display:flex;flex-direction:column;line-height:1.15}
+.brand-mark{font-size:1.3rem;font-weight:800}
+.brand-latin{font-size:.72rem;color:var(--ink-soft)}
+.top-tools{display:flex;align-items:center;gap:6px;flex:none}
+.help{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.8rem;font-weight:700}
+.langs{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:transparent;color:var(--ink-soft);font-size:.8rem;line-height:1.2;padding:6px 9px;border-radius:999px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);font-weight:700}
+.demo{background:var(--warn-bg);color:var(--warn);font-size:.85rem;line-height:1.5;padding:8px 0}
+
+main{padding:14px 0 calc(92px + env(safe-area-inset-bottom,0px))}
+.title{font-size:1.45rem;line-height:1.4;margin:6px 0 10px}
+h2{font-size:1.15rem;margin:26px 0 10px}
+.tagline{margin:2px 0 14px;color:var(--ink-soft);font-size:1rem}
+.muted{color:var(--ink-soft)}
+.small{font-size:.88rem}
+.center{text-align:center}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:var(--r-s);padding:10px 12px;font-size:.92rem}
+
+/* home doors: the one bold element */
+.doors{display:grid;gap:12px;margin:0 0 16px}
+.door-wrap{position:relative}
+.door{display:flex;align-items:center;gap:16px;padding:20px 18px;border-radius:var(--r-l);text-decoration:none;min-height:128px}
+.door-icon{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:2.5rem;line-height:1}
+.door-text b{display:block;font-size:1.55rem;line-height:1.3}
+.door-text span{display:block;font-size:.98rem;opacity:.94;margin-top:2px}
+.door-count{display:inline-block;margin-top:8px;padding:1px 10px;border-radius:999px;background:rgba(255,255,255,.2);font-size:.85rem;font-weight:700}
+.door-work{background:var(--brand);color:var(--on-brand)}
+.door-work .door-icon{background:rgba(255,255,255,.16)}
+.door-hire{background:var(--accent);color:var(--on-accent)}
+.door-hire .door-icon{background:rgba(255,255,255,.45)}
+.door-wrap .speak{position:absolute;top:10px;inset-inline-end:10px;background:rgba(255,255,255,.9);border-color:transparent}
+
+.speak{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);font-size:1.15rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.speak[aria-pressed="true"]{border-color:var(--accent);background:var(--accent)}
+
+.notice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--r-m);background:var(--danger-bg);border-inline-start:5px solid var(--danger);margin:16px 0}
+.notice .ni{font-size:1.5rem;line-height:1.3}
+.notice strong{display:block;color:var(--danger)}
+.notice p{margin:2px 0 0;font-size:.95rem}
+.notice .speak{margin-inline-start:auto}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:16px;margin:16px 0}
+.panel p{margin:0 0 12px}
+.panel h2{margin:0 0 6px}
+.wa{border-color:#1F8F55}
+.btn-whats{background:#1F8F55;color:#FFFFFF;width:100%}
+
+/* employer follow-up */
+.mine{background:var(--surface);border:2px solid var(--accent);border-radius:var(--r-m);padding:14px 16px;margin:0 0 16px}
+.mine h2{margin:0 0 4px;font-size:1.1rem}
+.mine-item{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.mine-item p{margin:0 0 8px}
+.mine-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mine-actions .btn{min-height:48px;font-size:.95rem;padding:0 10px}
+
+/* jobs */
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:14px;margin:0 0 12px}
+.job-top{display:flex;gap:12px;align-items:flex-start}
+.job-icon{flex:none;width:58px;height:58px;border-radius:var(--r-s);background:var(--chip-bg);display:grid;place-items:center;font-size:1.9rem;line-height:1}
+.job-main{flex:1;min-width:0}
+.job-title{margin:0;font-size:1.15rem;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:var(--chip-bg);color:var(--chip-ink);border-radius:999px;padding:1px 10px;font-size:.85rem;line-height:1.7}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--danger-bg);color:var(--danger)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.job-pay{flex:none;text-align:end;max-width:7.5rem}
+.job-pay b{display:block;font-size:1.45rem;line-height:1.15}
+.job-pay small{color:var(--ink-soft);font-size:.8rem;line-height:1.4;display:block}
+.job-details{margin:10px 0 0;overflow-wrap:anywhere}
+.job-who{margin:8px 0 0;font-size:.9rem;color:var(--ink-soft)}
+.job-trust{display:flex;justify-content:space-between;gap:8px;margin:8px 0 0;font-size:.86rem}
+.badge{color:var(--ink-soft)}
+.badge.ok{color:var(--ok);font-weight:700}
+.job-actions{display:flex;gap:8px;margin-top:12px;align-items:center}
+.job-more{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+.report-row{display:grid;gap:8px;margin-top:10px;padding:12px;border-radius:var(--r-s);background:var(--danger-bg)}
+.report-row p{margin:0;font-weight:700}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 18px;border-radius:var(--r-s);font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;line-height:1.25;text-align:center}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn-call{flex:2;background:var(--accent);color:var(--on-accent);font-size:1.1rem}
+.btn-wa{flex:1;background:transparent;color:var(--link);border-color:var(--line)}
+.btn-primary{width:100%;background:var(--brand);color:var(--on-brand);font-size:1.1rem;min-height:56px}
+.btn-quiet{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn-danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.wide{width:100%}
+.linkish{background:none;border:0;color:var(--ink-soft);font-size:.86rem;padding:8px 4px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r-m);padding:18px;text-align:center}
+.empty p{margin:0 0 10px}
+
+/* how it works: a real sequence */
+.how{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.how li{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:10px 12px}
+.how .step{flex:none;width:44px;height:44px;border-radius:50%;background:var(--chip-bg);display:grid;place-items:center;font-size:1.4rem}
+footer.foot{margin:28px 0 0;font-size:.86rem;color:var(--ink-soft);text-align:center}
+footer.foot p{margin:4px 0}
+details.privacy{margin:10px 0;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:8px 12px}
+details.privacy summary{cursor:pointer;font-weight:700;color:var(--ink)}
+
+/* forms */
+.field{margin:0 0 22px}
+.label{display:block;font-weight:700;font-size:1.05rem;margin:0 0 8px}
+.label small{font-weight:400;color:var(--ink-soft)}
+.hint{margin:6px 0 0;font-size:.86rem;color:var(--ink-soft)}
+.err{margin:6px 0 0;font-size:.92rem;color:var(--danger);font-weight:700}
+.form-error{background:var(--danger-bg);color:var(--danger);border-radius:var(--r-s);padding:12px;font-weight:700;margin:0 0 14px}
+input[type=text],input[type=tel],input[type=email],input[type=password],input[type=search],select,textarea{
+  width:100%;font:inherit;font-size:1.05rem;color:var(--ink);background:var(--surface);
+  border:2px solid var(--line);border-radius:var(--r-s);padding:10px 14px;min-height:52px
+}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--brand)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:94px;padding:10px 4px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-m);font-size:.9rem;line-height:1.35;text-align:center;cursor:pointer}
+.tile .ti{font-size:1.9rem;line-height:1}
+.tile[aria-pressed="true"]{border-color:var(--brand);background:var(--chip-bg);box-shadow:inset 0 0 0 2px var(--brand)}
+.tile[aria-pressed="true"]::after{content:"✓";position:absolute;top:4px;inset-inline-end:8px;font-weight:800;color:var(--link)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{min-height:52px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-s);font-size:1rem;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand);color:var(--on-brand)}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:56px;height:56px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer}
+.stepper output{min-width:3ch;text-align:center;font-size:1.7rem;font-weight:800}
+.check{display:flex;gap:10px;align-items:center;min-height:48px;cursor:pointer}
+.check input{width:24px;height:24px;flex:none}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+
+.done{text-align:center;padding:20px 4px}
+.done-mark{width:96px;height:96px;margin:8px auto 16px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;font-size:3rem;font-weight:800;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.done-mark{animation:none}}
+.stack{display:grid;gap:10px;margin-top:20px}
+
+/* bottom nav */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bottom .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0 4px}
+nav.bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;text-decoration:none;color:var(--ink-soft);font-size:.8rem;line-height:1.3;text-align:center}
+nav.bottom .ni{font-size:1.35rem;line-height:1}
+nav.bottom a[aria-current="page"]{color:var(--link);font-weight:800}
+
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;max-width:min(30rem,90vw);z-index:20;font-size:.95rem;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+
+/* team view */
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.admin-head .title{margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:.95rem;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.btn-s{min-height:40px;padding:0 12px;font-size:.88rem;font-weight:700}
+.row-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.row-actions .btn{flex:none}
+.arow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.arow .row-actions{margin-top:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;margin:0 0 10px}
+.match{margin-top:12px;padding:12px;background:var(--surface-2);border-radius:var(--r-s)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px}
+.stat b{display:block;font-size:1.55rem;line-height:1.2}
+.stat span{font-size:.86rem;color:var(--ink-soft)}
+.toplist{margin:0;padding-inline-start:20px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+'use strict';
+
+/* ============================================================
+   SETTINGS: fill these in to go live (see README-SETUP.md).
+   While supabaseUrl is empty, the app runs in demo mode:
+   sample data, saved only on the device you test with.
+   ============================================================ */
+const CONFIG = {
+  appName: { fa: 'کاریاب', ps: 'کاریاب', en: 'Kaaryab' },
+  supabaseUrl: '',       // e.g. 'https://abcdefgh.supabase.co'
+  supabaseKey: '',       // the project's publishable (anon) key, never the secret one
+  supportPhone: '',      // optional Afghan help number, e.g. '0700123456' (shown in the header)
+  whatsappChannel: '',   // optional, e.g. 'https://whatsapp.com/channel/XXXXXXXX'
+  defaultLang: 'fa'      // 'fa' (Farsi), 'ps' (Pashto) or 'en'
+};
+const LIVE = !!(CONFIG.supabaseUrl && CONFIG.supabaseKey);
+
+/* STRINGS-START */
+const STR = {
+  fa: {
+    langName: 'فارسی',
+    tagline: 'کار نزدیک شما. رایگان و بدون واسطه.',
+    iWantWork: 'کار می‌خواهم',
+    iWantWorkSub: 'کارها را ببینید و مستقیم زنگ بزنید',
+    iNeedWorkers: 'کارگر می‌خواهم',
+    iNeedWorkersSub: 'در یک دقیقه کار اعلان کنید',
+    jobsNew: '{n} کار تازه',
+    freeTitle: 'این خدمت رایگان است',
+    freeBody: 'هرگز برای پیدا کردن کار به کسی پول ندهید. اگر کسی پول خواست، گزارش دهید.',
+    latestJobs: 'تازه‌ترین کارها',
+    seeAllJobs: 'دیدن همه کارها',
+    nav_home: 'خانه',
+    nav_jobs: 'کارها',
+    nav_post: 'اعلان کار',
+    nav_register: 'ثبت نام',
+    jobsTitle: 'کارها در کابل',
+    refresh: 'تازه کردن',
+    allTrades: 'همه نوع کار',
+    allAreas: 'همه ساحه‌ها',
+    workersOne: 'یک کارگر',
+    workersN: '{n} کارگر',
+    today: 'امروز',
+    tomorrow: 'فردا',
+    thisWeek: 'این هفته',
+    wageUnit: 'افغانی روزانه',
+    wageAgreed: 'مزد: توافقی',
+    call: 'زنگ بزنید',
+    whatsapp: 'واتس‌اپ',
+    listen: 'شنیدن',
+    share: 'فرستادن به دوست',
+    shareIntro: 'کار در کابل',
+    shareFree: 'رایگان است. هرگز برای کار پول ندهید.',
+    report: 'گزارش',
+    reportWhat: 'چه مشکلی بود؟',
+    reportFake: 'جعلی است یا پول خواستند',
+    reportUnpaid: 'کار کردم ولی مزد نداد',
+    cancel: 'لغو',
+    reportThanks: 'تشکر. تیم ما بررسی می‌کند.',
+    reported: 'گزارش شد',
+    verified: 'تأیید شده توسط تیم ما',
+    notVerified: 'هنوز تأیید نشده',
+    postedNow: 'همین حالا',
+    postedHours: '{n} ساعت پیش',
+    postedYesterday: 'دیروز',
+    postedDays: '{n} روز پیش',
+    loading: 'در حال بارگیری…',
+    noJobs: 'فعلاً اینجا کاری نیست. بعداً دوباره ببینید، یا ثبت نام کنید تا به نوبت به شما زنگ بزنیم.',
+    offlineList: 'انترنت وصل نیست. آخرین فهرست ذخیره‌شده را می‌بینید.',
+    loadFailed: 'کارها بار نشد. انترنت را چک کنید.',
+    retry: 'دوباره کوشش کنید',
+    registerCta: 'کار مناسب خود را نمی‌بینید؟ ثبت نام کنید تا وقتی کار پیدا شد به نوبت به شما زنگ بزنیم.',
+    registerCtaBtn: 'ثبت نام کنید',
+    waTitle: 'کارهای روزانه در واتس‌اپ',
+    waBody: 'کانال ما را دنبال کنید تا هر روز کارهای تازه را ببینید.',
+    waBtn: 'دنبال کردن در واتس‌اپ',
+    installTitle: 'کاریاب را روی تلفن نصب کنید',
+    installBody: 'مثل یک اپ باز می‌شود و با انترنت ضعیف هم کار می‌کند.',
+    installBtn: 'نصب',
+    myJobsTitle: 'اعلان‌های شما',
+    myJobHint: 'وقتی کارگر کافی پیدا کردید، اعلان را ببندید تا زنگ‌ها قطع شود.',
+    myJobQ: 'کارگر پیدا کردید؟',
+    outHere: 'بلی، از طریق کاریاب',
+    outElsewhere: 'بلی، از راه دیگر',
+    outNotNeeded: 'دیگر لازم نیست',
+    outNotYet: 'هنوز نه',
+    myJobClosed: 'تشکر. اعلان بسته شد و دیگر کسی زنگ نمی‌زند.',
+    postTitle: 'کارگر می‌خواهم',
+    postIntro: 'اعلان شما به کارگرها نشان داده می‌شود و آن‌ها مستقیم به شما زنگ می‌زنند.',
+    qTrade: 'چه کاری؟',
+    qCount: 'چند کارگر؟',
+    qArea: 'کجا؟',
+    chooseArea: 'ساحه را انتخاب کنید',
+    qWhen: 'چه وقت؟',
+    qWage: 'مزد روزانه (افغانی)',
+    optional: 'اختیاری',
+    wageHint: 'اگر خالی بماند، مزد را تلفنی توافق کنید.',
+    qName: 'نام شما',
+    qPhone: 'شماره تلفن',
+    phoneHint: 'مثل ۰۷۰۰۱۲۳۴۵۶',
+    qDetails: 'توضیحات',
+    detailsPh: 'مثلاً: بردن خشت به منزل دوم، ساعت ۸ صبح',
+    phoneShownNote: 'شماره شما در اعلان نشان داده می‌شود تا کارگرها زنگ بزنند.',
+    postBtn: 'اعلان را نشر کنید',
+    sending: 'در حال ارسال…',
+    postedTitle: 'اعلان شما نشر شد',
+    postedBody: 'کارگرها به شما زنگ می‌زنند. وقتی کارگر کافی پیدا کردید، اعلان را از صفحه خانه ببندید. شاید تیم ما هم برای تأیید زنگ بزند.',
+    seeJobs: 'دیدن کارها',
+    backHome: 'برگشت به خانه',
+    postAnother: 'اعلان دیگر',
+    errTrade: 'نوع کار را انتخاب کنید.',
+    errTrades: 'دست کم یک نوع کار را انتخاب کنید.',
+    errArea: 'ساحه را انتخاب کنید.',
+    errPhone: 'شماره را درست بنویسید، مثل ۰۷۰۰۱۲۳۴۵۶.',
+    errName: 'نام خود را بنویسید.',
+    errWage: 'مزد را درست بنویسید.',
+    errNetwork: 'ارسال نشد. انترنت را چک کنید و دوباره فشار دهید. معلومات شما پاک نشده است.',
+    errLimit: 'از این شماره امروز اعلان‌های زیادی نشر شده است. فردا دوباره کوشش کنید.',
+    errBlocked: 'این شماره نمی‌تواند اعلان نشر کند. با شماره کمک تماس بگیرید.',
+    regTitle: 'کار می‌خواهم',
+    regIntro: 'ثبت نام کنید. وقتی کار مناسب شما آمد، به نوبت به شما زنگ می‌زنیم.',
+    qTrades: 'چه کاری بلد هستید؟ یک یا چند',
+    qWhere: 'کجا دنبال کار می‌گردید؟',
+    helperCheck: 'من برای یک شخص دیگر ثبت نام می‌کنم',
+    privacyNote: 'شماره شما را فقط تیم ما می‌بیند. به عموم نشان داده نمی‌شود.',
+    regBtn: 'ثبت نام کنید',
+    regDoneTitle: 'ثبت نام شما انجام شد',
+    regDoneBody: 'وقتی کار مناسب شما پیدا شد، به نوبت به شما زنگ می‌زنیم. ما هرگز پول نمی‌خواهیم.',
+    alreadyTitle: 'این شماره قبلاً ثبت شده است',
+    regAnother: 'ثبت نام شخص دیگر',
+    demoBanner: 'حالت نمایشی: معلومات نمونه است و فقط روی همین دستگاه ذخیره می‌شود.',
+    demoCall: 'نمایشی: اینجا به {phone} زنگ زده می‌شد.',
+    howTitle: 'چطور کار می‌کند',
+    how1: 'کارفرما کار را اعلان می‌کند.',
+    how2: 'کارگرها اعلان را می‌بینند و زنگ می‌زنند.',
+    how3: 'خودتان سر کار و مزد توافق می‌کنید.',
+    helpBtn: 'کمک',
+    footerHelp: 'شماره کمک: {phone}',
+    footerAbout: 'کاریاب یک خدمت رایگان و غیرانتفاعی است.',
+    privacyTitle: 'حریم شخصی',
+    privacyBody: 'ما فقط معلوماتی را نگه می‌داریم که برای پیدا کردن کار لازم است: نام، شماره، نوع کار و ساحه. شماره کارگرها را فقط تیم ما می‌بیند. برای پاک کردن معلومات خود به شماره کمک زنگ بزنید یا پیام بدهید.'
+  },
+  ps: {
+    langName: 'پښتو',
+    tagline: 'ستاسو نږدې کار. وړیا او بې واسطې.',
+    iWantWork: 'کار غواړم',
+    iWantWorkSub: 'کارونه وګورئ او مستقیم زنګ ووهئ',
+    iNeedWorkers: 'کارګر غواړم',
+    iNeedWorkersSub: 'په یوه دقیقه کې کار اعلان کړئ',
+    jobsNew: '{n} تازه کارونه',
+    freeTitle: 'دا خدمت وړیا دی',
+    freeBody: 'هیڅکله د کار موندلو لپاره چا ته پیسې مه ورکوئ. که چا پیسې وغوښتې، راپور یې ورکړئ.',
+    latestJobs: 'تازه کارونه',
+    seeAllJobs: 'ټول کارونه وګورئ',
+    nav_home: 'کور',
+    nav_jobs: 'کارونه',
+    nav_post: 'د کار اعلان',
+    nav_register: 'نوم لیکنه',
+    jobsTitle: 'په کابل کې کارونه',
+    refresh: 'تازه کول',
+    allTrades: 'هر ډول کار',
+    allAreas: 'ټولې سیمې',
+    workersOne: 'یو کارګر',
+    workersN: '{n} کارګره',
+    today: 'نن',
+    tomorrow: 'سبا',
+    thisWeek: 'دا اونۍ',
+    wageUnit: 'افغانۍ ورځنۍ',
+    wageAgreed: 'مزدوري: توافقي',
+    call: 'زنګ ووهئ',
+    whatsapp: 'واټساپ',
+    listen: 'اورېدل',
+    share: 'ملګري ته لېږل',
+    shareIntro: 'په کابل کې کار',
+    shareFree: 'وړیا دی. هیڅکله د کار لپاره پیسې مه ورکوئ.',
+    report: 'راپور',
+    reportWhat: 'څه ستونزه وه؟',
+    reportFake: 'جعلي دی یا یې پیسې وغوښتې',
+    reportUnpaid: 'کار مې وکړ خو مزدوري یې رانکړه',
+    cancel: 'لغوه',
+    reportThanks: 'مننه. زموږ ټیم به یې وګوري.',
+    reported: 'راپور شو',
+    verified: 'زموږ ټیم تایید کړی',
+    notVerified: 'لا تایید شوی نه دی',
+    postedNow: 'همدا اوس',
+    postedHours: '{n} ساعته مخکې',
+    postedYesterday: 'پرون',
+    postedDays: '{n} ورځې مخکې',
+    loading: 'پورته کېږي…',
+    noJobs: 'اوس مهال دلته کار نشته. وروسته بیا وګورئ، یا نوم ولیکئ چې په نوبت تاسو ته زنګ ووهو.',
+    offlineList: 'انټرنېټ نشته. وروستی خوندي شوی لست ګورئ.',
+    loadFailed: 'کارونه پورته نه شول. انټرنېټ وګورئ.',
+    retry: 'بیا هڅه وکړئ',
+    registerCta: 'خپل مناسب کار نه وینئ؟ نوم ولیکئ چې کله کار پیدا شو، په نوبت تاسو ته زنګ ووهو.',
+    registerCtaBtn: 'نوم ولیکئ',
+    waTitle: 'ورځني کارونه په واټساپ کې',
+    waBody: 'زموږ چینل تعقیب کړئ چې هره ورځ تازه کارونه ووینئ.',
+    waBtn: 'په واټساپ کې تعقیب',
+    installTitle: 'کاریاب په خپل تلیفون کې نصب کړئ',
+    installBody: 'د یوې اپ په څېر خلاصېږي او په کمزوري انټرنېټ هم کار کوي.',
+    installBtn: 'نصب',
+    myJobsTitle: 'ستاسو اعلانونه',
+    myJobHint: 'کله چې بس کارګران مو پیدا کړل، اعلان وتړئ چې زنګونه ودرېږي.',
+    myJobQ: 'کارګر مو پیدا کړ؟',
+    outHere: 'هو، د کاریاب له لارې',
+    outElsewhere: 'هو، له بلې لارې',
+    outNotNeeded: 'نور اړتیا نشته',
+    outNotYet: 'لا نه',
+    myJobClosed: 'مننه. اعلان وتړل شو او نور به څوک زنګ نه وهي.',
+    postTitle: 'کارګر غواړم',
+    postIntro: 'ستاسو اعلان کارګرانو ته ښودل کېږي او هغوی مستقیم تاسو ته زنګ وهي.',
+    qTrade: 'څه کار؟',
+    qCount: 'څو کارګره؟',
+    qArea: 'چېرته؟',
+    chooseArea: 'سیمه وټاکئ',
+    qWhen: 'کله؟',
+    qWage: 'ورځنۍ مزدوري (افغانۍ)',
+    optional: 'اختیاري',
+    wageHint: 'که تش پاتې شي، مزدوري په تلیفون کې جوړه کړئ.',
+    qName: 'ستاسو نوم',
+    qPhone: 'د تلیفون شمېره',
+    phoneHint: 'لکه ۰۷۰۰۱۲۳۴۵۶',
+    qDetails: 'نور معلومات',
+    detailsPh: 'لکه: دویم پوړ ته د خښتو وړل، سهار ۸ بجې',
+    phoneShownNote: 'ستاسو شمېره په اعلان کې ښودل کېږي چې کارګران زنګ ووهي.',
+    postBtn: 'اعلان خپور کړئ',
+    sending: 'لېږل کېږي…',
+    postedTitle: 'ستاسو اعلان خپور شو',
+    postedBody: 'کارګران به تاسو ته زنګ ووهي. کله چې بس کارګران مو پیدا کړل، اعلان له کور پاڼې وتړئ. کېدای شي زموږ ټیم هم د تایید لپاره زنګ ووهي.',
+    seeJobs: 'کارونه وګورئ',
+    backHome: 'کور ته ستنېدل',
+    postAnother: 'بل اعلان',
+    errTrade: 'د کار ډول وټاکئ.',
+    errTrades: 'لږ تر لږه یو ډول کار وټاکئ.',
+    errArea: 'سیمه وټاکئ.',
+    errPhone: 'شمېره سمه ولیکئ، لکه ۰۷۰۰۱۲۳۴۵۶.',
+    errName: 'خپل نوم ولیکئ.',
+    errWage: 'مزدوري سمه ولیکئ.',
+    errNetwork: 'ونه لېږل شو. انټرنېټ وګورئ او بیا یې کېکاږئ. ستاسو معلومات پاتې دي.',
+    errLimit: 'له دې شمېرې نن ډېر اعلانونه شوي. سبا بیا هڅه وکړئ.',
+    errBlocked: 'دا شمېره اعلان نشي خپرولی. د مرستې له شمېرې سره اړیکه ونیسئ.',
+    regTitle: 'کار غواړم',
+    regIntro: 'نوم ولیکئ. کله چې ستاسو لپاره مناسب کار راشي، په نوبت به تاسو ته زنګ ووهو.',
+    qTrades: 'کوم کار زده یاست؟ یو یا څو',
+    qWhere: 'چېرته د کار په لټه کې یاست؟',
+    helperCheck: 'زه د بل چا لپاره نوم لیکم',
+    privacyNote: 'ستاسو شمېره یوازې زموږ ټیم ویني. عام خلکو ته نه ښودل کېږي.',
+    regBtn: 'نوم ولیکئ',
+    regDoneTitle: 'ستاسو نوم ولیکل شو',
+    regDoneBody: 'کله چې ستاسو لپاره مناسب کار پیدا شي، په نوبت به تاسو ته زنګ ووهو. موږ هیڅکله پیسې نه غواړو.',
+    alreadyTitle: 'دا شمېره مخکې ثبت شوې ده',
+    regAnother: 'د بل چا نوم لیکنه',
+    demoBanner: 'د ازموینې حالت: معلومات نمونه دي او یوازې په همدې وسیله کې ساتل کېږي.',
+    demoCall: 'ازموینه: دلته به {phone} ته زنګ وهل کېده.',
+    howTitle: 'دا څنګه کار کوي',
+    how1: 'کارګمارونکی کار اعلانوي.',
+    how2: 'کارګران اعلان ګوري او زنګ وهي.',
+    how3: 'پخپله د کار او مزدورۍ پر سر جوړجاړی کوئ.',
+    helpBtn: 'مرسته',
+    footerHelp: 'د مرستې شمېره: {phone}',
+    footerAbout: 'کاریاب یو وړیا او غیرانتفاعي خدمت دی.',
+    privacyTitle: 'شخصي حریم',
+    privacyBody: 'موږ یوازې هغه معلومات ساتو چې د کار موندلو لپاره اړین دي: نوم، شمېره، د کار ډول او سیمه. د کارګرانو شمېرې یوازې زموږ ټیم ویني. د خپلو معلوماتو د پاکولو لپاره د مرستې شمېرې ته زنګ ووهئ یا پیغام ولېږئ.'
+  },
+  en: {
+    langName: 'English',
+    tagline: 'Work near you. Free, with no middleman.',
+    iWantWork: 'I’m looking for work',
+    iWantWorkSub: 'See jobs and call employers directly',
+    iNeedWorkers: 'I need workers',
+    iNeedWorkersSub: 'Post a job in one minute',
+    jobsNew: '{n} new jobs',
+    freeTitle: 'This service is free',
+    freeBody: 'Never pay anyone to get a job. If someone asks you for money, report it.',
+    latestJobs: 'Latest jobs',
+    seeAllJobs: 'See all jobs',
+    nav_home: 'Home',
+    nav_jobs: 'Jobs',
+    nav_post: 'Post a job',
+    nav_register: 'Register',
+    jobsTitle: 'Jobs in Kabul',
+    refresh: 'Refresh',
+    allTrades: 'All kinds of work',
+    allAreas: 'All areas',
+    workersOne: '1 worker',
+    workersN: '{n} workers',
+    today: 'Today',
+    tomorrow: 'Tomorrow',
+    thisWeek: 'This week',
+    wageUnit: 'Afghani a day',
+    wageAgreed: 'Pay: agree by phone',
+    call: 'Call',
+    whatsapp: 'WhatsApp',
+    listen: 'Listen',
+    share: 'Send to a friend',
+    shareIntro: 'Job in Kabul',
+    shareFree: 'Free. Never pay for a job.',
+    report: 'Report',
+    reportWhat: 'What was wrong?',
+    reportFake: 'Fake, or they asked for money',
+    reportUnpaid: 'I worked but wasn’t paid',
+    cancel: 'Cancel',
+    reportThanks: 'Thank you. Our team will check it.',
+    reported: 'Reported',
+    verified: 'Checked by our team',
+    notVerified: 'Not checked yet',
+    postedNow: 'Just now',
+    postedHours: '{n} h ago',
+    postedYesterday: 'Yesterday',
+    postedDays: '{n} days ago',
+    loading: 'Loading…',
+    noJobs: 'No jobs here right now. Check again later, or register and we’ll call you in turn.',
+    offlineList: 'No internet. Showing the last saved list.',
+    loadFailed: 'Jobs didn’t load. Check your internet.',
+    retry: 'Try again',
+    registerCta: 'Can’t see work for you? Register and we’ll call you in turn when work comes in.',
+    registerCtaBtn: 'Register',
+    waTitle: 'Daily jobs on WhatsApp',
+    waBody: 'Follow our channel to see new jobs every day.',
+    waBtn: 'Follow on WhatsApp',
+    installTitle: 'Install Kaaryab on your phone',
+    installBody: 'It opens like an app and works on weak internet.',
+    installBtn: 'Install',
+    myJobsTitle: 'Your jobs',
+    myJobHint: 'When you have enough workers, close the job so the calls stop.',
+    myJobQ: 'Did you find workers?',
+    outHere: 'Yes, through Kaaryab',
+    outElsewhere: 'Yes, another way',
+    outNotNeeded: 'No longer needed',
+    outNotYet: 'Not yet',
+    myJobClosed: 'Thank you. The job is closed, so calls will stop.',
+    postTitle: 'I need workers',
+    postIntro: 'Workers will see your job and call you directly.',
+    qTrade: 'What work?',
+    qCount: 'How many workers?',
+    qArea: 'Where?',
+    chooseArea: 'Choose an area',
+    qWhen: 'When?',
+    qWage: 'Daily pay (Afghani)',
+    optional: 'optional',
+    wageHint: 'Leave empty to agree on pay by phone.',
+    qName: 'Your name',
+    qPhone: 'Phone number',
+    phoneHint: 'Like 0700123456',
+    qDetails: 'Details',
+    detailsPh: 'Example: carry bricks to the second floor, 8 am',
+    phoneShownNote: 'Your number will show on the job so workers can call you.',
+    postBtn: 'Post job',
+    sending: 'Sending…',
+    postedTitle: 'Your job is posted',
+    postedBody: 'Workers will call you. When you have enough workers, close the job from the home page. Our team may also call to check it.',
+    seeJobs: 'See jobs',
+    backHome: 'Back to home',
+    postAnother: 'Post another job',
+    errTrade: 'Choose the kind of work.',
+    errTrades: 'Choose at least one kind of work.',
+    errArea: 'Choose an area.',
+    errPhone: 'Enter the number correctly, like 0700123456.',
+    errName: 'Enter your name.',
+    errWage: 'Enter a valid daily pay.',
+    errNetwork: 'Couldn’t send. Check your internet and press again. Your details are still here.',
+    errLimit: 'This number has posted many jobs today. Try again tomorrow.',
+    errBlocked: 'This number can’t post jobs. Please contact the help number.',
+    regTitle: 'I’m looking for work',
+    regIntro: 'Register, and when work that fits you comes in, we’ll call you in turn.',
+    qTrades: 'What work can you do? Choose one or more',
+    qWhere: 'Where do you look for work?',
+    helperCheck: 'I’m registering someone else',
+    privacyNote: 'Only our team sees your number. It isn’t shown to the public.',
+    regBtn: 'Register',
+    regDoneTitle: 'You’re registered',
+    regDoneBody: 'When work that fits you comes in, we’ll call you in turn. We never ask for money.',
+    alreadyTitle: 'This number is already registered',
+    regAnother: 'Register another person',
+    demoBanner: 'Demo mode: sample data, saved only on this device.',
+    demoCall: 'Demo: this would call {phone}.',
+    howTitle: 'How it works',
+    how1: 'An employer posts a job.',
+    how2: 'Workers see it and call.',
+    how3: 'You agree on the work and pay together.',
+    helpBtn: 'Help',
+    footerHelp: 'Help number: {phone}',
+    footerAbout: 'Kaaryab is a free, non-profit service.',
+    privacyTitle: 'Privacy',
+    privacyBody: 'We keep only what’s needed to find work: name, phone, kind of work and area. Only our team sees workers’ numbers. To delete your details, call or message the help number.'
+  }
+};
+
+const TRADES = [
+  { id: 'labour',    icon: '⛏️', fa: 'کارگر روزمزد', ps: 'ورځنی مزدور',  en: 'Daily labourer' },
+  { id: 'mason',     icon: '🧱', fa: 'مستری و گلکار', ps: 'مستري او ګلکار', en: 'Mason / builder' },
+  { id: 'painter',   icon: '🖌️', fa: 'رنگمال',       ps: 'رنګمال',        en: 'Painter' },
+  { id: 'plumber',   icon: '🚰', fa: 'نلدوان',       ps: 'نلدوان',        en: 'Plumber' },
+  { id: 'electric',  icon: '⚡', fa: 'برق‌کار',       ps: 'برق‌کار',        en: 'Electrician' },
+  { id: 'carpenter', icon: '🔨', fa: 'نجار',         ps: 'ترکاڼ',         en: 'Carpenter' },
+  { id: 'welder',    icon: '🔥', fa: 'ویلدینگ‌کار',   ps: 'ویلډینګ کار',   en: 'Welder' },
+  { id: 'tiler',     icon: '🔲', fa: 'کاشی‌کار',      ps: 'کاشي کار',      en: 'Tiler' },
+  { id: 'driver',    icon: '🚚', fa: 'دریور',        ps: 'ډرېور',         en: 'Driver' },
+  { id: 'porter',    icon: '📦', fa: 'باربر',        ps: 'بار وړونکی',    en: 'Porter / mover' },
+  { id: 'cleaner',   icon: '🧹', fa: 'صفاکار',       ps: 'صفاکار',        en: 'Cleaner' },
+  { id: 'cook',      icon: '🍳', fa: 'آشپز',         ps: 'آشپز',          en: 'Cook' },
+  { id: 'guard',     icon: '🛡️', fa: 'چوکیدار',      ps: 'چوکیدار',       en: 'Guard' },
+  { id: 'garden',    icon: '🌱', fa: 'باغبان',       ps: 'باغوان',        en: 'Gardener / farm' },
+  { id: 'tailor',    icon: '🧵', fa: 'خیاط',         ps: 'خیاط',          en: 'Tailor' },
+  { id: 'other',     icon: '➕', fa: 'کار دیگر',     ps: 'بل کار',        en: 'Other work' }
+];
+
+const AREAS = [
+  ['khairkhana', 'خیرخانه', 'Khair Khana'],
+  ['karteparwan', 'کارته پروان', 'Karte Parwan'],
+  ['taimani', 'تایمنی', 'Taimani'],
+  ['shahrenaw', 'شهر نو', 'Shahr-e Naw'],
+  ['macroyan', 'مکرویان', 'Macroyan'],
+  ['dashtebarchi', 'دشت برچی', 'Dasht-e Barchi'],
+  ['kartese', 'کارته سه', 'Karte Se'],
+  ['kartechar', 'کارته چهار', 'Karte Char'],
+  ['kartenaw', 'کارته نو', 'Karte Naw'],
+  ['pulesurkh', 'پل سرخ', 'Pul-e Surkh'],
+  ['kotesangi', 'کوته سنگی', 'Kote Sangi'],
+  ['mirwaismaidan', 'میرویس میدان', 'Mirwais Maidan'],
+  ['baharistan', 'بهارستان', 'Baharistan'],
+  ['qalaefatullah', 'قلعه فتح‌الله', 'Qala-e Fatullah'],
+  ['wazirakbarkhan', 'وزیر اکبرخان', 'Wazir Akbar Khan'],
+  ['shaheshaheed', 'شاه شهید', 'Shah-e Shaheed'],
+  ['arzanqimat', 'ارزان قیمت', 'Arzan Qimat'],
+  ['company', 'کمپنی', 'Company'],
+  ['qasaba', 'قصبه', 'Qasaba'],
+  ['khushalkhan', 'خوشحال خان', 'Khushal Khan'],
+  ['afshar', 'افشار', 'Afshar'],
+  ['saraishamali', 'سرای شمالی', 'Sarai Shamali'],
+  ['pulecharkhi', 'پل چرخی', 'Pul-e Charkhi'],
+  ['charqala', 'چهارقلعه', 'Char Qala'],
+  ['darulaman', 'دارالامان', 'Darulaman'],
+  ['dehmazang', 'ده مزنگ', 'Deh Mazang']
+].map(([id, fa, en]) => ({ id, fa, ps: fa, en }));
+AREAS.push({ id: 'other', fa: 'جای دیگر در کابل', ps: 'په کابل کې بل ځای', en: 'Somewhere else in Kabul' });
+/* STRINGS-END */
+
+/* ---------- helpers ---------- */
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  let value;
+  if (props) {
+    for (const k in props) {
+      const v = props[k];
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'value') value = v;
+      else if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
+      else if (v === true) el.setAttribute(k, '');
+      else el.setAttribute(k, String(v));
+    }
+  }
+  for (const kid of kids.flat(Infinity)) {
+    if (kid == null || kid === false) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  if (value !== undefined) { el.value = value; if (tag === 'input') el.setAttribute('value', value); }
+  return el;
+}
+function frag(...kids) {
+  const f = document.createDocumentFragment();
+  kids.flat(Infinity).forEach(k => { if (k == null || k === false) return; f.append(k instanceof Node ? k : document.createTextNode(String(k))); });
+  return f;
+}
+function safeStore(kind) {
+  return {
+    get(k, d) { try { const v = window[kind].getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { window[kind].setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+    del(k) { try { window[kind].removeItem(k); } catch (e) { /* storage unavailable */ } }
+  };
+}
+const ls = safeStore('localStorage');
+const ss = safeStore('sessionStorage');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function uuid() {
+  try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) { /* fall through */ }
+  const b = new Uint8Array(16);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(b); else for (let i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+  const x = Array.from(b, v => v.toString(16).padStart(2, '0')).join('');
+  return x.slice(0, 8) + '-' + x.slice(8, 12) + '-' + x.slice(12, 16) + '-' + x.slice(16, 20) + '-' + x.slice(20);
+}
+
+let lang = ls.get('kaaryab-lang', CONFIG.defaultLang);
+if (!STR[lang]) lang = 'fa';
+
+function t(key, vars) {
+  let s = (STR[lang] && STR[lang][key]) || STR.en[key] || key;
+  if (vars) for (const k in vars) s = s.split('{' + k + '}').join(vars[k]);
+  return s;
+}
+function numIn(n, l) {
+  try { return new Intl.NumberFormat(l === 'en' ? 'en-US' : 'fa-AF', { useGrouping: false }).format(n); } catch (e) { return String(n); }
+}
+const num = n => numIn(n, lang);
+const LRI = s => '\u2066' + s + '\u2069';
+function toLatin(s) {
+  return String(s == null ? '' : s)
+    .replace(/[\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) - 0x06F0))
+    .replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x0660));
+}
+function normPhone(raw) {
+  let s = toLatin(raw).replace(/[\s\-().]/g, '');
+  if (s.indexOf('0093') === 0) s = '+' + s.slice(2);
+  if (/^93\d{9}$/.test(s)) s = '+' + s;
+  if (/^07\d{8}$/.test(s)) s = '+93' + s.slice(1);
+  if (/^7\d{8}$/.test(s)) s = '+93' + s;
+  return /^\+937\d{8}$/.test(s) ? s : null;
+}
+function displayPhone(p, l) {
+  if (!p || p.length !== 12) return p || '';
+  const s = '0' + p.slice(3);
+  const out = s.slice(0, 4) + ' ' + s.slice(4, 7) + ' ' + s.slice(7);
+  return (l || lang) === 'en' ? out : out.replace(/\d/g, d => numIn(+d, 'fa'));
+}
+const tradeById = id => TRADES.find(x => x.id === id) || TRADES[TRADES.length - 1];
+const areaById = id => AREAS.find(x => x.id === id) || AREAS[AREAS.length - 1];
+const tradeName = tr => tr[lang] || tr.en;
+const areaName = a => a[lang] || a.fa;
+function sortedAreas() {
+  const loc = lang === 'en' ? 'en' : 'fa';
+  return AREAS.filter(a => a.id !== 'other')
+    .sort((a, b) => areaName(a).localeCompare(areaName(b), loc))
+    .concat(AREAS.filter(a => a.id === 'other'));
+}
+const whenKey = w => (w === 'tomorrow' ? 'tomorrow' : w === 'week' ? 'thisWeek' : 'today');
+const whenLabel = w => t(whenKey(w));
+const workersText = n => (n === 1 ? t('workersOne') : t('workersN', { n: num(n) }));
+function ago(iso) {
+  const hrs = Math.floor((Date.now() - new Date(iso).getTime()) / 3600000);
+  if (hrs < 1) return t('postedNow');
+  if (hrs < 24) return t('postedHours', { n: num(hrs) });
+  const days = Math.floor(hrs / 24);
+  return days === 1 ? t('postedYesterday') : t('postedDays', { n: num(days) });
+}
+function enAgo(iso) {
+  if (!iso) return 'never';
+  const mins = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+  if (mins < 60) return mins <= 1 ? 'just now' : mins + ' min ago';
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs + ' h ago';
+  const days = Math.floor(hrs / 24);
+  return days + (days === 1 ? ' day ago' : ' days ago');
+}
+// A job stops showing once its day has passed.
+function stillValid(job) {
+  const age = (Date.now() - new Date(job.created_at).getTime()) / 3600000;
+  const max = job.when_day === 'today' ? 20 : job.when_day === 'tomorrow' ? 44 : 72;
+  return job.status === 'open' && age <= max;
+}
+function siteLink() { return location.origin + location.pathname; }
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+    const ta = h('textarea', { style: 'position:fixed;top:0;opacity:0' }, text);
+    document.body.append(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+}
+
+/* ---------- read-aloud: plays recorded clips from audio/<lang>/<key>.<ext> once audio/manifest.json exists ---------- */
+const audio = { on: false, have: {}, ext: 'mp3', playing: null, token: 0, done: null };
+async function loadAudio() {
+  if (!LIVE) return;
+  try {
+    const r = await fetch('audio/manifest.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const m = await r.json();
+    audio.ext = /^[a-z0-9]{2,4}$/.test(m.ext || '') ? m.ext : 'mp3';
+    ['fa', 'ps'].forEach(l => { audio.have[l] = new Set(Array.isArray(m[l]) ? m[l] : []); });
+    audio.on = true;
+    renderAll(false);
+  } catch (e) { /* no recordings yet */ }
+}
+function stopAudio() {
+  audio.token++;
+  if (audio.playing) { try { audio.playing.pause(); } catch (e) { /* ignore */ } audio.playing = null; }
+  if (audio.done) { const d = audio.done; audio.done = null; d(); }
+}
+function speak(keys, btn) {
+  stopAudio();
+  const have = audio.have[lang];
+  const list = have ? keys.filter(k => have.has(k)) : [];
+  if (!list.length) return;
+  const my = audio.token;
+  let i = 0;
+  if (btn) btn.setAttribute('aria-pressed', 'true');
+  audio.done = () => { if (btn) btn.setAttribute('aria-pressed', 'false'); };
+  const next = () => {
+    if (my !== audio.token) return;
+    if (i >= list.length) { const d = audio.done; audio.done = null; audio.playing = null; if (d) d(); return; }
+    const a = new Audio('audio/' + lang + '/' + list[i++] + '.' + audio.ext);
+    audio.playing = a;
+    a.onended = next; a.onerror = next;
+    const p = a.play(); if (p && p.catch) p.catch(next);
+  };
+  next();
+}
+function speakBtn(keysFn) {
+  if (!audio.on || lang === 'en' || !audio.have[lang]) return null;
+  const keys = keysFn();
+  if (!keys.length || !audio.have[lang].has(keys[0])) return null;
+  const b = h('button', { class: 'speak', type: 'button', 'aria-label': t('listen'), title: t('listen'), 'aria-pressed': 'false' }, '🔊');
+  b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); if (b.getAttribute('aria-pressed') === 'true') stopAudio(); else speak(keysFn(), b); });
+  return b;
+}
+function wageParts(w) {
+  if (!w || w % 50 !== 0 || w > 5999) return null;
+  const out = [], th = Math.floor(w / 1000), hu = Math.floor((w % 1000) / 100), fi = w % 100;
+  if (th) out.push('num_' + th * 1000);
+  if (hu) { if (out.length) out.push('and'); out.push('num_' + hu * 100); }
+  if (fi) { if (out.length) out.push('and'); out.push('num_50'); }
+  return out;
+}
+function jobAudioKeys(job) {
+  const n = job.workers_needed || 1;
+  const k = ['trade_' + job.trade, n <= 20 ? 'count_' + n : 'count_many', 'area_' + job.area, 'when_' + (job.when_day || 'today')];
+  const parts = wageParts(job.wage);
+  if (parts) k.push('wage_intro', ...parts, 'afghani');
+  else if (!job.wage) k.push('wage_agreed');
+  if (job.verified) k.push('verified');
+  return k;
+}
+
+/* ---------- install on phone (Android Chrome offers this once the live site qualifies) ---------- */
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; refreshMain(); });
+window.addEventListener('appinstalled', () => { installEvt = null; refreshMain(); });
+function installPanel() {
+  if (!installEvt) return null;
+  return h('div', { class: 'panel' },
+    h('h2', null, t('installTitle')),
+    h('p', null, t('installBody')),
+    h('button', { class: 'btn btn-primary', type: 'button', onclick: async () => {
+      const ev = installEvt; installEvt = null;
+      try { ev.prompt(); await ev.userChoice; } catch (e) { /* user closed it */ }
+      refreshMain();
+    } }, '📲 ', t('installBtn')));
+}
+
+/* ---------- data: demo store (no database yet) ---------- */
+function demoSeed() {
+  const now = Date.now(), hr = 3600000;
+  const iso = a => new Date(now - a).toISOString();
+  return {
+    jobs: [
+      { id: 'd1', created_at: iso(0.6 * hr), trade: 'mason', workers_needed: 2, area: 'khairkhana', when_day: 'today', wage: 700, employer_name: 'نمونه: حاجی رحیم', employer_phone: '+93700000001', details: 'دیوار حویلی، از ساعت ۷ صبح', status: 'open', verified: true, lang: 'fa' },
+      { id: 'd2', created_at: iso(2 * hr), trade: 'labour', workers_needed: 4, area: 'dashtebarchi', when_day: 'today', wage: 400, employer_name: 'نمونه: شرکت ساختمانی', employer_phone: '+93700000002', details: 'انتقال ریگ و سمنت', status: 'open', verified: false, lang: 'fa' },
+      { id: 'd3', created_at: iso(5 * hr), trade: 'painter', workers_needed: 1, area: 'karteparwan', when_day: 'tomorrow', wage: null, employer_name: 'نمونه: احمد', employer_phone: '+93700000003', details: 'رنگ دو اتاق', status: 'open', verified: true, lang: 'fa' },
+      { id: 'd4', created_at: iso(9 * hr), trade: 'porter', workers_needed: 3, area: 'mirwaismaidan', when_day: 'today', wage: 450, employer_name: 'نمونه: دوکان مواد ساختماني', employer_phone: '+93700000004', details: 'د موټر بارول', status: 'open', verified: true, lang: 'ps' },
+      { id: 'd5', created_at: iso(20 * hr), trade: 'electric', workers_needed: 1, area: 'taimani', when_day: 'week', wage: 900, employer_name: 'نمونه: حمید', employer_phone: '+93700000005', details: 'سیم‌کشی یک منزل', status: 'open', verified: false, lang: 'fa' }
+    ],
+    workers: [
+      { id: 'w1', created_at: iso(30 * hr), name: 'نمونه: کریم', phone: '+93700000011', trades: ['mason', 'labour'], area: 'khairkhana', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
+      { id: 'w2', created_at: iso(28 * hr), name: 'نمونه: جمیل', phone: '+93700000012', trades: ['labour', 'porter'], area: 'dashtebarchi', source: 'self', lang: 'fa', active: true, offers: 1, last_offered_at: iso(26 * hr) },
+      { id: 'w3', created_at: iso(26 * hr), name: 'نمونه: نور احمد', phone: '+93700000013', trades: ['painter'], area: 'karteparwan', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
+      { id: 'w4', created_at: iso(22 * hr), name: 'نمونه: ګل محمد', phone: '+93700000014', trades: ['labour'], area: 'mirwaismaidan', source: 'helper', lang: 'ps', active: true, offers: 0, last_offered_at: null },
+      { id: 'w5', created_at: iso(12 * hr), name: 'نمونه: فرید', phone: '+93700000015', trades: ['electric', 'plumber'], area: 'taimani', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
+      { id: 'w6', created_at: iso(8 * hr), name: 'نمونه: سمیع', phone: '+93700000016', trades: ['labour', 'mason'], area: 'khairkhana', source: 'self', lang: 'fa', active: true, offers: 2, last_offered_at: iso(5 * hr) }
+    ],
+    reports: [],
+    blocked: []
+  };
+}
+const demo = {
+  data: null,
+  load() {
+    if (!this.data) this.data = ls.get('kaaryab-demo-v2', null) || demoSeed();
+    if (!this.data.blocked) this.data.blocked = [];
+    return this.data;
+  },
+  save() { ls.set('kaaryab-demo-v2', this.data); }
+};
+function demoStore() {
+  return {
+    async listOpenJobs() {
+      await wait(200);
+      return demo.load().jobs.filter(j => j.status === 'open').slice().sort((a, b) => b.created_at.localeCompare(a.created_at));
+    },
+    async addJob(job) {
+      await wait(300);
+      const d = demo.load();
+      if (d.blocked.some(b => b.phone === job.employer_phone)) throw { code: 'blocked' };
+      const recent = d.jobs.filter(j => j.employer_phone === job.employer_phone && Date.now() - new Date(j.created_at).getTime() < 864e5).length;
+      if (recent >= 5) throw { code: 'limit' };
+      d.jobs.unshift(Object.assign({ created_at: new Date().toISOString(), status: 'open', verified: false, outcome: null }, job));
+      demo.save();
+    },
+    async closeMyJob(id, token, outcome) {
+      await wait(200);
+      const j = demo.load().jobs.find(x => x.id === id && x.owner_token === token);
+      if (j) { j.status = outcome === 'not_needed' ? 'removed' : 'filled'; j.outcome = outcome; demo.save(); }
+      return !!j;
+    },
+    async addWorker(w) {
+      await wait(300);
+      const d = demo.load();
+      if (d.workers.some(x => x.phone === w.phone)) throw { code: 'duplicate' };
+      d.workers.unshift(Object.assign({ id: uuid(), created_at: new Date().toISOString(), active: true, offers: 0, last_offered_at: null }, w));
+      demo.save();
+    },
+    async report(job_id, reason) {
+      await wait(150);
+      demo.load().reports.push({ id: uuid(), job_id, reason, created_at: new Date().toISOString() });
+      demo.save();
+    },
+    admin: {
+      async login() { await wait(200); return { access_token: 'demo' }; },
+      async listJobs() { await wait(150); return demo.load().jobs.slice(); },
+      async updateJob(id, patch) { const j = demo.load().jobs.find(x => x.id === id); if (j) Object.assign(j, patch); demo.save(); },
+      async listWorkers() { await wait(100); return demo.load().workers.slice(); },
+      async updateWorker(id, patch) { const w = demo.load().workers.find(x => x.id === id); if (w) Object.assign(w, patch); demo.save(); },
+      async deleteWorker(id) { const d = demo.load(); d.workers = d.workers.filter(w => w.id !== id); demo.save(); },
+      async listReports() { return demo.load().reports.slice(); },
+      async listBlocked() { return demo.load().blocked.slice(); },
+      async blockPhone(phone, reason) {
+        const d = demo.load();
+        if (!d.blocked.some(b => b.phone === phone)) d.blocked.unshift({ phone, reason, created_at: new Date().toISOString() });
+        d.jobs.forEach(j => { if (j.employer_phone === phone && j.status === 'open') j.status = 'removed'; });
+        demo.save();
+      },
+      async unblockPhone(phone) { const d = demo.load(); d.blocked = d.blocked.filter(b => b.phone !== phone); demo.save(); }
+    }
+  };
+}
+
+/* ---------- data: live store (Supabase, called with plain fetch to keep the app small) ---------- */
+function liveStore() {
+  const base = CONFIG.supabaseUrl.replace(/\/+$/, '');
+  async function call(path, opts) {
+    const o = opts || {};
+    const headers = { apikey: CONFIG.supabaseKey, 'Content-Type': 'application/json' };
+    if (o.token) headers.Authorization = 'Bearer ' + o.token;
+    else if (/^eyJ/.test(CONFIG.supabaseKey)) headers.Authorization = 'Bearer ' + CONFIG.supabaseKey;
+    if (o.prefer) headers.Prefer = o.prefer;
+    let res;
+    try {
+      res = await fetch(base + path, { method: o.method || 'GET', headers, body: o.body === undefined ? undefined : JSON.stringify(o.body) });
+    } catch (e) { throw { code: 'network' }; }
+    const text = await res.text().catch(() => '');
+    let data = null;
+    if (text) { try { data = JSON.parse(text); } catch (e) { data = null; } }
+    if (!res.ok) {
+      const msg = String((data && (data.message || data.msg || data.error_description || data.error)) || '');
+      if (msg.indexOf('blocked_phone') !== -1) throw { code: 'blocked' };
+      if (msg.indexOf('too_many_posts') !== -1) throw { code: 'limit' };
+      if (res.status === 409 || (data && data.code === '23505')) throw { code: 'duplicate' };
+      if (path.indexOf('/auth/') === 0) throw { code: 'login', message: msg };
+      if (res.status === 401 || res.status === 403 || (data && data.code === 'PGRST301')) throw { code: 'auth', message: msg };
+      throw { code: 'server', message: msg || ('HTTP ' + res.status) };
+    }
+    return data;
+  }
+  async function withAdmin(fn) {
+    try { return await fn(admin.session.access_token); }
+    catch (err) {
+      if (err && err.code === 'auth' && admin.session && admin.session.refresh_token) {
+        const s = await call('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: admin.session.refresh_token } });
+        admin.session = s; ss.set('kaaryab-admin', s);
+        return await fn(s.access_token);
+      }
+      throw err;
+    }
+  }
+  const since = days => encodeURIComponent(new Date(Date.now() - days * 864e5).toISOString());
+  const enc = encodeURIComponent;
+  const PUBLIC_COLS = 'id,created_at,trade,workers_needed,area,when_day,wage,employer_name,employer_phone,details,status,verified';
+  return {
+    listOpenJobs: () => call('/rest/v1/jobs?select=' + PUBLIC_COLS + '&status=eq.open&created_at=gte.' + since(3) + '&order=created_at.desc&limit=200'),
+    addJob: job => call('/rest/v1/jobs', { method: 'POST', body: job, prefer: 'return=minimal' }),
+    closeMyJob: (id, token, outcome) => call('/rest/v1/rpc/close_my_job', { method: 'POST', body: { p_id: id, p_token: token, p_outcome: outcome } }),
+    addWorker: w => call('/rest/v1/workers', { method: 'POST', body: w, prefer: 'return=minimal' }),
+    report: (job_id, reason) => call('/rest/v1/reports', { method: 'POST', body: { job_id, reason }, prefer: 'return=minimal' }),
+    admin: {
+      login: (email, password) => call('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } }),
+      listJobs: () => withAdmin(tk => call('/rest/v1/jobs?select=*&created_at=gte.' + since(14) + '&order=created_at.desc&limit=1000', { token: tk })),
+      updateJob: (id, patch) => withAdmin(tk => call('/rest/v1/jobs?id=eq.' + enc(id), { method: 'PATCH', body: patch, prefer: 'return=minimal', token: tk })),
+      listWorkers: () => withAdmin(tk => call('/rest/v1/workers?select=*&order=created_at.desc&limit=5000', { token: tk })),
+      updateWorker: (id, patch) => withAdmin(tk => call('/rest/v1/workers?id=eq.' + enc(id), { method: 'PATCH', body: patch, prefer: 'return=minimal', token: tk })),
+      deleteWorker: id => withAdmin(tk => call('/rest/v1/workers?id=eq.' + enc(id), { method: 'DELETE', prefer: 'return=minimal', token: tk })),
+      listReports: () => withAdmin(tk => call('/rest/v1/reports?select=job_id,reason,created_at&created_at=gte.' + since(14), { token: tk })),
+      listBlocked: () => withAdmin(tk => call('/rest/v1/blocked_phones?select=*&order=created_at.desc', { token: tk })),
+      blockPhone: (phone, reason) => withAdmin(async tk => {
+        await call('/rest/v1/blocked_phones?on_conflict=phone', { method: 'POST', body: { phone, reason }, prefer: 'resolution=ignore-duplicates,return=minimal', token: tk });
+        await call('/rest/v1/jobs?employer_phone=eq.' + enc(phone) + '&status=eq.open', { method: 'PATCH', body: { status: 'removed' }, prefer: 'return=minimal', token: tk });
+      }),
+      unblockPhone: phone => withAdmin(tk => call('/rest/v1/blocked_phones?phone=eq.' + enc(phone), { method: 'DELETE', prefer: 'return=minimal', token: tk }))
+    }
+  };
+}
+const store = LIVE ? liveStore() : demoStore();
+
+/* ---------- state ---------- */
+function freshPost() {
+  const last = ls.get('kaaryab-employer', {}) || {};
+  return { trade: '', count: 1, area: '', when: 'today', wage: '', name: last.name || '', phone: last.phone || '', details: '', hp: '' };
+}
+function freshReg() { return { name: '', phone: '', trades: [], area: '', helper: false, hp: '' }; }
+const state = {
+  jobs: null, jobsError: false, jobsOffline: false, loadingJobs: false,
+  filterTrade: '', filterArea: '', reportOpen: null,
+  post: freshPost(), postErrors: {}, postSending: false, postDone: false, postFormError: '',
+  reg: freshReg(), regErrors: {}, regSending: false, regDone: false, regAlready: false, regFormError: ''
+};
+const admin = {
+  session: ss.get('kaaryab-admin', null), tab: 'jobs', jobs: [], workers: [], reports: [], blocked: [],
+  loaded: false, loading: false, error: '', matchFor: null, jobFilter: 'open', q: '', confirm: null,
+  loginError: '', loggingIn: false
+};
+let jobsLoadedAt = 0;
+let lastRoute = null;
+
+// Jobs this phone posted, so the employer can close them later.
+function myJobs() {
+  const list = ls.get('kaaryab-my-jobs', []) || [];
+  const keep = list.filter(m => Date.now() - new Date(m.created_at).getTime() < 4 * 864e5);
+  if (keep.length !== list.length) ls.set('kaaryab-my-jobs', keep);
+  return keep;
+}
+function saveMyJobs(list) { ls.set('kaaryab-my-jobs', list.slice(-10)); }
+
+function ensureJobs(force) {
+  if (state.loadingJobs) return;
+  if (!force && (state.jobsError || (state.jobs && Date.now() - jobsLoadedAt < 60000))) return;
+  state.loadingJobs = true; state.jobsError = false;
+  store.listOpenJobs().then(list => {
+    state.jobs = Array.isArray(list) ? list : [];
+    state.jobsOffline = false;
+    ls.set('kaaryab-jobs-cache', { at: Date.now(), list: state.jobs });
+  }).catch(() => {
+    const cached = ls.get('kaaryab-jobs-cache', null);
+    if (cached && Array.isArray(cached.list)) { state.jobs = cached.list; state.jobsOffline = true; }
+    else state.jobsError = true;
+  }).then(() => {
+    jobsLoadedAt = Date.now();
+    state.loadingJobs = false;
+    refreshMain();
+  });
+}
+
+/* ---------- shared pieces ---------- */
+const toastEl = h('div', { class: 'toast', role: 'status', 'aria-live': 'polite', hidden: true });
+let toastTimer;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastEl.hidden = true; }, 3400);
+}
+function demoIntercept(phone) {
+  return e => { if (LIVE) return; e.preventDefault(); toast(t('demoCall', { phone: LRI(displayPhone(phone)) })); };
+}
+function callLink(phone, label, extraClass) {
+  return h('a', { class: 'btn btn-call' + (extraClass ? ' ' + extraClass : ''), href: 'tel:' + phone, onclick: demoIntercept(phone) }, '📞 ', label);
+}
+function waLink(phone, label, extraClass) {
+  return h('a', { class: 'btn btn-wa' + (extraClass ? ' ' + extraClass : ''), href: 'https://wa.me/' + phone.slice(1), target: '_blank', rel: 'noopener', onclick: demoIntercept(phone) }, label);
+}
+function freeNotice() {
+  return h('div', { class: 'notice' },
+    h('span', { class: 'ni', 'aria-hidden': 'true' }, '⚠️'),
+    h('div', null, h('strong', null, t('freeTitle')), h('p', null, t('freeBody'))),
+    speakBtn(() => ['free_warning']));
+}
+function waPanel() {
+  if (!/^https:\/\//.test(CONFIG.whatsappChannel)) return null;
+  return h('div', { class: 'panel wa' },
+    h('h2', null, t('waTitle')),
+    h('p', null, t('waBody')),
+    h('a', { class: 'btn btn-whats', href: CONFIG.whatsappChannel, target: '_blank', rel: 'noopener' }, t('waBtn')));
+}
+const brandSvg = () => {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 34 34'); svg.setAttribute('class', 'brand-icon'); svg.setAttribute('aria-hidden', 'true');
+  const add = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.append(e); };
+  add('rect', { width: 34, height: 34, rx: 9, fill: '#1D3F8C' });
+  [[7, 8, 9], [17, 8, 10], [7, 14.5, 4], [12, 14.5, 10], [23, 14.5, 4], [7, 21, 9], [17, 21, 10]].forEach(([x, y, w]) => add('rect', { x, y, width: w, height: 5, rx: 1.2, fill: '#F2A900' }));
+  return svg;
+};
+function header() {
+  const help = normPhone(CONFIG.supportPhone);
+  return h('header', { class: 'top' },
+    h('div', { class: 'wrap top-inner' },
+      h('a', { class: 'brand', href: '#home' },
+        brandSvg(),
+        h('span', { class: 'brand-name' },
+          h('span', { class: 'brand-mark' }, CONFIG.appName.fa),
+          h('span', { class: 'brand-latin', lang: 'en' }, CONFIG.appName.en))),
+      h('div', { class: 'top-tools' },
+        help ? h('a', { class: 'help', href: 'tel:' + help }, '📞 ', t('helpBtn')) : null,
+        h('div', { class: 'langs', role: 'group', 'aria-label': 'Language / زبان / ژبه' },
+          ['fa', 'ps', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': l === lang ? 'true' : 'false', onclick: () => setLang(l) }, STR[l].langName))))));
+}
+function bottomNav(r) {
+  const items = [['home', '🏠', 'nav_home'], ['jobs', '📋', 'nav_jobs'], ['post', '📢', 'nav_post'], ['register', '✍️', 'nav_register']];
+  return h('nav', { class: 'bottom', 'aria-label': 'Menu' },
+    h('div', { class: 'wrap' }, items.map(([id, icon, key]) =>
+      h('a', { href: '#' + id, 'aria-current': r === id ? 'page' : null },
+        h('span', { class: 'ni', 'aria-hidden': 'true' }, icon), h('span', null, t(key))))));
+}
+function field(labelText, control, o) {
+  const opts = o || {};
+  const labelKids = [labelText, opts.optional ? h('small', null, ' (' + t('optional') + ')') : null];
+  return h('div', { class: 'field' },
+    opts.group ? h('p', { class: 'label', id: opts.id ? opts.id + '-label' : null }, labelKids)
+               : h('label', { class: 'label', for: opts.id }, labelKids),
+    control,
+    opts.hint ? h('p', { class: 'hint' }, opts.hint) : null,
+    opts.error ? h('p', { class: 'err', role: 'alert' }, opts.error) : null);
+}
+function tradeTiles(getSelected, onToggle, labelId) {
+  const grid = h('div', { class: 'tiles', role: 'group', 'aria-labelledby': labelId });
+  const sync = () => grid.querySelectorAll('.tile').forEach(x => x.setAttribute('aria-pressed', getSelected().indexOf(x.dataset.id) !== -1 ? 'true' : 'false'));
+  TRADES.forEach(tr => {
+    grid.append(h('button', {
+      type: 'button', class: 'tile', 'data-id': tr.id,
+      'aria-pressed': getSelected().indexOf(tr.id) !== -1 ? 'true' : 'false',
+      onclick: () => { onToggle(tr.id); sync(); }
+    }, h('span', { class: 'ti', 'aria-hidden': 'true' }, tr.icon), h('span', null, tradeName(tr))));
+  });
+  return grid;
+}
+function seg(options, get, set, labelId) {
+  const wrap = h('div', { class: 'seg', role: 'group', 'aria-labelledby': labelId });
+  options.forEach(([val, text]) => {
+    wrap.append(h('button', {
+      type: 'button', 'data-v': val, 'aria-pressed': get() === val ? 'true' : 'false',
+      onclick: () => { set(val); wrap.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === get() ? 'true' : 'false')); }
+    }, text));
+  });
+  return wrap;
+}
+function stepper(get, set, min, max, labelId) {
+  const out = h('output', { 'aria-live': 'polite' }, num(get()));
+  const upd = d => { const v = Math.min(max, Math.max(min, get() + d)); set(v); out.textContent = num(v); };
+  return h('div', { class: 'stepper', role: 'group', 'aria-labelledby': labelId },
+    h('button', { type: 'button', 'aria-label': 'minus', onclick: () => upd(-1) }, '−'),
+    out,
+    h('button', { type: 'button', 'aria-label': 'plus', onclick: () => upd(1) }, '+'));
+}
+function areaSelect(id, value, onChange, placeholderKey) {
+  return h('select', { id, value: value || '', onchange: e => onChange(e.target.value) },
+    h('option', { value: '' }, t(placeholderKey)),
+    sortedAreas().map(a => h('option', { value: a.id }, areaName(a))));
+}
+function tradeSelect(id, value, onChange) {
+  return h('select', { id, value: value || '', onchange: e => onChange(e.target.value) },
+    h('option', { value: '' }, t('allTrades')),
+    TRADES.map(tr => h('option', { value: tr.id }, tr.icon + ' ' + tradeName(tr))));
+}
+function doneScreen(title, body, actions, audioKey) {
+  return h('div', { class: 'done', role: 'status' },
+    h('div', { class: 'done-mark', 'aria-hidden': 'true' }, '✓'),
+    h('h1', { class: 'title' }, title),
+    h('p', null, body),
+    audioKey ? speakBtn(() => [audioKey]) : null,
+    h('div', { class: 'stack' }, actions));
+}
+function focusFirstError() {
+  const err = document.querySelector('.field .err');
+  if (!err) return;
+  const f = err.parentElement;
+  const ctl = f.querySelector('input:not([type=checkbox]), select, textarea, button');
+  if (f.scrollIntoView) f.scrollIntoView({ block: 'center' });
+  if (ctl) ctl.focus({ preventScroll: true });
+}
+
+/* ---------- public views ---------- */
+function jobShareText(job) {
+  const tr = tradeById(job.trade);
+  const lines = [
+    t('shareIntro') + ': ' + tr.icon + ' ' + tradeName(tr) + ', ' + workersText(job.workers_needed || 1),
+    '📍 ' + areaName(areaById(job.area)) + '   📅 ' + whenLabel(job.when_day),
+    job.wage ? '💰 ' + num(job.wage) + ' ' + t('wageUnit') : '💰 ' + t('wageAgreed'),
+    '📞 ' + job.employer_phone,
+    '⚠️ ' + t('shareFree'),
+    siteLink()
+  ];
+  return lines.join('\n');
+}
+function jobCard(job) {
+  const tr = tradeById(job.trade);
+  const reportedList = ls.get('kaaryab-reported', []) || [];
+  const isReported = reportedList.indexOf(job.id) !== -1;
+  const open = state.reportOpen === job.id;
+  return h('article', { class: 'job' },
+    h('div', { class: 'job-top' },
+      h('div', { class: 'job-icon', 'aria-hidden': 'true' }, tr.icon),
+      h('div', { class: 'job-main' },
+        h('h3', { class: 'job-title' }, tradeName(tr)),
+        h('div', { class: 'chips' },
+          h('span', { class: 'chip' }, '👷 ', workersText(job.workers_needed || 1)),
+          h('span', { class: 'chip' }, '📍 ', areaName(areaById(job.area))),
+          h('span', { class: 'chip' }, '📅 ', whenLabel(job.when_day)))),
+      job.wage
+        ? h('div', { class: 'job-pay' }, h('b', null, num(job.wage)), h('small', null, t('wageUnit')))
+        : h('div', { class: 'job-pay' }, h('small', null, t('wageAgreed')))),
+    job.details ? h('p', { class: 'job-details' }, job.details) : null,
+    job.employer_name ? h('p', { class: 'job-who' }, '👤 ', job.employer_name) : null,
+    h('p', { class: 'job-trust' },
+      h('span', { class: job.verified ? 'badge ok' : 'badge' }, job.verified ? '✓ ' + t('verified') : t('notVerified')),
+      h('span', { class: 'muted' }, ago(job.created_at))),
+    h('div', { class: 'job-actions' },
+      callLink(job.employer_phone, t('call')),
+      waLink(job.employer_phone, t('whatsapp')),
+      speakBtn(() => jobAudioKeys(job))),
+    h('div', { class: 'job-more' },
+      h('a', { class: 'linkish', href: 'https://wa.me/?text=' + encodeURIComponent(jobShareText(job)), target: '_blank', rel: 'noopener' }, '↗ ', t('share')),
+      isReported
+        ? h('span', { class: 'linkish' }, t('reported'))
+        : h('button', { class: 'linkish', type: 'button', 'aria-expanded': open ? 'true' : 'false', onclick: () => { state.reportOpen = open ? null : job.id; refreshMain(); } }, '⚑ ', t('report'))),
+    open ? h('div', { class: 'report-row' },
+      h('p', null, t('reportWhat')),
+      h('button', { class: 'btn btn-danger', type: 'button', onclick: () => sendReport(job, 'fake_or_scam') }, t('reportFake')),
+      h('button', { class: 'btn btn-danger', type: 'button', onclick: () => sendReport(job, 'not_paid') }, t('reportUnpaid')),
+      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.reportOpen = null; refreshMain(); } }, t('cancel'))) : null);
+}
+async function sendReport(job, reason) {
+  try {
+    await store.report(job.id, reason);
+    const list = ls.get('kaaryab-reported', []) || [];
+    list.push(job.id); ls.set('kaaryab-reported', list.slice(-200));
+    state.reportOpen = null;
+    toast(t('reportThanks'));
+  } catch (e) { toast(t('errNetwork')); }
+  refreshMain();
+}
+function jobsBlock(list) {
+  if (!state.jobs) {
+    if (state.jobsError) {
+      return h('div', { class: 'empty' }, h('p', null, t('loadFailed')),
+        h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => ensureJobs(true) }, t('retry')));
+    }
+    return h('p', { class: 'muted center' }, t('loading'));
+  }
+  if (!list.length) return h('div', { class: 'empty' }, h('p', null, t('noJobs')));
+  return h('div', null, list.map(jobCard));
+}
+function myJobsPanel() {
+  const now = Date.now();
+  const list = myJobs().filter(m => !m.snoozeUntil || m.snoozeUntil < now).slice(-3).reverse();
+  if (!list.length) return null;
+  const answer = async (m, outcome) => {
+    if (outcome === 'not_yet') {
+      saveMyJobs(myJobs().map(x => (x.id === m.id ? Object.assign({}, x, { snoozeUntil: Date.now() + 3 * 3600000 }) : x)));
+      refreshMain(); return;
+    }
+    try {
+      await store.closeMyJob(m.id, m.token, outcome);
+      saveMyJobs(myJobs().filter(x => x.id !== m.id));
+      jobsLoadedAt = 0; state.jobsError = false;
+      toast(t('myJobClosed'));
+    } catch (e) { toast(t('errNetwork')); }
+    refreshMain();
+  };
+  return h('section', { class: 'mine' },
+    h('h2', null, t('myJobsTitle')),
+    h('p', { class: 'hint' }, t('myJobHint')),
+    list.map(m => {
+      const tr = tradeById(m.trade);
+      return h('div', { class: 'mine-item' },
+        h('p', null, h('b', null, tr.icon + ' ' + tradeName(tr)), ', ' + workersText(m.count || 1) + ', ' + areaName(areaById(m.area)) + ' (' + ago(m.created_at) + ')'),
+        h('p', { class: 'label' }, t('myJobQ')),
+        h('div', { class: 'mine-actions' },
+          h('button', { class: 'btn btn-primary', type: 'button', onclick: () => answer(m, 'found_here') }, t('outHere')),
+          h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => answer(m, 'found_elsewhere') }, t('outElsewhere')),
+          h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => answer(m, 'not_needed') }, t('outNotNeeded')),
+          h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => answer(m, 'not_yet') }, t('outNotYet'))));
+    }));
+}
+function viewHome() {
+  ensureJobs();
+  const valid = (state.jobs || []).filter(stillValid);
+  const latest = valid.slice(0, 3);
+  return frag(
+    myJobsPanel(),
+    h('p', { class: 'tagline' }, t('tagline')),
+    h('div', { class: 'doors' },
+      h('div', { class: 'door-wrap' },
+        h('a', { class: 'door door-work', href: '#jobs' },
+          h('span', { class: 'door-icon', 'aria-hidden': 'true' }, '👷'),
+          h('span', { class: 'door-text' }, h('b', null, t('iWantWork')), h('span', null, t('iWantWorkSub')),
+            valid.length ? h('span', { class: 'door-count' }, t('jobsNew', { n: num(valid.length) })) : null)),
+        speakBtn(() => ['door_work'])),
+      h('div', { class: 'door-wrap' },
+        h('a', { class: 'door door-hire', href: '#post' },
+          h('span', { class: 'door-icon', 'aria-hidden': 'true' }, '🏗️'),
+          h('span', { class: 'door-text' }, h('b', null, t('iNeedWorkers')), h('span', null, t('iNeedWorkersSub')))),
+        speakBtn(() => ['door_hire']))),
+    freeNotice(),
+    h('section', null,
+      h('h2', null, t('latestJobs')),
+      jobsBlock(latest),
+      latest.length ? h('a', { class: 'btn btn-quiet wide', href: '#jobs' }, t('seeAllJobs')) : null),
+    installPanel(),
+    waPanel(),
+    h('section', null,
+      h('h2', null, t('howTitle')),
+      h('ol', { class: 'how' },
+        h('li', null, h('span', { class: 'step', 'aria-hidden': 'true' }, '📢'), t('how1')),
+        h('li', null, h('span', { class: 'step', 'aria-hidden': 'true' }, '📞'), t('how2')),
+        h('li', null, h('span', { class: 'step', 'aria-hidden': 'true' }, '🤝'), t('how3')))),
+    h('footer', { class: 'foot' },
+      h('p', null, t('footerAbout')),
+      normPhone(CONFIG.supportPhone) ? h('p', null, t('footerHelp', { phone: LRI(displayPhone(normPhone(CONFIG.supportPhone))) })) : null,
+      h('details', { class: 'privacy' }, h('summary', null, t('privacyTitle')), h('p', null, t('privacyBody')))));
+}
+function viewJobs() {
+  ensureJobs();
+  const list = (state.jobs || []).filter(stillValid)
+    .filter(j => (!state.filterTrade || j.trade === state.filterTrade) && (!state.filterArea || j.area === state.filterArea));
+  return frag(
+    h('div', { class: 'title-row' },
+      h('h1', { class: 'title' }, t('jobsTitle')),
+      h('button', { class: 'linkish', type: 'button', onclick: () => ensureJobs(true) }, '↻ ', t('refresh'))),
+    h('div', { class: 'filters' },
+      tradeSelect('f-trade', state.filterTrade, v => { state.filterTrade = v; refreshMain('f-trade'); }),
+      areaSelect('f-area', state.filterArea, v => { state.filterArea = v; refreshMain('f-area'); }, 'allAreas')),
+    state.jobsOffline ? h('p', { class: 'note' }, t('offlineList')) : null,
+    jobsBlock(list),
+    h('div', { class: 'panel' }, h('p', null, t('registerCta')), h('a', { class: 'btn btn-primary', href: '#register' }, t('registerCtaBtn'))),
+    waPanel(),
+    freeNotice());
+}
+function viewPost() {
+  if (state.postDone) {
+    return doneScreen(t('postedTitle'), t('postedBody'), [
+      h('a', { class: 'btn btn-primary', href: '#home' }, t('backHome')),
+      h('a', { class: 'btn btn-quiet', href: '#jobs' }, t('seeJobs')),
+      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
+    ], 'posted_done');
+  }
+  const p = state.post, e = state.postErrors;
+  return frag(
+    h('h1', { class: 'title' }, t('postTitle')),
+    h('p', { class: 'muted' }, t('postIntro')),
+    h('form', { novalidate: true, onsubmit: submitPost },
+      state.postFormError ? h('p', { class: 'form-error', role: 'alert' }, state.postFormError) : null,
+      field(t('qTrade'), tradeTiles(() => (p.trade ? [p.trade] : []), id => { p.trade = id; }, 'p-trade-label'), { group: true, id: 'p-trade', error: e.trade }),
+      field(t('qCount'), stepper(() => p.count, v => { p.count = v; }, 1, 50, 'p-count-label'), { group: true, id: 'p-count' }),
+      field(t('qArea'), areaSelect('p-area', p.area, v => { p.area = v; }, 'chooseArea'), { id: 'p-area', error: e.area }),
+      field(t('qWhen'), seg([['today', t('today')], ['tomorrow', t('tomorrow')], ['week', t('thisWeek')]], () => p.when, v => { p.when = v; }, 'p-when-label'), { group: true, id: 'p-when' }),
+      field(t('qWage'), h('input', { id: 'p-wage', type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: 7, value: p.wage, oninput: ev => { p.wage = ev.target.value; } }), { id: 'p-wage', optional: true, hint: t('wageHint'), error: e.wage }),
+      field(t('qName'), h('input', { id: 'p-name', type: 'text', autocomplete: 'name', maxlength: 60, value: p.name, oninput: ev => { p.name = ev.target.value; } }), { id: 'p-name', optional: true }),
+      field(t('qPhone'), h('input', { id: 'p-phone', type: 'tel', dir: 'ltr', inputmode: 'tel', autocomplete: 'tel', maxlength: 16, placeholder: lang === 'en' ? '07XX XXX XXX' : '۰۷۰۰ ۱۲۳ ۴۵۶', value: p.phone, oninput: ev => { p.phone = ev.target.value; } }), { id: 'p-phone', hint: t('phoneShownNote'), error: e.phone }),
+      field(t('qDetails'), h('textarea', { id: 'p-details', maxlength: 300, placeholder: t('detailsPh'), oninput: ev => { p.details = ev.target.value; } }, p.details), { id: 'p-details', optional: true }),
+      h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', oninput: ev => { p.hp = ev.target.value; } }))),
+      h('button', { class: 'btn btn-primary', type: 'submit', disabled: state.postSending }, state.postSending ? t('sending') : t('postBtn'))),
+    freeNotice());
+}
+async function submitPost(ev) {
+  ev.preventDefault();
+  if (state.postSending) return;
+  const p = state.post, e = {};
+  if (p.hp) { state.postDone = true; refreshMain(); return; }
+  if (!p.trade) e.trade = t('errTrade');
+  if (!p.area) e.area = t('errArea');
+  const phone = normPhone(p.phone);
+  if (!phone) e.phone = t('errPhone');
+  let wage = null;
+  if (String(p.wage).trim()) {
+    const n = parseInt(toLatin(p.wage).replace(/\D/g, ''), 10);
+    if (!n || n > 50000) e.wage = t('errWage'); else wage = n;
+  }
+  state.postErrors = e; state.postFormError = '';
+  if (Object.keys(e).length) { refreshMain(); focusFirstError(); return; }
+  state.postSending = true; refreshMain();
+  const id = uuid(), token = uuid();
+  try {
+    await store.addJob({
+      id, owner_token: token,
+      trade: p.trade, workers_needed: p.count, area: p.area, when_day: p.when, wage,
+      employer_name: p.name.trim().slice(0, 60) || null, employer_phone: phone,
+      details: p.details.trim().slice(0, 300) || null, lang
+    });
+    ls.set('kaaryab-employer', { name: p.name.trim(), phone: p.phone.trim() });
+    saveMyJobs(myJobs().concat([{ id, token, trade: p.trade, area: p.area, count: p.count, created_at: new Date().toISOString() }]));
+    state.postDone = true; jobsLoadedAt = 0; state.jobsError = false;
+  } catch (err) {
+    state.postFormError = err && err.code === 'limit' ? t('errLimit') : err && err.code === 'blocked' ? t('errBlocked') : t('errNetwork');
+  }
+  state.postSending = false;
+  refreshMain();
+  window.scrollTo(0, 0);
+}
+function viewRegister() {
+  const r = state.reg, e = state.regErrors;
+  if (state.regDone) {
+    const actions = [];
+    if (r.helper) actions.push(h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { state.reg = Object.assign(freshReg(), { helper: true, area: r.area }); state.regDone = false; state.regAlready = false; refreshMain(); window.scrollTo(0, 0); } }, t('regAnother')));
+    actions.push(h('a', { class: r.helper ? 'btn btn-quiet' : 'btn btn-primary', href: '#jobs' }, t('seeJobs')));
+    actions.push(h('a', { class: 'btn btn-quiet', href: '#home' }, t('backHome')));
+    return doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), t('regDoneBody'), actions, 'registered_done');
+  }
+  return frag(
+    h('h1', { class: 'title' }, t('regTitle')),
+    h('p', { class: 'muted' }, t('regIntro')),
+    h('form', { novalidate: true, onsubmit: submitRegister },
+      state.regFormError ? h('p', { class: 'form-error', role: 'alert' }, state.regFormError) : null,
+      field(t('qName'), h('input', { id: 'r-name', type: 'text', autocomplete: 'name', maxlength: 60, value: r.name, oninput: ev => { r.name = ev.target.value; } }), { id: 'r-name', error: e.name }),
+      field(t('qPhone'), h('input', { id: 'r-phone', type: 'tel', dir: 'ltr', inputmode: 'tel', autocomplete: 'tel', maxlength: 16, placeholder: lang === 'en' ? '07XX XXX XXX' : '۰۷۰۰ ۱۲۳ ۴۵۶', value: r.phone, oninput: ev => { r.phone = ev.target.value; } }), { id: 'r-phone', hint: t('privacyNote'), error: e.phone }),
+      field(t('qTrades'), tradeTiles(() => r.trades, id => { const i = r.trades.indexOf(id); if (i === -1) r.trades.push(id); else r.trades.splice(i, 1); }, 'r-trades-label'), { group: true, id: 'r-trades', error: e.trades }),
+      field(t('qWhere'), areaSelect('r-area', r.area, v => { r.area = v; }, 'chooseArea'), { id: 'r-area', error: e.area }),
+      h('div', { class: 'field' }, h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: r.helper, onchange: ev => { r.helper = ev.target.checked; } }), t('helperCheck'))),
+      h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', oninput: ev => { r.hp = ev.target.value; } }))),
+      h('button', { class: 'btn btn-primary', type: 'submit', disabled: state.regSending }, state.regSending ? t('sending') : t('regBtn'))),
+    freeNotice());
+}
+async function submitRegister(ev) {
+  ev.preventDefault();
+  if (state.regSending) return;
+  const r = state.reg, e = {};
+  if (r.hp) { state.regDone = true; refreshMain(); return; }
+  if (!r.name.trim()) e.name = t('errName');
+  const phone = normPhone(r.phone);
+  if (!phone) e.phone = t('errPhone');
+  if (!r.trades.length) e.trades = t('errTrades');
+  if (!r.area) e.area = t('errArea');
+  state.regErrors = e; state.regFormError = '';
+  if (Object.keys(e).length) { refreshMain(); focusFirstError(); return; }
+  state.regSending = true; refreshMain();
+  try {
+    await store.addWorker({ name: r.name.trim().slice(0, 60), phone, trades: r.trades.slice(0, 16), area: r.area, source: r.helper ? 'helper' : 'self', lang });
+    state.regDone = true; state.regAlready = false;
+  } catch (err) {
+    if (err && err.code === 'duplicate') { state.regDone = true; state.regAlready = true; }
+    else state.regFormError = t('errNetwork');
+  }
+  state.regSending = false;
+  refreshMain();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- team view (#admin), English only ---------- */
+const WHEN_EN = { today: 'Today', tomorrow: 'Tomorrow', week: 'This week' };
+const OUTCOME_EN = { found_here: 'Found through Kaaryab', found_elsewhere: 'Found another way', not_needed: 'No longer needed', team_filled: 'Filled by team' };
+const chip = (text, kind) => h('span', { class: 'chip' + (kind ? ' ' + kind : '') }, text);
+const actionBtn = (label, fn, kind) => h('button', { class: 'btn btn-s ' + (kind === 'danger' ? 'btn-danger' : 'btn-quiet'), type: 'button', onclick: fn }, label);
+function confirmBtn(key, label, confirmLabel, fn) {
+  if (admin.confirm === key) return actionBtn(confirmLabel, () => { admin.confirm = null; fn(); }, 'danger');
+  return actionBtn(label, () => {
+    admin.confirm = key; refreshMain();
+    setTimeout(() => { if (admin.confirm === key) { admin.confirm = null; refreshMain(); } }, 4000);
+  }, 'danger');
+}
+
+function viewAdmin() {
+  const box = h('div', { class: 'admin', dir: 'ltr', lang: 'en' });
+  if (!admin.session) { box.append(adminLogin()); return box; }
+  if (!admin.loaded && !admin.loading && !admin.error) adminLoad();
+  box.append(
+    h('div', { class: 'admin-head' },
+      h('h1', { class: 'title' }, 'Team view'),
+      h('div', { class: 'row-actions' },
+        actionBtn('Reload', () => { admin.error = ''; adminLoad(); }),
+        actionBtn('Sign out', adminLogout))),
+    h('div', { class: 'tabs', role: 'group', 'aria-label': 'Sections' },
+      [['jobs', 'Jobs'], ['workers', 'Workers'], ['numbers', 'Numbers']].map(([id, label]) =>
+        h('button', { type: 'button', 'aria-pressed': admin.tab === id ? 'true' : 'false', onclick: () => { admin.tab = id; refreshMain(); } }, label))),
+    admin.error ? h('p', { class: 'form-error', role: 'alert' }, admin.error) : null,
+    admin.loading && !admin.loaded ? h('p', { class: 'muted' }, 'Loading…')
+      : admin.tab === 'jobs' ? adminJobs() : admin.tab === 'workers' ? adminWorkers() : adminNumbers(),
+    h('p', { class: 'small muted' }, h('a', { href: '#home' }, 'Open the public app')));
+  return box;
+}
+function adminLogin() {
+  let email = '', password = '';
+  return frag(
+    h('h1', { class: 'title' }, 'Team sign in'),
+    !LIVE ? h('p', { class: 'note' }, 'Demo: type anything and press Sign in.') : null,
+    admin.loginError ? h('p', { class: 'form-error', role: 'alert' }, admin.loginError) : null,
+    h('form', {
+      novalidate: true,
+      onsubmit: async ev => {
+        ev.preventDefault();
+        if (admin.loggingIn) return;
+        admin.loggingIn = true; admin.loginError = '';
+        try {
+          const s = await store.admin.login(email.trim(), password);
+          admin.session = s; ss.set('kaaryab-admin', s);
+          admin.loaded = false; admin.error = '';
+        } catch (e) {
+          admin.loginError = e && e.code === 'network' ? 'No connection. Try again.' : 'Wrong email or password.';
+        }
+        admin.loggingIn = false;
+        refreshMain();
+      }
+    },
+      field('Email', h('input', { id: 'a-email', type: 'email', autocomplete: 'username', oninput: e => { email = e.target.value; } }), { id: 'a-email' }),
+      field('Password', h('input', { id: 'a-pass', type: 'password', autocomplete: 'current-password', oninput: e => { password = e.target.value; } }), { id: 'a-pass' }),
+      h('button', { class: 'btn btn-primary', type: 'submit' }, 'Sign in')));
+}
+function adminLogout() {
+  admin.session = null; ss.del('kaaryab-admin');
+  Object.assign(admin, { jobs: [], workers: [], reports: [], blocked: [], loaded: false, error: '', matchFor: null });
+  refreshMain();
+}
+async function adminLoad() {
+  admin.loading = true; admin.error = ''; refreshMain();
+  try {
+    const res = await Promise.all([store.admin.listJobs(), store.admin.listWorkers(), store.admin.listReports(), store.admin.listBlocked()]);
+    admin.jobs = res[0] || []; admin.workers = res[1] || []; admin.reports = res[2] || []; admin.blocked = res[3] || [];
+    admin.loaded = true;
+  } catch (e) {
+    if (e && (e.code === 'auth' || e.code === 'login')) { admin.session = null; ss.del('kaaryab-admin'); admin.loginError = 'Please sign in again.'; }
+    else admin.error = 'Could not load data. Check the connection and press Reload.';
+  }
+  admin.loading = false;
+  refreshMain();
+}
+async function adminSave(fn, okMsg) {
+  try { await fn(); if (okMsg) toast(okMsg); }
+  catch (e) { admin.error = 'That change didn’t save. Press Reload and try again.'; }
+  refreshMain();
+}
+function adminUpdateJob(j, patch, okMsg) {
+  Object.assign(j, patch); refreshMain();
+  adminSave(() => store.admin.updateJob(j.id, patch), okMsg);
+}
+function markOffered(w) {
+  const patch = { last_offered_at: new Date().toISOString(), offers: (w.offers || 0) + 1 };
+  Object.assign(w, patch); refreshMain();
+  adminSave(() => store.admin.updateWorker(w.id, patch), w.name + ' moved to the back of the queue');
+}
+function blockEmployer(j) {
+  admin.jobs.forEach(x => { if (x.employer_phone === j.employer_phone && x.status === 'open') x.status = 'removed'; });
+  if (!admin.blocked.some(b => b.phone === j.employer_phone)) admin.blocked.unshift({ phone: j.employer_phone, reason: 'blocked from job ' + j.id, created_at: new Date().toISOString() });
+  refreshMain();
+  adminSave(() => store.admin.blockPhone(j.employer_phone, 'blocked from job ' + j.id), 'Number blocked and its open jobs removed');
+}
+function channelText(j) {
+  const tr = tradeById(j.trade), a = areaById(j.area), n = j.workers_needed || 1;
+  const fa = v => numIn(v, 'fa');
+  const lines = [
+    tr.icon + ' ' + tr.fa + ' | ' + tr.ps,
+    '👷 ' + (n === 1 ? 'یک کارگر' : fa(n) + ' کارگر') + ' | ' + (n === 1 ? 'یو کارګر' : fa(n) + ' کارګره'),
+    '📍 ' + a.fa + (a.ps !== a.fa ? ' | ' + a.ps : ''),
+    '📅 ' + STR.fa[whenKey(j.when_day)] + ' | ' + STR.ps[whenKey(j.when_day)],
+    j.wage ? '💰 ' + fa(j.wage) + ' ' + STR.fa.wageUnit + ' | ' + fa(j.wage) + ' ' + STR.ps.wageUnit : '💰 ' + STR.fa.wageAgreed + ' | ' + STR.ps.wageAgreed,
+    j.details ? '📝 ' + j.details : null,
+    '📞 ' + j.employer_phone,
+    j.verified ? '✅ ' + STR.fa.verified + ' | ' + STR.ps.verified : null,
+    '⚠️ ' + STR.fa.shareFree + ' | ' + STR.ps.shareFree,
+    '🔗 ' + siteLink()
+  ];
+  return lines.filter(Boolean).join('\n');
+}
+function rotation(job) {
+  const ts = v => (v ? new Date(v).getTime() : 0);
+  return admin.workers
+    .filter(w => w.active && (w.trades || []).indexOf(job.trade) !== -1)
+    .sort((a, b) => ((b.area === job.area) - (a.area === job.area)) || (ts(a.last_offered_at) - ts(b.last_offered_at)) || (ts(a.created_at) - ts(b.created_at)));
+}
+function reportCounts() {
+  const c = {};
+  admin.reports.forEach(r => {
+    const x = c[r.job_id] || (c[r.job_id] = { fake: 0, unpaid: 0 });
+    if (r.reason === 'not_paid') x.unpaid++; else x.fake++;
+  });
+  return c;
+}
+function adminJobs() {
+  const reps = reportCounts();
+  const list = admin.jobs.filter(j =>
+    admin.jobFilter === 'all' ? true :
+    admin.jobFilter === 'check' ? (j.status === 'open' && (!j.verified || reps[j.id])) || (reps[j.id] && reps[j.id].unpaid) :
+    j.status === 'open');
+  return frag(
+    h('div', { class: 'tabs', role: 'group', 'aria-label': 'Filter jobs' },
+      [['open', 'Open'], ['check', 'To check'], ['all', 'Last 14 days']].map(([id, label]) =>
+        h('button', { type: 'button', 'aria-pressed': admin.jobFilter === id ? 'true' : 'false', onclick: () => { admin.jobFilter = id; refreshMain(); } }, label))),
+    list.length ? list.map(j => adminJobCard(j, reps[j.id])) : h('p', { class: 'muted' }, 'No jobs here.'));
+}
+function adminJobCard(j, rep) {
+  const tr = tradeById(j.trade);
+  const statusKind = j.status === 'open' ? 'ok' : j.status === 'removed' ? 'bad' : null;
+  const isBlocked = admin.blocked.some(b => b.phone === j.employer_phone);
+  return h('article', { class: 'job' },
+    h('div', { class: 'job-top' },
+      h('div', { class: 'job-icon', 'aria-hidden': 'true' }, tr.icon),
+      h('div', { class: 'job-main' },
+        h('h3', { class: 'job-title' }, tr.en + ' × ' + (j.workers_needed || 1)),
+        h('div', { class: 'chips' },
+          chip(areaById(j.area).en), chip(WHEN_EN[j.when_day] || 'Today'),
+          chip(j.wage ? j.wage + ' AFN a day' : 'Pay by phone'), chip(enAgo(j.created_at))))),
+    h('div', { class: 'chips' },
+      chip(j.status, statusKind),
+      j.outcome ? chip(OUTCOME_EN[j.outcome] || j.outcome) : null,
+      j.verified ? chip('Checked', 'ok') : chip('Not checked', 'warn'),
+      rep && rep.fake ? chip(rep.fake + ' scam report' + (rep.fake > 1 ? 's' : ''), 'bad') : null,
+      rep && rep.unpaid ? chip(rep.unpaid + ' unpaid report' + (rep.unpaid > 1 ? 's' : ''), 'bad') : null,
+      isBlocked ? chip('Number blocked', 'bad') : null),
+    j.details ? h('p', { class: 'job-details' }, j.details) : null,
+    h('p', { class: 'small' }, 'Employer: ', j.employer_name || 'no name', ', ', h('bdi', null, displayPhone(j.employer_phone, 'en'))),
+    h('div', { class: 'row-actions' },
+      callLink(j.employer_phone, 'Call employer', 'btn-s'),
+      !j.verified ? actionBtn('Mark checked', () => adminUpdateJob(j, { verified: true }, 'Marked as checked')) : null,
+      j.status === 'open' ? actionBtn('Copy for WhatsApp', async () => { toast((await copyText(channelText(j))) ? 'Copied. Paste it in your WhatsApp channel.' : 'Couldn’t copy on this device.'); }) : null,
+      j.status === 'open' ? actionBtn(admin.matchFor === j.id ? 'Hide workers' : 'Find workers', () => { admin.matchFor = admin.matchFor === j.id ? null : j.id; refreshMain(); }) : null,
+      j.status === 'open' ? actionBtn('Mark filled', () => adminUpdateJob(j, { status: 'filled', outcome: 'team_filled', filled_at: new Date().toISOString() }, 'Marked as filled')) : null,
+      j.status === 'open'
+        ? actionBtn('Remove', () => adminUpdateJob(j, { status: 'removed' }, 'Job removed'), 'danger')
+        : actionBtn('Reopen', () => adminUpdateJob(j, { status: 'open', outcome: null, filled_at: null }, 'Job reopened')),
+      !isBlocked ? confirmBtn('block-' + j.id, 'Block number', 'Tap again to block', () => blockEmployer(j)) : null),
+    admin.matchFor === j.id ? matchPanel(j) : null);
+}
+function matchPanel(j) {
+  const list = rotation(j);
+  return h('div', { class: 'match' },
+    h('p', { class: 'small' }, 'Call from the top. After you offer the job to someone, tap “Offered” so the next person moves up. People in the same area come first.'),
+    list.length ? list.slice(0, 15).map(w => h('div', { class: 'arow' },
+      h('div', null,
+        h('b', null, w.name), ' ', h('span', { class: 'muted small' }, areaById(w.area).en),
+        h('div', { class: 'small muted' }, w.offers ? 'Offered ' + w.offers + (w.offers === 1 ? ' time' : ' times') + ', last ' + enAgo(w.last_offered_at) : 'Not offered yet')),
+      h('div', { class: 'row-actions' },
+        callLink(w.phone, 'Call', 'btn-s'),
+        actionBtn('Offered', () => markOffered(w)))))
+      : h('p', { class: 'muted' }, 'No registered workers for this trade yet.'));
+}
+function adminWorkers() {
+  const raw = admin.q.trim().toLowerCase();
+  const qd = toLatin(raw).replace(/\D/g, '').replace(/^0+/, '');
+  const list = admin.workers.filter(w => !raw || (w.name || '').toLowerCase().indexOf(raw) !== -1 || (qd && (w.phone || '').replace(/\D/g, '').indexOf(qd) !== -1));
+  return frag(
+    field('Search by name or phone', h('input', { id: 'admin-q', type: 'search', value: admin.q, oninput: e => { admin.q = e.target.value; refreshMain('admin-q'); } }), { id: 'admin-q' }),
+    h('p', { class: 'small muted' }, list.length + ' of ' + admin.workers.length + ' workers'),
+    list.slice(0, 300).map(w => h('div', { class: 'card' },
+      h('div', null,
+        h('b', null, w.name), ' ', h('bdi', { class: 'muted' }, displayPhone(w.phone, 'en')),
+        h('div', { class: 'chips' },
+          (w.trades || []).map(id => chip(tradeById(id).icon + ' ' + tradeById(id).en)),
+          chip(areaById(w.area).en),
+          w.source === 'helper' ? chip('Registered by helper') : null,
+          w.active ? null : chip('Paused', 'warn')),
+        h('div', { class: 'small muted' }, 'Joined ' + enAgo(w.created_at) + ', offered ' + (w.offers || 0) + (w.offers === 1 ? ' time' : ' times'))),
+      h('div', { class: 'row-actions' },
+        callLink(w.phone, 'Call', 'btn-s'),
+        actionBtn(w.active ? 'Pause' : 'Make active', () => {
+          const patch = { active: !w.active }; Object.assign(w, patch); refreshMain();
+          adminSave(() => store.admin.updateWorker(w.id, patch));
+        }),
+        confirmBtn('del-' + w.id, 'Delete', 'Tap again to delete', () => {
+          admin.workers = admin.workers.filter(x => x.id !== w.id); refreshMain();
+          adminSave(() => store.admin.deleteWorker(w.id), 'Worker deleted');
+        })))));
+}
+function csvOf(rows, cols) {
+  const esc = v => {
+    if (v == null) return '';
+    let s = Array.isArray(v) ? v.join(' ') : String(v);
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  return '\uFEFF' + [cols.join(',')].concat(rows.map(r => cols.map(c => esc(r[c])).join(','))).join('\r\n');
+}
+function downloadCsv(name, text) {
+  try {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    const a = h('a', { href: url, download: name });
+    document.body.append(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  } catch (e) { toast('Download isn’t available here.'); }
+}
+function adminNumbers() {
+  const weekAgo = Date.now() - 7 * 864e5;
+  const t0 = v => new Date(v).getTime();
+  const jobs7 = admin.jobs.filter(j => t0(j.created_at) >= weekAgo);
+  const viaApp7 = jobs7.filter(j => j.outcome === 'found_here' || j.outcome === 'team_filled').length;
+  const answered7 = jobs7.filter(j => j.outcome).length;
+  const workers7 = admin.workers.filter(w => t0(w.created_at) >= weekAgo).length;
+  const active = admin.workers.filter(w => w.active).length;
+  const offers = admin.workers.reduce((s, w) => s + (w.offers || 0), 0);
+  const byPhone = {};
+  admin.jobs.forEach(j => { byPhone[j.employer_phone] = (byPhone[j.employer_phone] || 0) + 1; });
+  const employers = Object.keys(byPhone).length;
+  const repeat = Object.keys(byPhone).filter(k => byPhone[k] > 1).length;
+  const unpaid = admin.reports.filter(r => r.reason === 'not_paid').length;
+  const top = key => {
+    const c = {};
+    admin.jobs.forEach(j => { c[j[key]] = (c[j[key]] || 0) + 1; });
+    return Object.keys(c).sort((a, b) => c[b] - c[a]).slice(0, 5).map(k => [k, c[k]]);
+  };
+  const outcomes = {};
+  admin.jobs.forEach(j => { const k = j.outcome || 'no_answer'; outcomes[k] = (outcomes[k] || 0) + 1; });
+  const stat = (n, label) => h('div', { class: 'stat' }, h('b', null, String(n)), h('span', null, label));
+  const day = new Date().toISOString().slice(0, 10);
+  return frag(
+    h('div', { class: 'stats' },
+      stat(jobs7.length, 'Jobs posted, last 7 days'),
+      stat(viaApp7, 'Filled through Kaaryab, last 7 days'),
+      stat(answered7 ? Math.round(viaApp7 / answered7 * 100) + '%' : '–', 'Of answered jobs, filled through Kaaryab'),
+      stat(repeat + ' of ' + employers, 'Employers who posted again (14 days)'),
+      stat(workers7, 'New workers, last 7 days'),
+      stat(active + ' of ' + admin.workers.length, 'Active workers'),
+      stat(offers, 'Job offers made by the team'),
+      stat(admin.reports.length - unpaid + ' / ' + unpaid, 'Scam / unpaid reports (14 days)')),
+    h('h2', null, 'What employers said (14 days)'),
+    h('ol', { class: 'toplist' }, Object.keys(outcomes).map(k => h('li', null, (OUTCOME_EN[k] || 'No answer yet') + ': ' + outcomes[k]))),
+    h('h2', null, 'Most requested work (14 days)'),
+    h('ol', { class: 'toplist' }, top('trade').map(([k, n]) => h('li', null, tradeById(k).en + ': ' + n))),
+    h('h2', null, 'Busiest areas (14 days)'),
+    h('ol', { class: 'toplist' }, top('area').map(([k, n]) => h('li', null, areaById(k).en + ': ' + n))),
+    h('h2', null, 'Download for analysis'),
+    h('p', { class: 'small muted' }, 'The workers file contains private phone numbers. Keep it safe and delete it when done.'),
+    h('div', { class: 'row-actions' },
+      actionBtn('Jobs (CSV)', () => downloadCsv('kaaryab-jobs-' + day + '.csv', csvOf(admin.jobs, ['created_at', 'trade', 'workers_needed', 'area', 'when_day', 'wage', 'employer_name', 'employer_phone', 'details', 'status', 'outcome', 'verified', 'filled_at']))),
+      actionBtn('Workers (CSV)', () => downloadCsv('kaaryab-workers-' + day + '.csv', csvOf(admin.workers, ['created_at', 'name', 'phone', 'trades', 'area', 'source', 'active', 'offers', 'last_offered_at']))),
+      actionBtn('Reports (CSV)', () => downloadCsv('kaaryab-reports-' + day + '.csv', csvOf(admin.reports, ['created_at', 'job_id', 'reason'])))),
+    h('h2', null, 'Blocked numbers'),
+    admin.blocked.length
+      ? admin.blocked.map(b => h('div', { class: 'arow' },
+          h('div', null, h('bdi', null, displayPhone(b.phone, 'en')), h('div', { class: 'small muted' }, 'Blocked ' + enAgo(b.created_at))),
+          h('div', { class: 'row-actions' }, actionBtn('Unblock', () => {
+            admin.blocked = admin.blocked.filter(x => x.phone !== b.phone); refreshMain();
+            adminSave(() => store.admin.unblockPhone(b.phone), 'Number unblocked');
+          }))))
+      : h('p', { class: 'muted' }, 'No blocked numbers.'));
+}
+
+/* ---------- routing and rendering ---------- */
+function route() {
+  const r = (location.hash || '').replace(/^#/, '');
+  return ['home', 'jobs', 'post', 'register', 'admin'].indexOf(r) !== -1 ? r : 'home';
+}
+function view(r) {
+  if (r === 'jobs') return viewJobs();
+  if (r === 'post') return viewPost();
+  if (r === 'register') return viewRegister();
+  if (r === 'admin') return viewAdmin();
+  return viewHome();
+}
+function refreshMain(focusId) {
+  const w = document.querySelector('#main > .wrap');
+  if (!w) return;
+  w.replaceChildren(view(route()));
+  if (focusId) {
+    const el = document.getElementById(focusId);
+    if (el) {
+      el.focus({ preventScroll: true });
+      if (el.setSelectionRange && el.type !== 'email') { try { const n = el.value.length; el.setSelectionRange(n, n); } catch (e) { /* not a text field */ } }
+    }
+  }
+}
+function renderAll(routeChanged) {
+  const r = route();
+  if (routeChanged) stopAudio();
+  if (routeChanged && lastRoute && lastRoute !== r) {
+    if (lastRoute === 'post' && state.postDone) { state.postDone = false; state.post = freshPost(); }
+    if (lastRoute === 'register' && state.regDone) { state.regDone = false; state.regAlready = false; state.reg = freshReg(); }
+    state.reportOpen = null; state.postErrors = {}; state.regErrors = {};
+  }
+  lastRoute = r;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  $app.replaceChildren(
+    header(),
+    !LIVE ? h('div', { class: 'demo' }, h('div', { class: 'wrap' }, t('demoBanner'))) : null,
+    h('main', { id: 'main' }, h('div', { class: 'wrap' }, view(r))),
+    r === 'admin' ? null : bottomNav(r),
+    toastEl);
+  if (routeChanged) window.scrollTo(0, 0);
+}
+function setLang(l) {
+  stopAudio();
+  lang = l; ls.set('kaaryab-lang', l);
+  renderAll(false);
+}
+
+const $app = document.getElementById('app');
+window.addEventListener('hashchange', () => renderAll(true));
+renderAll(true);
+loadAudio();
+
+// Installable app + offline shell, only on the real (live) site.
+if (LIVE) {
+  const man = document.createElement('link'); man.rel = 'manifest'; man.href = 'manifest.webmanifest'; document.head.append(man);
+  const ic = document.createElement('link'); ic.rel = 'apple-touch-icon'; ic.href = 'icons/icon-192.png'; document.head.append(ic);
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+})();
+</script>
+</body>
+</html>
