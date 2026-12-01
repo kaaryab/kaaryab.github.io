@@ -1,0 +1,47 @@
+# Keeps the database in step with database/schema.sql.
+# Runs by itself when that file changes, or by hand: Actions tab > Update database > Run workflow.
+# The database password lives only in the encrypted SUPABASE_DB_URL secret, never in the code.
+name: Update database
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'database/**'
+      - '.github/workflows/database.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: database
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v4
+
+      - name: Check the database secret is set
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::Add the SUPABASE_DB_URL secret first (README: 'One-time setup for automatic updates')."
+            exit 1
+          fi
+
+      - name: Install the database tool
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+
+      - name: Apply database/schema.sql (all or nothing)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 --single-transaction -q -f database/schema.sql
+
+      - name: Done
+        run: echo "Database is up to date."
