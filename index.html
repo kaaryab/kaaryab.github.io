@@ -276,7 +276,19 @@ header.top::after{display:none}
 .brand{gap:9px}
 .brand-word{width:auto;height:19px;flex:none}
 .vh{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-@media (max-width:380px){.help-lbl{display:none}.help{padding:0 9px}.brand-word{height:16px}}
+.brand{min-width:auto;flex:none}
+.lang-select{display:none;align-items:center;gap:4px;min-height:40px;padding:0 6px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.lang-select .ico{width:18px;height:18px}
+.lang-select select{field-sizing:content;appearance:none;-webkit-appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-size:.9rem;font-weight:700;min-height:38px;padding:0 4px;width:auto;cursor:pointer}
+@media (max-width:520px){
+  .langs{display:none}
+  .lang-select{display:inline-flex}
+  .help-lbl{display:none}
+  .help{width:40px;min-height:40px;padding:0;justify-content:center}
+  .brand-icon{height:32px}
+  .brand-word{height:15px}
+  .brand{gap:7px}
+}
 .brand-mark{font-size:1.3rem;font-weight:800;line-height:1.3}
 .ico{width:1.15em;height:1.15em;flex:none;vertical-align:-0.2em}
 .help .ico{width:18px;height:18px}
@@ -291,7 +303,10 @@ header.top::after{display:none}
 .home-head{margin:4px 0 16px}
 .home-title{margin:0;font-family:"Noto Kufi Arabic","Vazirmatn",sans-serif;font-size:2.1rem;font-weight:800;line-height:1.5}
 .home-title .squig{position:relative;display:inline-block}
-.home-title .squig svg{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:12px;overflow:visible}
+.home-title .squig svg{position:absolute;left:0;right:0;bottom:-11px;width:100%;height:12px;overflow:visible}
+.home-sub{margin-top:18px !important}
+html[lang="ps"] .home-title .squig svg{bottom:-21px}
+html[lang="ps"] .home-sub{margin-top:26px !important}
 .home-title .squig path{stroke:var(--accent);stroke-dasharray:240;stroke-dashoffset:240;animation:draw .9s .25s ease-out forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .home-sub{margin:6px 0 0;color:var(--ink-soft)}
@@ -1238,7 +1253,7 @@ const ICONS = {
   flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
-  megaphone: '<path d="M3 11v2a2 2 0 0 0 2 2h1l4 4V5L6 9H5a2 2 0 0 0-2 2z"/><path d="M14 8a5 5 0 0 1 0 8M17 5a9 9 0 0 1 0 14"/>',
+  megaphone: '<path d="M3 10.5l14-6v15l-14-6z"/><path d="M7 14.6v3.4a2 2 0 0 0 4 0v-1.7"/><path d="M20.5 9.5v5"/>',
   userplus: '<circle cx="9" cy="8" r="4"/><path d="M1 21c0-4 4-6 8-6s8 2 8 6M19 8v6M16 11h6"/>',
   briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
   deal: '<path d="M8 13l3 3 6-6"/><circle cx="12" cy="12" r="9"/>',
@@ -1652,7 +1667,10 @@ function header() {
       h('div', { class: 'top-tools' },
         h('a', { class: 'help', href: '#help', 'aria-label': t('helpBtn') }, svgIcon('chat'), h('span', { class: 'help-lbl' }, t('helpBtn'))),
         h('div', { class: 'langs', role: 'group', 'aria-label': 'Language / زبان / ژبه' },
-          ['fa', 'ps', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': l === lang ? 'true' : 'false', onclick: () => setLang(l) }, STR[l].langName))))));
+          ['fa', 'ps', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': l === lang ? 'true' : 'false', onclick: () => setLang(l) }, STR[l].langName))),
+        h('label', { class: 'lang-select' }, svgIcon('globe'),
+          h('select', { 'aria-label': 'Language / زبان / ژبه', value: lang, onchange: e => setLang(e.target.value) },
+            ['fa', 'ps', 'en'].map(l => h('option', { value: l, lang: l }, STR[l].langName)))))));
 }
 function bottomNav(r) {
   const items = [['home', 'home', 'nav_home'], ['jobs', 'list', 'nav_jobs'], ['post', 'megaphone', 'nav_post'], ['register', 'userplus', 'nav_register']];
