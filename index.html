@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#1D3F8C">
+<meta name="theme-color" content="#0E0E0E">
 <title>کارا | Kara</title>
 <meta name="description" content="کار پیدا، کارگر پیدا. کار نزدیک شما در کابل، رایگان و بدون واسطه. Free daily work near you in Kabul.">
 <meta property="og:title" content="کارا | Kara">
@@ -12,23 +12,25 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kaaryab.github.io/og-image.png">
 <meta property="og:url" content="https://kaaryab.github.io/">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <style id="fontfaces">
 @font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn-800.woff2") format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Noto Kufi Arabic";src:url("fonts/notokufi-800.woff2") format("woff2");font-weight:700 900;font-display:swap}
 </style>
 <style>
 :root{
-  --brand:#1D3F8C; --on-brand:#FFFFFF;
-  --accent:#F2A900; --on-accent:#2B1D00;
-  --tile:#3FA7B5;
-  --bg:#EEF2F8; --surface:#FFFFFF; --surface-2:#F4F6FB;
-  --ink:#14213D; --ink-soft:#4B5A7A; --line:#D3DBE9;
-  --link:#1D3F8C;
-  --danger:#B3263B; --danger-bg:#FBE8EB;
-  --ok:#17704A; --ok-bg:#E2F3EA;
-  --warn:#7A5300; --warn-bg:#FFF2CC;
-  --chip-bg:#E3EAF6; --chip-ink:#1F3566;
+  --brand:#0E0E0E; --on-brand:#FFFFFF;
+  --accent:#F2A900; --on-accent:#1A1200;
+  --tile:#0E0E0E;
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F4F4F4;
+  --ink:#0E0E0E; --ink-soft:#5C5C5C; --line:#E3E3E3;
+  --link:#0E0E0E;
+  --danger:#B3263B; --danger-bg:#FBEDEF;
+  --ok:#17704A; --ok-bg:#E6F4EC;
+  --warn:#6B4A00; --warn-bg:#FFF4D6;
+  --chip-bg:#F2F2F2; --chip-ink:#0E0E0E;
   --focus:#F2A900;
   --r-l:22px; --r-m:14px; --r-s:10px;
   color-scheme:light;
@@ -38,28 +40,28 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --brand:#2D55AD; --on-brand:#FFFFFF;
-    --accent:#F5B82E; --on-accent:#261900;
-    --bg:#0D1524; --surface:#162135; --surface-2:#1C2A42;
-    --ink:#E9EEF8; --ink-soft:#A7B4CC; --line:#2B3B57;
-    --link:#9DB8F5;
+    --brand:#FFFFFF; --on-brand:#0E0E0E;
+    --accent:#F5B82E; --on-accent:#1A1200;
+    --bg:#0B0B0B; --surface:#151515; --surface-2:#1E1E1E;
+    --ink:#F2F2F2; --ink-soft:#A8A8A8; --line:#2C2C2C;
+    --link:#FFFFFF;
     --danger:#FF8A9A; --danger-bg:#3A1A22;
     --ok:#7FD8A8; --ok-bg:#15352A;
     --warn:#FFD27A; --warn-bg:#3A2E10;
-    --chip-bg:#22324F; --chip-ink:#D3DEF5;
+    --chip-bg:#222222; --chip-ink:#F2F2F2;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --brand:#2D55AD; --on-brand:#FFFFFF;
-  --accent:#F5B82E; --on-accent:#261900;
-  --bg:#0D1524; --surface:#162135; --surface-2:#1C2A42;
-  --ink:#E9EEF8; --ink-soft:#A7B4CC; --line:#2B3B57;
-  --link:#9DB8F5;
-  --danger:#FF8A9A; --danger-bg:#3A1A22;
-  --ok:#7FD8A8; --ok-bg:#15352A;
-  --warn:#FFD27A; --warn-bg:#3A2E10;
-  --chip-bg:#22324F; --chip-ink:#D3DEF5;
+    --brand:#FFFFFF; --on-brand:#0E0E0E;
+    --accent:#F5B82E; --on-accent:#1A1200;
+    --bg:#0B0B0B; --surface:#151515; --surface-2:#1E1E1E;
+    --ink:#F2F2F2; --ink-soft:#A8A8A8; --line:#2C2C2C;
+    --link:#FFFFFF;
+    --danger:#FF8A9A; --danger-bg:#3A1A22;
+    --ok:#7FD8A8; --ok-bg:#15352A;
+    --warn:#FFD27A; --warn-bg:#3A2E10;
+    --chip-bg:#222222; --chip-ink:#F2F2F2;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
@@ -264,6 +266,95 @@ nav.bottom a[aria-current="page"]{color:var(--link);font-weight:800}
 .contact-text{display:flex;flex-direction:column;line-height:1.4}
 .contact-text bdi{color:var(--ink-soft);font-size:.92rem}
 .field[hidden],.guide[hidden],.low[hidden]{display:none}
+/* version 4: black & white, Kufi headlines, line icons, motion */
+html[lang="fa"] body,html[lang="ps"] body{font-family:"Vazirmatn","Noto Sans Arabic UI",Tahoma,system-ui,sans-serif}
+.title,h2,.door-text b,.brand-mark,.job-title,.big-number,.job-pay b,.mine h2,.stat b,.reveal-num{font-family:"Noto Kufi Arabic","Vazirmatn",Tahoma,sans-serif}
+html[lang="en"] .title,html[lang="en"] h2,html[lang="en"] .door-text b,html[lang="en"] .job-title{font-family:"Vazirmatn",system-ui,sans-serif;letter-spacing:-0.01em}
+header.top{border-bottom:1px solid var(--line)}
+header.top::after{display:none}
+.brand-icon{width:auto;height:38px;border-radius:0}
+.brand{gap:9px}
+.brand-word{width:auto;height:19px;flex:none}
+.vh{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media (max-width:380px){.help-lbl{display:none}.help{padding:0 9px}.brand-word{height:16px}}
+.brand-mark{font-size:1.3rem;font-weight:800;line-height:1.3}
+.ico{width:1.15em;height:1.15em;flex:none;vertical-align:-0.2em}
+.help .ico{width:18px;height:18px}
+.door{border-radius:24px}
+.door-work{background:var(--brand);color:var(--on-brand)}
+.door-work .door-icon{background:rgba(127,127,127,.22)}
+.door-hire{background:var(--surface);color:var(--ink);border:2px solid var(--ink)}
+.door-hire .door-icon{background:var(--surface-2)}
+.door-icon{border-radius:18px;width:64px;height:64px}
+.door-icon .ico{width:30px;height:30px}
+.door-count{background:var(--accent);color:var(--on-accent)}
+.home-head{margin:4px 0 16px}
+.home-title{margin:0;font-family:"Noto Kufi Arabic","Vazirmatn",sans-serif;font-size:2.1rem;font-weight:800;line-height:1.5}
+.home-title .squig{position:relative;display:inline-block}
+.home-title .squig svg{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:12px;overflow:visible}
+.home-title .squig path{stroke:var(--accent);stroke-dasharray:240;stroke-dashoffset:240;animation:draw .9s .25s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.home-sub{margin:6px 0 0;color:var(--ink-soft)}
+.job-icon{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.job-icon .ico{width:28px;height:28px}
+.chip{display:inline-flex;align-items:center;gap:4px}
+.chip .ico{width:15px;height:15px}
+.fair{display:inline-flex;align-items:center;gap:3px;background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.fair .ico{width:12px;height:12px}
+.badge{display:inline-flex;align-items:center;gap:4px}
+.badge.ok{color:var(--ink)}
+.job-who,.job-place span{display:inline-flex;align-items:center;gap:6px}
+.map-link .ico,.linkish .ico{width:16px;height:16px}
+.btn-call{background:var(--accent);color:var(--on-accent)}
+.btn-show{flex:2;background:var(--brand);color:var(--on-brand);font-size:1.05rem}
+.btn-wa{color:var(--ink)}
+.tile .ti .ico{width:30px;height:30px}
+.tile[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand);box-shadow:none}
+.tile[aria-pressed="true"]::after{color:var(--on-brand)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.notice{background:var(--surface-2);border-inline-start-color:var(--danger)}
+.notice .ni .ico{width:24px;height:24px;color:var(--danger)}
+.how .step{background:var(--brand);color:var(--on-brand)}
+.how .step .ico{width:22px;height:22px}
+nav.bottom .ni .ico{width:24px;height:24px}
+nav.bottom a[aria-current="page"]{color:var(--ink)}
+nav.bottom a[aria-current="page"] .ni{transform:translateY(-1px)}
+.contact-icon .ico{width:20px;height:20px}
+.speak .ico{width:20px;height:20px}
+.steps-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 6px}
+.steps-bar span{height:5px;border-radius:3px;background:var(--line);transition:background .3s}
+.steps-bar span.on{background:var(--brand)}
+.step-label{margin:0 0 10px;font-size:.85rem;color:var(--ink-soft)}
+.step-nav{display:flex;gap:10px;align-items:center}
+.step-nav .btn-primary{flex:1}
+.list-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;font-size:.92rem;color:var(--ink-soft)}
+.list-tools select{width:auto;min-height:40px;padding:4px 12px;font-size:.92rem}
+.disclaimer{font-size:.82rem;color:var(--ink-soft)}
+.skel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:14px;margin:0 0 12px}
+.skel i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--surface-2),var(--line),var(--surface-2));background-size:200% 100%;animation:shimmer 1.2s linear infinite;margin:8px 0}
+.skel i:first-child{width:60%;height:18px}.skel i:nth-child(2){width:85%}.skel i:nth-child(3){width:40%}
+@keyframes shimmer{to{background-position:-200% 0}}
+.btn,.tile,.door,.seg button,.stepper button,.langs button{transition:transform .12s ease,background-color .2s ease}
+.btn:active,.tile:active,.door:active,.seg button:active,.stepper button:active{transform:scale(.97)}
+.reveal{animation:rise .28s ease-out}
+.job{animation:rise .3s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+header.top{view-transition-name:topbar}
+nav.bottom{view-transition-name:bottomnav}
+html[dir="rtl"]{--vt-dx:-28px}
+html[dir="ltr"]{--vt-dx:28px}
+::view-transition-old(root){animation:vt-out .16s ease-in both}
+::view-transition-new(root){animation:vt-in .26s ease-out both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateX(var(--vt-dx))}}
+html[dir="ltr"] .chev{transform:scaleX(-1)}
+.chev.flip{transform:scaleX(-1)}
+html[dir="ltr"] .chev.flip{transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .home-title .squig path{stroke-dashoffset:0}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}
+}
 </style>
 </head>
 <body>
@@ -295,6 +386,21 @@ const LIVE = !!(CONFIG.supabaseUrl && CONFIG.supabaseKey);
 const STR = {
   fa: {
     langName: 'فارسی',
+    homeTitleA: 'کار',
+    homeTitleB: 'نزدیک',
+    homeTitleC: 'شما',
+    homeSub: 'رایگان و بدون واسطه. کارفرما و کارگر مستقیم با هم تماس می‌گیرند.',
+    jobsCount: '{n} کار باز',
+    sortLabel: 'ترتیب',
+    sortNew: 'تازه‌ترین',
+    sortPay: 'بیشترین مزد',
+    disclaimer: '{app} فقط کارفرما و کارگر را به هم وصل می‌کند. کار و مزد را خودتان با هم توافق می‌کنید.',
+    stepOf: 'قدم {n} از ۳',
+    step1: 'چه کاری و چند نفر؟',
+    step2: 'کجا و چه وقت؟',
+    step3: 'مزد و تماس',
+    next: 'ادامه',
+    back: 'برگشت',
     tagline: 'کار نزدیک شما. رایگان و بدون واسطه.',
     iWantWork: 'کار می‌خواهم',
     iWantWorkSub: 'کارها را ببینید و مستقیم زنگ بزنید',
@@ -466,6 +572,21 @@ const STR = {
   },
   ps: {
     langName: 'پښتو',
+    homeTitleA: 'ستاسو',
+    homeTitleB: 'نږدې',
+    homeTitleC: 'کار',
+    homeSub: 'وړیا او بې واسطې. کارګمارونکی او کارګر مستقیم یو بل ته زنګ وهي.',
+    jobsCount: '{n} خلاص کارونه',
+    sortLabel: 'ترتیب',
+    sortNew: 'تازه',
+    sortPay: 'ډېره مزدوري',
+    disclaimer: '{app} یوازې کارګمارونکی او کارګر سره نښلوي. کار او مزدوري پخپله جوړوئ.',
+    stepOf: 'ګام {n} له ۳',
+    step1: 'څه کار او څو کسه؟',
+    step2: 'چېرته او کله؟',
+    step3: 'مزدوري او اړیکه',
+    next: 'دوام',
+    back: 'شاته',
     tagline: 'ستاسو نږدې کار. وړیا او بې واسطې.',
     iWantWork: 'کار غواړم',
     iWantWorkSub: 'کارونه وګورئ او مستقیم زنګ ووهئ',
@@ -637,6 +758,21 @@ const STR = {
   },
   en: {
     langName: 'English',
+    homeTitleA: 'Work,',
+    homeTitleB: 'close',
+    homeTitleC: 'to home',
+    homeSub: 'Free, with no middleman. Employers and workers call each other directly.',
+    jobsCount: '{n} open jobs',
+    sortLabel: 'Sort',
+    sortNew: 'Newest',
+    sortPay: 'Highest pay',
+    disclaimer: '{app} only connects employers and workers. You agree on the work and pay yourselves.',
+    stepOf: 'Step {n} of 3',
+    step1: 'What work, and how many?',
+    step2: 'Where and when?',
+    step3: 'Pay and contact',
+    next: 'Continue',
+    back: 'Back',
     tagline: 'Work near you. Free, with no middleman.',
     iWantWork: 'I’m looking for work',
     iWantWorkSub: 'See jobs and call employers directly',
@@ -1068,6 +1204,77 @@ async function copyText(text) {
   }
 }
 
+
+/* ---------- line icons (static, trusted markup) and the Kara mark ---------- */
+const ICONS = {
+  labour: '<path d="M14 10l-8 8"/><path d="M13 3l8 8-3 3a4.2 4.2 0 0 1-6 0l-2-2a4.2 4.2 0 0 1 0-6z"/><path d="M3 17l4 4"/>',
+  mason: '<path d="M3 21l6-6"/><path d="M9 15l2-8 8-2-2 8z"/>',
+  painter: '<rect x="4" y="3" width="13" height="6" rx="1.5"/><path d="M17 6h3v5h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/>',
+  plumber: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  electric: '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
+  carpenter: '<path d="M14 3l7 7-2.5 2.5-7-7z"/><path d="M12.5 7.5L3 17l3 3 9.5-9.5"/>',
+  welder: '<path d="M12 3s5 4.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.7 2 3.2C12 9 12 6 12 3z"/>',
+  tiler: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/>',
+  driver: '<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  porter: '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>',
+  cleaner: '<path d="M20 3l-7.5 7.5"/><path d="M12.5 10.5L7 12l-4 9 9-4 1.5-5.5z"/><path d="M7 15l2 2"/>',
+  cook: '<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20M9 7c0-1 1-1.5 1-2.5M14 7c0-1 1-1.5 1-2.5"/>',
+  guard: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  garden: '<path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/>',
+  tailor: '<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 19M8.5 15.5L20 5"/>',
+  other: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+  people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 5a3 3 0 0 1 0 6M21 20c0-2.5-1.5-4.2-3.5-4.8"/>',
+  pin: '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/>',
+  map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  building: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/>',
+  phone: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+  chat: '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>',
+  share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  megaphone: '<path d="M3 11v2a2 2 0 0 0 2 2h1l4 4V5L6 9H5a2 2 0 0 0-2 2z"/><path d="M14 8a5 5 0 0 1 0 8M17 5a9 9 0 0 1 0 14"/>',
+  userplus: '<circle cx="9" cy="8" r="4"/><path d="M1 21c0-4 4-6 8-6s8 2 8 6M19 8v6M16 11h6"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  deal: '<path d="M8 13l3 3 6-6"/><circle cx="12" cy="12" r="9"/>',
+  speaker: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+  chev: '<path d="M15 6l-6 6 6 6"/>',
+  check: '<path d="M5 12l4 4 10-10"/>',
+  refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  camera: '<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>',
+  send: '<path d="M21 3L3 10.5l7 3 3 7z"/><path d="M10 13.5L21 3"/>'
+};
+const SVGNS = 'http://www.w3.org/2000/svg';
+function svgIcon(name, extraClass) {
+  const doc = new DOMParser().parseFromString('<svg xmlns="' + SVGNS + '" viewBox="0 0 24 24">' + (ICONS[name] || ICONS.other) + '</svg>', 'image/svg+xml');
+  const svg = document.importNode(doc.documentElement, true);
+  svg.setAttribute('class', 'ico' + (name === 'chev' ? ' chev' : '') + (extraClass ? ' ' + extraClass : ''));
+  svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '1.8');
+  svg.setAttribute('stroke-linecap', 'round'); svg.setAttribute('stroke-linejoin', 'round'); svg.setAttribute('aria-hidden', 'true');
+  return svg;
+}
+// The final Kara logo (from KARA-Logo-Vector.svg): the K with the handshake and the arrow, and the KARA | کارا wordmark
+const LOGO_MARK = { vb: '106 15 639 751', d: 'M349,515L347,515L346,514L343,515L341,517L340,517L333,525L331,529L331,534L334,538L336,539L341,539L343,538L347,534L349,530L352,527L353,523L354,522L353,521L352,517L351,517Z M337,499L333,498L327,501L315,515L313,519L313,523L317,528L319,529L324,529L326,528L338,513L338,512L341,508L341,504Z M320,487L317,487L316,486L315,487L311,488L298,502L298,503L296,505L296,512L300,516L302,517L306,517L308,516L320,503L324,495L323,490Z M373,551L373,552L397,576L397,577L404,584L404,585L408,589L408,590L418,601L418,602L422,606L422,607L425,610L425,611L428,614L428,615L432,619L432,620L437,626L437,627L444,635L446,639L449,642L449,643L454,649L456,653L459,656L461,660L465,664L465,665L468,668L468,669L472,673L472,674L476,678L476,679L481,684L481,685L487,691L487,692L513,718L514,718L518,722L519,722L525,727L526,727L534,733L537,734L539,736L553,743L555,743L558,745L560,745L563,747L568,748L571,750L573,750L577,752L580,752L584,754L588,754L589,755L592,755L593,756L598,756L599,757L604,757L605,758L612,758L613,759L640,759L641,760L680,760L681,759L695,759L696,760L702,760L703,759L723,759L724,760L734,760L734,759L732,759L722,754L720,752L718,752L716,750L709,747L707,745L706,745L704,743L703,743L701,741L694,737L690,733L689,733L685,729L684,729L680,725L679,725L669,715L668,715L641,688L641,687L629,674L629,673L620,663L620,662L612,653L612,652L609,649L609,648L605,644L605,643L599,636L597,632L594,629L594,628L591,625L591,624L587,620L585,616L582,613L582,612L579,609L579,608L576,605L576,604L572,600L570,596L567,593L567,592L564,589L564,588L561,585L561,584L558,581L558,580L555,577L555,576L551,572L551,571L547,567L547,566L544,563L544,562L540,558L540,557L536,553L536,552L532,548L532,547L528,543L528,542L523,537L523,536L517,530L517,529L511,523L511,522L480,491L479,491L474,486L473,486L466,480L463,479L448,487L448,496L447,497L446,501L440,508L439,508L435,511L431,512L431,514L428,520L424,524L423,524L419,527L417,527L416,528L412,528L410,532L405,537L399,540L397,540L396,541L390,541L390,542L385,547L381,549Z M298,479L293,479L291,480L282,489L281,491L281,497L284,501L286,501L287,502L291,502L293,501L297,497L297,496L302,490L303,485L302,483Z M112,152L112,760L124,760L125,759L128,759L129,760L251,760L252,759L252,729L251,728L251,661L252,660L252,643L251,642L251,630L252,629L252,518L251,517L251,503L252,502L252,472L253,471L255,471L271,479L273,479L278,482L280,482L287,475L288,475L290,473L293,473L294,472L302,474L307,479L308,482L310,482L313,480L321,480L325,482L329,486L330,488L330,491L331,492L338,492L340,493L346,499L347,501L347,505L348,506L348,508L352,509L358,515L360,519L360,524L357,530L357,532L361,535L363,535L366,537L369,537L370,538L373,538L379,535L381,530L376,525L375,525L372,522L371,522L361,514L361,512L363,510L370,514L381,523L382,523L387,527L389,527L390,528L394,528L398,526L401,520L400,517L396,513L389,509L386,506L385,506L375,498L374,498L372,496L372,493L373,492L376,492L383,498L384,498L390,503L391,503L399,510L400,510L407,515L413,515L415,514L417,512L419,508L419,505L416,501L415,501L411,497L410,497L407,494L403,492L396,486L392,484L384,477L384,475L386,473L392,476L399,482L403,484L411,491L412,491L418,496L419,496L423,499L428,499L430,498L434,494L434,487L428,481L427,481L424,478L423,478L419,474L418,474L415,471L411,469L403,462L402,462L399,459L398,459L395,456L394,456L391,453L390,453L387,450L386,450L383,447L382,447L372,439L368,439L367,440L359,440L351,449L350,449L347,452L343,454L341,454L340,455L337,455L336,456L330,456L329,455L325,455L321,453L317,449L315,445L316,442L320,437L321,434L326,428L327,425L329,423L330,420L333,417L333,416L338,412L344,409L346,409L347,408L341,408L340,407L339,408L333,408L332,409L329,409L328,410L326,410L325,411L323,411L322,412L320,412L319,413L317,413L316,414L314,414L310,416L297,418L296,417L292,417L286,414L281,413L267,406L265,406L260,403L258,403L251,399L251,377L252,376L252,369L251,368L251,185L252,184L252,152Z M739,21L736,21L732,23L725,24L721,26L718,26L717,27L714,27L710,29L707,29L706,30L703,30L702,31L695,32L694,33L688,34L684,36L681,36L680,37L677,37L676,38L673,38L672,39L669,39L668,40L661,41L657,43L654,43L653,44L646,45L642,47L639,47L638,48L631,49L627,51L624,51L623,52L615,54L617,56L651,73L652,75L647,80L646,80L640,86L639,86L623,100L619,102L608,111L607,111L596,119L593,120L582,128L579,129L572,134L567,136L565,138L556,142L554,144L545,148L543,150L523,160L521,160L498,172L496,172L494,174L470,186L468,188L463,190L461,192L458,193L453,197L447,200L444,203L443,203L440,206L439,206L434,211L433,211L428,216L428,217L423,222L423,223L419,228L418,231L416,233L414,237L414,239L412,242L412,244L410,247L410,250L408,254L408,257L407,258L407,261L406,262L406,265L405,266L405,270L404,271L404,275L403,276L403,280L402,281L402,286L401,288L436,322L437,322L437,319L438,318L438,312L439,311L441,311L443,313L446,314L448,316L456,320L458,322L459,322L461,324L468,328L471,331L472,331L477,336L478,336L483,341L484,341L496,353L496,354L499,357L499,358L503,363L504,366L506,368L507,374L496,385L495,385L492,388L491,388L480,396L464,404L462,404L457,407L455,407L452,409L450,409L447,411L445,411L444,412L442,412L441,413L439,413L435,415L427,416L426,417L419,417L418,416L414,416L413,415L410,415L406,413L403,413L402,412L400,412L399,411L397,411L396,410L394,410L393,409L391,409L390,408L388,408L384,406L381,406L380,405L374,405L373,406L365,408L362,410L360,410L357,412L355,412L352,414L350,414L340,419L337,422L337,423L333,428L331,433L328,436L328,437L323,444L323,445L326,448L328,448L329,449L336,449L346,444L355,434L357,434L358,433L365,433L366,432L374,432L378,435L379,435L383,439L387,441L391,445L392,445L395,448L396,448L400,452L401,452L405,456L406,456L409,459L410,459L413,462L414,462L418,466L419,466L426,472L430,474L433,477L436,478L452,470L454,470L470,462L472,460L477,458L479,456L482,455L484,453L488,451L491,448L492,448L496,444L497,444L509,432L509,431L515,424L523,408L524,403L526,400L526,397L527,396L527,393L528,392L528,387L529,386L529,381L530,380L530,350L529,349L528,340L527,339L525,331L519,319L517,317L513,310L497,293L496,293L490,287L489,287L480,279L479,279L465,269L460,267L455,263L439,255L438,253L446,247L451,245L453,243L458,241L460,239L484,227L486,227L497,221L499,221L512,214L514,214L528,207L530,207L541,201L543,201L591,177L593,175L598,173L600,171L612,165L620,159L623,158L625,156L626,156L628,154L629,154L631,152L632,152L634,150L641,146L644,143L645,143L648,140L649,140L652,137L653,137L657,133L658,133L661,130L662,130L667,125L668,125L685,108L687,109L688,112L690,114L700,134L702,136L706,145L707,145L708,139L709,138L710,132L711,131L711,128L712,127L712,124L714,120L714,117L715,116L715,113L716,112L716,109L717,108L717,105L718,104L718,101L719,100L719,97L720,96L720,93L721,92L722,85L724,81L724,78L725,77L726,70L728,66L729,58L731,54L731,51L732,50L732,47L733,46L733,43L734,42L734,39L735,38L735,35L736,34L736,31L738,27Z' };
+const LOGO_WORD = { vb: '14 859 785 176', d: 'M654,929L641,947L641,949L645,954L646,957L648,959L653,969L653,971L655,975L655,982L654,983L654,985L652,987L650,991L639,1002L638,1002L635,1005L625,1010L622,1010L621,1011L617,1011L616,1012L606,1012L603,1017L603,1019L608,1022L610,1022L615,1025L617,1025L620,1027L622,1027L623,1028L627,1028L628,1029L635,1029L646,1024L649,1021L650,1021L655,1016L657,1012L660,1009L665,999L665,997L667,994L667,991L668,990L668,986L669,985L669,964L668,963L668,958L667,957L666,951L664,948L664,946L658,934Z M404,879L402,883L402,885L400,888L400,890L398,893L398,895L396,898L396,900L394,903L394,905L392,908L392,910L390,913L390,915L387,920L387,922L385,925L385,927L382,932L382,934L380,937L380,939L376,947L375,952L372,957L372,959L366,971L366,973L361,983L361,985L359,988L358,992L383,992L384,988L386,985L386,983L388,980L388,978L390,975L390,973L393,969L440,969L443,975L444,980L446,983L446,985L447,986L447,988L449,992L474,992L474,989L472,986L472,984L470,981L470,979L468,976L468,974L465,969L465,967L463,964L463,962L461,959L461,957L458,952L458,950L456,947L456,945L454,942L454,940L451,935L451,933L449,930L449,928L446,922L446,920L443,915L443,913L440,908L440,906L437,901L437,899L431,887L431,885L429,882L429,880L428,879Z M416,909L418,910L419,915L421,918L421,920L423,923L423,925L425,928L425,930L427,933L427,935L431,943L431,945L432,946L431,948L402,948L401,947L401,944L405,936L406,931L408,928L408,926L410,923L410,921L412,918L412,916L414,913L414,911Z M257,879L256,880L256,992L280,992L280,955L281,954L299,954L301,958L307,966L308,969L310,971L311,974L313,976L317,984L323,992L349,992L348,988L346,986L344,982L341,979L340,976L338,974L338,973L334,968L333,965L331,963L331,962L324,952L324,950L325,949L333,945L341,937L346,926L346,921L347,920L347,912L346,911L346,905L341,895L333,887L332,887L330,885L326,883L321,882L320,881L317,881L316,880L309,880L308,879Z M280,901L281,900L309,900L310,901L312,901L316,903L321,908L322,912L323,913L323,920L322,921L321,925L315,931L311,933L304,933L303,934L282,934L280,932Z M170,880L169,884L167,887L167,889L165,892L165,894L158,908L158,910L155,916L155,918L152,923L152,925L149,931L149,933L146,938L146,940L144,943L144,945L141,950L140,955L137,960L137,962L134,967L134,969L132,972L132,974L130,977L130,979L127,984L127,986L124,992L149,992L151,988L152,983L159,969L206,969L212,981L212,983L214,986L214,988L216,992L241,992L241,990L237,982L236,977L234,974L234,972L232,969L232,967L230,964L230,962L227,957L227,955L224,950L224,948L222,945L222,943L219,938L219,936L213,924L213,922L211,919L211,917L209,914L209,912L207,909L207,907L205,904L205,902L202,897L202,895L199,890L199,888L197,885L197,883L195,879L173,879L172,880Z M182,909L184,910L186,914L187,919L189,922L189,924L191,927L191,929L193,932L193,934L195,937L195,939L199,947L198,949L191,949L190,948L168,948L167,947L169,943L169,941L171,938L171,936L173,933L173,931L176,926L176,924L177,923L177,921L178,920L180,912Z M20,879L20,992L44,992L44,959L56,946L58,946L59,947L59,948L62,951L62,952L67,958L69,962L75,969L77,973L81,977L81,978L86,984L86,985L91,991L91,992L120,992L120,991L114,984L112,980L106,973L104,969L88,949L86,945L83,942L83,941L78,935L78,934L75,930L75,927L82,920L82,919L89,912L89,911L98,902L98,901L108,891L108,890L116,882L117,879L90,879L88,880L87,882L78,891L78,892L63,908L63,909L55,917L55,918L46,927L44,926L44,880L43,879L42,880L39,880L38,879Z M610,868L606,870L601,875L600,875L592,882L591,882L591,887L592,888L592,899L593,900L593,913L594,914L594,934L595,935L595,954L596,955L596,992L597,993L601,993L603,992L606,988L608,984L608,982L610,979L611,971L612,970L612,962L613,961L613,903L612,902L612,882L611,881L611,870Z M793,866L791,866L788,868L786,868L781,871L779,871L776,873L774,873L771,875L769,875L753,883L751,883L746,886L744,886L732,892L730,894L729,894L727,897L726,903L725,904L725,907L724,908L724,912L723,913L723,918L722,919L722,922L724,924L727,925L729,927L733,929L737,933L741,934L745,938L746,938L750,942L751,942L759,950L759,951L762,954L764,958L764,959L760,963L756,965L748,966L747,967L737,967L736,968L722,968L721,967L715,967L711,965L708,962L706,958L706,950L705,949L705,887L704,886L704,870L703,868L700,869L697,872L696,872L693,875L692,875L689,878L688,878L685,881L684,881L684,885L685,886L685,895L686,896L686,907L687,908L687,924L688,925L688,957L689,958L689,968L690,969L690,973L691,974L691,976L693,980L701,988L705,990L707,990L708,991L712,991L713,992L742,992L743,991L749,991L750,990L756,989L764,985L771,979L776,969L776,966L777,965L777,958L778,957L777,947L775,944L775,942L770,935L770,934L766,930L766,929L759,922L758,922L748,913L742,910L741,908L749,904L751,904L758,900L760,900L767,896L769,896L772,894L774,894L777,892L779,892L782,890L786,889L788,887L788,885L789,884L789,881L790,880L790,877L791,876L791,873L792,872Z M529,865L529,1009L534,1009L534,865Z' };
+function logoSvg(part, cls, height) {
+  const doc = new DOMParser().parseFromString('<svg xmlns="' + SVGNS + '" viewBox="' + part.vb + '"><path fill-rule="evenodd" style="fill:var(--ink)" d="' + part.d + '"/></svg>', 'image/svg+xml');
+  const svg = document.importNode(doc.documentElement, true);
+  const v = part.vb.split(' ').map(Number);
+  svg.setAttribute('class', cls); svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('height', String(height)); svg.setAttribute('width', String(Math.round(height * v[2] / v[3])));
+  return svg;
+}
+function markSvg(cls) { return logoSvg(LOGO_MARK, cls || 'brand-icon', 38); }
+
 /* ---------- read-aloud: plays recorded clips from audio/<lang>/<key>.<ext> once audio/manifest.json exists ---------- */
 const audio = { on: false, have: {}, ext: 'mp3', playing: null, token: 0, done: null };
 async function loadAudio() {
@@ -1110,7 +1317,7 @@ function speakBtn(keysFn) {
   if (!audio.on || lang === 'en' || !audio.have[lang]) return null;
   const keys = keysFn();
   if (!keys.length || !audio.have[lang].has(keys[0])) return null;
-  const b = h('button', { class: 'speak', type: 'button', 'aria-label': t('listen'), title: t('listen'), 'aria-pressed': 'false' }, '🔊');
+  const b = h('button', { class: 'speak', type: 'button', 'aria-label': t('listen'), title: t('listen'), 'aria-pressed': 'false' }, svgIcon('speaker'));
   b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); if (b.getAttribute('aria-pressed') === 'true') stopAudio(); else speak(keysFn(), b); });
   return b;
 }
@@ -1145,7 +1352,7 @@ function installPanel() {
       const ev = installEvt; installEvt = null;
       try { ev.prompt(); await ev.userChoice; } catch (e) { /* user closed it */ }
       refreshMain();
-    } }, '📲 ', t('installBtn')));
+    } }, svgIcon('download'), ' ', t('installBtn')));
 }
 
 /* ---------- data: demo store (no database yet) ---------- */
@@ -1349,7 +1556,7 @@ const store = LIVE ? liveStore() : demoStore();
 /* ---------- state ---------- */
 function freshPost() {
   const last = ls.get('kaaryab-employer', {}) || {};
-  return { trade: '', count: 1, area: '', when: 'today', unit: 'day', wage: '', start: '', hours: '', landmark: '',
+  return { step: 1, trade: '', count: 1, area: '', when: 'today', unit: 'day', wage: '', start: '', hours: '', landmark: '',
     etype: last.etype || 'person', company: last.company || '', pref: last.pref || 'both',
     name: last.name || '', phone: last.phone || '', details: '', hp: '' };
 }
@@ -1409,16 +1616,21 @@ function demoIntercept(phone) {
   return e => { if (LIVE) return; e.preventDefault(); toast(t('demoCall', { phone: LRI(displayPhone(phone)) })); };
 }
 function callLink(phone, label, extraClass) {
-  return h('a', { class: 'btn btn-call' + (extraClass ? ' ' + extraClass : ''), href: 'tel:' + phone, onclick: demoIntercept(phone) }, '📞 ', label);
+  return h('a', { class: 'btn btn-call' + (extraClass ? ' ' + extraClass : ''), href: 'tel:' + phone, onclick: demoIntercept(phone) }, svgIcon('phone'), label);
 }
 function waLink(phone, label, extraClass) {
   return h('a', { class: 'btn btn-wa' + (extraClass ? ' ' + extraClass : ''), href: 'https://wa.me/' + phone.slice(1), target: '_blank', rel: 'noopener', onclick: demoIntercept(phone) }, label);
 }
 function freeNotice() {
   return h('div', { class: 'notice' },
-    h('span', { class: 'ni', 'aria-hidden': 'true' }, '⚠️'),
+    h('span', { class: 'ni', 'aria-hidden': 'true' }, svgIcon('alert')),
     h('div', null, h('strong', null, t('freeTitle')), h('p', null, t('freeBody'))),
     speakBtn(() => ['free_warning']));
+}
+function homeSquiggle(word) {
+  const doc = new DOMParser().parseFromString('<svg xmlns="' + SVGNS + '" viewBox="0 0 110 12" preserveAspectRatio="none"><path d="M3 8 Q 16 2 29 8 T 55 8 T 81 8 T 107 8" fill="none" stroke-width="5" stroke-linecap="round"/></svg>', 'image/svg+xml');
+  const svg = document.importNode(doc.documentElement, true); svg.setAttribute('aria-hidden', 'true');
+  return h('span', { class: 'squig' }, word, svg);
 }
 function waPanel() {
   if (!/^https:\/\//.test(CONFIG.whatsappChannel)) return null;
@@ -1427,34 +1639,27 @@ function waPanel() {
     h('p', null, t('waBody')),
     h('a', { class: 'btn btn-whats', href: CONFIG.whatsappChannel, target: '_blank', rel: 'noopener' }, t('waBtn')));
 }
-const brandSvg = () => {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 34 34'); svg.setAttribute('class', 'brand-icon'); svg.setAttribute('aria-hidden', 'true');
-  const add = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.append(e); };
-  add('rect', { width: 34, height: 34, rx: 9, fill: '#1D3F8C' });
-  [[7, 8, 9], [17, 8, 10], [7, 14.5, 4], [12, 14.5, 10], [23, 14.5, 4], [7, 21, 9], [17, 21, 10]].forEach(([x, y, w]) => add('rect', { x, y, width: w, height: 5, rx: 1.2, fill: '#F2A900' }));
-  return svg;
-};
+const brandSvg = () => markSvg('brand-icon');
 function header() {
   return h('header', { class: 'top' },
     h('div', { class: 'wrap top-inner' },
       h('a', { class: 'brand', href: '#home' },
         brandSvg(),
-        h('span', { class: 'brand-name' },
+        logoSvg(LOGO_WORD, 'brand-word', 19),
+        h('span', { class: 'brand-name vh' },
           h('span', { class: 'brand-mark' }, CONFIG.appName.fa),
-          h('span', { class: 'brand-latin', lang: 'en' }, CONFIG.appName.en))),
+          h('span', { class: 'brand-latin', lang: 'en' }, ' ' + CONFIG.appName.en))),
       h('div', { class: 'top-tools' },
-        h('a', { class: 'help', href: '#help' }, '💬 ', t('helpBtn')),
+        h('a', { class: 'help', href: '#help', 'aria-label': t('helpBtn') }, svgIcon('chat'), h('span', { class: 'help-lbl' }, t('helpBtn'))),
         h('div', { class: 'langs', role: 'group', 'aria-label': 'Language / زبان / ژبه' },
           ['fa', 'ps', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': l === lang ? 'true' : 'false', onclick: () => setLang(l) }, STR[l].langName))))));
 }
 function bottomNav(r) {
-  const items = [['home', '🏠', 'nav_home'], ['jobs', '📋', 'nav_jobs'], ['post', '📢', 'nav_post'], ['register', '✍️', 'nav_register']];
+  const items = [['home', 'home', 'nav_home'], ['jobs', 'list', 'nav_jobs'], ['post', 'megaphone', 'nav_post'], ['register', 'userplus', 'nav_register']];
   return h('nav', { class: 'bottom', 'aria-label': 'Menu' },
     h('div', { class: 'wrap' }, items.map(([id, icon, key]) =>
       h('a', { href: '#' + id, 'aria-current': (r === id || (r === 'job' && id === 'jobs')) ? 'page' : null },
-        h('span', { class: 'ni', 'aria-hidden': 'true' }, icon), h('span', null, t(key))))));
+        h('span', { class: 'ni', 'aria-hidden': 'true' }, svgIcon(icon)), h('span', null, t(key))))));
 }
 function field(labelText, control, o) {
   const opts = o || {};
@@ -1474,7 +1679,7 @@ function tradeTiles(getSelected, onToggle, labelId) {
       type: 'button', class: 'tile', 'data-id': tr.id,
       'aria-pressed': getSelected().indexOf(tr.id) !== -1 ? 'true' : 'false',
       onclick: () => { onToggle(tr.id); sync(); }
-    }, h('span', { class: 'ti', 'aria-hidden': 'true' }, tr.icon), h('span', null, tradeName(tr))));
+    }, h('span', { class: 'ti', 'aria-hidden': 'true' }, svgIcon(tr.id)), h('span', null, tradeName(tr))));
   });
   return grid;
 }
@@ -1504,11 +1709,11 @@ function areaSelect(id, value, onChange, placeholderKey) {
 function tradeSelect(id, value, onChange) {
   return h('select', { id, value: value || '', onchange: e => onChange(e.target.value) },
     h('option', { value: '' }, t('allTrades')),
-    TRADES.map(tr => h('option', { value: tr.id }, tr.icon + ' ' + tradeName(tr))));
+    TRADES.map(tr => h('option', { value: tr.id }, tradeName(tr))));
 }
 function doneScreen(title, body, actions, audioKey, highlight, highlightNote) {
   return h('div', { class: 'done', role: 'status' },
-    h('div', { class: 'done-mark', 'aria-hidden': 'true' }, '✓'),
+    h('div', { class: 'done-mark', 'aria-hidden': 'true' }, svgIcon('check')),
     h('h1', { class: 'title' }, title),
     highlight ? h('p', { class: 'big-number' }, highlight) : null,
     highlightNote ? h('p', { class: 'hint' }, highlightNote) : null,
@@ -1553,11 +1758,11 @@ function contactActions(job) {
   const rev = state.revealed[job.id];
   if (!rev) {
     return h('div', { class: 'job-actions' },
-      h('button', { class: 'btn btn-call', type: 'button', disabled: state.revealing === job.id, onclick: () => revealNumber(job) },
-        '📞 ', state.revealing === job.id ? t('loading') : t('showNumber')),
+      h('button', { class: 'btn btn-show', type: 'button', disabled: state.revealing === job.id, onclick: () => revealNumber(job) },
+        svgIcon('phone'), state.revealing === job.id ? t('loading') : t('showNumber')),
       speakBtn(() => jobAudioKeys(job)));
   }
-  const wa = h('a', { class: rev.pref === 'whatsapp' ? 'btn btn-call' : 'btn btn-wa', href: 'https://wa.me/' + rev.phone.slice(1), target: '_blank', rel: 'noopener', onclick: demoIntercept(rev.phone) }, t('whatsapp'));
+  const wa = h('a', { class: rev.pref === 'whatsapp' ? 'btn btn-call' : 'btn btn-wa', href: 'https://wa.me/' + rev.phone.slice(1), target: '_blank', rel: 'noopener', onclick: demoIntercept(rev.phone) }, svgIcon('chat'), t('whatsapp'));
   return h('div', { class: 'reveal' },
     h('p', { class: 'reveal-num' }, h('bdi', { dir: 'ltr' }, displayPhone(rev.phone))),
     h('div', { class: 'job-actions' },
@@ -1573,37 +1778,37 @@ function jobCard(job) {
   const unit = job.pay_unit || 'day';
   const isBiz = job.employer_type && job.employer_type !== 'person' && job.company_name;
   const chipEl = (...k) => h('span', { class: 'chip' }, k);
-  const mapA = h('a', { class: 'map-link', href: mapLink(job), target: '_blank', rel: 'noopener' }, '🗺️ ', t('onMap'));
+  const mapA = h('a', { class: 'map-link', href: mapLink(job), target: '_blank', rel: 'noopener' }, svgIcon('map'), t('onMap'));
   return h('article', { class: 'job' },
     h('div', { class: 'job-top' },
-      h('div', { class: 'job-icon', 'aria-hidden': 'true' }, tr.icon),
+      h('div', { class: 'job-icon', 'aria-hidden': 'true' }, svgIcon(tr.id)),
       h('div', { class: 'job-main' },
         h('h3', { class: 'job-title' }, tradeName(tr)),
         h('div', { class: 'chips' },
-          chipEl('👷 ', workersText(job.workers_needed || 1)),
-          chipEl('📍 ', areaName(areaById(job.area))),
-          chipEl('📅 ', whenLabel(job.when_day)),
-          job.start_time ? chipEl('🕗 ', t('startAt', { t: timeLabel(job.start_time) })) : null,
-          job.hours ? chipEl('⏱️ ', t('hoursN', { n: num(job.hours) })) : null)),
+          chipEl(svgIcon('people'), workersText(job.workers_needed || 1)),
+          chipEl(svgIcon('pin'), areaName(areaById(job.area))),
+          chipEl(svgIcon('calendar'), whenLabel(job.when_day)),
+          job.start_time ? chipEl(svgIcon('clock'), t('startAt', { t: timeLabel(job.start_time) })) : null,
+          job.hours ? chipEl(svgIcon('timer'), t('hoursN', { n: num(job.hours) })) : null)),
       job.wage
         ? h('div', { class: 'job-pay' }, h('b', null, num(job.wage)), h('small', null, t(unitStrKey(unit))),
-            isFairPay(job) ? h('span', { class: 'fair' }, '✓ ', t('fairPay')) : null)
+            isFairPay(job) ? h('span', { class: 'fair' }, svgIcon('check'), t('fairPay')) : null)
         : h('div', { class: 'job-pay' }, h('small', null, t('wageAgreed')))),
-    h('p', { class: 'job-place' }, job.landmark ? h('span', null, '📌 ', job.landmark) : null, mapA),
+    h('p', { class: 'job-place' }, job.landmark ? h('span', null, svgIcon('pin'), job.landmark) : null, mapA),
     job.details ? h('p', { class: 'job-details' }, job.details) : null,
     isBiz
-      ? h('p', { class: 'job-who' }, '🏢 ', job.company_name, job.company_verified ? h('span', { class: 'badge ok' }, '  ✓ ', t('verifiedCompany')) : null)
-      : (job.employer_name ? h('p', { class: 'job-who' }, '👤 ', job.employer_name) : null),
+      ? h('p', { class: 'job-who' }, svgIcon('building'), job.company_name, job.company_verified ? h('span', { class: 'badge ok' }, svgIcon('shield'), t('verifiedCompany')) : null)
+      : (job.employer_name ? h('p', { class: 'job-who' }, svgIcon('user'), job.employer_name) : null),
     h('p', { class: 'job-trust' },
-      h('span', { class: job.verified ? 'badge ok' : 'badge' }, job.verified ? '✓ ' + t('verified') : t('notVerified')),
+      h('span', { class: job.verified ? 'badge ok' : 'badge' }, job.verified ? svgIcon('shield') : null, job.verified ? t('verified') : t('notVerified')),
       h('span', { class: 'muted' }, ago(job.created_at))),
     contactActions(job),
     h('div', { class: 'job-more' },
-      h('a', { class: 'linkish', href: 'https://wa.me/?text=' + encodeURIComponent(jobShareText(job)), target: '_blank', rel: 'noopener' }, '↗ ', t('share')),
+      h('a', { class: 'linkish', href: 'https://wa.me/?text=' + encodeURIComponent(jobShareText(job)), target: '_blank', rel: 'noopener' }, svgIcon('share'), t('share')),
       job.job_no ? h('span', { class: 'linkish code' }, t('jobCode', { n: num(job.job_no) })) : null,
       isReported
         ? h('span', { class: 'linkish' }, t('reported'))
-        : h('button', { class: 'linkish', type: 'button', 'aria-expanded': open ? 'true' : 'false', onclick: () => { state.reportOpen = open ? null : job.id; refreshMain(); } }, '⚑ ', t('report'))),
+        : h('button', { class: 'linkish', type: 'button', 'aria-expanded': open ? 'true' : 'false', onclick: () => { state.reportOpen = open ? null : job.id; refreshMain(); } }, svgIcon('flag'), t('report'))),
     open ? h('div', { class: 'report-row' },
       h('p', null, t('reportWhat')),
       h('button', { class: 'btn btn-danger', type: 'button', onclick: () => sendReport(job, 'fake_or_scam') }, t('reportFake')),
@@ -1626,7 +1831,7 @@ function jobsBlock(list) {
       return h('div', { class: 'empty' }, h('p', null, t('loadFailed')),
         h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => ensureJobs(true) }, t('retry')));
     }
-    return h('p', { class: 'muted center' }, t('loading'));
+    return h('div', { 'aria-busy': 'true', 'aria-label': t('loading') }, [1, 2, 3].map(() => h('div', { class: 'skel', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'))));
   }
   if (!list.length) return h('div', { class: 'empty' }, h('p', null, t('noJobs')));
   return h('div', null, list.map(jobCard));
@@ -1670,17 +1875,19 @@ function viewHome() {
   const latest = valid.slice(0, 3);
   return frag(
     myJobsPanel(),
-    h('p', { class: 'tagline' }, t('tagline')),
+    h('div', { class: 'home-head' },
+      h('h1', { class: 'home-title' }, t('homeTitleA'), ' ', homeSquiggle(t('homeTitleB')), t('homeTitleC') ? ' ' + t('homeTitleC') : null),
+      h('p', { class: 'home-sub' }, t('homeSub'))),
     h('div', { class: 'doors' },
       h('div', { class: 'door-wrap' },
         h('a', { class: 'door door-work', href: '#jobs' },
-          h('span', { class: 'door-icon', 'aria-hidden': 'true' }, '👷'),
+          h('span', { class: 'door-icon', 'aria-hidden': 'true' }, svgIcon('briefcase')),
           h('span', { class: 'door-text' }, h('b', null, t('iWantWork')), h('span', null, t('iWantWorkSub')),
             valid.length ? h('span', { class: 'door-count' }, t('jobsNew', { n: num(valid.length) })) : null)),
         speakBtn(() => ['door_work'])),
       h('div', { class: 'door-wrap' },
         h('a', { class: 'door door-hire', href: '#post' },
-          h('span', { class: 'door-icon', 'aria-hidden': 'true' }, '🏗️'),
+          h('span', { class: 'door-icon', 'aria-hidden': 'true' }, svgIcon('megaphone')),
           h('span', { class: 'door-text' }, h('b', null, t('iNeedWorkers')), h('span', null, t('iNeedWorkersSub')))),
         speakBtn(() => ['door_hire']))),
     freeNotice(),
@@ -1693,25 +1900,34 @@ function viewHome() {
     h('section', null,
       h('h2', null, t('howTitle')),
       h('ol', { class: 'how' },
-        h('li', null, h('span', { class: 'step', 'aria-hidden': 'true' }, '📢'), t('how1')),
-        h('li', null, h('span', { class: 'step', 'aria-hidden': 'true' }, '📞'), t('how2')),
-        h('li', null, h('span', { class: 'step', 'aria-hidden': 'true' }, '🤝'), t('how3')))),
+        h('li', null, h('span', { class: 'step', 'aria-hidden': 'true' }, svgIcon('megaphone')), t('how1')),
+        h('li', null, h('span', { class: 'step', 'aria-hidden': 'true' }, svgIcon('phone')), t('how2')),
+        h('li', null, h('span', { class: 'step', 'aria-hidden': 'true' }, svgIcon('deal')), t('how3')))),
     h('footer', { class: 'foot' },
       h('p', null, t('footerAbout')),
+      h('p', { class: 'disclaimer' }, t('disclaimer')),
       normPhone(CONFIG.supportPhone) ? h('p', null, t('footerHelp', { phone: LRI(displayPhone(normPhone(CONFIG.supportPhone))) })) : null,
       h('details', { class: 'privacy' }, h('summary', null, t('privacyTitle')), h('p', null, t('privacyBody')))));
 }
 function viewJobs() {
   ensureJobs();
-  const list = (state.jobs || []).filter(stillValid)
+  let list = (state.jobs || []).filter(stillValid)
     .filter(j => (!state.filterTrade || j.trade === state.filterTrade) && (!state.filterArea || j.area === state.filterArea));
+  if (state.sortBy === 'pay') {
+    const v = j => { const d = dailyEquivalent(j.wage, j.pay_unit, j.hours); return d === null ? -1 : d; };
+    list = list.slice().sort((a, b) => v(b) - v(a));
+  }
   return frag(
     h('div', { class: 'title-row' },
       h('h1', { class: 'title' }, t('jobsTitle')),
-      h('button', { class: 'linkish', type: 'button', onclick: () => ensureJobs(true) }, '↻ ', t('refresh'))),
+      h('button', { class: 'linkish', type: 'button', onclick: () => ensureJobs(true) }, svgIcon('refresh'), t('refresh'))),
     h('div', { class: 'filters' },
       tradeSelect('f-trade', state.filterTrade, v => { state.filterTrade = v; refreshMain('f-trade'); }),
       areaSelect('f-area', state.filterArea, v => { state.filterArea = v; refreshMain('f-area'); }, 'allAreas')),
+    state.jobs ? h('div', { class: 'list-tools' },
+      h('span', null, t('jobsCount', { n: num(list.length) })),
+      h('select', { id: 'f-sort', 'aria-label': t('sortLabel'), value: state.sortBy || 'new', onchange: e => { state.sortBy = e.target.value; refreshMain('f-sort'); } },
+        h('option', { value: 'new' }, t('sortNew')), h('option', { value: 'pay' }, t('sortPay')))) : null,
     state.jobsOffline ? h('p', { class: 'note' }, t('offlineList')) : null,
     jobsBlock(list),
     h('div', { class: 'panel' }, h('p', null, t('registerCta')), h('a', { class: 'btn btn-primary', href: '#register' }, t('registerCtaBtn'))),
@@ -1734,6 +1950,11 @@ function updatePayHints() {
   const x = payHints(state.post);
   g.textContent = x.guide; g.hidden = !x.guide; low.hidden = !x.low;
 }
+function goStep(n) {
+  state.post.step = n; state.postErrors = {}; state.postFormError = '';
+  withTransition(() => refreshMain());
+  window.scrollTo(0, 0);
+}
 function viewPost() {
   if (state.postDone) {
     return doneScreen(t('postedTitle'), t('postedBody'), [
@@ -1742,25 +1963,26 @@ function viewPost() {
       h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; state.postedCode = null; refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
     ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null);
   }
-  const p = state.post, e = state.postErrors, hints = payHints(p);
-  const hourOpts = [];
-  for (let hr = 5; hr <= 19; hr++) { const v = String(hr).padStart(2, '0') + ':00'; hourOpts.push(h('option', { value: v }, timeLabel(v))); }
-  const hoursOpts = [];
-  for (let n = 1; n <= 12; n++) hoursOpts.push(h('option', { value: String(n) }, t('hoursN', { n: num(n) })));
-  const companyField = field(t('companyNameQ'), h('input', { id: 'p-company', type: 'text', maxlength: 80, value: p.company, oninput: ev => { p.company = ev.target.value; } }), { id: 'p-company', error: e.company });
-  companyField.id = 'p-company-field';
-  if (p.etype === 'person') companyField.hidden = true;
-  return frag(
-    h('h1', { class: 'title' }, t('postTitle')),
-    h('p', { class: 'muted' }, t('postIntro')),
-    h('form', { novalidate: true, onsubmit: submitPost },
-      state.postFormError ? h('p', { class: 'form-error', role: 'alert' }, state.postFormError) : null,
+  const p = state.post, e = state.postErrors, hints = payHints(p), step = p.step || 1;
+  let body;
+  if (step === 1) {
+    const companyField = field(t('companyNameQ'), h('input', { id: 'p-company', type: 'text', maxlength: 80, value: p.company, oninput: ev => { p.company = ev.target.value; } }), { id: 'p-company', error: e.company });
+    companyField.id = 'p-company-field';
+    if (p.etype === 'person') companyField.hidden = true;
+    body = [
       field(t('qTrade'), tradeTiles(() => (p.trade ? [p.trade] : []), id => { p.trade = id; updatePayHints(); }, 'p-trade-label'), { group: true, id: 'p-trade', error: e.trade }),
       field(t('qCount'), stepper(() => p.count, v => { p.count = v; }, 1, 50, 'p-count-label'), { group: true, id: 'p-count' }),
       field(t('employerTypeQ'), seg([['person', t('typePerson')], ['shop', t('typeShop')], ['company', t('typeCompany')]], () => p.etype, v => {
         p.etype = v; const f = document.getElementById('p-company-field'); if (f) f.hidden = v === 'person';
       }, 'p-etype-label'), { group: true, id: 'p-etype' }),
-      companyField,
+      companyField
+    ];
+  } else if (step === 2) {
+    const hourOpts = [];
+    for (let hr = 5; hr <= 19; hr++) { const v = String(hr).padStart(2, '0') + ':00'; hourOpts.push(h('option', { value: v }, timeLabel(v))); }
+    const hoursOpts = [];
+    for (let n = 1; n <= 12; n++) hoursOpts.push(h('option', { value: String(n) }, t('hoursN', { n: num(n) })));
+    body = [
       field(t('qArea'), areaSelect('p-area', p.area, v => { p.area = v; }, 'chooseArea'), { id: 'p-area', error: e.area }),
       field(t('landmarkQ'), frag(
         h('input', { id: 'p-landmark', type: 'text', list: 'landmark-list', maxlength: 80, autocomplete: 'off', placeholder: t('landmarkPh'), value: p.landmark, oninput: ev => { p.landmark = ev.target.value; } }),
@@ -1768,37 +1990,60 @@ function viewPost() {
       field(t('qWhen'), seg([['today', t('today')], ['tomorrow', t('tomorrow')], ['week', t('thisWeek')]], () => p.when, v => { p.when = v; }, 'p-when-label'), { group: true, id: 'p-when' }),
       h('div', { class: 'two' },
         field(t('startQ'), h('select', { id: 'p-start', value: p.start, onchange: ev => { p.start = ev.target.value; } }, h('option', { value: '' }, t('anyTime')), hourOpts), { id: 'p-start', optional: true }),
-        field(t('hoursQ'), h('select', { id: 'p-hours', value: p.hours, onchange: ev => { p.hours = ev.target.value; updatePayHints(); } }, h('option', { value: '' }, t('anyTime')), hoursOpts), { id: 'p-hours', optional: true })),
+        field(t('hoursQ'), h('select', { id: 'p-hours', value: p.hours, onchange: ev => { p.hours = ev.target.value; updatePayHints(); } }, h('option', { value: '' }, t('anyTime')), hoursOpts), { id: 'p-hours', optional: true }))
+    ];
+  } else {
+    body = [
       field(t('payUnitQ'), seg([['day', t('unitDay')], ['hour', t('unitHour')], ['job', t('unitJob')]], () => p.unit, v => { p.unit = v; updatePayHints(); }, 'p-unit-label'), { group: true, id: 'p-unit' }),
       field(t('qWage'), frag(
         h('input', { id: 'p-wage', type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: 9, value: p.wage, oninput: ev => { p.wage = ev.target.value; updatePayHints(); } }),
         h('p', { class: 'guide', id: 'p-guide', hidden: !hints.guide }, hints.guide),
-        h('p', { class: 'low', id: 'p-low', hidden: !hints.low, role: 'status' }, '⚠️ ', t('payLow'))), { id: 'p-wage', optional: true, hint: t('wageHint'), error: e.wage }),
+        h('p', { class: 'low', id: 'p-low', hidden: !hints.low, role: 'status' }, svgIcon('alert'), ' ', t('payLow'))), { id: 'p-wage', optional: true, hint: t('wageHint'), error: e.wage }),
       field(t('qName'), h('input', { id: 'p-name', type: 'text', autocomplete: 'name', maxlength: 60, value: p.name, oninput: ev => { p.name = ev.target.value; } }), { id: 'p-name', optional: true }),
       field(t('qPhone'), h('input', { id: 'p-phone', type: 'tel', dir: 'ltr', inputmode: 'tel', autocomplete: 'tel', maxlength: 16, placeholder: lang === 'en' ? '07XX XXX XXX' : '۰۷۰۰ ۱۲۳ ۴۵۶', value: p.phone, oninput: ev => { p.phone = ev.target.value; } }), { id: 'p-phone', hint: t('phoneShownNote'), error: e.phone }),
       field(t('contactPrefQ'), seg([['both', t('prefBoth')], ['call', t('prefCall')], ['whatsapp', t('prefWa')]], () => p.pref, v => { p.pref = v; }, 'p-pref-label'), { group: true, id: 'p-pref' }),
       field(t('qDetails'), h('textarea', { id: 'p-details', maxlength: 300, placeholder: t('detailsPh'), oninput: ev => { p.details = ev.target.value; } }, p.details), { id: 'p-details', optional: true }),
-      h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', oninput: ev => { p.hp = ev.target.value; } }))),
-      h('button', { class: 'btn btn-primary', type: 'submit', disabled: state.postSending }, state.postSending ? t('sending') : t('postBtn'))),
-    freeNotice());
+      h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', oninput: ev => { p.hp = ev.target.value; } })))
+    ];
+  }
+  return frag(
+    h('h1', { class: 'title' }, t('postTitle')),
+    h('div', { class: 'steps-bar', 'aria-hidden': 'true' }, [1, 2, 3].map(n => h('span', { class: n <= step ? 'on' : null }))),
+    h('p', { class: 'step-label' }, t('stepOf', { n: num(step) }), ': ', h('b', null, t('step' + step))),
+    step === 1 ? h('p', { class: 'muted' }, t('postIntro')) : null,
+    h('form', { novalidate: true, onsubmit: submitPost },
+      state.postFormError ? h('p', { class: 'form-error', role: 'alert' }, state.postFormError) : null,
+      body,
+      h('div', { class: 'step-nav' },
+        step > 1 ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => goStep(step - 1) }, svgIcon('chev', 'flip'), t('back')) : null,
+        h('button', { class: 'btn btn-primary', type: 'submit', disabled: state.postSending },
+          step < 3 ? t('next') : (state.postSending ? t('sending') : t('postBtn')), step < 3 ? svgIcon('chev') : null))),
+    step === 3 ? freeNotice() : null);
 }
 async function submitPost(ev) {
   ev.preventDefault();
   if (state.postSending) return;
-  const p = state.post, e = {};
+  const p = state.post, e = {}, step = p.step || 1;
   if (p.hp) { state.postDone = true; refreshMain(); return; }
   if (!p.trade) e.trade = t('errTrade');
-  if (!p.area) e.area = t('errArea');
   if (p.etype !== 'person' && !p.company.trim()) e.company = t('errCompany');
-  const phone = normPhone(p.phone);
-  if (!phone) e.phone = t('errPhone');
-  let wage = null;
-  if (String(p.wage).trim()) {
-    const n = parseInt(toLatin(p.wage).replace(/\D/g, ''), 10);
-    if (!n || n > (p.unit === 'job' ? 1000000 : 50000)) e.wage = t('errWage'); else wage = n;
+  if (step >= 2 && !p.area) e.area = t('errArea');
+  let phone = null, wage = null;
+  if (step === 3) {
+    phone = normPhone(p.phone);
+    if (!phone) e.phone = t('errPhone');
+    if (String(p.wage).trim()) {
+      const n = parseInt(toLatin(p.wage).replace(/\D/g, ''), 10);
+      if (!n || n > (p.unit === 'job' ? 1000000 : 50000)) e.wage = t('errWage'); else wage = n;
+    }
   }
   state.postErrors = e; state.postFormError = '';
-  if (Object.keys(e).length) { refreshMain(); focusFirstError(); return; }
+  if (Object.keys(e).length) {
+    const back = (e.trade || e.company) ? 1 : e.area ? 2 : step;
+    if (back !== step) { p.step = back; }
+    refreshMain(); focusFirstError(); return;
+  }
+  if (step < 3) { goStep(step + 1); return; }
   state.postSending = true; refreshMain();
   const id = uuid(), token = uuid();
   try {
@@ -1878,23 +2123,24 @@ function viewHelp() {
   const isUrl = u => /^https:\/\/[^\s]+$/.test(u || '');
   const ph = normPhone(CONFIG.supportPhone);
   const items = [];
-  if (ph) items.push(['📞', t('contactPhone'), displayPhone(ph), 'tel:' + ph, true]);
-  if (ph) items.push(['💬', 'WhatsApp', displayPhone(ph), 'https://wa.me/' + ph.slice(1), true]);
-  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CONFIG.contactEmail || '')) items.push(['✉️', t('contactEmail'), CONFIG.contactEmail, 'mailto:' + CONFIG.contactEmail, true]);
-  if (isUrl(CONFIG.whatsappChannel)) items.push(['📢', t('contactWhatsapp'), '', CONFIG.whatsappChannel]);
-  if (isUrl(CONFIG.facebook)) items.push(['👍', t('contactFacebook'), '', CONFIG.facebook]);
-  if (isUrl(CONFIG.instagram)) items.push(['📷', t('contactInstagram'), '', CONFIG.instagram]);
-  if (isUrl(CONFIG.telegram)) items.push(['✈️', t('contactTelegram'), '', CONFIG.telegram]);
+  if (ph) items.push(['phone', t('contactPhone'), displayPhone(ph), 'tel:' + ph, true]);
+  if (ph) items.push(['chat', 'WhatsApp', displayPhone(ph), 'https://wa.me/' + ph.slice(1), true]);
+  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CONFIG.contactEmail || '')) items.push(['mail', t('contactEmail'), CONFIG.contactEmail, 'mailto:' + CONFIG.contactEmail, true]);
+  if (isUrl(CONFIG.whatsappChannel)) items.push(['megaphone', t('contactWhatsapp'), '', CONFIG.whatsappChannel]);
+  if (isUrl(CONFIG.facebook)) items.push(['globe', t('contactFacebook'), '', CONFIG.facebook]);
+  if (isUrl(CONFIG.instagram)) items.push(['camera', t('contactInstagram'), '', CONFIG.instagram]);
+  if (isUrl(CONFIG.telegram)) items.push(['send', t('contactTelegram'), '', CONFIG.telegram]);
   return frag(
     h('h1', { class: 'title' }, t('helpTitle')),
     h('p', { class: 'muted' }, t('helpIntro')),
     items.length
       ? h('div', { class: 'contacts' }, items.map(([icon, label, value, href, ltr]) =>
           h('a', { class: 'contact', href, target: href.indexOf('http') === 0 ? '_blank' : null, rel: 'noopener' },
-            h('span', { class: 'contact-icon', 'aria-hidden': 'true' }, icon),
+            h('span', { class: 'contact-icon', 'aria-hidden': 'true' }, svgIcon(icon)),
             h('span', { class: 'contact-text' }, h('b', null, label), value ? h('bdi', { dir: ltr ? 'ltr' : null }, value) : null))))
       : h('p', { class: 'note' }, t('noContacts')),
-    h('div', { class: 'panel' }, h('p', null, '⚑ ', t('helpReport')), h('p', { class: 'muted small' }, t('helpNumber'))),
+    h('div', { class: 'panel' }, h('p', null, t('helpReport')), h('p', { class: 'muted small' }, t('helpNumber'))),
+    h('p', { class: 'disclaimer' }, t('disclaimer')),
     freeNotice(),
     h('details', { class: 'privacy' }, h('summary', null, t('privacyTitle')), h('p', null, t('privacyBody'))),
     h('footer', { class: 'foot' }, h('p', null, t('footerAbout'))));
@@ -2295,7 +2541,13 @@ function setLang(l) {
 }
 
 const $app = document.getElementById('app');
-window.addEventListener('hashchange', () => renderAll(true));
+function withTransition(fn) {
+  let reduce = false;
+  try { reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduce = false; }
+  if (reduce || typeof document.startViewTransition !== 'function') { fn(); return; }
+  try { document.startViewTransition(fn); } catch (e) { fn(); }
+}
+window.addEventListener('hashchange', () => withTransition(() => renderAll(true)));
 renderAll(true);
 loadAudio();
 loadPayGuide();

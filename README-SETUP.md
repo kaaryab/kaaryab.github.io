@@ -228,3 +228,17 @@ There are two kinds of team login:
 | `og-image.png` | The picture shown when the link is shared |
 | `TRANSLATION-REVIEW.md` | Every Farsi and Pashto line, for native speakers to check |
 | `AUDIO-RECORDING-LIST.md` | What to record for read-aloud |
+
+
+## Version 4 (December 2026): new look
+
+- **Logo:** the final logo (the K with the handshake and the upward arrow, and KARA | کارا), from KARA-Logo-Vector.svg. The app draws it from the vector, so it stays sharp and turns white in dark mode. The `logo/` folder has: kara-logo.svg (full logo), kara-mark.svg and kara-mark-white.svg (the K alone), kara-wordmark.svg (KARA | کارا), kara-profile-1080.png (profile picture for Facebook, WhatsApp and Instagram, safe in a circle), and kara-logo-white.png / kara-logo-transparent.png (high resolution, for documents and printing).
+- **Look:** black and white, with saffron only where people act (Call, new-job badges, the fair-pay line). Dark mode follows the phone.
+- **Type:** Noto Kufi Arabic for headlines (fonts/notokufi-800.woff2, 40 KB, covers every Pashto letter), Vazirmatn for text.
+- **Icons:** one set of line icons replaces emoji in the app. Shared WhatsApp messages keep emoji on purpose.
+- **Motion:** screens slide in from the reading side where the browser supports it (Chrome for Android, Safari on iPhone, Samsung Internet), a hand-drawn underline on the home headline, grey placeholders while jobs load, buttons press down when tapped. All of it switches off when the phone asks for less motion.
+- **Posting a job:** now 3 short steps (what and how many, where and when, pay and contact) with Back and Continue. Answers are kept when going back.
+- **Jobs list:** shows how many jobs are open and can sort by newest or highest pay.
+- **Disclaimer:** the footer and Support page say the app only connects people; they agree the work and pay themselves.
+
+No database change is needed for version 4.

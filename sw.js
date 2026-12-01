@@ -1,7 +1,7 @@
 // Keeps the app shell available on weak or lost connections.
 // Job data always comes fresh from the network; the app keeps its own saved copy.
-const CACHE = 'app-v3';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './fonts/vazirmatn-400.woff2', './fonts/vazirmatn-800.woff2'];
+const CACHE = 'app-v5';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './fonts/vazirmatn-400.woff2', './fonts/vazirmatn-800.woff2', './fonts/notokufi-800.woff2', './icons/favicon-32.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
