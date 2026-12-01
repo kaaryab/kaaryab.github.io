@@ -1,6 +1,6 @@
 // Keeps the app shell available on weak or lost connections.
 // Job data always comes fresh from the network; the app keeps its own saved copy.
-const CACHE = 'kaaryab-v2';
+const CACHE = 'app-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './fonts/vazirmatn-400.woff2', './fonts/vazirmatn-800.woff2'];
 
 self.addEventListener('install', e => {

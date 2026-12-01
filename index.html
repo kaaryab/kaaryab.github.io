@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1D3F8C">
-<title>کاریاب | Kaaryab</title>
-<meta name="description" content="کار نزدیک شما در کابل. رایگان و بدون واسطه. Free daily work near you in Kabul.">
-<meta property="og:title" content="کاریاب | Kaaryab">
+<title>کارا | Kara</title>
+<meta name="description" content="کار پیدا، کارگر پیدا. کار نزدیک شما در کابل، رایگان و بدون واسطه. Free daily work near you in Kabul.">
+<meta property="og:title" content="کارا | Kara">
 <meta property="og:description" content="کار نزدیک شما. رایگان و بدون واسطه. ستاسو نږدې کار. وړیا او بې واسطې.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kaaryab.github.io/og-image.png">
@@ -247,6 +247,23 @@ nav.bottom a[aria-current="page"]{color:var(--link);font-weight:800}
 .stat b{display:block;font-size:1.55rem;line-height:1.2}
 .stat span{font-size:.86rem;color:var(--ink-soft)}
 .toplist{margin:0;padding-inline-start:20px}
+/* version 3 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.guide{margin:8px 0 0;font-size:.9rem;color:var(--ok);font-weight:700}
+.low{margin:6px 0 0;font-size:.9rem;color:var(--warn);background:var(--warn-bg);padding:8px 10px;border-radius:var(--r-s)}
+.fair{display:inline-block;margin-top:4px;padding:0 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:.75rem;font-weight:700;white-space:nowrap}
+.job-place{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:8px 0 0;font-size:.92rem}
+.map-link{display:inline-flex;align-items:center;gap:4px;min-height:36px;font-weight:700;text-decoration:none}
+.reveal{margin-top:12px}
+.reveal-num{margin:0 0 6px;font-size:1.3rem;font-weight:800;text-align:center}
+.code{color:var(--ink-soft);cursor:default}
+.big-number{display:inline-block;margin:4px auto 6px;padding:8px 18px;border-radius:var(--r-m);background:var(--chip-bg);color:var(--chip-ink);font-size:1.35rem;font-weight:800}
+.contacts{display:grid;gap:8px;margin:12px 0}
+.contact{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:60px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);text-decoration:none;color:var(--ink)}
+.contact-icon{width:40px;height:40px;border-radius:50%;background:var(--chip-bg);display:grid;place-items:center;font-size:1.2rem;flex:none}
+.contact-text{display:flex;flex-direction:column;line-height:1.4}
+.contact-text bdi{color:var(--ink-soft);font-size:.92rem}
+.field[hidden],.guide[hidden],.low[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -261,11 +278,15 @@ nav.bottom a[aria-current="page"]{color:var(--link);font-weight:800}
    sample data, saved only on the device you test with.
    ============================================================ */
 const CONFIG = {
-  appName: { fa: 'کاریاب', ps: 'کاریاب', en: 'Kaaryab' },
+  appName: { fa: 'کارا', ps: 'کارا', en: 'Kara' },   // working name: change it here and everywhere updates
   supabaseUrl: 'https://kfrdhhenhzpcuzzbinzr.supabase.co',
   supabaseKey: 'sb_publishable_mHB0IF2t8D_0bTOGQOIgsw_G97kWjcI',   // publishable key: safe to be public
-  supportPhone: '',      // optional Afghan help number, e.g. '0700123456' (shown in the header)
-  whatsappChannel: '',   // optional, e.g. 'https://whatsapp.com/channel/XXXXXXXX'
+  supportPhone: '',      // Afghan help number your team answers, e.g. '0700123456'
+  contactEmail: '',      // official business email, e.g. 'info@yourdomain.com'
+  whatsappChannel: '',   // e.g. 'https://whatsapp.com/channel/XXXXXXXX'
+  facebook: '',          // full link to the Facebook page
+  instagram: '',         // full link to the Instagram page
+  telegram: '',          // full link to the Telegram channel
   defaultLang: 'fa'      // 'fa' (Farsi), 'ps' (Pashto) or 'en'
 };
 const LIVE = !!(CONFIG.supabaseUrl && CONFIG.supabaseKey);
@@ -328,13 +349,13 @@ const STR = {
     waTitle: 'کارهای روزانه در واتس‌اپ',
     waBody: 'کانال ما را دنبال کنید تا هر روز کارهای تازه را ببینید.',
     waBtn: 'دنبال کردن در واتس‌اپ',
-    installTitle: 'کاریاب را روی تلفن نصب کنید',
+    installTitle: '{app} را روی تلفن نصب کنید',
     installBody: 'مثل یک اپ باز می‌شود و با انترنت ضعیف هم کار می‌کند.',
     installBtn: 'نصب',
     myJobsTitle: 'اعلان‌های شما',
     myJobHint: 'وقتی کارگر کافی پیدا کردید، اعلان را ببندید تا زنگ‌ها قطع شود.',
     myJobQ: 'کارگر پیدا کردید؟',
-    outHere: 'بلی، از طریق کاریاب',
+    outHere: 'بلی، از طریق {app}',
     outElsewhere: 'بلی، از راه دیگر',
     outNotNeeded: 'دیگر لازم نیست',
     outNotYet: 'هنوز نه',
@@ -346,7 +367,7 @@ const STR = {
     qArea: 'کجا؟',
     chooseArea: 'ساحه را انتخاب کنید',
     qWhen: 'چه وقت؟',
-    qWage: 'مزد روزانه (افغانی)',
+    qWage: 'مزد (افغانی)',
     optional: 'اختیاری',
     wageHint: 'اگر خالی بماند، مزد را تلفنی توافق کنید.',
     qName: 'نام شما',
@@ -354,7 +375,7 @@ const STR = {
     phoneHint: 'مثل ۰۷۰۰۱۲۳۴۵۶',
     qDetails: 'توضیحات',
     detailsPh: 'مثلاً: بردن خشت به منزل دوم، ساعت ۸ صبح',
-    phoneShownNote: 'شماره شما در اعلان نشان داده می‌شود تا کارگرها زنگ بزنند.',
+    phoneShownNote: 'شماره شما فقط وقتی نشان داده می‌شود که کارگر روی «نمایش شماره» بزند.',
     postBtn: 'اعلان را نشر کنید',
     sending: 'در حال ارسال…',
     postedTitle: 'اعلان شما نشر شد',
@@ -388,11 +409,60 @@ const STR = {
     how1: 'کارفرما کار را اعلان می‌کند.',
     how2: 'کارگرها اعلان را می‌بینند و زنگ می‌زنند.',
     how3: 'خودتان سر کار و مزد توافق می‌کنید.',
-    helpBtn: 'کمک',
+    helpBtn: 'پشتیبانی',
     footerHelp: 'شماره کمک: {phone}',
-    footerAbout: 'کاریاب یک خدمت رایگان و غیرانتفاعی است.',
+    footerAbout: '{app} یک خدمت رایگان و غیرانتفاعی است.',
     privacyTitle: 'حریم شخصی',
-    privacyBody: 'ما فقط معلوماتی را نگه می‌داریم که برای پیدا کردن کار لازم است: نام، شماره، نوع کار و ساحه. شماره کارگرها را فقط تیم ما می‌بیند. برای پاک کردن معلومات خود به شماره کمک زنگ بزنید یا پیام بدهید.'
+    privacyBody: 'ما فقط معلوماتی را نگه می‌داریم که برای پیدا کردن کار لازم است: نام، شماره، نوع کار و ساحه. شماره کارگرها را فقط تیم ما می‌بیند. برای پاک کردن معلومات خود به شماره کمک زنگ بزنید یا پیام بدهید.',
+    showNumber: 'نمایش شماره',
+    numberLimit: 'شماره‌های زیادی را دیدید. یک ساعت بعد دوباره کوشش کنید.',
+    numberGone: 'این کار دیگر باز نیست.',
+    contactPrefQ: 'کارگرها چطور با شما تماس بگیرند؟',
+    prefBoth: 'تماس و واتس‌اپ',
+    prefCall: 'فقط تماس',
+    prefWa: 'فقط واتس‌اپ',
+    employerTypeQ: 'شما کی هستید؟',
+    typePerson: 'شخص',
+    typeShop: 'دکان',
+    typeCompany: 'شرکت',
+    companyNameQ: 'نام دکان یا شرکت',
+    verifiedCompany: 'شرکت تأیید شده',
+    landmarkQ: 'نزدیک کدام جای مشهور؟',
+    landmarkPh: 'مثلاً: پارک شهر نو، مسجد پل خشتی',
+    landmarkHint: 'آدرس دقیق خانه را ننویسید. بعد از تماس، موقعیت دقیق را در واتس‌اپ بفرستید.',
+    onMap: 'دیدن روی نقشه',
+    payUnitQ: 'مزد به چه شکل؟',
+    unitDay: 'روزانه',
+    unitHour: 'ساعتی',
+    unitJob: 'کل کار',
+    wageUnitHour: 'افغانی فی ساعت',
+    wageUnitJob: 'افغانی برای کل کار',
+    payGuide: 'مزد معمول این کار: حدود {n} افغانی روزانه',
+    payGuideNational: '(میانگین افغانستان)',
+    payGuideApp: '(میانگین اعلان‌های {app}، ۳۰ روز اخیر)',
+    payLow: 'این مزد کمتر از مزد معمول است. معمولاً کارگرهای کمتری زنگ می‌زنند.',
+    fairPay: 'مزد مناسب',
+    startQ: 'ساعت شروع کار',
+    hoursQ: 'چند ساعت کار؟',
+    anyTime: 'مهم نیست',
+    hoursN: '{n} ساعت',
+    startAt: 'شروع {t}',
+    jobCode: 'کد کار: {n}',
+    memberNo: 'شماره ثبت شما: {n}',
+    memberKeep: 'این شماره را یادداشت کنید. وقتی به ما زنگ می‌زنید به کار می‌آید.',
+    jobNotFound: 'این کار دیگر باز نیست یا پیدا نشد.',
+    helpTitle: 'پشتیبانی و تماس',
+    helpIntro: 'اگر مشکل یا سوالی دارید، از یکی از این راه‌ها با ما تماس بگیرید.',
+    contactPhone: 'تلفن',
+    contactEmail: 'ایمیل',
+    contactWhatsapp: 'کانال واتس‌اپ',
+    contactFacebook: 'فیسبوک',
+    contactInstagram: 'انستاگرام',
+    contactTelegram: 'تلگرام',
+    noContacts: 'راه‌های تماس به زودی اضافه می‌شود.',
+    helpReport: 'اگر کسی از شما پول خواست یا مزد شما را نداد، در همان اعلان روی «گزارش» بزنید. ما بررسی می‌کنیم و شماره او را مسدود می‌کنیم.',
+    helpNumber: 'وقتی تماس می‌گیرید، شماره ثبت یا کد کار خود را آماده داشته باشید.',
+    errCompany: 'نام دکان یا شرکت را بنویسید.'
   },
   ps: {
     langName: 'پښتو',
@@ -450,13 +520,13 @@ const STR = {
     waTitle: 'ورځني کارونه په واټساپ کې',
     waBody: 'زموږ چینل تعقیب کړئ چې هره ورځ تازه کارونه ووینئ.',
     waBtn: 'په واټساپ کې تعقیب',
-    installTitle: 'کاریاب په خپل تلیفون کې نصب کړئ',
+    installTitle: '{app} په خپل تلیفون کې نصب کړئ',
     installBody: 'د یوې اپ په څېر خلاصېږي او په کمزوري انټرنېټ هم کار کوي.',
     installBtn: 'نصب',
     myJobsTitle: 'ستاسو اعلانونه',
     myJobHint: 'کله چې بس کارګران مو پیدا کړل، اعلان وتړئ چې زنګونه ودرېږي.',
     myJobQ: 'کارګر مو پیدا کړ؟',
-    outHere: 'هو، د کاریاب له لارې',
+    outHere: 'هو، د {app} له لارې',
     outElsewhere: 'هو، له بلې لارې',
     outNotNeeded: 'نور اړتیا نشته',
     outNotYet: 'لا نه',
@@ -468,7 +538,7 @@ const STR = {
     qArea: 'چېرته؟',
     chooseArea: 'سیمه وټاکئ',
     qWhen: 'کله؟',
-    qWage: 'ورځنۍ مزدوري (افغانۍ)',
+    qWage: 'مزدوري (افغانۍ)',
     optional: 'اختیاري',
     wageHint: 'که تش پاتې شي، مزدوري په تلیفون کې جوړه کړئ.',
     qName: 'ستاسو نوم',
@@ -476,7 +546,7 @@ const STR = {
     phoneHint: 'لکه ۰۷۰۰۱۲۳۴۵۶',
     qDetails: 'نور معلومات',
     detailsPh: 'لکه: دویم پوړ ته د خښتو وړل، سهار ۸ بجې',
-    phoneShownNote: 'ستاسو شمېره په اعلان کې ښودل کېږي چې کارګران زنګ ووهي.',
+    phoneShownNote: 'ستاسو شمېره یوازې هغه وخت ښکاري چې کارګر «شمېره ښکاره کړئ» کېکاږي.',
     postBtn: 'اعلان خپور کړئ',
     sending: 'لېږل کېږي…',
     postedTitle: 'ستاسو اعلان خپور شو',
@@ -510,11 +580,60 @@ const STR = {
     how1: 'کارګمارونکی کار اعلانوي.',
     how2: 'کارګران اعلان ګوري او زنګ وهي.',
     how3: 'پخپله د کار او مزدورۍ پر سر جوړجاړی کوئ.',
-    helpBtn: 'مرسته',
+    helpBtn: 'ملاتړ',
     footerHelp: 'د مرستې شمېره: {phone}',
-    footerAbout: 'کاریاب یو وړیا او غیرانتفاعي خدمت دی.',
+    footerAbout: '{app} یو وړیا او غیرانتفاعي خدمت دی.',
     privacyTitle: 'شخصي حریم',
-    privacyBody: 'موږ یوازې هغه معلومات ساتو چې د کار موندلو لپاره اړین دي: نوم، شمېره، د کار ډول او سیمه. د کارګرانو شمېرې یوازې زموږ ټیم ویني. د خپلو معلوماتو د پاکولو لپاره د مرستې شمېرې ته زنګ ووهئ یا پیغام ولېږئ.'
+    privacyBody: 'موږ یوازې هغه معلومات ساتو چې د کار موندلو لپاره اړین دي: نوم، شمېره، د کار ډول او سیمه. د کارګرانو شمېرې یوازې زموږ ټیم ویني. د خپلو معلوماتو د پاکولو لپاره د مرستې شمېرې ته زنګ ووهئ یا پیغام ولېږئ.',
+    showNumber: 'شمېره ښکاره کړئ',
+    numberLimit: 'تاسو ډېرې شمېرې ولیدې. یو ساعت وروسته بیا هڅه وکړئ.',
+    numberGone: 'دا کار نور خلاص نه دی.',
+    contactPrefQ: 'کارګران څنګه درسره اړیکه ونیسي؟',
+    prefBoth: 'زنګ او واټساپ',
+    prefCall: 'یوازې زنګ',
+    prefWa: 'یوازې واټساپ',
+    employerTypeQ: 'تاسو څوک یاست؟',
+    typePerson: 'شخص',
+    typeShop: 'دوکان',
+    typeCompany: 'شرکت',
+    companyNameQ: 'د دوکان یا شرکت نوم',
+    verifiedCompany: 'تایید شوی شرکت',
+    landmarkQ: 'کوم مشهور ځای ته نږدې؟',
+    landmarkPh: 'لکه: د شهر نو پارک، د پل خشتي جومات',
+    landmarkHint: 'د کور دقیق ادرس مه لیکئ. له زنګ وروسته دقیق ځای په واټساپ کې ولېږئ.',
+    onMap: 'په نقشه کې کتل',
+    payUnitQ: 'مزدوري څنګه؟',
+    unitDay: 'ورځنۍ',
+    unitHour: 'ساعتي',
+    unitJob: 'ټول کار',
+    wageUnitHour: 'افغانۍ په ساعت کې',
+    wageUnitJob: 'افغانۍ د ټول کار لپاره',
+    payGuide: 'د دې کار عادي مزدوري: نږدې {n} افغانۍ ورځنۍ',
+    payGuideNational: '(د افغانستان منځنۍ)',
+    payGuideApp: '(د {app} د اعلانونو منځنۍ، وروستۍ ۳۰ ورځې)',
+    payLow: 'دا مزدوري له عادي مزدورۍ کمه ده. معمولاً لږ کارګران زنګ وهي.',
+    fairPay: 'مناسبه مزدوري',
+    startQ: 'د کار پیل وخت',
+    hoursQ: 'څو ساعته کار؟',
+    anyTime: 'مهمه نه ده',
+    hoursN: '{n} ساعته',
+    startAt: 'پیل {t}',
+    jobCode: 'د کار کوډ: {n}',
+    memberNo: 'ستاسو د نوم لیکنې شمېره: {n}',
+    memberKeep: 'دا شمېره ولیکئ. کله چې موږ ته زنګ وهئ، په کار درځي.',
+    jobNotFound: 'دا کار نور خلاص نه دی یا پیدا نشو.',
+    helpTitle: 'ملاتړ او اړیکه',
+    helpIntro: 'که کومه ستونزه یا پوښتنه لرئ، له دې لارو څخه له موږ سره اړیکه ونیسئ.',
+    contactPhone: 'تلیفون',
+    contactEmail: 'برېښنالیک',
+    contactWhatsapp: 'واټساپ چینل',
+    contactFacebook: 'فېسبوک',
+    contactInstagram: 'انسټاګرام',
+    contactTelegram: 'ټیلیګرام',
+    noContacts: 'د اړیکې لارې ژر اضافه کېږي.',
+    helpReport: 'که چا درنه پیسې وغوښتې یا یې مزدوري درنکړه، په همغه اعلان کې «راپور» کېکاږئ. موږ به یې وګورو او شمېره به یې بنده کړو.',
+    helpNumber: 'کله چې زنګ وهئ، خپله د نوم لیکنې شمېره یا د کار کوډ چمتو ولرئ.',
+    errCompany: 'د دوکان یا شرکت نوم ولیکئ.'
   },
   en: {
     langName: 'English',
@@ -572,13 +691,13 @@ const STR = {
     waTitle: 'Daily jobs on WhatsApp',
     waBody: 'Follow our channel to see new jobs every day.',
     waBtn: 'Follow on WhatsApp',
-    installTitle: 'Install Kaaryab on your phone',
+    installTitle: 'Install {app} on your phone',
     installBody: 'It opens like an app and works on weak internet.',
     installBtn: 'Install',
     myJobsTitle: 'Your jobs',
     myJobHint: 'When you have enough workers, close the job so the calls stop.',
     myJobQ: 'Did you find workers?',
-    outHere: 'Yes, through Kaaryab',
+    outHere: 'Yes, through {app}',
     outElsewhere: 'Yes, another way',
     outNotNeeded: 'No longer needed',
     outNotYet: 'Not yet',
@@ -590,7 +709,7 @@ const STR = {
     qArea: 'Where?',
     chooseArea: 'Choose an area',
     qWhen: 'When?',
-    qWage: 'Daily pay (Afghani)',
+    qWage: 'Pay (Afghani)',
     optional: 'optional',
     wageHint: 'Leave empty to agree on pay by phone.',
     qName: 'Your name',
@@ -598,7 +717,7 @@ const STR = {
     phoneHint: 'Like 0700123456',
     qDetails: 'Details',
     detailsPh: 'Example: carry bricks to the second floor, 8 am',
-    phoneShownNote: 'Your number will show on the job so workers can call you.',
+    phoneShownNote: 'Your number only shows when a worker taps “Show number”.',
     postBtn: 'Post job',
     sending: 'Sending…',
     postedTitle: 'Your job is posted',
@@ -632,11 +751,60 @@ const STR = {
     how1: 'An employer posts a job.',
     how2: 'Workers see it and call.',
     how3: 'You agree on the work and pay together.',
-    helpBtn: 'Help',
+    helpBtn: 'Support',
     footerHelp: 'Help number: {phone}',
-    footerAbout: 'Kaaryab is a free, non-profit service.',
+    footerAbout: '{app} is a free, non-profit service.',
     privacyTitle: 'Privacy',
-    privacyBody: 'We keep only what’s needed to find work: name, phone, kind of work and area. Only our team sees workers’ numbers. To delete your details, call or message the help number.'
+    privacyBody: 'We keep only what’s needed to find work: name, phone, kind of work and area. Only our team sees workers’ numbers. To delete your details, call or message the help number.',
+    showNumber: 'Show number',
+    numberLimit: 'You’ve viewed many numbers. Try again in an hour.',
+    numberGone: 'This job is no longer open.',
+    contactPrefQ: 'How should workers contact you?',
+    prefBoth: 'Call and WhatsApp',
+    prefCall: 'Calls only',
+    prefWa: 'WhatsApp only',
+    employerTypeQ: 'Who are you?',
+    typePerson: 'Person',
+    typeShop: 'Shop',
+    typeCompany: 'Company',
+    companyNameQ: 'Shop or company name',
+    verifiedCompany: 'Verified company',
+    landmarkQ: 'Near which well-known place?',
+    landmarkPh: 'Example: Shahr-e Naw Park',
+    landmarkHint: 'Don’t write your exact home address. Send the exact spot on WhatsApp after the call.',
+    onMap: 'See on map',
+    payUnitQ: 'How is it paid?',
+    unitDay: 'Per day',
+    unitHour: 'Per hour',
+    unitJob: 'Whole job',
+    wageUnitHour: 'Afghani an hour',
+    wageUnitJob: 'Afghani for the whole job',
+    payGuide: 'Usual pay for this work: about {n} Afghani a day',
+    payGuideNational: '(Afghanistan average)',
+    payGuideApp: '(average of {app} jobs, last 30 days)',
+    payLow: 'This is below the usual pay. Usually fewer workers call.',
+    fairPay: 'Fair pay',
+    startQ: 'Start time',
+    hoursQ: 'How many hours?',
+    anyTime: 'Doesn’t matter',
+    hoursN: '{n} hours',
+    startAt: 'Starts {t}',
+    jobCode: 'Job code: {n}',
+    memberNo: 'Your registration number: {n}',
+    memberKeep: 'Write this number down. It helps when you call us.',
+    jobNotFound: 'This job is no longer open or wasn’t found.',
+    helpTitle: 'Support and contact',
+    helpIntro: 'If you have a problem or a question, contact us in any of these ways.',
+    contactPhone: 'Phone',
+    contactEmail: 'Email',
+    contactWhatsapp: 'WhatsApp channel',
+    contactFacebook: 'Facebook',
+    contactInstagram: 'Instagram',
+    contactTelegram: 'Telegram',
+    noContacts: 'Contact details are coming soon.',
+    helpReport: 'If someone asks you for money or doesn’t pay you, tap “Report” on that job. We’ll check it and block their number.',
+    helpNumber: 'When you call, have your registration number or job code ready.',
+    errCompany: 'Enter the shop or company name.'
   }
 };
 
@@ -685,9 +853,44 @@ const AREAS = [
   ['pulecharkhi', 'پل چرخی', 'Pul-e Charkhi'],
   ['charqala', 'چهارقلعه', 'Char Qala'],
   ['darulaman', 'دارالامان', 'Darulaman'],
-  ['dehmazang', 'ده مزنگ', 'Deh Mazang']
+  ['dehmazang', 'ده مزنگ', 'Deh Mazang'],
+  ['kartesakhi', 'کارته سخی', 'Karte Sakhi'],
+  ['pulesokhta', 'پل سوخته', 'Pul-e Sokhta'],
+  ['silo', 'سیلو', 'Silo'],
+  ['chehelsotoon', 'چهلستون', 'Chehelsotoon'],
+  ['bagrami', 'بگرامی', 'Bagrami'],
+  ['paghman', 'پغمان', 'Paghman'],
+  ['qalaewahid', 'قلعه وحید', 'Qala-e Wahid'],
+  ['qalaezamankhan', 'قلعه زمان خان', 'Qala-e Zaman Khan'],
+  ['wazirabad', 'وزیرآباد', 'Wazirabad'],
+  ['bibimahro', 'بی بی مهرو', 'Bibi Mahro'],
+  ['sherpur', 'شیرپور', 'Sherpur'],
+  ['jamalmina', 'جمال مینه', 'Jamal Mina'],
+  ['kololapushta', 'کلوله پشته', 'Kolola Pushta']
 ].map(([id, fa, en]) => ({ id, fa, ps: fa, en }));
 AREAS.push({ id: 'other', fa: 'جای دیگر در کابل', ps: 'په کابل کې بل ځای', en: 'Somewhere else in Kabul' });
+
+// Well-known places people can pick as "nearby" (they can also type their own)
+const LANDMARKS = [
+  ['پوهنتون کابل', 'د کابل پوهنتون', 'Kabul University'],
+  ['قصر دارالامان', 'د دارالامان ماڼۍ', 'Darul Aman Palace'],
+  ['پارک شهر نو', 'د شهر نو پارک', 'Shahr-e Naw Park'],
+  ['مسجد پل خشتی', 'د پل خشتي جومات', 'Pul-e Khishti Mosque'],
+  ['باغ وحش کابل', 'د کابل ژوبڼ', 'Kabul Zoo'],
+  ['باغ بابر', 'د بابر باغ', 'Babur Garden'],
+  ['زیارت سخی', 'د سخي زیارت', 'Sakhi Shrine'],
+  ['میدان هوایی کابل', 'د کابل هوايي ډګر', 'Kabul Airport'],
+  ['چمن حضوری', 'چمن حضوري', 'Chaman-e Huzuri'],
+  ['مندوی', 'منډوي', 'Mandawi market'],
+  ['پل باغ عمومی', 'د عمومي باغ پل', 'Pul-e Bagh-e Umumi'],
+  ['سینما پامیر', 'پامیر سینما', 'Pamir Cinema'],
+  ['هوتل انترکانتیننتال', 'انټرکانټیننټل هوټل', 'Intercontinental Hotel'],
+  ['تپه تلویزیون', 'د تلویزیون غونډۍ', 'TV Hill']
+].map(([fa, ps, en]) => ({ fa, ps, en }));
+
+// Pay guide: national averages from WFP market monitoring, autumn 2026 (afghani per day)
+const SKILLED = ['mason', 'painter', 'plumber', 'electric', 'carpenter', 'welder', 'tiler', 'driver', 'cook', 'tailor'];
+const PAY_BASE = { unskilled: 300, skilled: 650 };
 /* STRINGS-END */
 
 /* ---------- helpers ---------- */
@@ -742,6 +945,7 @@ if (!STR[lang]) lang = 'fa';
 function t(key, vars) {
   let s = (STR[lang] && STR[lang][key]) || STR.en[key] || key;
   if (vars) for (const k in vars) s = s.split('{' + k + '}').join(vars[k]);
+  if (s.indexOf('{app}') !== -1) s = s.split('{app}').join(lang === 'en' ? CONFIG.appName.en : '«' + (CONFIG.appName[lang] || CONFIG.appName.fa) + '»');
   return s;
 }
 function numIn(n, l) {
@@ -804,6 +1008,55 @@ function stillValid(job) {
   return job.status === 'open' && age <= max;
 }
 function siteLink() { return location.origin + location.pathname; }
+function jobLink(job) { return siteLink() + (job.job_no ? '#j-' + job.job_no : '#jobs'); }
+function deviceId() {
+  let d = ls.get('kaaryab-device', null);
+  if (!d) { d = uuid(); ls.set('kaaryab-device', d); }
+  return d;
+}
+function timeLabel(st, l) {
+  if (!st) return '';
+  const hr = parseInt(st, 10), L = l || lang, n = v => numIn(v, L === 'en' ? 'en' : 'fa');
+  if (L === 'en') return (hr % 12 || 12) + (hr < 12 ? ' am' : ' pm');
+  if (L === 'ps') return hr < 12 ? n(hr) + ' سهار' : hr === 12 ? n(12) + ' غرمه' : n(hr - 12) + ' ماسپښین';
+  return hr < 12 ? n(hr) + ' صبح' : hr === 12 ? n(12) + ' ظهر' : n(hr - 12) + ' بعد از ظهر';
+}
+const unitStrKey = u => (u === 'hour' ? 'wageUnitHour' : u === 'job' ? 'wageUnitJob' : 'wageUnit');
+const landmarkName = m => m[lang] || m.fa;
+// Fair-pay guide: the app's own 30-day middle wage once there are 10+ jobs, otherwise the WFP national average
+let payGuideData = {};
+function loadPayGuide() {
+  store.payGuide().then(rows => {
+    const g = {};
+    (rows || []).forEach(r => { g[r.trade + '|' + r.pay_unit] = { median: r.median_wage, n: r.n }; });
+    payGuideData = g;
+    if (['post', 'register', 'admin'].indexOf(route()) === -1) refreshMain();
+  }).catch(() => {});
+}
+function typicalDaily(trade) {
+  const g = payGuideData[trade + '|day'];
+  if (g) return { n: g.median, src: 'app' };
+  return { n: SKILLED.indexOf(trade) !== -1 ? PAY_BASE.skilled : PAY_BASE.unskilled, src: 'national' };
+}
+function dailyEquivalent(wage, unit, hours) {
+  if (!wage) return null;
+  if (unit === 'day' || !unit) return wage;
+  if (unit === 'hour') return wage * (hours || 8);
+  return null;
+}
+function isFairPay(job) {
+  const d = dailyEquivalent(job.wage, job.pay_unit, job.hours);
+  return d !== null && d >= typicalDaily(job.trade).n;
+}
+function isLowPay(trade, unit, wage, hours) {
+  const d = dailyEquivalent(wage, unit, hours);
+  return d !== null && d < typicalDaily(trade).n * 0.8;
+}
+function mapLink(job) {
+  const a = areaById(job.area);
+  const q = [job.landmark, a.id === 'other' ? '' : a.en, 'Kabul, Afghanistan'].filter(Boolean).join(', ');
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+}
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch (e) {
     const ta = h('textarea', { style: 'position:fixed;top:0;opacity:0' }, text);
@@ -899,62 +1152,77 @@ function installPanel() {
 function demoSeed() {
   const now = Date.now(), hr = 3600000;
   const iso = a => new Date(now - a).toISOString();
+  const base = { status: 'open', pay_unit: 'day', start_time: null, hours: null, landmark: null, employer_type: 'person', company_name: null, company_verified: false, contact_pref: 'both', outcome: null };
+  const J = (o) => Object.assign({}, base, o);
   return {
     jobs: [
-      { id: 'd1', created_at: iso(0.6 * hr), trade: 'mason', workers_needed: 2, area: 'khairkhana', when_day: 'today', wage: 700, employer_name: 'نمونه: حاجی رحیم', employer_phone: '+93700000001', details: 'دیوار حویلی، از ساعت ۷ صبح', status: 'open', verified: true, lang: 'fa' },
-      { id: 'd2', created_at: iso(2 * hr), trade: 'labour', workers_needed: 4, area: 'dashtebarchi', when_day: 'today', wage: 400, employer_name: 'نمونه: شرکت ساختمانی', employer_phone: '+93700000002', details: 'انتقال ریگ و سمنت', status: 'open', verified: false, lang: 'fa' },
-      { id: 'd3', created_at: iso(5 * hr), trade: 'painter', workers_needed: 1, area: 'karteparwan', when_day: 'tomorrow', wage: null, employer_name: 'نمونه: احمد', employer_phone: '+93700000003', details: 'رنگ دو اتاق', status: 'open', verified: true, lang: 'fa' },
-      { id: 'd4', created_at: iso(9 * hr), trade: 'porter', workers_needed: 3, area: 'mirwaismaidan', when_day: 'today', wage: 450, employer_name: 'نمونه: دوکان مواد ساختماني', employer_phone: '+93700000004', details: 'د موټر بارول', status: 'open', verified: true, lang: 'ps' },
-      { id: 'd5', created_at: iso(20 * hr), trade: 'electric', workers_needed: 1, area: 'taimani', when_day: 'week', wage: 900, employer_name: 'نمونه: حمید', employer_phone: '+93700000005', details: 'سیم‌کشی یک منزل', status: 'open', verified: false, lang: 'fa' }
+      J({ id: 'd1', job_no: 1, created_at: iso(0.6 * hr), trade: 'mason', workers_needed: 2, area: 'khairkhana', when_day: 'today', wage: 700, start_time: '07:00', hours: 8, landmark: 'نمونه: نزدیک مسجد جامع', employer_name: 'نمونه: حاجی رحیم', employer_phone: '+93700000001', details: 'دیوار حویلی', verified: true, lang: 'fa' }),
+      J({ id: 'd2', job_no: 2, created_at: iso(2 * hr), trade: 'labour', workers_needed: 4, area: 'dashtebarchi', when_day: 'today', wage: 250, employer_type: 'company', company_name: 'نمونه: شرکت ساختمانی امید', company_verified: true, employer_name: 'نمونه: انجنیر صاحب', employer_phone: '+93700000002', details: 'انتقال ریگ و سمنت', verified: true, lang: 'fa', contact_pref: 'call' }),
+      J({ id: 'd3', job_no: 3, created_at: iso(5 * hr), trade: 'painter', workers_needed: 1, area: 'karteparwan', when_day: 'tomorrow', wage: null, landmark: 'پارک شهر نو', employer_name: 'نمونه: احمد', employer_phone: '+93700000003', details: 'رنگ دو اتاق', verified: true, lang: 'fa', contact_pref: 'whatsapp' }),
+      J({ id: 'd4', job_no: 4, created_at: iso(9 * hr), trade: 'porter', workers_needed: 3, area: 'mirwaismaidan', when_day: 'today', wage: 60, pay_unit: 'hour', hours: 6, employer_type: 'shop', company_name: 'نمونه: دوکان مواد ساختماني', employer_name: 'نمونه: ګل آغا', employer_phone: '+93700000004', details: 'د موټر بارول', verified: true, lang: 'ps' }),
+      J({ id: 'd5', job_no: 5, created_at: iso(20 * hr), trade: 'electric', workers_needed: 1, area: 'taimani', when_day: 'week', wage: 6000, pay_unit: 'job', employer_name: 'نمونه: حمید', employer_phone: '+93700000005', details: 'سیم‌کشی یک منزل', verified: false, lang: 'fa' })
     ],
     workers: [
-      { id: 'w1', created_at: iso(30 * hr), name: 'نمونه: کریم', phone: '+93700000011', trades: ['mason', 'labour'], area: 'khairkhana', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
-      { id: 'w2', created_at: iso(28 * hr), name: 'نمونه: جمیل', phone: '+93700000012', trades: ['labour', 'porter'], area: 'dashtebarchi', source: 'self', lang: 'fa', active: true, offers: 1, last_offered_at: iso(26 * hr) },
-      { id: 'w3', created_at: iso(26 * hr), name: 'نمونه: نور احمد', phone: '+93700000013', trades: ['painter'], area: 'karteparwan', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
-      { id: 'w4', created_at: iso(22 * hr), name: 'نمونه: ګل محمد', phone: '+93700000014', trades: ['labour'], area: 'mirwaismaidan', source: 'helper', lang: 'ps', active: true, offers: 0, last_offered_at: null },
-      { id: 'w5', created_at: iso(12 * hr), name: 'نمونه: فرید', phone: '+93700000015', trades: ['electric', 'plumber'], area: 'taimani', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
-      { id: 'w6', created_at: iso(8 * hr), name: 'نمونه: سمیع', phone: '+93700000016', trades: ['labour', 'mason'], area: 'khairkhana', source: 'self', lang: 'fa', active: true, offers: 2, last_offered_at: iso(5 * hr) }
+      { id: 'w1', member_no: 1, created_at: iso(30 * hr), name: 'نمونه: کریم', phone: '+93700000011', trades: ['mason', 'labour'], area: 'khairkhana', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
+      { id: 'w2', member_no: 2, created_at: iso(28 * hr), name: 'نمونه: جمیل', phone: '+93700000012', trades: ['labour', 'porter'], area: 'dashtebarchi', source: 'self', lang: 'fa', active: true, offers: 1, last_offered_at: iso(26 * hr) },
+      { id: 'w3', member_no: 3, created_at: iso(26 * hr), name: 'نمونه: نور احمد', phone: '+93700000013', trades: ['painter'], area: 'karteparwan', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
+      { id: 'w4', member_no: 4, created_at: iso(22 * hr), name: 'نمونه: ګل محمد', phone: '+93700000014', trades: ['labour'], area: 'mirwaismaidan', source: 'helper', lang: 'ps', active: true, offers: 0, last_offered_at: null },
+      { id: 'w5', member_no: 5, created_at: iso(12 * hr), name: 'نمونه: فرید', phone: '+93700000015', trades: ['electric', 'plumber'], area: 'taimani', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
+      { id: 'w6', member_no: 6, created_at: iso(8 * hr), name: 'نمونه: سمیع', phone: '+93700000016', trades: ['labour', 'mason'], area: 'khairkhana', source: 'self', lang: 'fa', active: true, offers: 2, last_offered_at: iso(5 * hr) }
     ],
-    reports: [],
-    blocked: []
+    reports: [], blocked: [], verified: [{ phone: '+93700000002', name: 'نمونه: شرکت ساختمانی امید', created_at: iso(48 * hr) }], views: []
   };
 }
 const demo = {
   data: null,
   load() {
-    if (!this.data) this.data = ls.get('kaaryab-demo-v2', null) || demoSeed();
-    if (!this.data.blocked) this.data.blocked = [];
+    if (!this.data) this.data = ls.get('kaaryab-demo-v3', null) || demoSeed();
+    ['blocked', 'verified', 'views'].forEach(k => { if (!this.data[k]) this.data[k] = []; });
     return this.data;
   },
-  save() { ls.set('kaaryab-demo-v2', this.data); }
+  save() { ls.set('kaaryab-demo-v3', this.data); }
 };
 function demoStore() {
+  const pub = j => { const c = Object.assign({}, j); delete c.employer_phone; delete c.owner_token; return c; };
   return {
     async listOpenJobs() {
       await wait(200);
-      return demo.load().jobs.filter(j => j.status === 'open').slice().sort((a, b) => b.created_at.localeCompare(a.created_at));
+      return demo.load().jobs.filter(j => j.status === 'open').slice().sort((a, b) => b.created_at.localeCompare(a.created_at)).map(pub);
     },
+    async jobContact(id) {
+      await wait(150);
+      const d = demo.load(), j = d.jobs.find(x => x.id === id && x.status === 'open');
+      if (!j) throw { code: 'closed' };
+      d.views.push({ job_id: id, created_at: new Date().toISOString() }); demo.save();
+      return { phone: j.employer_phone, pref: j.contact_pref || 'both' };
+    },
+    async payGuide() { return []; },
     async addJob(job) {
       await wait(300);
       const d = demo.load();
       if (d.blocked.some(b => b.phone === job.employer_phone)) throw { code: 'blocked' };
       const recent = d.jobs.filter(j => j.employer_phone === job.employer_phone && Date.now() - new Date(j.created_at).getTime() < 864e5).length;
       if (recent >= 5) throw { code: 'limit' };
-      d.jobs.unshift(Object.assign({ created_at: new Date().toISOString(), status: 'open', verified: false, outcome: null }, job));
+      const next = d.jobs.reduce((m, j) => Math.max(m, j.job_no || 0), 0) + 1;
+      d.jobs.unshift(Object.assign({ job_no: next, created_at: new Date().toISOString(), status: 'open', verified: false, outcome: null,
+        company_verified: d.verified.some(v => v.phone === job.employer_phone) }, job));
       demo.save();
     },
+    async jobNo(id) { const j = demo.load().jobs.find(x => x.id === id); return j ? j.job_no : null; },
     async closeMyJob(id, token, outcome) {
       await wait(200);
       const j = demo.load().jobs.find(x => x.id === id && x.owner_token === token);
       if (j) { j.status = outcome === 'not_needed' ? 'removed' : 'filled'; j.outcome = outcome; demo.save(); }
       return !!j;
     },
-    async addWorker(w) {
+    async registerWorker(w) {
       await wait(300);
       const d = demo.load();
       if (d.workers.some(x => x.phone === w.phone)) throw { code: 'duplicate' };
-      d.workers.unshift(Object.assign({ id: uuid(), created_at: new Date().toISOString(), active: true, offers: 0, last_offered_at: null }, w));
+      const next = d.workers.reduce((m, x) => Math.max(m, x.member_no || 0), 0) + 1;
+      d.workers.unshift(Object.assign({ id: uuid(), member_no: next, created_at: new Date().toISOString(), active: true, offers: 0, last_offered_at: null }, w));
       demo.save();
+      return next;
     },
     async report(job_id, reason) {
       await wait(150);
@@ -963,6 +1231,7 @@ function demoStore() {
     },
     admin: {
       async login() { await wait(200); return { access_token: 'demo' }; },
+      async myRole() { return 'owner'; },
       async listJobs() { await wait(150); return demo.load().jobs.slice(); },
       async updateJob(id, patch) { const j = demo.load().jobs.find(x => x.id === id); if (j) Object.assign(j, patch); demo.save(); },
       async listWorkers() { await wait(100); return demo.load().workers.slice(); },
@@ -970,13 +1239,26 @@ function demoStore() {
       async deleteWorker(id) { const d = demo.load(); d.workers = d.workers.filter(w => w.id !== id); demo.save(); },
       async listReports() { return demo.load().reports.slice(); },
       async listBlocked() { return demo.load().blocked.slice(); },
+      async listVerified() { return demo.load().verified.slice(); },
+      async listViews() { return demo.load().views.slice(); },
       async blockPhone(phone, reason) {
         const d = demo.load();
         if (!d.blocked.some(b => b.phone === phone)) d.blocked.unshift({ phone, reason, created_at: new Date().toISOString() });
         d.jobs.forEach(j => { if (j.employer_phone === phone && j.status === 'open') j.status = 'removed'; });
         demo.save();
       },
-      async unblockPhone(phone) { const d = demo.load(); d.blocked = d.blocked.filter(b => b.phone !== phone); demo.save(); }
+      async unblockPhone(phone) { const d = demo.load(); d.blocked = d.blocked.filter(b => b.phone !== phone); demo.save(); },
+      async verifyCompany(phone, name) {
+        const d = demo.load();
+        if (!d.verified.some(v => v.phone === phone)) d.verified.unshift({ phone, name, created_at: new Date().toISOString() });
+        d.jobs.forEach(j => { if (j.employer_phone === phone) j.company_verified = true; });
+        demo.save();
+      },
+      async unverifyCompany(phone) {
+        const d = demo.load(); d.verified = d.verified.filter(v => v.phone !== phone);
+        d.jobs.forEach(j => { if (j.employer_phone === phone) j.company_verified = false; });
+        demo.save();
+      }
     }
   };
 }
@@ -1000,6 +1282,9 @@ function liveStore() {
     if (!res.ok) {
       const msg = String((data && (data.message || data.msg || data.error_description || data.error)) || '');
       if (msg.indexOf('blocked_phone') !== -1) throw { code: 'blocked' };
+      if (msg.indexOf('too_many_views') !== -1) throw { code: 'views' };
+      if (msg.indexOf('job_closed') !== -1) throw { code: 'closed' };
+      if (msg.indexOf('too_many_signups') !== -1) throw { code: 'limit' };
       if (msg.indexOf('too_many_posts') !== -1) throw { code: 'limit' };
       if (res.status === 409 || (data && data.code === '23505')) throw { code: 'duplicate' };
       if (path.indexOf('/auth/') === 0) throw { code: 'login', message: msg };
@@ -1021,15 +1306,19 @@ function liveStore() {
   }
   const since = days => encodeURIComponent(new Date(Date.now() - days * 864e5).toISOString());
   const enc = encodeURIComponent;
-  const PUBLIC_COLS = 'id,created_at,trade,workers_needed,area,when_day,wage,employer_name,employer_phone,details,status,verified';
+  const PUBLIC_COLS = 'id,job_no,created_at,trade,workers_needed,area,when_day,wage,pay_unit,start_time,hours,landmark,employer_type,company_name,company_verified,contact_pref,employer_name,details,status,verified';
   return {
     listOpenJobs: () => call('/rest/v1/jobs?select=' + PUBLIC_COLS + '&status=eq.open&created_at=gte.' + since(3) + '&order=created_at.desc&limit=200'),
+    jobContact: id => call('/rest/v1/rpc/job_contact', { method: 'POST', body: { p_job: id, p_device: deviceId() } }),
+    payGuide: () => call('/rest/v1/rpc/pay_guide', { method: 'POST', body: {} }),
     addJob: job => call('/rest/v1/jobs', { method: 'POST', body: job, prefer: 'return=minimal' }),
+    jobNo: async id => { const r = await call('/rest/v1/jobs?select=job_no&id=eq.' + enc(id)); return r && r[0] ? r[0].job_no : null; },
     closeMyJob: (id, token, outcome) => call('/rest/v1/rpc/close_my_job', { method: 'POST', body: { p_id: id, p_token: token, p_outcome: outcome } }),
-    addWorker: w => call('/rest/v1/workers', { method: 'POST', body: w, prefer: 'return=minimal' }),
+    registerWorker: w => call('/rest/v1/rpc/register_worker', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_source: w.source, p_lang: w.lang, p_device: deviceId() } }),
     report: (job_id, reason) => call('/rest/v1/reports', { method: 'POST', body: { job_id, reason }, prefer: 'return=minimal' }),
     admin: {
       login: (email, password) => call('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } }),
+      myRole: () => withAdmin(tk => call('/rest/v1/rpc/my_role', { method: 'POST', body: {}, token: tk })),
       listJobs: () => withAdmin(tk => call('/rest/v1/jobs?select=*&created_at=gte.' + since(14) + '&order=created_at.desc&limit=1000', { token: tk })),
       updateJob: (id, patch) => withAdmin(tk => call('/rest/v1/jobs?id=eq.' + enc(id), { method: 'PATCH', body: patch, prefer: 'return=minimal', token: tk })),
       listWorkers: () => withAdmin(tk => call('/rest/v1/workers?select=*&order=created_at.desc&limit=5000', { token: tk })),
@@ -1037,11 +1326,21 @@ function liveStore() {
       deleteWorker: id => withAdmin(tk => call('/rest/v1/workers?id=eq.' + enc(id), { method: 'DELETE', prefer: 'return=minimal', token: tk })),
       listReports: () => withAdmin(tk => call('/rest/v1/reports?select=job_id,reason,created_at&created_at=gte.' + since(14), { token: tk })),
       listBlocked: () => withAdmin(tk => call('/rest/v1/blocked_phones?select=*&order=created_at.desc', { token: tk })),
+      listVerified: () => withAdmin(tk => call('/rest/v1/verified_employers?select=*&order=created_at.desc', { token: tk })),
+      listViews: () => withAdmin(tk => call('/rest/v1/contact_reveals?select=job_id,created_at&created_at=gte.' + since(14) + '&limit=20000', { token: tk })),
       blockPhone: (phone, reason) => withAdmin(async tk => {
         await call('/rest/v1/blocked_phones?on_conflict=phone', { method: 'POST', body: { phone, reason }, prefer: 'resolution=ignore-duplicates,return=minimal', token: tk });
         await call('/rest/v1/jobs?employer_phone=eq.' + enc(phone) + '&status=eq.open', { method: 'PATCH', body: { status: 'removed' }, prefer: 'return=minimal', token: tk });
       }),
-      unblockPhone: phone => withAdmin(tk => call('/rest/v1/blocked_phones?phone=eq.' + enc(phone), { method: 'DELETE', prefer: 'return=minimal', token: tk }))
+      unblockPhone: phone => withAdmin(tk => call('/rest/v1/blocked_phones?phone=eq.' + enc(phone), { method: 'DELETE', prefer: 'return=minimal', token: tk })),
+      verifyCompany: (phone, name) => withAdmin(async tk => {
+        await call('/rest/v1/verified_employers?on_conflict=phone', { method: 'POST', body: { phone, name: name || null }, prefer: 'resolution=ignore-duplicates,return=minimal', token: tk });
+        await call('/rest/v1/jobs?employer_phone=eq.' + enc(phone), { method: 'PATCH', body: { company_verified: true }, prefer: 'return=minimal', token: tk });
+      }),
+      unverifyCompany: phone => withAdmin(async tk => {
+        await call('/rest/v1/verified_employers?phone=eq.' + enc(phone), { method: 'DELETE', prefer: 'return=minimal', token: tk });
+        await call('/rest/v1/jobs?employer_phone=eq.' + enc(phone), { method: 'PATCH', body: { company_verified: false }, prefer: 'return=minimal', token: tk });
+      })
     }
   };
 }
@@ -1050,17 +1349,19 @@ const store = LIVE ? liveStore() : demoStore();
 /* ---------- state ---------- */
 function freshPost() {
   const last = ls.get('kaaryab-employer', {}) || {};
-  return { trade: '', count: 1, area: '', when: 'today', wage: '', name: last.name || '', phone: last.phone || '', details: '', hp: '' };
+  return { trade: '', count: 1, area: '', when: 'today', unit: 'day', wage: '', start: '', hours: '', landmark: '',
+    etype: last.etype || 'person', company: last.company || '', pref: last.pref || 'both',
+    name: last.name || '', phone: last.phone || '', details: '', hp: '' };
 }
 function freshReg() { return { name: '', phone: '', trades: [], area: '', helper: false, hp: '' }; }
 const state = {
   jobs: null, jobsError: false, jobsOffline: false, loadingJobs: false,
-  filterTrade: '', filterArea: '', reportOpen: null,
+  filterTrade: '', filterArea: '', reportOpen: null, revealed: {}, revealing: null, postedCode: null, regNumber: null,
   post: freshPost(), postErrors: {}, postSending: false, postDone: false, postFormError: '',
   reg: freshReg(), regErrors: {}, regSending: false, regDone: false, regAlready: false, regFormError: ''
 };
 const admin = {
-  session: ss.get('kaaryab-admin', null), tab: 'jobs', jobs: [], workers: [], reports: [], blocked: [],
+  session: ss.get('kaaryab-admin', null), role: null, tab: 'jobs', jobs: [], workers: [], reports: [], blocked: [], verified: [], views: [],
   loaded: false, loading: false, error: '', matchFor: null, jobFilter: 'open', q: '', confirm: null,
   loginError: '', loggingIn: false
 };
@@ -1136,7 +1437,6 @@ const brandSvg = () => {
   return svg;
 };
 function header() {
-  const help = normPhone(CONFIG.supportPhone);
   return h('header', { class: 'top' },
     h('div', { class: 'wrap top-inner' },
       h('a', { class: 'brand', href: '#home' },
@@ -1145,7 +1445,7 @@ function header() {
           h('span', { class: 'brand-mark' }, CONFIG.appName.fa),
           h('span', { class: 'brand-latin', lang: 'en' }, CONFIG.appName.en))),
       h('div', { class: 'top-tools' },
-        help ? h('a', { class: 'help', href: 'tel:' + help }, '📞 ', t('helpBtn')) : null,
+        h('a', { class: 'help', href: '#help' }, '💬 ', t('helpBtn')),
         h('div', { class: 'langs', role: 'group', 'aria-label': 'Language / زبان / ژبه' },
           ['fa', 'ps', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': l === lang ? 'true' : 'false', onclick: () => setLang(l) }, STR[l].langName))))));
 }
@@ -1153,7 +1453,7 @@ function bottomNav(r) {
   const items = [['home', '🏠', 'nav_home'], ['jobs', '📋', 'nav_jobs'], ['post', '📢', 'nav_post'], ['register', '✍️', 'nav_register']];
   return h('nav', { class: 'bottom', 'aria-label': 'Menu' },
     h('div', { class: 'wrap' }, items.map(([id, icon, key]) =>
-      h('a', { href: '#' + id, 'aria-current': r === id ? 'page' : null },
+      h('a', { href: '#' + id, 'aria-current': (r === id || (r === 'job' && id === 'jobs')) ? 'page' : null },
         h('span', { class: 'ni', 'aria-hidden': 'true' }, icon), h('span', null, t(key))))));
 }
 function field(labelText, control, o) {
@@ -1206,10 +1506,12 @@ function tradeSelect(id, value, onChange) {
     h('option', { value: '' }, t('allTrades')),
     TRADES.map(tr => h('option', { value: tr.id }, tr.icon + ' ' + tradeName(tr))));
 }
-function doneScreen(title, body, actions, audioKey) {
+function doneScreen(title, body, actions, audioKey, highlight, highlightNote) {
   return h('div', { class: 'done', role: 'status' },
     h('div', { class: 'done-mark', 'aria-hidden': 'true' }, '✓'),
     h('h1', { class: 'title' }, title),
+    highlight ? h('p', { class: 'big-number' }, highlight) : null,
+    highlightNote ? h('p', { class: 'hint' }, highlightNote) : null,
     h('p', null, body),
     audioKey ? speakBtn(() => [audioKey]) : null,
     h('div', { class: 'stack' }, actions));
@@ -1225,45 +1527,80 @@ function focusFirstError() {
 
 /* ---------- public views ---------- */
 function jobShareText(job) {
-  const tr = tradeById(job.trade);
-  const lines = [
+  const tr = tradeById(job.trade), unit = job.pay_unit || 'day';
+  return [
     t('shareIntro') + ': ' + tr.icon + ' ' + tradeName(tr) + ', ' + workersText(job.workers_needed || 1),
-    '📍 ' + areaName(areaById(job.area)) + '   📅 ' + whenLabel(job.when_day),
-    job.wage ? '💰 ' + num(job.wage) + ' ' + t('wageUnit') : '💰 ' + t('wageAgreed'),
-    '📞 ' + job.employer_phone,
+    '📍 ' + areaName(areaById(job.area)) + (job.landmark ? ' (' + job.landmark + ')' : '') + '   📅 ' + whenLabel(job.when_day) + (job.start_time ? ', ' + timeLabel(job.start_time) : ''),
+    job.wage ? '💰 ' + num(job.wage) + ' ' + t(unitStrKey(unit)) : '💰 ' + t('wageAgreed'),
+    job.job_no ? '🔢 ' + t('jobCode', { n: num(job.job_no) }) : null,
     '⚠️ ' + t('shareFree'),
-    siteLink()
-  ];
-  return lines.join('\n');
+    jobLink(job)
+  ].filter(Boolean).join('\n');
+}
+async function revealNumber(job) {
+  if (state.revealing) return;
+  state.revealing = job.id; refreshMain();
+  try {
+    const r = await store.jobContact(job.id);
+    state.revealed[job.id] = { phone: r.phone, pref: r.pref || 'both' };
+  } catch (e) {
+    toast(e && e.code === 'views' ? t('numberLimit') : e && e.code === 'closed' ? t('numberGone') : t('errNetwork'));
+    if (e && e.code === 'closed') jobsLoadedAt = 0;
+  }
+  state.revealing = null; refreshMain();
+}
+function contactActions(job) {
+  const rev = state.revealed[job.id];
+  if (!rev) {
+    return h('div', { class: 'job-actions' },
+      h('button', { class: 'btn btn-call', type: 'button', disabled: state.revealing === job.id, onclick: () => revealNumber(job) },
+        '📞 ', state.revealing === job.id ? t('loading') : t('showNumber')),
+      speakBtn(() => jobAudioKeys(job)));
+  }
+  const wa = h('a', { class: rev.pref === 'whatsapp' ? 'btn btn-call' : 'btn btn-wa', href: 'https://wa.me/' + rev.phone.slice(1), target: '_blank', rel: 'noopener', onclick: demoIntercept(rev.phone) }, t('whatsapp'));
+  return h('div', { class: 'reveal' },
+    h('p', { class: 'reveal-num' }, h('bdi', { dir: 'ltr' }, displayPhone(rev.phone))),
+    h('div', { class: 'job-actions' },
+      rev.pref !== 'whatsapp' ? callLink(rev.phone, t('call')) : null,
+      rev.pref !== 'call' ? wa : null,
+      speakBtn(() => jobAudioKeys(job))));
 }
 function jobCard(job) {
   const tr = tradeById(job.trade);
   const reportedList = ls.get('kaaryab-reported', []) || [];
   const isReported = reportedList.indexOf(job.id) !== -1;
   const open = state.reportOpen === job.id;
+  const unit = job.pay_unit || 'day';
+  const isBiz = job.employer_type && job.employer_type !== 'person' && job.company_name;
+  const chipEl = (...k) => h('span', { class: 'chip' }, k);
+  const mapA = h('a', { class: 'map-link', href: mapLink(job), target: '_blank', rel: 'noopener' }, '🗺️ ', t('onMap'));
   return h('article', { class: 'job' },
     h('div', { class: 'job-top' },
       h('div', { class: 'job-icon', 'aria-hidden': 'true' }, tr.icon),
       h('div', { class: 'job-main' },
         h('h3', { class: 'job-title' }, tradeName(tr)),
         h('div', { class: 'chips' },
-          h('span', { class: 'chip' }, '👷 ', workersText(job.workers_needed || 1)),
-          h('span', { class: 'chip' }, '📍 ', areaName(areaById(job.area))),
-          h('span', { class: 'chip' }, '📅 ', whenLabel(job.when_day)))),
+          chipEl('👷 ', workersText(job.workers_needed || 1)),
+          chipEl('📍 ', areaName(areaById(job.area))),
+          chipEl('📅 ', whenLabel(job.when_day)),
+          job.start_time ? chipEl('🕗 ', t('startAt', { t: timeLabel(job.start_time) })) : null,
+          job.hours ? chipEl('⏱️ ', t('hoursN', { n: num(job.hours) })) : null)),
       job.wage
-        ? h('div', { class: 'job-pay' }, h('b', null, num(job.wage)), h('small', null, t('wageUnit')))
+        ? h('div', { class: 'job-pay' }, h('b', null, num(job.wage)), h('small', null, t(unitStrKey(unit))),
+            isFairPay(job) ? h('span', { class: 'fair' }, '✓ ', t('fairPay')) : null)
         : h('div', { class: 'job-pay' }, h('small', null, t('wageAgreed')))),
+    h('p', { class: 'job-place' }, job.landmark ? h('span', null, '📌 ', job.landmark) : null, mapA),
     job.details ? h('p', { class: 'job-details' }, job.details) : null,
-    job.employer_name ? h('p', { class: 'job-who' }, '👤 ', job.employer_name) : null,
+    isBiz
+      ? h('p', { class: 'job-who' }, '🏢 ', job.company_name, job.company_verified ? h('span', { class: 'badge ok' }, '  ✓ ', t('verifiedCompany')) : null)
+      : (job.employer_name ? h('p', { class: 'job-who' }, '👤 ', job.employer_name) : null),
     h('p', { class: 'job-trust' },
       h('span', { class: job.verified ? 'badge ok' : 'badge' }, job.verified ? '✓ ' + t('verified') : t('notVerified')),
       h('span', { class: 'muted' }, ago(job.created_at))),
-    h('div', { class: 'job-actions' },
-      callLink(job.employer_phone, t('call')),
-      waLink(job.employer_phone, t('whatsapp')),
-      speakBtn(() => jobAudioKeys(job))),
+    contactActions(job),
     h('div', { class: 'job-more' },
       h('a', { class: 'linkish', href: 'https://wa.me/?text=' + encodeURIComponent(jobShareText(job)), target: '_blank', rel: 'noopener' }, '↗ ', t('share')),
+      job.job_no ? h('span', { class: 'linkish code' }, t('jobCode', { n: num(job.job_no) })) : null,
       isReported
         ? h('span', { class: 'linkish' }, t('reported'))
         : h('button', { class: 'linkish', type: 'button', 'aria-expanded': open ? 'true' : 'false', onclick: () => { state.reportOpen = open ? null : job.id; refreshMain(); } }, '⚑ ', t('report'))),
@@ -1317,7 +1654,8 @@ function myJobsPanel() {
     list.map(m => {
       const tr = tradeById(m.trade);
       return h('div', { class: 'mine-item' },
-        h('p', null, h('b', null, tr.icon + ' ' + tradeName(tr)), ', ' + workersText(m.count || 1) + ', ' + areaName(areaById(m.area)) + ' (' + ago(m.created_at) + ')'),
+        h('p', null, h('b', null, tr.icon + ' ' + tradeName(tr)), ', ' + workersText(m.count || 1) + ', ' + areaName(areaById(m.area)) + ' (' + ago(m.created_at) + ')',
+          m.code ? h('span', { class: 'muted small' }, '  ' + t('jobCode', { n: num(m.code) })) : null),
         h('p', { class: 'label' }, t('myJobQ')),
         h('div', { class: 'mine-actions' },
           h('button', { class: 'btn btn-primary', type: 'button', onclick: () => answer(m, 'found_here') }, t('outHere')),
@@ -1380,27 +1718,65 @@ function viewJobs() {
     waPanel(),
     freeNotice());
 }
+function payHints(p) {
+  const out = { guide: '', low: false };
+  if (p.trade && p.unit !== 'job') {
+    const typ = typicalDaily(p.trade);
+    out.guide = t('payGuide', { n: num(typ.n) }) + ' ' + t(typ.src === 'app' ? 'payGuideApp' : 'payGuideNational');
+  }
+  const w = parseInt(toLatin(p.wage).replace(/\D/g, ''), 10);
+  out.low = !!(p.trade && w && isLowPay(p.trade, p.unit, w, parseInt(p.hours, 10) || null));
+  return out;
+}
+function updatePayHints() {
+  const g = document.getElementById('p-guide'), low = document.getElementById('p-low');
+  if (!g || !low) return;
+  const x = payHints(state.post);
+  g.textContent = x.guide; g.hidden = !x.guide; low.hidden = !x.low;
+}
 function viewPost() {
   if (state.postDone) {
     return doneScreen(t('postedTitle'), t('postedBody'), [
       h('a', { class: 'btn btn-primary', href: '#home' }, t('backHome')),
       h('a', { class: 'btn btn-quiet', href: '#jobs' }, t('seeJobs')),
-      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
-    ], 'posted_done');
+      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; state.postedCode = null; refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
+    ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null);
   }
-  const p = state.post, e = state.postErrors;
+  const p = state.post, e = state.postErrors, hints = payHints(p);
+  const hourOpts = [];
+  for (let hr = 5; hr <= 19; hr++) { const v = String(hr).padStart(2, '0') + ':00'; hourOpts.push(h('option', { value: v }, timeLabel(v))); }
+  const hoursOpts = [];
+  for (let n = 1; n <= 12; n++) hoursOpts.push(h('option', { value: String(n) }, t('hoursN', { n: num(n) })));
+  const companyField = field(t('companyNameQ'), h('input', { id: 'p-company', type: 'text', maxlength: 80, value: p.company, oninput: ev => { p.company = ev.target.value; } }), { id: 'p-company', error: e.company });
+  companyField.id = 'p-company-field';
+  if (p.etype === 'person') companyField.hidden = true;
   return frag(
     h('h1', { class: 'title' }, t('postTitle')),
     h('p', { class: 'muted' }, t('postIntro')),
     h('form', { novalidate: true, onsubmit: submitPost },
       state.postFormError ? h('p', { class: 'form-error', role: 'alert' }, state.postFormError) : null,
-      field(t('qTrade'), tradeTiles(() => (p.trade ? [p.trade] : []), id => { p.trade = id; }, 'p-trade-label'), { group: true, id: 'p-trade', error: e.trade }),
+      field(t('qTrade'), tradeTiles(() => (p.trade ? [p.trade] : []), id => { p.trade = id; updatePayHints(); }, 'p-trade-label'), { group: true, id: 'p-trade', error: e.trade }),
       field(t('qCount'), stepper(() => p.count, v => { p.count = v; }, 1, 50, 'p-count-label'), { group: true, id: 'p-count' }),
+      field(t('employerTypeQ'), seg([['person', t('typePerson')], ['shop', t('typeShop')], ['company', t('typeCompany')]], () => p.etype, v => {
+        p.etype = v; const f = document.getElementById('p-company-field'); if (f) f.hidden = v === 'person';
+      }, 'p-etype-label'), { group: true, id: 'p-etype' }),
+      companyField,
       field(t('qArea'), areaSelect('p-area', p.area, v => { p.area = v; }, 'chooseArea'), { id: 'p-area', error: e.area }),
+      field(t('landmarkQ'), frag(
+        h('input', { id: 'p-landmark', type: 'text', list: 'landmark-list', maxlength: 80, autocomplete: 'off', placeholder: t('landmarkPh'), value: p.landmark, oninput: ev => { p.landmark = ev.target.value; } }),
+        h('datalist', { id: 'landmark-list' }, LANDMARKS.map(m => h('option', { value: landmarkName(m) })))), { id: 'p-landmark', optional: true, hint: t('landmarkHint') }),
       field(t('qWhen'), seg([['today', t('today')], ['tomorrow', t('tomorrow')], ['week', t('thisWeek')]], () => p.when, v => { p.when = v; }, 'p-when-label'), { group: true, id: 'p-when' }),
-      field(t('qWage'), h('input', { id: 'p-wage', type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: 7, value: p.wage, oninput: ev => { p.wage = ev.target.value; } }), { id: 'p-wage', optional: true, hint: t('wageHint'), error: e.wage }),
+      h('div', { class: 'two' },
+        field(t('startQ'), h('select', { id: 'p-start', value: p.start, onchange: ev => { p.start = ev.target.value; } }, h('option', { value: '' }, t('anyTime')), hourOpts), { id: 'p-start', optional: true }),
+        field(t('hoursQ'), h('select', { id: 'p-hours', value: p.hours, onchange: ev => { p.hours = ev.target.value; updatePayHints(); } }, h('option', { value: '' }, t('anyTime')), hoursOpts), { id: 'p-hours', optional: true })),
+      field(t('payUnitQ'), seg([['day', t('unitDay')], ['hour', t('unitHour')], ['job', t('unitJob')]], () => p.unit, v => { p.unit = v; updatePayHints(); }, 'p-unit-label'), { group: true, id: 'p-unit' }),
+      field(t('qWage'), frag(
+        h('input', { id: 'p-wage', type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: 9, value: p.wage, oninput: ev => { p.wage = ev.target.value; updatePayHints(); } }),
+        h('p', { class: 'guide', id: 'p-guide', hidden: !hints.guide }, hints.guide),
+        h('p', { class: 'low', id: 'p-low', hidden: !hints.low, role: 'status' }, '⚠️ ', t('payLow'))), { id: 'p-wage', optional: true, hint: t('wageHint'), error: e.wage }),
       field(t('qName'), h('input', { id: 'p-name', type: 'text', autocomplete: 'name', maxlength: 60, value: p.name, oninput: ev => { p.name = ev.target.value; } }), { id: 'p-name', optional: true }),
       field(t('qPhone'), h('input', { id: 'p-phone', type: 'tel', dir: 'ltr', inputmode: 'tel', autocomplete: 'tel', maxlength: 16, placeholder: lang === 'en' ? '07XX XXX XXX' : '۰۷۰۰ ۱۲۳ ۴۵۶', value: p.phone, oninput: ev => { p.phone = ev.target.value; } }), { id: 'p-phone', hint: t('phoneShownNote'), error: e.phone }),
+      field(t('contactPrefQ'), seg([['both', t('prefBoth')], ['call', t('prefCall')], ['whatsapp', t('prefWa')]], () => p.pref, v => { p.pref = v; }, 'p-pref-label'), { group: true, id: 'p-pref' }),
       field(t('qDetails'), h('textarea', { id: 'p-details', maxlength: 300, placeholder: t('detailsPh'), oninput: ev => { p.details = ev.target.value; } }, p.details), { id: 'p-details', optional: true }),
       h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', oninput: ev => { p.hp = ev.target.value; } }))),
       h('button', { class: 'btn btn-primary', type: 'submit', disabled: state.postSending }, state.postSending ? t('sending') : t('postBtn'))),
@@ -1413,12 +1789,13 @@ async function submitPost(ev) {
   if (p.hp) { state.postDone = true; refreshMain(); return; }
   if (!p.trade) e.trade = t('errTrade');
   if (!p.area) e.area = t('errArea');
+  if (p.etype !== 'person' && !p.company.trim()) e.company = t('errCompany');
   const phone = normPhone(p.phone);
   if (!phone) e.phone = t('errPhone');
   let wage = null;
   if (String(p.wage).trim()) {
     const n = parseInt(toLatin(p.wage).replace(/\D/g, ''), 10);
-    if (!n || n > 50000) e.wage = t('errWage'); else wage = n;
+    if (!n || n > (p.unit === 'job' ? 1000000 : 50000)) e.wage = t('errWage'); else wage = n;
   }
   state.postErrors = e; state.postFormError = '';
   if (Object.keys(e).length) { refreshMain(); focusFirstError(); return; }
@@ -1427,12 +1804,19 @@ async function submitPost(ev) {
   try {
     await store.addJob({
       id, owner_token: token,
-      trade: p.trade, workers_needed: p.count, area: p.area, when_day: p.when, wage,
+      trade: p.trade, workers_needed: p.count, area: p.area, when_day: p.when,
+      wage, pay_unit: p.unit, start_time: p.start || null, hours: p.hours ? parseInt(p.hours, 10) : null,
+      landmark: p.landmark.trim().slice(0, 80) || null,
+      employer_type: p.etype, company_name: p.etype !== 'person' ? (p.company.trim().slice(0, 80) || null) : null,
+      contact_pref: p.pref,
       employer_name: p.name.trim().slice(0, 60) || null, employer_phone: phone,
       details: p.details.trim().slice(0, 300) || null, lang
     });
-    ls.set('kaaryab-employer', { name: p.name.trim(), phone: p.phone.trim() });
-    saveMyJobs(myJobs().concat([{ id, token, trade: p.trade, area: p.area, count: p.count, created_at: new Date().toISOString() }]));
+    let code = null;
+    try { code = await store.jobNo(id); } catch (err) { code = null; }
+    state.postedCode = code;
+    ls.set('kaaryab-employer', { name: p.name.trim(), phone: p.phone.trim(), etype: p.etype, company: p.company.trim(), pref: p.pref });
+    saveMyJobs(myJobs().concat([{ id, token, code, trade: p.trade, area: p.area, count: p.count, created_at: new Date().toISOString() }]));
     state.postDone = true; jobsLoadedAt = 0; state.jobsError = false;
   } catch (err) {
     state.postFormError = err && err.code === 'limit' ? t('errLimit') : err && err.code === 'blocked' ? t('errBlocked') : t('errNetwork');
@@ -1445,10 +1829,12 @@ function viewRegister() {
   const r = state.reg, e = state.regErrors;
   if (state.regDone) {
     const actions = [];
-    if (r.helper) actions.push(h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { state.reg = Object.assign(freshReg(), { helper: true, area: r.area }); state.regDone = false; state.regAlready = false; refreshMain(); window.scrollTo(0, 0); } }, t('regAnother')));
+    if (r.helper) actions.push(h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { state.reg = Object.assign(freshReg(), { helper: true, area: r.area }); state.regDone = false; state.regAlready = false; state.regNumber = null; refreshMain(); window.scrollTo(0, 0); } }, t('regAnother')));
     actions.push(h('a', { class: r.helper ? 'btn btn-quiet' : 'btn btn-primary', href: '#jobs' }, t('seeJobs')));
     actions.push(h('a', { class: 'btn btn-quiet', href: '#home' }, t('backHome')));
-    return doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), t('regDoneBody'), actions, 'registered_done');
+    return doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), t('regDoneBody'), actions, 'registered_done',
+      !state.regAlready && state.regNumber ? t('memberNo', { n: num(state.regNumber) }) : null,
+      !state.regAlready && state.regNumber ? t('memberKeep') : null);
   }
   return frag(
     h('h1', { class: 'title' }, t('regTitle')),
@@ -1478,15 +1864,51 @@ async function submitRegister(ev) {
   if (Object.keys(e).length) { refreshMain(); focusFirstError(); return; }
   state.regSending = true; refreshMain();
   try {
-    await store.addWorker({ name: r.name.trim().slice(0, 60), phone, trades: r.trades.slice(0, 16), area: r.area, source: r.helper ? 'helper' : 'self', lang });
+    state.regNumber = await store.registerWorker({ name: r.name.trim().slice(0, 60), phone, trades: r.trades.slice(0, 16), area: r.area, source: r.helper ? 'helper' : 'self', lang });
     state.regDone = true; state.regAlready = false;
   } catch (err) {
     if (err && err.code === 'duplicate') { state.regDone = true; state.regAlready = true; }
-    else state.regFormError = t('errNetwork');
+    else state.regFormError = err && err.code === 'limit' ? t('errLimit') : t('errNetwork');
   }
   state.regSending = false;
   refreshMain();
   window.scrollTo(0, 0);
+}
+function viewHelp() {
+  const isUrl = u => /^https:\/\/[^\s]+$/.test(u || '');
+  const ph = normPhone(CONFIG.supportPhone);
+  const items = [];
+  if (ph) items.push(['📞', t('contactPhone'), displayPhone(ph), 'tel:' + ph, true]);
+  if (ph) items.push(['💬', 'WhatsApp', displayPhone(ph), 'https://wa.me/' + ph.slice(1), true]);
+  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CONFIG.contactEmail || '')) items.push(['✉️', t('contactEmail'), CONFIG.contactEmail, 'mailto:' + CONFIG.contactEmail, true]);
+  if (isUrl(CONFIG.whatsappChannel)) items.push(['📢', t('contactWhatsapp'), '', CONFIG.whatsappChannel]);
+  if (isUrl(CONFIG.facebook)) items.push(['👍', t('contactFacebook'), '', CONFIG.facebook]);
+  if (isUrl(CONFIG.instagram)) items.push(['📷', t('contactInstagram'), '', CONFIG.instagram]);
+  if (isUrl(CONFIG.telegram)) items.push(['✈️', t('contactTelegram'), '', CONFIG.telegram]);
+  return frag(
+    h('h1', { class: 'title' }, t('helpTitle')),
+    h('p', { class: 'muted' }, t('helpIntro')),
+    items.length
+      ? h('div', { class: 'contacts' }, items.map(([icon, label, value, href, ltr]) =>
+          h('a', { class: 'contact', href, target: href.indexOf('http') === 0 ? '_blank' : null, rel: 'noopener' },
+            h('span', { class: 'contact-icon', 'aria-hidden': 'true' }, icon),
+            h('span', { class: 'contact-text' }, h('b', null, label), value ? h('bdi', { dir: ltr ? 'ltr' : null }, value) : null))))
+      : h('p', { class: 'note' }, t('noContacts')),
+    h('div', { class: 'panel' }, h('p', null, '⚑ ', t('helpReport')), h('p', { class: 'muted small' }, t('helpNumber'))),
+    freeNotice(),
+    h('details', { class: 'privacy' }, h('summary', null, t('privacyTitle')), h('p', null, t('privacyBody'))),
+    h('footer', { class: 'foot' }, h('p', null, t('footerAbout'))));
+}
+function routeCode() { const m = (location.hash || '').match(/^#j-(\d{1,9})$/); return m ? parseInt(m[1], 10) : null; }
+function viewSingleJob() {
+  ensureJobs();
+  const code = routeCode();
+  const job = (state.jobs || []).find(j => j.job_no === code && stillValid(j));
+  return frag(
+    h('h1', { class: 'title' }, t('jobsTitle')),
+    !state.jobs ? jobsBlock([]) : job ? jobCard(job) : h('div', { class: 'empty' }, h('p', null, t('jobNotFound'))),
+    h('a', { class: 'btn btn-quiet wide', href: '#jobs' }, t('seeAllJobs')),
+    freeNotice());
 }
 
 /* ---------- team view (#admin), English only ---------- */
@@ -1506,9 +1928,16 @@ function viewAdmin() {
   const box = h('div', { class: 'admin', dir: 'ltr', lang: 'en' });
   if (!admin.session) { box.append(adminLogin()); return box; }
   if (!admin.loaded && !admin.loading && !admin.error) adminLoad();
+  if (admin.loaded && !admin.role) {
+    box.append(frag(
+      h('h1', { class: 'title' }, 'Not on the team list'),
+      h('p', null, 'This login works, but it hasn’t been added to the team. Ask the owner to add your email.'),
+      actionBtn('Sign out', adminLogout)));
+    return box;
+  }
   box.append(frag(
     h('div', { class: 'admin-head' },
-      h('h1', { class: 'title' }, 'Team view'),
+      h('h1', { class: 'title' }, 'Team view ', admin.role ? chip(admin.role === 'owner' ? 'Owner' : 'Team member', admin.role === 'owner' ? 'ok' : null) : null),
       h('div', { class: 'row-actions' },
         actionBtn('Reload', () => { admin.error = ''; adminLoad(); }),
         actionBtn('Sign out', adminLogout))),
@@ -1550,14 +1979,16 @@ function adminLogin() {
 }
 function adminLogout() {
   admin.session = null; ss.del('kaaryab-admin');
-  Object.assign(admin, { jobs: [], workers: [], reports: [], blocked: [], loaded: false, error: '', matchFor: null });
+  Object.assign(admin, { role: null, jobs: [], workers: [], reports: [], blocked: [], verified: [], views: [], loaded: false, error: '', matchFor: null });
   refreshMain();
 }
 async function adminLoad() {
   admin.loading = true; admin.error = ''; refreshMain();
   try {
-    const res = await Promise.all([store.admin.listJobs(), store.admin.listWorkers(), store.admin.listReports(), store.admin.listBlocked()]);
-    admin.jobs = res[0] || []; admin.workers = res[1] || []; admin.reports = res[2] || []; admin.blocked = res[3] || [];
+    const res = await Promise.all([store.admin.myRole(), store.admin.listJobs(), store.admin.listWorkers(), store.admin.listReports(), store.admin.listBlocked(), store.admin.listVerified(), store.admin.listViews()]);
+    admin.role = res[0] || null;
+    admin.jobs = res[1] || []; admin.workers = res[2] || []; admin.reports = res[3] || []; admin.blocked = res[4] || [];
+    admin.verified = res[5] || []; admin.views = res[6] || [];
     admin.loaded = true;
   } catch (e) {
     if (e && (e.code === 'auth' || e.code === 'login')) { admin.session = null; ss.del('kaaryab-admin'); admin.loginError = 'Please sign in again.'; }
@@ -1587,19 +2018,21 @@ function blockEmployer(j) {
   adminSave(() => store.admin.blockPhone(j.employer_phone, 'blocked from job ' + j.id), 'Number blocked and its open jobs removed');
 }
 function channelText(j) {
-  const tr = tradeById(j.trade), a = areaById(j.area), n = j.workers_needed || 1;
+  const tr = tradeById(j.trade), a = areaById(j.area), n = j.workers_needed || 1, unit = j.pay_unit || 'day';
   const fa = v => numIn(v, 'fa');
+  const both = k => STR.fa[k] + ' | ' + STR.ps[k];
   const lines = [
     tr.icon + ' ' + tr.fa + ' | ' + tr.ps,
     '👷 ' + (n === 1 ? 'یک کارگر' : fa(n) + ' کارگر') + ' | ' + (n === 1 ? 'یو کارګر' : fa(n) + ' کارګره'),
-    '📍 ' + a.fa + (a.ps !== a.fa ? ' | ' + a.ps : ''),
-    '📅 ' + STR.fa[whenKey(j.when_day)] + ' | ' + STR.ps[whenKey(j.when_day)],
-    j.wage ? '💰 ' + fa(j.wage) + ' ' + STR.fa.wageUnit + ' | ' + fa(j.wage) + ' ' + STR.ps.wageUnit : '💰 ' + STR.fa.wageAgreed + ' | ' + STR.ps.wageAgreed,
+    '📍 ' + a.fa + (a.ps !== a.fa ? ' | ' + a.ps : '') + (j.landmark ? ' (' + j.landmark + ')' : ''),
+    '📅 ' + both(whenKey(j.when_day)) + (j.start_time ? ' 🕗 ' + timeLabel(j.start_time, 'fa') : ''),
+    j.wage ? '💰 ' + fa(j.wage) + ' ' + STR.fa[unitStrKey(unit)] + ' | ' + fa(j.wage) + ' ' + STR.ps[unitStrKey(unit)] : '💰 ' + both('wageAgreed'),
+    j.employer_type !== 'person' && j.company_name ? '🏢 ' + j.company_name + (j.company_verified ? ' ✅' : '') : null,
     j.details ? '📝 ' + j.details : null,
-    '📞 ' + j.employer_phone,
-    j.verified ? '✅ ' + STR.fa.verified + ' | ' + STR.ps.verified : null,
-    '⚠️ ' + STR.fa.shareFree + ' | ' + STR.ps.shareFree,
-    '🔗 ' + siteLink()
+    j.verified ? '✅ ' + both('verified') : null,
+    j.job_no ? '🔢 ' + STR.fa.jobCode.replace('{n}', fa(j.job_no)) : null,
+    '⚠️ ' + both('shareFree'),
+    '👉 ' + jobLink(j)
   ];
   return lines.filter(Boolean).join('\n');
 }
@@ -1633,26 +2066,41 @@ function adminJobCard(j, rep) {
   const tr = tradeById(j.trade);
   const statusKind = j.status === 'open' ? 'ok' : j.status === 'removed' ? 'bad' : null;
   const isBlocked = admin.blocked.some(b => b.phone === j.employer_phone);
+  const views = admin.views.filter(v => v.job_id === j.id).length;
+  const unit = j.pay_unit || 'day';
+  const isBiz = j.employer_type && j.employer_type !== 'person';
   return h('article', { class: 'job' },
     h('div', { class: 'job-top' },
       h('div', { class: 'job-icon', 'aria-hidden': 'true' }, tr.icon),
       h('div', { class: 'job-main' },
-        h('h3', { class: 'job-title' }, tr.en + ' × ' + (j.workers_needed || 1)),
+        h('h3', { class: 'job-title' }, (j.job_no ? '#' + j.job_no + '  ' : '') + tr.en + ' × ' + (j.workers_needed || 1)),
         h('div', { class: 'chips' },
-          chip(areaById(j.area).en), chip(WHEN_EN[j.when_day] || 'Today'),
-          chip(j.wage ? j.wage + ' AFN a day' : 'Pay by phone'), chip(enAgo(j.created_at))))),
+          chip(areaById(j.area).en + (j.landmark ? ' · ' + j.landmark : '')), chip(WHEN_EN[j.when_day] || 'Today'),
+          j.start_time ? chip('Starts ' + timeLabel(j.start_time, 'en')) : null,
+          j.hours ? chip(j.hours + ' h') : null,
+          chip(j.wage ? j.wage + ' AFN ' + (unit === 'hour' ? 'an hour' : unit === 'job' ? 'whole job' : 'a day') : 'Pay by phone'),
+          chip(enAgo(j.created_at))))),
     h('div', { class: 'chips' },
       chip(j.status, statusKind),
       j.outcome ? chip(OUTCOME_EN[j.outcome] || j.outcome) : null,
       j.verified ? chip('Checked', 'ok') : chip('Not checked', 'warn'),
+      isBiz ? chip((j.employer_type === 'shop' ? 'Shop' : 'Company') + (j.company_verified ? ' ✓ verified' : ''), j.company_verified ? 'ok' : null) : null,
+      chip('👁 ' + views + (views === 1 ? ' number view' : ' number views')),
+      j.contact_pref && j.contact_pref !== 'both' ? chip(j.contact_pref === 'call' ? 'Calls only' : 'WhatsApp only') : null,
       rep && rep.fake ? chip(rep.fake + ' scam report' + (rep.fake > 1 ? 's' : ''), 'bad') : null,
       rep && rep.unpaid ? chip(rep.unpaid + ' unpaid report' + (rep.unpaid > 1 ? 's' : ''), 'bad') : null,
       isBlocked ? chip('Number blocked', 'bad') : null),
     j.details ? h('p', { class: 'job-details' }, j.details) : null,
-    h('p', { class: 'small' }, 'Employer: ', j.employer_name || 'no name', ', ', h('bdi', null, displayPhone(j.employer_phone, 'en'))),
+    h('p', { class: 'small' }, 'Employer: ', j.employer_name || 'no name', isBiz && j.company_name ? ' (' + j.company_name + ')' : '', ', ', h('bdi', null, displayPhone(j.employer_phone, 'en'))),
     h('div', { class: 'row-actions' },
       callLink(j.employer_phone, 'Call employer', 'btn-s'),
       !j.verified ? actionBtn('Mark checked', () => adminUpdateJob(j, { verified: true }, 'Marked as checked')) : null,
+      isBiz && !j.company_verified ? actionBtn('Verify company', () => {
+        admin.jobs.forEach(x => { if (x.employer_phone === j.employer_phone) x.company_verified = true; });
+        if (!admin.verified.some(v => v.phone === j.employer_phone)) admin.verified.unshift({ phone: j.employer_phone, name: j.company_name, created_at: new Date().toISOString() });
+        refreshMain();
+        adminSave(() => store.admin.verifyCompany(j.employer_phone, j.company_name), 'Company verified: its future jobs show the badge');
+      }) : null,
       j.status === 'open' ? actionBtn('Copy for WhatsApp', async () => { toast((await copyText(channelText(j))) ? 'Copied. Paste it in your WhatsApp channel.' : 'Couldn’t copy on this device.'); }) : null,
       j.status === 'open' ? actionBtn(admin.matchFor === j.id ? 'Hide workers' : 'Find workers', () => { admin.matchFor = admin.matchFor === j.id ? null : j.id; refreshMain(); }) : null,
       j.status === 'open' ? actionBtn('Mark filled', () => adminUpdateJob(j, { status: 'filled', outcome: 'team_filled', filled_at: new Date().toISOString() }, 'Marked as filled')) : null,
@@ -1684,7 +2132,7 @@ function adminWorkers() {
     h('p', { class: 'small muted' }, list.length + ' of ' + admin.workers.length + ' workers'),
     list.slice(0, 300).map(w => h('div', { class: 'card' },
       h('div', null,
-        h('b', null, w.name), ' ', h('bdi', { class: 'muted' }, displayPhone(w.phone, 'en')),
+        w.member_no ? h('span', { class: 'chip' }, 'No. ' + w.member_no) : null, ' ', h('b', null, w.name), ' ', h('bdi', { class: 'muted' }, displayPhone(w.phone, 'en')),
         h('div', { class: 'chips' },
           (w.trades || []).map(id => chip(tradeById(id).icon + ' ' + tradeById(id).en)),
           chip(areaById(w.area).en),
@@ -1697,7 +2145,7 @@ function adminWorkers() {
           const patch = { active: !w.active }; Object.assign(w, patch); refreshMain();
           adminSave(() => store.admin.updateWorker(w.id, patch));
         }),
-        confirmBtn('del-' + w.id, 'Delete', 'Tap again to delete', () => {
+        admin.role === 'owner' && confirmBtn('del-' + w.id, 'Delete', 'Tap again to delete', () => {
           admin.workers = admin.workers.filter(x => x.id !== w.id); refreshMain();
           adminSave(() => store.admin.deleteWorker(w.id), 'Worker deleted');
         })))));
@@ -1722,17 +2170,21 @@ function downloadCsv(name, text) {
 function adminNumbers() {
   const weekAgo = Date.now() - 7 * 864e5;
   const t0 = v => new Date(v).getTime();
+  const owner = admin.role === 'owner';
   const jobs7 = admin.jobs.filter(j => t0(j.created_at) >= weekAgo);
   const viaApp7 = jobs7.filter(j => j.outcome === 'found_here' || j.outcome === 'team_filled').length;
   const answered7 = jobs7.filter(j => j.outcome).length;
   const workers7 = admin.workers.filter(w => t0(w.created_at) >= weekAgo).length;
   const active = admin.workers.filter(w => w.active).length;
-  const offers = admin.workers.reduce((s, w) => s + (w.offers || 0), 0);
+  const offers = admin.workers.reduce((s2, w) => s2 + (w.offers || 0), 0);
+  const views7 = admin.views.filter(v => t0(v.created_at) >= weekAgo).length;
   const byPhone = {};
   admin.jobs.forEach(j => { byPhone[j.employer_phone] = (byPhone[j.employer_phone] || 0) + 1; });
   const employers = Object.keys(byPhone).length;
   const repeat = Object.keys(byPhone).filter(k => byPhone[k] > 1).length;
   const unpaid = admin.reports.filter(r => r.reason === 'not_paid').length;
+  const fair = admin.jobs.filter(j => j.wage).length;
+  const fairN = admin.jobs.filter(j => j.wage && isFairPay(j)).length;
   const top = key => {
     const c = {};
     admin.jobs.forEach(j => { c[j[key]] = (c[j[key]] || 0) + 1; });
@@ -1744,31 +2196,46 @@ function adminNumbers() {
   const day = new Date().toISOString().slice(0, 10);
   return frag(
     h('div', { class: 'stats' },
+      stat(admin.workers.length, 'Workers registered (total)'),
+      stat(active, 'Active workers'),
       stat(jobs7.length, 'Jobs posted, last 7 days'),
-      stat(viaApp7, 'Filled through Kaaryab, last 7 days'),
-      stat(answered7 ? Math.round(viaApp7 / answered7 * 100) + '%' : '–', 'Of answered jobs, filled through Kaaryab'),
+      stat(viaApp7, 'Filled through the app, last 7 days'),
+      stat(answered7 ? Math.round(viaApp7 / answered7 * 100) + '%' : '–', 'Of answered jobs, filled through the app'),
+      stat(views7, 'Number views, last 7 days'),
       stat(repeat + ' of ' + employers, 'Employers who posted again (14 days)'),
       stat(workers7, 'New workers, last 7 days'),
-      stat(active + ' of ' + admin.workers.length, 'Active workers'),
+      stat(fair ? Math.round(fairN / fair * 100) + '%' : '–', 'Jobs with a wage that pay fairly'),
       stat(offers, 'Job offers made by the team'),
-      stat(admin.reports.length - unpaid + ' / ' + unpaid, 'Scam / unpaid reports (14 days)')),
+      stat(admin.reports.length - unpaid + ' / ' + unpaid, 'Scam / unpaid reports (14 days)'),
+      stat(admin.verified.length, 'Verified companies')),
     h('h2', null, 'What employers said (14 days)'),
     h('ol', { class: 'toplist' }, Object.keys(outcomes).map(k => h('li', null, (OUTCOME_EN[k] || 'No answer yet') + ': ' + outcomes[k]))),
     h('h2', null, 'Most requested work (14 days)'),
     h('ol', { class: 'toplist' }, top('trade').map(([k, n]) => h('li', null, tradeById(k).en + ': ' + n))),
     h('h2', null, 'Busiest areas (14 days)'),
     h('ol', { class: 'toplist' }, top('area').map(([k, n]) => h('li', null, areaById(k).en + ': ' + n))),
-    h('h2', null, 'Download for analysis'),
-    h('p', { class: 'small muted' }, 'The workers file contains private phone numbers. Keep it safe and delete it when done.'),
-    h('div', { class: 'row-actions' },
-      actionBtn('Jobs (CSV)', () => downloadCsv('kaaryab-jobs-' + day + '.csv', csvOf(admin.jobs, ['created_at', 'trade', 'workers_needed', 'area', 'when_day', 'wage', 'employer_name', 'employer_phone', 'details', 'status', 'outcome', 'verified', 'filled_at']))),
-      actionBtn('Workers (CSV)', () => downloadCsv('kaaryab-workers-' + day + '.csv', csvOf(admin.workers, ['created_at', 'name', 'phone', 'trades', 'area', 'source', 'active', 'offers', 'last_offered_at']))),
-      actionBtn('Reports (CSV)', () => downloadCsv('kaaryab-reports-' + day + '.csv', csvOf(admin.reports, ['created_at', 'job_id', 'reason'])))),
+    owner && h('h2', null, 'Download for analysis'),
+    owner && h('p', { class: 'small muted' }, 'The workers file contains private phone numbers. Keep it safe and delete it when done.'),
+    owner && h('div', { class: 'row-actions' },
+      actionBtn('Jobs (CSV)', () => downloadCsv('jobs-' + day + '.csv', csvOf(admin.jobs, ['job_no', 'created_at', 'trade', 'workers_needed', 'area', 'landmark', 'when_day', 'start_time', 'hours', 'wage', 'pay_unit', 'employer_type', 'company_name', 'company_verified', 'employer_name', 'employer_phone', 'contact_pref', 'details', 'status', 'outcome', 'verified', 'filled_at']))),
+      actionBtn('Workers (CSV)', () => downloadCsv('workers-' + day + '.csv', csvOf(admin.workers, ['member_no', 'created_at', 'name', 'phone', 'trades', 'area', 'source', 'active', 'offers', 'last_offered_at']))),
+      actionBtn('Reports (CSV)', () => downloadCsv('reports-' + day + '.csv', csvOf(admin.reports, ['created_at', 'job_id', 'reason'])))),
+    h('h2', null, 'Verified companies'),
+    admin.verified.length
+      ? admin.verified.map(v => h('div', { class: 'arow' },
+          h('div', null, h('b', null, v.name || 'no name'), ' ', h('bdi', { class: 'muted' }, displayPhone(v.phone, 'en')), h('div', { class: 'small muted' }, 'Verified ' + enAgo(v.created_at))),
+          owner && h('div', { class: 'row-actions' }, actionBtn('Remove badge', () => {
+            admin.verified = admin.verified.filter(x => x.phone !== v.phone);
+            admin.jobs.forEach(x => { if (x.employer_phone === v.phone) x.company_verified = false; });
+            refreshMain();
+            adminSave(() => store.admin.unverifyCompany(v.phone), 'Badge removed');
+          }))))
+      : h('p', { class: 'muted' }, 'No verified companies yet. Use “Verify company” on a company’s job after you’ve called them.'),
     h('h2', null, 'Blocked numbers'),
     admin.blocked.length
       ? admin.blocked.map(b => h('div', { class: 'arow' },
           h('div', null, h('bdi', null, displayPhone(b.phone, 'en')), h('div', { class: 'small muted' }, 'Blocked ' + enAgo(b.created_at))),
-          h('div', { class: 'row-actions' }, actionBtn('Unblock', () => {
+          owner && h('div', { class: 'row-actions' }, actionBtn('Unblock', () => {
             admin.blocked = admin.blocked.filter(x => x.phone !== b.phone); refreshMain();
             adminSave(() => store.admin.unblockPhone(b.phone), 'Number unblocked');
           }))))
@@ -1778,12 +2245,15 @@ function adminNumbers() {
 /* ---------- routing and rendering ---------- */
 function route() {
   const r = (location.hash || '').replace(/^#/, '');
-  return ['home', 'jobs', 'post', 'register', 'admin'].indexOf(r) !== -1 ? r : 'home';
+  if (/^j-\d{1,9}$/.test(r)) return 'job';
+  return ['home', 'jobs', 'post', 'register', 'help', 'admin'].indexOf(r) !== -1 ? r : 'home';
 }
 function view(r) {
   if (r === 'jobs') return viewJobs();
   if (r === 'post') return viewPost();
   if (r === 'register') return viewRegister();
+  if (r === 'help') return viewHelp();
+  if (r === 'job') return viewSingleJob();
   if (r === 'admin') return viewAdmin();
   return viewHome();
 }
@@ -1828,6 +2298,7 @@ const $app = document.getElementById('app');
 window.addEventListener('hashchange', () => renderAll(true));
 renderAll(true);
 loadAudio();
+loadPayGuide();
 
 // Installable app + offline shell, only on the real (live) site.
 if (LIVE) {

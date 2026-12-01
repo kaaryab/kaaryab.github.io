@@ -1,4 +1,4 @@
-# Kaaryab: go live today (free)
+# Kara (کارا): setup, updates and launch guide
 
 The app is hosted on **GitHub Pages** and its data is stored in **Supabase**. Both are free. Plan for about 45 minutes.
 
@@ -20,9 +20,10 @@ The app is hosted on **GitHub Pages** and its data is stored in **Supabase**. Bo
 2. Name the project `kaaryab` and save the database password somewhere safe.
 3. For the region, pick **Frankfurt (EU Central)**. You’re based in the UK, and EU storage keeps UK data-protection rules simple.
 4. Wait until the project has finished setting up.
-5. Open **SQL Editor** and start a new query.
-6. Open `supabase-setup.sql` from this folder. On the **last line**, replace `YOUR-EMAIL@example.com` with your email.
-7. Paste the whole file into the editor and press **Run**. It should finish with “Success”.
+5. You don't paste any database code. GitHub creates and updates the database for you once you've done the **one-time setup for automatic updates** below.
+6. Once GitHub's first run has finished with a green tick, open **SQL Editor** and run this one line with your email. It makes you the owner:
+   `insert into public.admins (email, role) values ('YOUR-EMAIL', 'owner') on conflict (email) do update set role = 'owner';`
+7. (Removed: no more pasting long scripts.)
 8. Open **Authentication**, then **Users**, and **add a user** with that same email and a strong password. Tick “auto-confirm” if it’s offered.
 9. In Authentication, find **“Allow new users to sign up”** and turn it **off**. This keeps the team view private.
 10. Open **Project Settings**, then **API Keys**. Copy and keep two things:
@@ -96,7 +97,7 @@ Do this on your phone, using a real Afghan-format number like `07xx xxx xxx`. A 
 
 **WhatsApp channel**
 1. In WhatsApp, open **Updates**, press **+**, then **New channel**.
-2. Name it `کاریاب Kaaryab`.
+2. Name it `کارا Kara`.
    - Use `icons/icon-512.png` as the picture.
    - Description: کار نزدیک شما در کابل. رایگان و بدون واسطه. هرگز برای کار پول ندهید.
 3. Open the channel info, tap **Share link**, and copy the link.
@@ -104,7 +105,7 @@ Do this on your phone, using a real Afghan-format number like `07xx xxx xxx`. A 
 5. Each day, in the team view, press **Copy for WhatsApp** on each checked job and paste it into the channel.
 
 **Facebook page**
-1. Create a page named **کاریاب - Kaaryab** with the category **Community service** or **Non-profit organisation**.
+1. Create a page named **کارا - Kara** with the category **Community service** or **Non-profit organisation**.
 2. Set `icons/icon-512.png` as the profile picture and `og-image.png` as the cover.
 3. Add your site address as the website, then publish a first post with the link.
 
@@ -137,7 +138,66 @@ Do this on your phone, using a real Afghan-format number like `07xx xxx xxx`. A 
 - **Advice:** skip it for now. iPhone users can open the website and choose **Share**, then **Add to Home Screen**.
 
 **Free for everyone, today**
-- On Android, the live site shows an **“Install”** button. It puts Kaaryab on the home screen like an app.
+- On Android, the live site shows an **“Install”** button. It puts the app on the home screen like an app.
+
+## How updates work (automatic)
+
+**Every update is one upload.** When Claude sends you a new package:
+1. Unzip it.
+2. On GitHub, choose **Add file → Upload files**, drag in everything inside the folder, and press **Commit changes**.
+
+GitHub then does two things by itself:
+- It republishes the website, in about 1 to 2 minutes.
+- If the package changed `database/schema.sql`, it updates the database. You can watch this in the **Actions** tab. A green tick means done, and a red cross means nothing was changed. If you see a red cross, send Claude a screenshot.
+
+Database updates are **all or nothing**: if anything goes wrong, the database stays exactly as it was. You can also run the update by hand: open **Actions → Update database → Run workflow**.
+
+## One-time setup for automatic updates (about 5 minutes)
+
+1. **Get the connection address.** In Supabase, click **Connect** at the top of your project. Choose **Session pooler**, because GitHub can't use the "Direct connection". Copy the address that starts with `postgresql://`.
+2. **Add your password.** Replace `[YOUR-PASSWORD]` in that address with your database password.
+   - If you don't have the password, reset it under **Project Settings → Database → Reset database password**.
+   - Use only letters and numbers, so the address doesn't break.
+3. **Save it as a secret on GitHub.** In your repository, open **Settings → Secrets and variables → Actions → New repository secret**.
+   - Name: `SUPABASE_DB_URL`
+   - Value: the full address
+   - Press **Add secret**.
+4. **Run it once by hand.** Open **Actions → Update database → Run workflow**. A green tick means it's connected.
+
+**Keep it safe:**
+- This secret is encrypted. Nobody can read it back, not even you, and it never appears in your public files or in the logs.
+- Only give **write** access to the repository to people you trust completely, because anyone who can change the files can use the secret.
+
+## Settings at the top of `index.html`
+
+| Setting | What it does |
+|---|---|
+| `appName` | The app's name in Farsi, Pashto and English. Change it here and the whole app follows. |
+| `supportPhone` | The Afghan help number your team answers. It appears on the Support page. |
+| `contactEmail` | The official business email, e.g. info@yourdomain. It appears on the Support page. |
+| `whatsappChannel`, `facebook`, `instagram`, `telegram` | Full links to your pages. Each one appears on the Support page once you fill it in. |
+
+## How pay works
+
+- **No hard minimum.** Research from online job platforms shows a forced minimum leads to fewer jobs being posted. In Kabul, where there are far more workers than jobs, that would hurt the weakest workers most.
+- **A fair-pay guide instead.** The form shows the usual daily pay for each kind of work. At first this is the national average from WFP market reports (about 300 afghani unskilled, 650 skilled). Once the app has 10 or more jobs of that kind in the last 30 days, it switches to its own typical (middle) pay.
+- **A gentle warning, not a block.** An offer more than 20% below the usual pay gets a warning, but it can still be posted.
+- **A "Fair pay" badge** goes on jobs that pay at or above the usual rate.
+
+## Team roles
+
+There are two kinds of team login:
+- **Owner (you):** everything.
+- **Team member:** the daily work. They can check, fill, remove and reopen jobs, see and call workers, record offers, pause workers, and block scam numbers. They **cannot** delete workers, unblock numbers, delete reports, download data files, or change who is on the team. The database itself enforces this, not just the buttons.
+
+**Adding a team member (owner only):**
+1. In Supabase, go to **Authentication → Users → Add user**. Enter their email and a password, and tick **Auto Confirm User**.
+2. In the **SQL Editor**, run this line with their email:
+   `insert into public.admins (email, role) values ('THEIR-EMAIL', 'team') on conflict (email) do update set role = 'team';`
+3. Send them `https://kaaryab.github.io/#admin`. Send the password separately, not in the same message.
+
+**Removing a team member:** run `delete from public.admins where email = 'THEIR-EMAIL';` and delete their user under Authentication → Users.
+
 
 ## Read-aloud
 
@@ -162,7 +222,8 @@ Do this on your phone, using a real Afghan-format number like `07xx xxx xxx`. A 
 | File | What it is |
 |---|---|
 | `index.html` | The whole app. Settings are at the top. |
-| `supabase-setup.sql` | The database and its privacy rules, tested and safe to re-run |
+| `database/schema.sql` | The whole database and its privacy rules. GitHub applies it automatically, all or nothing. |
+| `.github/workflows/database.yml` | The automatic database update |
 | `sw.js`, `manifest.webmanifest`, `icons/`, `fonts/` | Let the app install on phones and work on weak connections, with the Vazirmatn font |
 | `og-image.png` | The picture shown when the link is shared |
 | `TRANSLATION-REVIEW.md` | Every Farsi and Pashto line, for native speakers to check |

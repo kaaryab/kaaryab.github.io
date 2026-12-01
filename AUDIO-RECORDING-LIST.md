@@ -13,7 +13,7 @@ Ask one clear, friendly native speaker for each language. Your coordinator is id
 3. Read the lines **in order**, at a calm and natural speed, with **2 seconds of silence** between lines.
 4. Send the file(s) to the project owner. Claude can cut them into clips, name them, and make the `audio` folder for you.
 
-There are 92 short lines per language. Most take 1 to 2 seconds, so the whole list takes about 15 minutes.
+There are 105 short lines per language. Most take 1 to 2 seconds, so the whole list takes about 15 minutes.
 
 ## Lines to read
 
@@ -87,30 +87,43 @@ There are 92 short lines per language. Most take 1 to 2 seconds, so the whole li
 | 66 | `area_charqala` | چهارقلعه | چهارقلعه |
 | 67 | `area_darulaman` | دارالامان | دارالامان |
 | 68 | `area_dehmazang` | ده مزنگ | ده مزنگ |
-| 69 | `area_other` | جای دیگر در کابل | په کابل کې بل ځای |
-| 70 | `when_today` | امروز | نن |
-| 71 | `when_tomorrow` | فردا | سبا |
-| 72 | `when_week` | این هفته | دا اونۍ |
-| 73 | `wage_intro` | مزد روزانه | ورځنۍ مزدوري |
-| 74 | `num_1000` | هزار | زر |
-| 75 | `num_2000` | دو هزار | دوه زره |
-| 76 | `num_3000` | سه هزار | درې زره |
-| 77 | `num_4000` | چهار هزار | څلور زره |
-| 78 | `num_5000` | پنج هزار | پنځه زره |
-| 79 | `num_100` | صد | سل |
-| 80 | `num_200` | دوصد | دوه سوه |
-| 81 | `num_300` | سه‌صد | درې سوه |
-| 82 | `num_400` | چهارصد | څلور سوه |
-| 83 | `num_500` | پنجصد | پنځه سوه |
-| 84 | `num_600` | ششصد | شپږ سوه |
-| 85 | `num_700` | هفتصد | اووه سوه |
-| 86 | `num_800` | هشتصد | اته سوه |
-| 87 | `num_900` | نهصد | نهه سوه |
-| 88 | `num_50` | پنجاه | پنځوس |
-| 89 | `and` | و | او |
-| 90 | `afghani` | افغانی | افغانۍ |
-| 91 | `wage_agreed` | مزد توافقی است | مزدوري توافقي ده |
-| 92 | `verified` | تأیید شده توسط تیم ما | زموږ ټیم تایید کړی |
+| 69 | `area_kartesakhi` | کارته سخی | کارته سخی |
+| 70 | `area_pulesokhta` | پل سوخته | پل سوخته |
+| 71 | `area_silo` | سیلو | سیلو |
+| 72 | `area_chehelsotoon` | چهلستون | چهلستون |
+| 73 | `area_bagrami` | بگرامی | بگرامی |
+| 74 | `area_paghman` | پغمان | پغمان |
+| 75 | `area_qalaewahid` | قلعه وحید | قلعه وحید |
+| 76 | `area_qalaezamankhan` | قلعه زمان خان | قلعه زمان خان |
+| 77 | `area_wazirabad` | وزیرآباد | وزیرآباد |
+| 78 | `area_bibimahro` | بی بی مهرو | بی بی مهرو |
+| 79 | `area_sherpur` | شیرپور | شیرپور |
+| 80 | `area_jamalmina` | جمال مینه | جمال مینه |
+| 81 | `area_kololapushta` | کلوله پشته | کلوله پشته |
+| 82 | `area_other` | جای دیگر در کابل | په کابل کې بل ځای |
+| 83 | `when_today` | امروز | نن |
+| 84 | `when_tomorrow` | فردا | سبا |
+| 85 | `when_week` | این هفته | دا اونۍ |
+| 86 | `wage_intro` | مزد روزانه | ورځنۍ مزدوري |
+| 87 | `num_1000` | هزار | زر |
+| 88 | `num_2000` | دو هزار | دوه زره |
+| 89 | `num_3000` | سه هزار | درې زره |
+| 90 | `num_4000` | چهار هزار | څلور زره |
+| 91 | `num_5000` | پنج هزار | پنځه زره |
+| 92 | `num_100` | صد | سل |
+| 93 | `num_200` | دوصد | دوه سوه |
+| 94 | `num_300` | سه‌صد | درې سوه |
+| 95 | `num_400` | چهارصد | څلور سوه |
+| 96 | `num_500` | پنجصد | پنځه سوه |
+| 97 | `num_600` | ششصد | شپږ سوه |
+| 98 | `num_700` | هفتصد | اووه سوه |
+| 99 | `num_800` | هشتصد | اته سوه |
+| 100 | `num_900` | نهصد | نهه سوه |
+| 101 | `num_50` | پنجاه | پنځوس |
+| 102 | `and` | و | او |
+| 103 | `afghani` | افغانی | افغانۍ |
+| 104 | `wage_agreed` | مزد توافقی است | مزدوري توافقي ده |
+| 105 | `verified` | تأیید شده توسط تیم ما | زموږ ټیم تایید کړی |
 
 ## Technical note (for whoever uploads the files)
 

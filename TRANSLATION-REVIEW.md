@@ -60,13 +60,13 @@ Please check every Farsi and Pashto line. Mark anything that sounds unnatural, t
 | 52 | Daily jobs on WhatsApp | کارهای روزانه در واتس‌اپ | ورځني کارونه په واټساپ کې | |
 | 53 | Follow our channel to see new jobs every day. | کانال ما را دنبال کنید تا هر روز کارهای تازه را ببینید. | زموږ چینل تعقیب کړئ چې هره ورځ تازه کارونه ووینئ. | |
 | 54 | Follow on WhatsApp | دنبال کردن در واتس‌اپ | په واټساپ کې تعقیب | |
-| 55 | Install Kaaryab on your phone | کاریاب را روی تلفن نصب کنید | کاریاب په خپل تلیفون کې نصب کړئ | |
+| 55 | Install {app} on your phone | {app} را روی تلفن نصب کنید | {app} په خپل تلیفون کې نصب کړئ | |
 | 56 | It opens like an app and works on weak internet. | مثل یک اپ باز می‌شود و با انترنت ضعیف هم کار می‌کند. | د یوې اپ په څېر خلاصېږي او په کمزوري انټرنېټ هم کار کوي. | |
 | 57 | Install | نصب | نصب | |
 | 58 | Your jobs | اعلان‌های شما | ستاسو اعلانونه | |
 | 59 | When you have enough workers, close the job so the calls stop. | وقتی کارگر کافی پیدا کردید، اعلان را ببندید تا زنگ‌ها قطع شود. | کله چې بس کارګران مو پیدا کړل، اعلان وتړئ چې زنګونه ودرېږي. | |
 | 60 | Did you find workers? | کارگر پیدا کردید؟ | کارګر مو پیدا کړ؟ | |
-| 61 | Yes, through Kaaryab | بلی، از طریق کاریاب | هو، د کاریاب له لارې | |
+| 61 | Yes, through {app} | بلی، از طریق {app} | هو، د {app} له لارې | |
 | 62 | Yes, another way | بلی، از راه دیگر | هو، له بلې لارې | |
 | 63 | No longer needed | دیگر لازم نیست | نور اړتیا نشته | |
 | 64 | Not yet | هنوز نه | لا نه | |
@@ -78,7 +78,7 @@ Please check every Farsi and Pashto line. Mark anything that sounds unnatural, t
 | 70 | Where? | کجا؟ | چېرته؟ | |
 | 71 | Choose an area | ساحه را انتخاب کنید | سیمه وټاکئ | |
 | 72 | When? | چه وقت؟ | کله؟ | |
-| 73 | Daily pay (Afghani) | مزد روزانه (افغانی) | ورځنۍ مزدوري (افغانۍ) | |
+| 73 | Pay (Afghani) | مزد (افغانی) | مزدوري (افغانۍ) | |
 | 74 | optional | اختیاری | اختیاري | |
 | 75 | Leave empty to agree on pay by phone. | اگر خالی بماند، مزد را تلفنی توافق کنید. | که تش پاتې شي، مزدوري په تلیفون کې جوړه کړئ. | |
 | 76 | Your name | نام شما | ستاسو نوم | |
@@ -86,7 +86,7 @@ Please check every Farsi and Pashto line. Mark anything that sounds unnatural, t
 | 78 | Like 0700123456 | مثل ۰۷۰۰۱۲۳۴۵۶ | لکه ۰۷۰۰۱۲۳۴۵۶ | |
 | 79 | Details | توضیحات | نور معلومات | |
 | 80 | Example: carry bricks to the second floor, 8 am | مثلاً: بردن خشت به منزل دوم، ساعت ۸ صبح | لکه: دویم پوړ ته د خښتو وړل، سهار ۸ بجې | |
-| 81 | Your number will show on the job so workers can call you. | شماره شما در اعلان نشان داده می‌شود تا کارگرها زنگ بزنند. | ستاسو شمېره په اعلان کې ښودل کېږي چې کارګران زنګ ووهي. | |
+| 81 | Your number only shows when a worker taps “Show number”. | شماره شما فقط وقتی نشان داده می‌شود که کارگر روی «نمایش شماره» بزند. | ستاسو شمېره یوازې هغه وخت ښکاري چې کارګر «شمېره ښکاره کړئ» کېکاږي. | |
 | 82 | Post job | اعلان را نشر کنید | اعلان خپور کړئ | |
 | 83 | Sending… | در حال ارسال… | لېږل کېږي… | |
 | 84 | Your job is posted | اعلان شما نشر شد | ستاسو اعلان خپور شو | |
@@ -120,11 +120,60 @@ Please check every Farsi and Pashto line. Mark anything that sounds unnatural, t
 | 112 | An employer posts a job. | کارفرما کار را اعلان می‌کند. | کارګمارونکی کار اعلانوي. | |
 | 113 | Workers see it and call. | کارگرها اعلان را می‌بینند و زنگ می‌زنند. | کارګران اعلان ګوري او زنګ وهي. | |
 | 114 | You agree on the work and pay together. | خودتان سر کار و مزد توافق می‌کنید. | پخپله د کار او مزدورۍ پر سر جوړجاړی کوئ. | |
-| 115 | Help | کمک | مرسته | |
+| 115 | Support | پشتیبانی | ملاتړ | |
 | 116 | Help number: {phone} | شماره کمک: {phone} | د مرستې شمېره: {phone} | |
-| 117 | Kaaryab is a free, non-profit service. | کاریاب یک خدمت رایگان و غیرانتفاعی است. | کاریاب یو وړیا او غیرانتفاعي خدمت دی. | |
+| 117 | {app} is a free, non-profit service. | {app} یک خدمت رایگان و غیرانتفاعی است. | {app} یو وړیا او غیرانتفاعي خدمت دی. | |
 | 118 | Privacy | حریم شخصی | شخصي حریم | |
 | 119 | We keep only what’s needed to find work: name, phone, kind of work and area. Only our team sees workers’ numbers. To delete your details, call or message the help number. | ما فقط معلوماتی را نگه می‌داریم که برای پیدا کردن کار لازم است: نام، شماره، نوع کار و ساحه. شماره کارگرها را فقط تیم ما می‌بیند. برای پاک کردن معلومات خود به شماره کمک زنگ بزنید یا پیام بدهید. | موږ یوازې هغه معلومات ساتو چې د کار موندلو لپاره اړین دي: نوم، شمېره، د کار ډول او سیمه. د کارګرانو شمېرې یوازې زموږ ټیم ویني. د خپلو معلوماتو د پاکولو لپاره د مرستې شمېرې ته زنګ ووهئ یا پیغام ولېږئ. | |
+| 120 | Show number | نمایش شماره | شمېره ښکاره کړئ | |
+| 121 | You’ve viewed many numbers. Try again in an hour. | شماره‌های زیادی را دیدید. یک ساعت بعد دوباره کوشش کنید. | تاسو ډېرې شمېرې ولیدې. یو ساعت وروسته بیا هڅه وکړئ. | |
+| 122 | This job is no longer open. | این کار دیگر باز نیست. | دا کار نور خلاص نه دی. | |
+| 123 | How should workers contact you? | کارگرها چطور با شما تماس بگیرند؟ | کارګران څنګه درسره اړیکه ونیسي؟ | |
+| 124 | Call and WhatsApp | تماس و واتس‌اپ | زنګ او واټساپ | |
+| 125 | Calls only | فقط تماس | یوازې زنګ | |
+| 126 | WhatsApp only | فقط واتس‌اپ | یوازې واټساپ | |
+| 127 | Who are you? | شما کی هستید؟ | تاسو څوک یاست؟ | |
+| 128 | Person | شخص | شخص | |
+| 129 | Shop | دکان | دوکان | |
+| 130 | Company | شرکت | شرکت | |
+| 131 | Shop or company name | نام دکان یا شرکت | د دوکان یا شرکت نوم | |
+| 132 | Verified company | شرکت تأیید شده | تایید شوی شرکت | |
+| 133 | Near which well-known place? | نزدیک کدام جای مشهور؟ | کوم مشهور ځای ته نږدې؟ | |
+| 134 | Example: Shahr-e Naw Park | مثلاً: پارک شهر نو، مسجد پل خشتی | لکه: د شهر نو پارک، د پل خشتي جومات | |
+| 135 | Don’t write your exact home address. Send the exact spot on WhatsApp after the call. | آدرس دقیق خانه را ننویسید. بعد از تماس، موقعیت دقیق را در واتس‌اپ بفرستید. | د کور دقیق ادرس مه لیکئ. له زنګ وروسته دقیق ځای په واټساپ کې ولېږئ. | |
+| 136 | See on map | دیدن روی نقشه | په نقشه کې کتل | |
+| 137 | How is it paid? | مزد به چه شکل؟ | مزدوري څنګه؟ | |
+| 138 | Per day | روزانه | ورځنۍ | |
+| 139 | Per hour | ساعتی | ساعتي | |
+| 140 | Whole job | کل کار | ټول کار | |
+| 141 | Afghani an hour | افغانی فی ساعت | افغانۍ په ساعت کې | |
+| 142 | Afghani for the whole job | افغانی برای کل کار | افغانۍ د ټول کار لپاره | |
+| 143 | Usual pay for this work: about {n} Afghani a day | مزد معمول این کار: حدود {n} افغانی روزانه | د دې کار عادي مزدوري: نږدې {n} افغانۍ ورځنۍ | |
+| 144 | (Afghanistan average) | (میانگین افغانستان) | (د افغانستان منځنۍ) | |
+| 145 | (average of {app} jobs, last 30 days) | (میانگین اعلان‌های {app}، ۳۰ روز اخیر) | (د {app} د اعلانونو منځنۍ، وروستۍ ۳۰ ورځې) | |
+| 146 | This is below the usual pay. Usually fewer workers call. | این مزد کمتر از مزد معمول است. معمولاً کارگرهای کمتری زنگ می‌زنند. | دا مزدوري له عادي مزدورۍ کمه ده. معمولاً لږ کارګران زنګ وهي. | |
+| 147 | Fair pay | مزد مناسب | مناسبه مزدوري | |
+| 148 | Start time | ساعت شروع کار | د کار پیل وخت | |
+| 149 | How many hours? | چند ساعت کار؟ | څو ساعته کار؟ | |
+| 150 | Doesn’t matter | مهم نیست | مهمه نه ده | |
+| 151 | {n} hours | {n} ساعت | {n} ساعته | |
+| 152 | Starts {t} | شروع {t} | پیل {t} | |
+| 153 | Job code: {n} | کد کار: {n} | د کار کوډ: {n} | |
+| 154 | Your registration number: {n} | شماره ثبت شما: {n} | ستاسو د نوم لیکنې شمېره: {n} | |
+| 155 | Write this number down. It helps when you call us. | این شماره را یادداشت کنید. وقتی به ما زنگ می‌زنید به کار می‌آید. | دا شمېره ولیکئ. کله چې موږ ته زنګ وهئ، په کار درځي. | |
+| 156 | This job is no longer open or wasn’t found. | این کار دیگر باز نیست یا پیدا نشد. | دا کار نور خلاص نه دی یا پیدا نشو. | |
+| 157 | Support and contact | پشتیبانی و تماس | ملاتړ او اړیکه | |
+| 158 | If you have a problem or a question, contact us in any of these ways. | اگر مشکل یا سوالی دارید، از یکی از این راه‌ها با ما تماس بگیرید. | که کومه ستونزه یا پوښتنه لرئ، له دې لارو څخه له موږ سره اړیکه ونیسئ. | |
+| 159 | Phone | تلفن | تلیفون | |
+| 160 | Email | ایمیل | برېښنالیک | |
+| 161 | WhatsApp channel | کانال واتس‌اپ | واټساپ چینل | |
+| 162 | Facebook | فیسبوک | فېسبوک | |
+| 163 | Instagram | انستاگرام | انسټاګرام | |
+| 164 | Telegram | تلگرام | ټیلیګرام | |
+| 165 | Contact details are coming soon. | راه‌های تماس به زودی اضافه می‌شود. | د اړیکې لارې ژر اضافه کېږي. | |
+| 166 | If someone asks you for money or doesn’t pay you, tap “Report” on that job. We’ll check it and block their number. | اگر کسی از شما پول خواست یا مزد شما را نداد، در همان اعلان روی «گزارش» بزنید. ما بررسی می‌کنیم و شماره او را مسدود می‌کنیم. | که چا درنه پیسې وغوښتې یا یې مزدوري درنکړه، په همغه اعلان کې «راپور» کېکاږئ. موږ به یې وګورو او شمېره به یې بنده کړو. | |
+| 167 | When you call, have your registration number or job code ready. | وقتی تماس می‌گیرید، شماره ثبت یا کد کار خود را آماده داشته باشید. | کله چې زنګ وهئ، خپله د نوم لیکنې شمېره یا د کار کوډ چمتو ولرئ. | |
+| 168 | Enter the shop or company name. | نام دکان یا شرکت را بنویسید. | د دوکان یا شرکت نوم ولیکئ. | |
 
 ## Kinds of work
 
@@ -179,4 +228,38 @@ Add any area or chowk that workers and employers commonly use, and remove any th
 | Char Qala | چهارقلعه | |
 | Darulaman | دارالامان | |
 | Deh Mazang | ده مزنگ | |
+| Karte Sakhi | کارته سخی | |
+| Pul-e Sokhta | پل سوخته | |
+| Silo | سیلو | |
+| Chehelsotoon | چهلستون | |
+| Bagrami | بگرامی | |
+| Paghman | پغمان | |
+| Qala-e Wahid | قلعه وحید | |
+| Qala-e Zaman Khan | قلعه زمان خان | |
+| Wazirabad | وزیرآباد | |
+| Bibi Mahro | بی بی مهرو | |
+| Sherpur | شیرپور | |
+| Jamal Mina | جمال مینه | |
+| Kolola Pushta | کلوله پشته | |
 | Somewhere else in Kabul | جای دیگر در کابل / په کابل کې بل ځای | |
+
+## Well-known places (suggestions in the job form)
+
+Add places people really use for directions, and remove any that are wrong or sensitive.
+
+| English | Farsi | Pashto | Better wording |
+|---|---|---|---|
+| Kabul University | پوهنتون کابل | د کابل پوهنتون | |
+| Darul Aman Palace | قصر دارالامان | د دارالامان ماڼۍ | |
+| Shahr-e Naw Park | پارک شهر نو | د شهر نو پارک | |
+| Pul-e Khishti Mosque | مسجد پل خشتی | د پل خشتي جومات | |
+| Kabul Zoo | باغ وحش کابل | د کابل ژوبڼ | |
+| Babur Garden | باغ بابر | د بابر باغ | |
+| Sakhi Shrine | زیارت سخی | د سخي زیارت | |
+| Kabul Airport | میدان هوایی کابل | د کابل هوايي ډګر | |
+| Chaman-e Huzuri | چمن حضوری | چمن حضوري | |
+| Mandawi market | مندوی | منډوي | |
+| Pul-e Bagh-e Umumi | پل باغ عمومی | د عمومي باغ پل | |
+| Pamir Cinema | سینما پامیر | پامیر سینما | |
+| Intercontinental Hotel | هوتل انترکانتیننتال | انټرکانټیننټل هوټل | |
+| TV Hill | تپه تلویزیون | د تلویزیون غونډۍ | |
