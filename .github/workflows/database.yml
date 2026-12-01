@@ -41,7 +41,10 @@ jobs:
       - name: Apply database/schema.sql (all or nothing)
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-        run: psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 --single-transaction -q -f database/schema.sql
+        run: |
+          # Remove any spaces or line breaks that sneak in when the secret is pasted
+          DB_URL="$(printf '%s' "$SUPABASE_DB_URL" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 --single-transaction -q -f database/schema.sql
 
       - name: Done
         run: echo "Database is up to date."
