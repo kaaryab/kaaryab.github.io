@@ -242,3 +242,11 @@ There are two kinds of team login:
 - **Disclaimer:** the footer and Support page say the app only connects people; they agree the work and pay themselves.
 
 No database change is needed for version 4.
+
+
+## Your domain: karajobs.org
+
+- The app lives at **https://karajobs.org**. The old kaaryab.github.io address forwards to it.
+- The **CNAME** file in this folder holds `karajobs.org`. Keep it in every upload; if it is deleted, the site falls back to the GitHub address.
+- Domain, DNS and email forwarding are in the **Kara Cloudflare account** (karajobs.admin@gmail.com). DNS records for the website are 4 A records for `@` (185.199.108.153, .109, .110, .111) and a `www` CNAME to kaaryab.github.io, all **DNS only**, plus the GitHub verification TXT record. Don't delete them, and don't switch them to proxied.
+- The domain renews automatically each year (about $11.20). Keep a valid card on the Cloudflare account.
