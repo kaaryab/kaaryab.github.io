@@ -1,0 +1,2752 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#FFFFFF">
+<title>TEST · کارا | Kara</title>
+<meta name="description" content="کار پیدا، کارگر پیدا. کار نزدیک شما در کابل، رایگان و بدون واسطه. Free daily work near you in Kabul.">
+<meta property="og:title" content="کارا | Kara">
+<meta property="og:description" content="کار نزدیک شما. رایگان و بدون واسطه. ستاسو نږدې کار. وړیا او بې واسطې.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://karajobs.org/og-image.png">
+<meta property="og:url" content="https://karajobs.org/">
+<link rel="canonical" href="https://karajobs.org/">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<style id="fontfaces">
+@font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn-800.woff2") format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Noto Kufi Arabic";src:url("fonts/notokufi-800.woff2") format("woff2");font-weight:700 900;font-display:swap}
+</style>
+<style>
+:root{
+  --brand:#0E0E0E; --on-brand:#FFFFFF;
+  --accent:#F2A900; --on-accent:#1A1200;
+  --tile:#0E0E0E;
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F4F4F4;
+  --ink:#0E0E0E; --ink-soft:#5C5C5C; --line:#E3E3E3;
+  --link:#0E0E0E;
+  --danger:#B3263B; --danger-bg:#FBEDEF;
+  --ok:#17704A; --ok-bg:#E6F4EC;
+  --warn:#6B4A00; --warn-bg:#FFF4D6;
+  --chip-bg:#F2F2F2; --chip-ink:#0E0E0E;
+  --focus:#F2A900;
+  --r-l:22px; --r-m:14px; --r-s:10px;
+  color-scheme:only light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --brand:#FFFFFF; --on-brand:#0E0E0E;
+    --accent:#F5B82E; --on-accent:#1A1200;
+    --bg:#0B0B0B; --surface:#151515; --surface-2:#1E1E1E;
+    --ink:#F2F2F2; --ink-soft:#A8A8A8; --line:#2C2C2C;
+    --link:#FFFFFF;
+    --danger:#FF8A9A; --danger-bg:#3A1A22;
+    --ok:#7FD8A8; --ok-bg:#15352A;
+    --warn:#FFD27A; --warn-bg:#3A2E10;
+    --chip-bg:#222222; --chip-ink:#F2F2F2;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+    --brand:#FFFFFF; --on-brand:#0E0E0E;
+    --accent:#F5B82E; --on-accent:#1A1200;
+    --bg:#0B0B0B; --surface:#151515; --surface-2:#1E1E1E;
+    --ink:#F2F2F2; --ink-soft:#A8A8A8; --line:#2C2C2C;
+    --link:#FFFFFF;
+    --danger:#FF8A9A; --danger-bg:#3A1A22;
+    --ok:#7FD8A8; --ok-bg:#15352A;
+    --warn:#FFD27A; --warn-bg:#3A2E10;
+    --chip-bg:#222222; --chip-ink:#F2F2F2;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Vazirmatn","Noto Sans Arabic UI","Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  font-size:18px;line-height:1.75;
+}
+html[lang="en"] body,.admin{line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--link)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:34rem;margin:0 auto;padding:0 16px}
+
+/* header with a thin tile band, a nod to Herat and Mazar tilework */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface)}
+header.top::after{content:"";display:block;height:7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='7' viewBox='0 0 28 7'%3E%3Crect width='28' height='7' fill='%231D3F8C'/%3E%3Cpath d='M7 0.5l3 3-3 3-3-3z' fill='%23F2A900'/%3E%3Cpath d='M21 0.5l3 3-3 3-3-3z' fill='%233FA7B5'/%3E%3C/svg%3E") repeat-x}
+.top-inner{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);min-width:0}
+.brand-icon{width:34px;height:34px;border-radius:9px;flex:none}
+.brand-name{display:flex;flex-direction:column;line-height:1.15}
+.brand-mark{font-size:1.3rem;font-weight:800}
+.brand-latin{font-size:.72rem;color:var(--ink-soft)}
+.top-tools{display:flex;align-items:center;gap:6px;flex:none}
+.help{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.8rem;font-weight:700}
+.langs{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:transparent;color:var(--ink-soft);font-size:.8rem;line-height:1.2;padding:6px 9px;border-radius:999px;min-height:36px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);font-weight:700}
+.demo{background:var(--warn-bg);color:var(--warn);font-size:.85rem;line-height:1.5;padding:8px 0}
+
+main{padding:14px 0 calc(92px + env(safe-area-inset-bottom,0px))}
+.title{font-size:1.45rem;line-height:1.4;margin:6px 0 10px}
+h2{font-size:1.15rem;margin:26px 0 10px}
+.tagline{margin:2px 0 14px;color:var(--ink-soft);font-size:1rem}
+.muted{color:var(--ink-soft)}
+.small{font-size:.88rem}
+.center{text-align:center}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:var(--r-s);padding:10px 12px;font-size:.92rem}
+
+/* home doors: the one bold element */
+.doors{display:grid;gap:12px;margin:0 0 16px}
+.door-wrap{position:relative}
+.door{display:flex;align-items:center;gap:16px;padding:20px 18px;border-radius:var(--r-l);text-decoration:none;min-height:128px}
+.door-icon{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:2.5rem;line-height:1}
+.door-text b{display:block;font-size:1.55rem;line-height:1.3}
+.door-text span{display:block;font-size:.98rem;opacity:.94;margin-top:2px}
+.door-text .door-count{display:inline-block;margin-top:8px;padding:1px 10px;border-radius:999px;background:rgba(255,255,255,.2);font-size:.85rem;font-weight:700}
+.door-work{background:var(--brand);color:var(--on-brand)}
+.door-work .door-icon{background:rgba(255,255,255,.16)}
+.door-hire{background:var(--accent);color:var(--on-accent)}
+.door-hire .door-icon{background:rgba(255,255,255,.45)}
+.door-wrap .speak{position:absolute;top:10px;inset-inline-end:10px;background:rgba(255,255,255,.9);border-color:transparent}
+
+.speak{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);font-size:1.15rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.speak[aria-pressed="true"]{border-color:var(--accent);background:var(--accent)}
+
+.notice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--r-m);background:var(--danger-bg);border-inline-start:5px solid var(--danger);margin:16px 0}
+.notice .ni{font-size:1.5rem;line-height:1.3}
+.notice strong{display:block;color:var(--danger)}
+.notice p{margin:2px 0 0;font-size:.95rem}
+.notice .speak{margin-inline-start:auto}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:16px;margin:16px 0}
+.panel p{margin:0 0 12px}
+.panel h2{margin:0 0 6px}
+.wa{border-color:#1F8F55}
+.btn-whats{background:#1F8F55;color:#FFFFFF;width:100%}
+
+/* employer follow-up */
+.mine{background:var(--surface);border:2px solid var(--accent);border-radius:var(--r-m);padding:14px 16px;margin:0 0 16px}
+.mine h2{margin:0 0 4px;font-size:1.1rem}
+.mine-item{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.mine-item p{margin:0 0 8px}
+.mine-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mine-actions .btn{min-height:48px;font-size:.95rem;padding:0 10px}
+
+/* jobs */
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:14px;margin:0 0 12px}
+.job-top{display:flex;gap:12px;align-items:flex-start}
+.job-icon{flex:none;width:58px;height:58px;border-radius:var(--r-s);background:var(--chip-bg);display:grid;place-items:center;font-size:1.9rem;line-height:1}
+.job-main{flex:1;min-width:0}
+.job-title{margin:0;font-size:1.15rem;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:var(--chip-bg);color:var(--chip-ink);border-radius:999px;padding:1px 10px;font-size:.85rem;line-height:1.7}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--danger-bg);color:var(--danger)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.job-pay{flex:none;text-align:end;max-width:7.5rem}
+.job-pay b{display:block;font-size:1.45rem;line-height:1.15}
+.job-pay small{color:var(--ink-soft);font-size:.8rem;line-height:1.4;display:block}
+.job-details{margin:10px 0 0;overflow-wrap:anywhere}
+.job-who{margin:8px 0 0;font-size:.9rem;color:var(--ink-soft)}
+.job-trust{display:flex;justify-content:space-between;gap:8px;margin:8px 0 0;font-size:.86rem}
+.badge{color:var(--ink-soft)}
+.badge.ok{color:var(--ok);font-weight:700}
+.job-actions{display:flex;gap:8px;margin-top:12px;align-items:center}
+.job-more{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+.report-row{display:grid;gap:8px;margin-top:10px;padding:12px;border-radius:var(--r-s);background:var(--danger-bg)}
+.report-row p{margin:0;font-weight:700}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 18px;border-radius:var(--r-s);font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;line-height:1.25;text-align:center}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn-call{flex:2;background:var(--accent);color:var(--on-accent);font-size:1.1rem}
+.btn-wa{flex:1;background:transparent;color:var(--link);border-color:var(--line)}
+.btn-primary{width:100%;background:var(--brand);color:var(--on-brand);font-size:1.1rem;min-height:56px}
+.btn-quiet{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn-danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.wide{width:100%}
+.linkish{background:none;border:0;color:var(--ink-soft);font-size:.86rem;padding:8px 4px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r-m);padding:18px;text-align:center}
+.empty p{margin:0 0 10px}
+
+/* how it works: a real sequence */
+.how{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.how li{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:10px 12px}
+.how .step{flex:none;width:44px;height:44px;border-radius:50%;background:var(--chip-bg);display:grid;place-items:center;font-size:1.4rem}
+footer.foot{margin:28px 0 0;font-size:.86rem;color:var(--ink-soft);text-align:center}
+footer.foot p{margin:4px 0}
+details.privacy{margin:10px 0;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:8px 12px}
+details.privacy summary{cursor:pointer;font-weight:700;color:var(--ink)}
+
+/* forms */
+.field{margin:0 0 22px}
+.label{display:block;font-weight:700;font-size:1.05rem;margin:0 0 8px}
+.label small{font-weight:400;color:var(--ink-soft)}
+.hint{margin:6px 0 0;font-size:.86rem;color:var(--ink-soft)}
+.err{margin:6px 0 0;font-size:.92rem;color:var(--danger);font-weight:700}
+.form-error{background:var(--danger-bg);color:var(--danger);border-radius:var(--r-s);padding:12px;font-weight:700;margin:0 0 14px}
+input[type=text],input[type=tel],input[type=email],input[type=password],input[type=search],select,textarea{
+  width:100%;font:inherit;font-size:1.05rem;color:var(--ink);background:var(--surface);
+  border:2px solid var(--line);border-radius:var(--r-s);padding:10px 14px;min-height:52px
+}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--brand)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:94px;padding:10px 4px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-m);font-size:.9rem;line-height:1.35;text-align:center;cursor:pointer}
+.tile .ti{font-size:1.9rem;line-height:1}
+.tile[aria-pressed="true"]{border-color:var(--brand);background:var(--chip-bg);box-shadow:inset 0 0 0 2px var(--brand)}
+.tile[aria-pressed="true"]::after{content:"✓";position:absolute;top:4px;inset-inline-end:8px;font-weight:800;color:var(--link)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{min-height:52px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-s);font-size:1rem;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand);color:var(--on-brand)}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:56px;height:56px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer}
+.stepper output{min-width:3ch;text-align:center;font-size:1.7rem;font-weight:800}
+.check{display:flex;gap:10px;align-items:center;min-height:48px;cursor:pointer}
+.check input{width:24px;height:24px;flex:none}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+
+.done{text-align:center;padding:20px 4px}
+.done-mark{width:96px;height:96px;margin:8px auto 16px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;font-size:3rem;font-weight:800;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.done-mark{animation:none}}
+.stack{display:grid;gap:10px;margin-top:20px}
+
+/* bottom nav */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bottom .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0 4px}
+nav.bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;text-decoration:none;color:var(--ink-soft);font-size:.8rem;line-height:1.3;text-align:center}
+nav.bottom .ni{font-size:1.35rem;line-height:1}
+nav.bottom a[aria-current="page"]{color:var(--link);font-weight:800}
+
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;max-width:min(30rem,90vw);z-index:20;font-size:.95rem;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+
+/* team view */
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.admin-head .title{margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:.95rem;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.btn-s{min-height:40px;padding:0 12px;font-size:.88rem;font-weight:700}
+.row-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.row-actions .btn{flex:none}
+.arow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.arow .row-actions{margin-top:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;margin:0 0 10px}
+.match{margin-top:12px;padding:12px;background:var(--surface-2);border-radius:var(--r-s)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:12px}
+.stat b{display:block;font-size:1.55rem;line-height:1.2}
+.stat span{font-size:.86rem;color:var(--ink-soft)}
+.toplist{margin:0;padding-inline-start:20px}
+/* version 3 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.guide{margin:8px 0 0;font-size:.9rem;color:var(--ok);font-weight:700}
+.low{margin:6px 0 0;font-size:.9rem;color:var(--warn);background:var(--warn-bg);padding:8px 10px;border-radius:var(--r-s)}
+.fair{display:inline-block;margin-top:4px;padding:0 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:.75rem;font-weight:700;white-space:nowrap}
+.job-place{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:8px 0 0;font-size:.92rem}
+.map-link{display:inline-flex;align-items:center;gap:4px;min-height:36px;font-weight:700;text-decoration:none}
+.reveal{margin-top:12px}
+.reveal-num{margin:0 0 6px;font-size:1.3rem;font-weight:800;text-align:center}
+.code{color:var(--ink-soft);cursor:default}
+.big-number{display:inline-block;margin:4px auto 6px;padding:8px 18px;border-radius:var(--r-m);background:var(--chip-bg);color:var(--chip-ink);font-size:1.35rem;font-weight:800}
+.contacts{display:grid;gap:8px;margin:12px 0}
+.contact{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:60px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);text-decoration:none;color:var(--ink)}
+.contact-icon{width:40px;height:40px;border-radius:50%;background:var(--chip-bg);display:grid;place-items:center;font-size:1.2rem;flex:none}
+.contact-text{display:flex;flex-direction:column;line-height:1.4}
+.contact-text bdi{color:var(--ink-soft);font-size:.92rem}
+.field[hidden],.guide[hidden],.low[hidden]{display:none}
+/* version 4: black & white, Kufi headlines, line icons, motion */
+html[lang="fa"] body,html[lang="ps"] body{font-family:"Vazirmatn","Noto Sans Arabic UI",Tahoma,system-ui,sans-serif}
+.title,h2,.door-text b,.brand-mark,.job-title,.big-number,.job-pay b,.mine h2,.stat b,.reveal-num{font-family:"Noto Kufi Arabic","Vazirmatn",Tahoma,sans-serif}
+html[lang="en"] .title,html[lang="en"] h2,html[lang="en"] .door-text b,html[lang="en"] .job-title{font-family:"Vazirmatn",system-ui,sans-serif;letter-spacing:-0.01em}
+header.top{border-bottom:1px solid var(--line)}
+header.top::after{display:none}
+.brand-icon{width:auto;height:38px;border-radius:0}
+.brand{gap:9px}
+.brand-word{width:auto;height:19px;flex:none}
+.vh{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.brand{min-width:auto;flex:none}
+.lang-select{display:none;align-items:center;gap:4px;min-height:40px;padding:0 6px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.lang-select .ico{width:18px;height:18px}
+.lang-select select{field-sizing:content;appearance:none;-webkit-appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-size:.9rem;font-weight:700;min-height:38px;padding:0 4px;width:auto;cursor:pointer}
+@media (max-width:520px){
+  .langs{display:none}
+  .lang-select{display:inline-flex}
+  .help-lbl{display:none}
+  .help{width:40px;min-height:40px;padding:0;justify-content:center}
+  .brand-icon{height:32px}
+  .brand-word{height:15px}
+  .brand{gap:7px}
+}
+.brand-mark{font-size:1.3rem;font-weight:800;line-height:1.3}
+.ico{width:1.15em;height:1.15em;flex:none;vertical-align:-0.2em}
+.help .ico{width:18px;height:18px}
+.door{border-radius:24px}
+.door-work{background:var(--brand);color:var(--on-brand)}
+.door-work .door-icon{background:rgba(127,127,127,.22)}
+.door-hire{background:var(--surface);color:var(--ink);border:2px solid var(--ink)}
+.door-hire .door-icon{background:var(--surface-2)}
+.door-icon{border-radius:18px;width:64px;height:64px}
+.door-icon .ico{width:30px;height:30px}
+.door-count{background:var(--accent);color:var(--on-accent)}
+.home-head{margin:4px 0 16px}
+.home-title{margin:0;font-family:"Noto Kufi Arabic","Vazirmatn",sans-serif;font-size:2.1rem;font-weight:800;line-height:1.5}
+.home-title .squig{position:relative;display:inline-block}
+.home-title .squig svg{position:absolute;left:0;right:0;bottom:-11px;width:100%;height:12px;overflow:visible}
+.home-sub{margin-top:18px !important}
+html[lang="ps"] .home-title .squig svg{bottom:-21px}
+html[lang="ps"] .home-sub{margin-top:26px !important}
+.home-title .squig path{stroke:var(--accent);stroke-dasharray:240;stroke-dashoffset:240;animation:draw .9s .25s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.home-sub{margin:6px 0 0;color:var(--ink-soft)}
+.job-icon{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.job-icon .ico{width:28px;height:28px}
+.chip{display:inline-flex;align-items:center;gap:4px}
+.chip .ico{width:15px;height:15px}
+.fair{display:inline-flex;align-items:center;gap:3px;background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+.fair .ico{width:12px;height:12px}
+.badge{display:inline-flex;align-items:center;gap:4px}
+.badge.ok{color:var(--ink)}
+.job-who,.job-place span{display:inline-flex;align-items:center;gap:6px}
+.map-link .ico,.linkish .ico{width:16px;height:16px}
+.btn-call{background:var(--accent);color:var(--on-accent)}
+.btn-show{flex:2;background:var(--brand);color:var(--on-brand);font-size:1.05rem}
+.btn-wa{color:var(--ink)}
+.tile .ti .ico{width:30px;height:30px}
+.tile[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand);box-shadow:none}
+.tile[aria-pressed="true"]::after{color:var(--on-brand)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.notice{background:var(--surface-2);border-inline-start-color:var(--danger)}
+.notice .ni .ico{width:24px;height:24px;color:var(--danger)}
+.how .step{background:var(--brand);color:var(--on-brand)}
+.how .step .ico{width:22px;height:22px}
+nav.bottom .ni .ico{width:24px;height:24px}
+nav.bottom a[aria-current="page"]{color:var(--ink)}
+nav.bottom a[aria-current="page"] .ni{transform:translateY(-1px)}
+.contact-icon .ico{width:20px;height:20px}
+.speak .ico{width:20px;height:20px}
+.steps-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 6px}
+.steps-bar span{height:5px;border-radius:3px;background:var(--line);transition:background .3s}
+.steps-bar span.on{background:var(--brand)}
+.step-label{margin:0 0 10px;font-size:.85rem;color:var(--ink-soft)}
+.step-nav{display:flex;gap:10px;align-items:center}
+.step-nav .btn-primary{flex:1}
+.list-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;font-size:.92rem;color:var(--ink-soft)}
+.list-tools select{width:auto;min-height:40px;padding:4px 12px;font-size:.92rem}
+.disclaimer{font-size:.82rem;color:var(--ink-soft)}
+.skel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:14px;margin:0 0 12px}
+.skel i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--surface-2),var(--line),var(--surface-2));background-size:200% 100%;animation:shimmer 1.2s linear infinite;margin:8px 0}
+.skel i:first-child{width:60%;height:18px}.skel i:nth-child(2){width:85%}.skel i:nth-child(3){width:40%}
+@keyframes shimmer{to{background-position:-200% 0}}
+.btn,.tile,.door,.seg button,.stepper button,.langs button{transition:transform .12s ease,background-color .2s ease}
+.btn:active,.tile:active,.door:active,.seg button:active,.stepper button:active{transform:scale(.97)}
+.reveal{animation:rise .28s ease-out}
+.job{animation:rise .3s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+header.top{view-transition-name:topbar}
+nav.bottom{view-transition-name:bottomnav}
+html[dir="rtl"]{--vt-dx:-28px}
+html[dir="ltr"]{--vt-dx:28px}
+::view-transition-old(root){animation:vt-out .16s ease-in both}
+::view-transition-new(root){animation:vt-in .26s ease-out both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateX(var(--vt-dx))}}
+html[dir="ltr"] .chev{transform:scaleX(-1)}
+.mapbox{position:relative;height:210px;margin:10px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);direction:ltr;z-index:0}
+.mapbox-tall{height:280px;margin-top:4px}
+.mapbox .leaflet-tile-pane{filter:grayscale(1) contrast(1.05)}
+.mapbox .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.85)}
+.leaflet-container{font:inherit}
+.map-pin{position:absolute;left:50%;top:50%;z-index:800;width:34px;height:44px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.map-note{margin:6px 0 0;font-size:.84rem;color:var(--ink-soft)}
+.map-fail{margin:0;padding:24px 14px;text-align:center;color:var(--ink-soft);direction:rtl}
+html[dir="ltr"] .map-fail{direction:ltr}
+.map-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.map-actions .btn{min-height:42px;padding:6px 14px;font-size:.92rem;flex:0 1 auto}
+.map-marked{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn.map-open{width:100%;justify-content:center}
+.map-toggle{display:inline-flex;align-items:center;gap:4px}
+.chev.flip{transform:scaleX(-1)}
+html[dir="ltr"] .chev.flip{transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .home-title .squig path{stroke-dashoffset:0}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+'use strict';
+
+/* ============================================================
+   SETTINGS: fill these in to go live (see README-SETUP.md).
+   While supabaseUrl is empty, the app runs in demo mode:
+   sample data, saved only on the device you test with.
+   ============================================================ */
+const CONFIG = {
+  appName: { fa: 'کارا', ps: 'کارا', en: 'Kara' },   // working name: change it here and everywhere updates
+  supabaseUrl: '',
+  supabaseKey: '',   // publishable key: safe to be public
+  supportPhone: '',      // Afghan help number your team answers, e.g. '0700123456'
+  contactEmail: 'support@karajobs.org',      // official business email
+  whatsappChannel: '',   // e.g. 'https://whatsapp.com/channel/XXXXXXXX'
+  facebook: '',          // full link to the Facebook page
+  instagram: 'https://www.instagram.com/karajobs_af/',         // full link to the Instagram page
+  telegram: '',          // full link to the Telegram channel
+  defaultLang: 'fa'      // 'fa' (Farsi), 'ps' (Pashto) or 'en'
+};
+const LIVE = !!(CONFIG.supabaseUrl && CONFIG.supabaseKey);
+
+/* STRINGS-START */
+const STR = {
+  fa: {
+    langName: 'فارسی',
+    homeTitleA: 'کار',
+    homeTitleB: 'نزدیک',
+    homeTitleC: 'شما',
+    homeSub: 'رایگان و بدون واسطه. کارفرما و کارگر مستقیم با هم تماس می‌گیرند.',
+    jobsCount: '{n} کار باز',
+    sortLabel: 'ترتیب',
+    sortNew: 'تازه‌ترین',
+    sortPay: 'بیشترین مزد',
+    disclaimer: '{app} فقط کارفرما و کارگر را به هم وصل می‌کند. کار و مزد را خودتان با هم توافق می‌کنید.',
+    stepOf: 'قدم {n} از ۳',
+    step1: 'چه کاری و چند نفر؟',
+    step2: 'کجا و چه وقت؟',
+    step3: 'مزد و تماس',
+    next: 'ادامه',
+    back: 'برگشت',
+    mapShow: 'نقشهٔ ساحه',
+    mapHide: 'بستن نقشه',
+    mapApprox: 'فقط ساحهٔ تقریبی. آدرس دقیق را کارفرما بعد از تماس می‌گوید.',
+    mapMarkQ: 'روی نقشه تقریباً نشان دهید',
+    mapOpenBtn: 'باز کردن نقشه',
+    mapData: 'نقشه کمی انترنت مصرف می‌کند.',
+    mapMarkHint: 'نقشه را حرکت دهید تا نشانه نزدیک محل کار باشد. کارگران فقط یک دایرهٔ حدود ۵۰۰ متری را می‌بینند.',
+    mapMyLoc: 'موقعیت من',
+    mapDone: 'تأیید',
+    mapEdit: 'تغییر',
+    mapClear: 'پاک کردن نشانه',
+    mapMarked: 'روی نقشه نشان داده شد',
+    mapLocFail: 'موقعیت پیدا نشد. نقشه را با دست حرکت دهید.',
+    mapLoadFail: 'نقشه باز نشد. انترنت را چک کنید.',
+    tagline: 'کار نزدیک شما. رایگان و بدون واسطه.',
+    iWantWork: 'کار می‌خواهم',
+    iWantWorkSub: 'کارها را ببینید و مستقیم زنگ بزنید',
+    iNeedWorkers: 'کارگر می‌خواهم',
+    iNeedWorkersSub: 'در یک دقیقه کار اعلان کنید',
+    jobsNew: '{n} کار تازه',
+    freeTitle: 'این خدمت رایگان است',
+    freeBody: 'هرگز برای پیدا کردن کار به کسی پول ندهید. اگر کسی پول خواست، گزارش دهید.',
+    latestJobs: 'تازه‌ترین کارها',
+    seeAllJobs: 'دیدن همه کارها',
+    nav_home: 'خانه',
+    nav_jobs: 'کارها',
+    nav_post: 'اعلان کار',
+    nav_register: 'ثبت نام',
+    jobsTitle: 'کارها در کابل',
+    refresh: 'تازه کردن',
+    allTrades: 'همه نوع کار',
+    allAreas: 'همه ساحه‌ها',
+    workersOne: 'یک کارگر',
+    workersN: '{n} کارگر',
+    today: 'امروز',
+    tomorrow: 'فردا',
+    thisWeek: 'این هفته',
+    wageUnit: 'افغانی روزانه',
+    wageAgreed: 'مزد: توافقی',
+    call: 'زنگ بزنید',
+    whatsapp: 'واتس‌اپ',
+    listen: 'شنیدن',
+    share: 'فرستادن به دوست',
+    shareIntro: 'کار در کابل',
+    shareFree: 'رایگان است. هرگز برای کار پول ندهید.',
+    report: 'گزارش',
+    reportWhat: 'چه مشکلی بود؟',
+    reportFake: 'جعلی است یا پول خواستند',
+    reportUnpaid: 'کار کردم ولی مزد نداد',
+    cancel: 'لغو',
+    reportThanks: 'تشکر. تیم ما بررسی می‌کند.',
+    reported: 'گزارش شد',
+    verified: 'تأیید شده توسط تیم ما',
+    notVerified: 'هنوز تأیید نشده',
+    postedNow: 'همین حالا',
+    postedHours: '{n} ساعت پیش',
+    postedYesterday: 'دیروز',
+    postedDays: '{n} روز پیش',
+    loading: 'در حال بارگیری…',
+    noJobs: 'فعلاً اینجا کاری نیست. بعداً دوباره ببینید، یا ثبت نام کنید تا به نوبت به شما زنگ بزنیم.',
+    offlineList: 'انترنت وصل نیست. آخرین فهرست ذخیره‌شده را می‌بینید.',
+    loadFailed: 'کارها بار نشد. انترنت را چک کنید.',
+    retry: 'دوباره کوشش کنید',
+    registerCta: 'کار مناسب خود را نمی‌بینید؟ ثبت نام کنید تا وقتی کار پیدا شد به نوبت به شما زنگ بزنیم.',
+    registerCtaBtn: 'ثبت نام کنید',
+    waTitle: 'کارهای روزانه در واتس‌اپ',
+    waBody: 'کانال ما را دنبال کنید تا هر روز کارهای تازه را ببینید.',
+    waBtn: 'دنبال کردن در واتس‌اپ',
+    installTitle: '{app} را روی تلفن نصب کنید',
+    installBody: 'مثل یک اپ باز می‌شود و با انترنت ضعیف هم کار می‌کند.',
+    installBtn: 'نصب',
+    myJobsTitle: 'اعلان‌های شما',
+    myJobHint: 'وقتی کارگر کافی پیدا کردید، اعلان را ببندید تا زنگ‌ها قطع شود.',
+    myJobQ: 'کارگر پیدا کردید؟',
+    outHere: 'بلی، از طریق {app}',
+    outElsewhere: 'بلی، از راه دیگر',
+    outNotNeeded: 'دیگر لازم نیست',
+    outNotYet: 'هنوز نه',
+    myJobClosed: 'تشکر. اعلان بسته شد و دیگر کسی زنگ نمی‌زند.',
+    postTitle: 'کارگر می‌خواهم',
+    postIntro: 'اعلان شما به کارگرها نشان داده می‌شود و آن‌ها مستقیم به شما زنگ می‌زنند.',
+    qTrade: 'چه کاری؟',
+    qCount: 'چند کارگر؟',
+    qArea: 'کجا؟',
+    chooseArea: 'ساحه را انتخاب کنید',
+    qWhen: 'چه وقت؟',
+    qWage: 'مزد (افغانی)',
+    optional: 'اختیاری',
+    wageHint: 'اگر خالی بماند، مزد را تلفنی توافق کنید.',
+    qName: 'نام شما',
+    qPhone: 'شماره تلفن',
+    phoneHint: 'مثل ۰۷۰۰۱۲۳۴۵۶',
+    qDetails: 'توضیحات',
+    detailsPh: 'مثلاً: بردن خشت به منزل دوم، ساعت ۸ صبح',
+    phoneShownNote: 'شماره شما فقط وقتی نشان داده می‌شود که کارگر روی «نمایش شماره» بزند.',
+    postBtn: 'اعلان را نشر کنید',
+    sending: 'در حال ارسال…',
+    postedTitle: 'اعلان شما نشر شد',
+    postedBody: 'کارگرها به شما زنگ می‌زنند. وقتی کارگر کافی پیدا کردید، اعلان را از صفحه خانه ببندید. شاید تیم ما هم برای تأیید زنگ بزند.',
+    seeJobs: 'دیدن کارها',
+    backHome: 'برگشت به خانه',
+    postAnother: 'اعلان دیگر',
+    errTrade: 'نوع کار را انتخاب کنید.',
+    errTrades: 'دست کم یک نوع کار را انتخاب کنید.',
+    errArea: 'ساحه را انتخاب کنید.',
+    errPhone: 'شماره را درست بنویسید، مثل ۰۷۰۰۱۲۳۴۵۶.',
+    errName: 'نام خود را بنویسید.',
+    errWage: 'مزد را درست بنویسید.',
+    errNetwork: 'ارسال نشد. انترنت را چک کنید و دوباره فشار دهید. معلومات شما پاک نشده است.',
+    errLimit: 'از این شماره امروز اعلان‌های زیادی نشر شده است. فردا دوباره کوشش کنید.',
+    errBlocked: 'این شماره نمی‌تواند اعلان نشر کند. با شماره کمک تماس بگیرید.',
+    regTitle: 'کار می‌خواهم',
+    regIntro: 'ثبت نام کنید. وقتی کار مناسب شما آمد، به نوبت به شما زنگ می‌زنیم.',
+    qTrades: 'چه کاری بلد هستید؟ یک یا چند',
+    qWhere: 'کجا دنبال کار می‌گردید؟',
+    helperCheck: 'من برای یک شخص دیگر ثبت نام می‌کنم',
+    privacyNote: 'شماره شما را فقط تیم ما می‌بیند. به عموم نشان داده نمی‌شود.',
+    regBtn: 'ثبت نام کنید',
+    regDoneTitle: 'ثبت نام شما انجام شد',
+    regDoneBody: 'وقتی کار مناسب شما پیدا شد، به نوبت به شما زنگ می‌زنیم. ما هرگز پول نمی‌خواهیم.',
+    alreadyTitle: 'این شماره قبلاً ثبت شده است',
+    regAnother: 'ثبت نام شخص دیگر',
+    demoBanner: 'حالت نمایشی: معلومات نمونه است و فقط روی همین دستگاه ذخیره می‌شود.',
+    demoCall: 'نمایشی: اینجا به {phone} زنگ زده می‌شد.',
+    howTitle: 'چطور کار می‌کند',
+    how1: 'کارفرما کار را اعلان می‌کند.',
+    how2: 'کارگرها اعلان را می‌بینند و زنگ می‌زنند.',
+    how3: 'خودتان سر کار و مزد توافق می‌کنید.',
+    helpBtn: 'پشتیبانی',
+    footerHelp: 'شماره کمک: {phone}',
+    footerAbout: '{app} یک خدمت رایگان و غیرانتفاعی است.',
+    privacyTitle: 'حریم شخصی',
+    privacyBody: 'ما فقط معلوماتی را نگه می‌داریم که برای پیدا کردن کار لازم است: نام، شماره، نوع کار و ساحه. شماره کارگرها را فقط تیم ما می‌بیند. برای پاک کردن معلومات خود به شماره کمک زنگ بزنید یا پیام بدهید.',
+    showNumber: 'نمایش شماره',
+    numberLimit: 'شماره‌های زیادی را دیدید. یک ساعت بعد دوباره کوشش کنید.',
+    numberGone: 'این کار دیگر باز نیست.',
+    contactPrefQ: 'کارگرها چطور با شما تماس بگیرند؟',
+    prefBoth: 'تماس و واتس‌اپ',
+    prefCall: 'فقط تماس',
+    prefWa: 'فقط واتس‌اپ',
+    employerTypeQ: 'شما کی هستید؟',
+    typePerson: 'شخص',
+    typeShop: 'دکان',
+    typeCompany: 'شرکت',
+    companyNameQ: 'نام دکان یا شرکت',
+    verifiedCompany: 'شرکت تأیید شده',
+    landmarkQ: 'نزدیک کدام جای مشهور؟',
+    landmarkPh: 'مثلاً: پارک شهر نو، مسجد پل خشتی',
+    landmarkHint: 'آدرس دقیق خانه را ننویسید. بعد از تماس، موقعیت دقیق را در واتس‌اپ بفرستید.',
+    onMap: 'گوگل مپ',
+    payUnitQ: 'مزد به چه شکل؟',
+    unitDay: 'روزانه',
+    unitHour: 'ساعتی',
+    unitJob: 'کل کار',
+    wageUnitHour: 'افغانی فی ساعت',
+    wageUnitJob: 'افغانی برای کل کار',
+    payGuide: 'مزد معمول این کار: حدود {n} افغانی روزانه',
+    payGuideNational: '(میانگین افغانستان)',
+    payGuideApp: '(میانگین اعلان‌های {app}، ۳۰ روز اخیر)',
+    payLow: 'این مزد کمتر از مزد معمول است. معمولاً کارگرهای کمتری زنگ می‌زنند.',
+    fairPay: 'مزد مناسب',
+    startQ: 'ساعت شروع کار',
+    hoursQ: 'چند ساعت کار؟',
+    anyTime: 'مهم نیست',
+    hoursN: '{n} ساعت',
+    startAt: 'شروع {t}',
+    jobCode: 'کد کار: {n}',
+    memberNo: 'شماره ثبت شما: {n}',
+    memberKeep: 'این شماره را یادداشت کنید. وقتی به ما زنگ می‌زنید به کار می‌آید.',
+    jobNotFound: 'این کار دیگر باز نیست یا پیدا نشد.',
+    helpTitle: 'پشتیبانی و تماس',
+    helpIntro: 'اگر مشکل یا سوالی دارید، از یکی از این راه‌ها با ما تماس بگیرید.',
+    contactPhone: 'تلفن',
+    contactEmail: 'ایمیل',
+    contactWhatsapp: 'کانال واتس‌اپ',
+    contactFacebook: 'فیسبوک',
+    contactInstagram: 'انستاگرام',
+    contactTelegram: 'تلگرام',
+    noContacts: 'راه‌های تماس به زودی اضافه می‌شود.',
+    helpReport: 'اگر کسی از شما پول خواست یا مزد شما را نداد، در همان اعلان روی «گزارش» بزنید. ما بررسی می‌کنیم و شماره او را مسدود می‌کنیم.',
+    helpNumber: 'وقتی تماس می‌گیرید، شماره ثبت یا کد کار خود را آماده داشته باشید.',
+    errCompany: 'نام دکان یا شرکت را بنویسید.'
+  },
+  ps: {
+    langName: 'پښتو',
+    homeTitleA: 'ستاسو',
+    homeTitleB: 'نږدې',
+    homeTitleC: 'کار',
+    homeSub: 'وړیا او بې واسطې. کارګمارونکی او کارګر مستقیم یو بل ته زنګ وهي.',
+    jobsCount: '{n} خلاص کارونه',
+    sortLabel: 'ترتیب',
+    sortNew: 'تازه',
+    sortPay: 'ډېره مزدوري',
+    disclaimer: '{app} یوازې کارګمارونکی او کارګر سره نښلوي. کار او مزدوري پخپله جوړوئ.',
+    stepOf: 'ګام {n} له ۳',
+    step1: 'څه کار او څو کسه؟',
+    step2: 'چېرته او کله؟',
+    step3: 'مزدوري او اړیکه',
+    next: 'دوام',
+    back: 'شاته',
+    mapShow: 'د سیمې نقشه',
+    mapHide: 'نقشه بندول',
+    mapApprox: 'یوازې نږدې سیمه. دقیق پته کارګمارونکی له اړیکې وروسته وايي.',
+    mapMarkQ: 'په نقشه کې نږدې ځای وښایاست',
+    mapOpenBtn: 'نقشه پرانیستل',
+    mapData: 'نقشه لږ انټرنیټ لګوي.',
+    mapMarkHint: 'نقشه وښوروئ چې نښه د کار ځای ته نږدې شي. کارګران یوازې شاوخوا ۵۰۰ متره کړۍ ویني.',
+    mapMyLoc: 'زما موقعیت',
+    mapDone: 'تایید',
+    mapEdit: 'بدلول',
+    mapClear: 'نښه لرې کول',
+    mapMarked: 'په نقشه کې وښودل شو',
+    mapLocFail: 'موقعیت ونه موندل شو. نقشه په لاس وښوروئ.',
+    mapLoadFail: 'نقشه پرانیستل نشوه. انټرنیټ وګورئ.',
+    tagline: 'ستاسو نږدې کار. وړیا او بې واسطې.',
+    iWantWork: 'کار غواړم',
+    iWantWorkSub: 'کارونه وګورئ او مستقیم زنګ ووهئ',
+    iNeedWorkers: 'کارګر غواړم',
+    iNeedWorkersSub: 'په یوه دقیقه کې کار اعلان کړئ',
+    jobsNew: '{n} تازه کارونه',
+    freeTitle: 'دا خدمت وړیا دی',
+    freeBody: 'هیڅکله د کار موندلو لپاره چا ته پیسې مه ورکوئ. که چا پیسې وغوښتې، راپور یې ورکړئ.',
+    latestJobs: 'تازه کارونه',
+    seeAllJobs: 'ټول کارونه وګورئ',
+    nav_home: 'کور',
+    nav_jobs: 'کارونه',
+    nav_post: 'د کار اعلان',
+    nav_register: 'نوم لیکنه',
+    jobsTitle: 'په کابل کې کارونه',
+    refresh: 'تازه کول',
+    allTrades: 'هر ډول کار',
+    allAreas: 'ټولې سیمې',
+    workersOne: 'یو کارګر',
+    workersN: '{n} کارګره',
+    today: 'نن',
+    tomorrow: 'سبا',
+    thisWeek: 'دا اونۍ',
+    wageUnit: 'افغانۍ ورځنۍ',
+    wageAgreed: 'مزدوري: توافقي',
+    call: 'زنګ ووهئ',
+    whatsapp: 'واټساپ',
+    listen: 'اورېدل',
+    share: 'ملګري ته لېږل',
+    shareIntro: 'په کابل کې کار',
+    shareFree: 'وړیا دی. هیڅکله د کار لپاره پیسې مه ورکوئ.',
+    report: 'راپور',
+    reportWhat: 'څه ستونزه وه؟',
+    reportFake: 'جعلي دی یا یې پیسې وغوښتې',
+    reportUnpaid: 'کار مې وکړ خو مزدوري یې رانکړه',
+    cancel: 'لغوه',
+    reportThanks: 'مننه. زموږ ټیم به یې وګوري.',
+    reported: 'راپور شو',
+    verified: 'زموږ ټیم تایید کړی',
+    notVerified: 'لا تایید شوی نه دی',
+    postedNow: 'همدا اوس',
+    postedHours: '{n} ساعته مخکې',
+    postedYesterday: 'پرون',
+    postedDays: '{n} ورځې مخکې',
+    loading: 'پورته کېږي…',
+    noJobs: 'اوس مهال دلته کار نشته. وروسته بیا وګورئ، یا نوم ولیکئ چې په نوبت تاسو ته زنګ ووهو.',
+    offlineList: 'انټرنېټ نشته. وروستی خوندي شوی لست ګورئ.',
+    loadFailed: 'کارونه پورته نه شول. انټرنېټ وګورئ.',
+    retry: 'بیا هڅه وکړئ',
+    registerCta: 'خپل مناسب کار نه وینئ؟ نوم ولیکئ چې کله کار پیدا شو، په نوبت تاسو ته زنګ ووهو.',
+    registerCtaBtn: 'نوم ولیکئ',
+    waTitle: 'ورځني کارونه په واټساپ کې',
+    waBody: 'زموږ چینل تعقیب کړئ چې هره ورځ تازه کارونه ووینئ.',
+    waBtn: 'په واټساپ کې تعقیب',
+    installTitle: '{app} په خپل تلیفون کې نصب کړئ',
+    installBody: 'د یوې اپ په څېر خلاصېږي او په کمزوري انټرنېټ هم کار کوي.',
+    installBtn: 'نصب',
+    myJobsTitle: 'ستاسو اعلانونه',
+    myJobHint: 'کله چې بس کارګران مو پیدا کړل، اعلان وتړئ چې زنګونه ودرېږي.',
+    myJobQ: 'کارګر مو پیدا کړ؟',
+    outHere: 'هو، د {app} له لارې',
+    outElsewhere: 'هو، له بلې لارې',
+    outNotNeeded: 'نور اړتیا نشته',
+    outNotYet: 'لا نه',
+    myJobClosed: 'مننه. اعلان وتړل شو او نور به څوک زنګ نه وهي.',
+    postTitle: 'کارګر غواړم',
+    postIntro: 'ستاسو اعلان کارګرانو ته ښودل کېږي او هغوی مستقیم تاسو ته زنګ وهي.',
+    qTrade: 'څه کار؟',
+    qCount: 'څو کارګره؟',
+    qArea: 'چېرته؟',
+    chooseArea: 'سیمه وټاکئ',
+    qWhen: 'کله؟',
+    qWage: 'مزدوري (افغانۍ)',
+    optional: 'اختیاري',
+    wageHint: 'که تش پاتې شي، مزدوري په تلیفون کې جوړه کړئ.',
+    qName: 'ستاسو نوم',
+    qPhone: 'د تلیفون شمېره',
+    phoneHint: 'لکه ۰۷۰۰۱۲۳۴۵۶',
+    qDetails: 'نور معلومات',
+    detailsPh: 'لکه: دویم پوړ ته د خښتو وړل، سهار ۸ بجې',
+    phoneShownNote: 'ستاسو شمېره یوازې هغه وخت ښکاري چې کارګر «شمېره ښکاره کړئ» کېکاږي.',
+    postBtn: 'اعلان خپور کړئ',
+    sending: 'لېږل کېږي…',
+    postedTitle: 'ستاسو اعلان خپور شو',
+    postedBody: 'کارګران به تاسو ته زنګ ووهي. کله چې بس کارګران مو پیدا کړل، اعلان له کور پاڼې وتړئ. کېدای شي زموږ ټیم هم د تایید لپاره زنګ ووهي.',
+    seeJobs: 'کارونه وګورئ',
+    backHome: 'کور ته ستنېدل',
+    postAnother: 'بل اعلان',
+    errTrade: 'د کار ډول وټاکئ.',
+    errTrades: 'لږ تر لږه یو ډول کار وټاکئ.',
+    errArea: 'سیمه وټاکئ.',
+    errPhone: 'شمېره سمه ولیکئ، لکه ۰۷۰۰۱۲۳۴۵۶.',
+    errName: 'خپل نوم ولیکئ.',
+    errWage: 'مزدوري سمه ولیکئ.',
+    errNetwork: 'ونه لېږل شو. انټرنېټ وګورئ او بیا یې کېکاږئ. ستاسو معلومات پاتې دي.',
+    errLimit: 'له دې شمېرې نن ډېر اعلانونه شوي. سبا بیا هڅه وکړئ.',
+    errBlocked: 'دا شمېره اعلان نشي خپرولی. د مرستې له شمېرې سره اړیکه ونیسئ.',
+    regTitle: 'کار غواړم',
+    regIntro: 'نوم ولیکئ. کله چې ستاسو لپاره مناسب کار راشي، په نوبت به تاسو ته زنګ ووهو.',
+    qTrades: 'کوم کار زده یاست؟ یو یا څو',
+    qWhere: 'چېرته د کار په لټه کې یاست؟',
+    helperCheck: 'زه د بل چا لپاره نوم لیکم',
+    privacyNote: 'ستاسو شمېره یوازې زموږ ټیم ویني. عام خلکو ته نه ښودل کېږي.',
+    regBtn: 'نوم ولیکئ',
+    regDoneTitle: 'ستاسو نوم ولیکل شو',
+    regDoneBody: 'کله چې ستاسو لپاره مناسب کار پیدا شي، په نوبت به تاسو ته زنګ ووهو. موږ هیڅکله پیسې نه غواړو.',
+    alreadyTitle: 'دا شمېره مخکې ثبت شوې ده',
+    regAnother: 'د بل چا نوم لیکنه',
+    demoBanner: 'د ازموینې حالت: معلومات نمونه دي او یوازې په همدې وسیله کې ساتل کېږي.',
+    demoCall: 'ازموینه: دلته به {phone} ته زنګ وهل کېده.',
+    howTitle: 'دا څنګه کار کوي',
+    how1: 'کارګمارونکی کار اعلانوي.',
+    how2: 'کارګران اعلان ګوري او زنګ وهي.',
+    how3: 'پخپله د کار او مزدورۍ پر سر جوړجاړی کوئ.',
+    helpBtn: 'ملاتړ',
+    footerHelp: 'د مرستې شمېره: {phone}',
+    footerAbout: '{app} یو وړیا او غیرانتفاعي خدمت دی.',
+    privacyTitle: 'شخصي حریم',
+    privacyBody: 'موږ یوازې هغه معلومات ساتو چې د کار موندلو لپاره اړین دي: نوم، شمېره، د کار ډول او سیمه. د کارګرانو شمېرې یوازې زموږ ټیم ویني. د خپلو معلوماتو د پاکولو لپاره د مرستې شمېرې ته زنګ ووهئ یا پیغام ولېږئ.',
+    showNumber: 'شمېره ښکاره کړئ',
+    numberLimit: 'تاسو ډېرې شمېرې ولیدې. یو ساعت وروسته بیا هڅه وکړئ.',
+    numberGone: 'دا کار نور خلاص نه دی.',
+    contactPrefQ: 'کارګران څنګه درسره اړیکه ونیسي؟',
+    prefBoth: 'زنګ او واټساپ',
+    prefCall: 'یوازې زنګ',
+    prefWa: 'یوازې واټساپ',
+    employerTypeQ: 'تاسو څوک یاست؟',
+    typePerson: 'شخص',
+    typeShop: 'دوکان',
+    typeCompany: 'شرکت',
+    companyNameQ: 'د دوکان یا شرکت نوم',
+    verifiedCompany: 'تایید شوی شرکت',
+    landmarkQ: 'کوم مشهور ځای ته نږدې؟',
+    landmarkPh: 'لکه: د شهر نو پارک، د پل خشتي جومات',
+    landmarkHint: 'د کور دقیق ادرس مه لیکئ. له زنګ وروسته دقیق ځای په واټساپ کې ولېږئ.',
+    onMap: 'ګوګل مپ',
+    payUnitQ: 'مزدوري څنګه؟',
+    unitDay: 'ورځنۍ',
+    unitHour: 'ساعتي',
+    unitJob: 'ټول کار',
+    wageUnitHour: 'افغانۍ په ساعت کې',
+    wageUnitJob: 'افغانۍ د ټول کار لپاره',
+    payGuide: 'د دې کار عادي مزدوري: نږدې {n} افغانۍ ورځنۍ',
+    payGuideNational: '(د افغانستان منځنۍ)',
+    payGuideApp: '(د {app} د اعلانونو منځنۍ، وروستۍ ۳۰ ورځې)',
+    payLow: 'دا مزدوري له عادي مزدورۍ کمه ده. معمولاً لږ کارګران زنګ وهي.',
+    fairPay: 'مناسبه مزدوري',
+    startQ: 'د کار پیل وخت',
+    hoursQ: 'څو ساعته کار؟',
+    anyTime: 'مهمه نه ده',
+    hoursN: '{n} ساعته',
+    startAt: 'پیل {t}',
+    jobCode: 'د کار کوډ: {n}',
+    memberNo: 'ستاسو د نوم لیکنې شمېره: {n}',
+    memberKeep: 'دا شمېره ولیکئ. کله چې موږ ته زنګ وهئ، په کار درځي.',
+    jobNotFound: 'دا کار نور خلاص نه دی یا پیدا نشو.',
+    helpTitle: 'ملاتړ او اړیکه',
+    helpIntro: 'که کومه ستونزه یا پوښتنه لرئ، له دې لارو څخه له موږ سره اړیکه ونیسئ.',
+    contactPhone: 'تلیفون',
+    contactEmail: 'برېښنالیک',
+    contactWhatsapp: 'واټساپ چینل',
+    contactFacebook: 'فېسبوک',
+    contactInstagram: 'انسټاګرام',
+    contactTelegram: 'ټیلیګرام',
+    noContacts: 'د اړیکې لارې ژر اضافه کېږي.',
+    helpReport: 'که چا درنه پیسې وغوښتې یا یې مزدوري درنکړه، په همغه اعلان کې «راپور» کېکاږئ. موږ به یې وګورو او شمېره به یې بنده کړو.',
+    helpNumber: 'کله چې زنګ وهئ، خپله د نوم لیکنې شمېره یا د کار کوډ چمتو ولرئ.',
+    errCompany: 'د دوکان یا شرکت نوم ولیکئ.'
+  },
+  en: {
+    langName: 'English',
+    homeTitleA: 'Work,',
+    homeTitleB: 'close',
+    homeTitleC: 'to home',
+    homeSub: 'Free, with no middleman. Employers and workers call each other directly.',
+    jobsCount: '{n} open jobs',
+    sortLabel: 'Sort',
+    sortNew: 'Newest',
+    sortPay: 'Highest pay',
+    disclaimer: '{app} only connects employers and workers. You agree on the work and pay yourselves.',
+    stepOf: 'Step {n} of 3',
+    step1: 'What work, and how many?',
+    step2: 'Where and when?',
+    step3: 'Pay and contact',
+    next: 'Continue',
+    back: 'Back',
+    mapShow: 'Area map',
+    mapHide: 'Hide map',
+    mapApprox: 'Approximate area only. The employer gives the exact address when you call.',
+    mapMarkQ: 'Mark it roughly on the map',
+    mapOpenBtn: 'Open the map',
+    mapData: 'The map uses a little data.',
+    mapMarkHint: 'Move the map so the pin is near the job. Workers only see a circle of about 500 m.',
+    mapMyLoc: 'My location',
+    mapDone: 'Done',
+    mapEdit: 'Change',
+    mapClear: 'Remove the mark',
+    mapMarked: 'Marked on the map',
+    mapLocFail: "Couldn't find your location. Move the map by hand.",
+    mapLoadFail: "The map didn't load. Check your connection.",
+    tagline: 'Work near you. Free, with no middleman.',
+    iWantWork: 'I’m looking for work',
+    iWantWorkSub: 'See jobs and call employers directly',
+    iNeedWorkers: 'I need workers',
+    iNeedWorkersSub: 'Post a job in one minute',
+    jobsNew: '{n} new jobs',
+    freeTitle: 'This service is free',
+    freeBody: 'Never pay anyone to get a job. If someone asks you for money, report it.',
+    latestJobs: 'Latest jobs',
+    seeAllJobs: 'See all jobs',
+    nav_home: 'Home',
+    nav_jobs: 'Jobs',
+    nav_post: 'Post a job',
+    nav_register: 'Register',
+    jobsTitle: 'Jobs in Kabul',
+    refresh: 'Refresh',
+    allTrades: 'All kinds of work',
+    allAreas: 'All areas',
+    workersOne: '1 worker',
+    workersN: '{n} workers',
+    today: 'Today',
+    tomorrow: 'Tomorrow',
+    thisWeek: 'This week',
+    wageUnit: 'Afghani a day',
+    wageAgreed: 'Pay: agree by phone',
+    call: 'Call',
+    whatsapp: 'WhatsApp',
+    listen: 'Listen',
+    share: 'Send to a friend',
+    shareIntro: 'Job in Kabul',
+    shareFree: 'Free. Never pay for a job.',
+    report: 'Report',
+    reportWhat: 'What was wrong?',
+    reportFake: 'Fake, or they asked for money',
+    reportUnpaid: 'I worked but wasn’t paid',
+    cancel: 'Cancel',
+    reportThanks: 'Thank you. Our team will check it.',
+    reported: 'Reported',
+    verified: 'Checked by our team',
+    notVerified: 'Not checked yet',
+    postedNow: 'Just now',
+    postedHours: '{n} h ago',
+    postedYesterday: 'Yesterday',
+    postedDays: '{n} days ago',
+    loading: 'Loading…',
+    noJobs: 'No jobs here right now. Check again later, or register and we’ll call you in turn.',
+    offlineList: 'No internet. Showing the last saved list.',
+    loadFailed: 'Jobs didn’t load. Check your internet.',
+    retry: 'Try again',
+    registerCta: 'Can’t see work for you? Register and we’ll call you in turn when work comes in.',
+    registerCtaBtn: 'Register',
+    waTitle: 'Daily jobs on WhatsApp',
+    waBody: 'Follow our channel to see new jobs every day.',
+    waBtn: 'Follow on WhatsApp',
+    installTitle: 'Install {app} on your phone',
+    installBody: 'It opens like an app and works on weak internet.',
+    installBtn: 'Install',
+    myJobsTitle: 'Your jobs',
+    myJobHint: 'When you have enough workers, close the job so the calls stop.',
+    myJobQ: 'Did you find workers?',
+    outHere: 'Yes, through {app}',
+    outElsewhere: 'Yes, another way',
+    outNotNeeded: 'No longer needed',
+    outNotYet: 'Not yet',
+    myJobClosed: 'Thank you. The job is closed, so calls will stop.',
+    postTitle: 'I need workers',
+    postIntro: 'Workers will see your job and call you directly.',
+    qTrade: 'What work?',
+    qCount: 'How many workers?',
+    qArea: 'Where?',
+    chooseArea: 'Choose an area',
+    qWhen: 'When?',
+    qWage: 'Pay (Afghani)',
+    optional: 'optional',
+    wageHint: 'Leave empty to agree on pay by phone.',
+    qName: 'Your name',
+    qPhone: 'Phone number',
+    phoneHint: 'Like 0700123456',
+    qDetails: 'Details',
+    detailsPh: 'Example: carry bricks to the second floor, 8 am',
+    phoneShownNote: 'Your number only shows when a worker taps “Show number”.',
+    postBtn: 'Post job',
+    sending: 'Sending…',
+    postedTitle: 'Your job is posted',
+    postedBody: 'Workers will call you. When you have enough workers, close the job from the home page. Our team may also call to check it.',
+    seeJobs: 'See jobs',
+    backHome: 'Back to home',
+    postAnother: 'Post another job',
+    errTrade: 'Choose the kind of work.',
+    errTrades: 'Choose at least one kind of work.',
+    errArea: 'Choose an area.',
+    errPhone: 'Enter the number correctly, like 0700123456.',
+    errName: 'Enter your name.',
+    errWage: 'Enter a valid daily pay.',
+    errNetwork: 'Couldn’t send. Check your internet and press again. Your details are still here.',
+    errLimit: 'This number has posted many jobs today. Try again tomorrow.',
+    errBlocked: 'This number can’t post jobs. Please contact the help number.',
+    regTitle: 'I’m looking for work',
+    regIntro: 'Register, and when work that fits you comes in, we’ll call you in turn.',
+    qTrades: 'What work can you do? Choose one or more',
+    qWhere: 'Where do you look for work?',
+    helperCheck: 'I’m registering someone else',
+    privacyNote: 'Only our team sees your number. It isn’t shown to the public.',
+    regBtn: 'Register',
+    regDoneTitle: 'You’re registered',
+    regDoneBody: 'When work that fits you comes in, we’ll call you in turn. We never ask for money.',
+    alreadyTitle: 'This number is already registered',
+    regAnother: 'Register another person',
+    demoBanner: 'Demo mode: sample data, saved only on this device.',
+    demoCall: 'Demo: this would call {phone}.',
+    howTitle: 'How it works',
+    how1: 'An employer posts a job.',
+    how2: 'Workers see it and call.',
+    how3: 'You agree on the work and pay together.',
+    helpBtn: 'Support',
+    footerHelp: 'Help number: {phone}',
+    footerAbout: '{app} is a free, non-profit service.',
+    privacyTitle: 'Privacy',
+    privacyBody: 'We keep only what’s needed to find work: name, phone, kind of work and area. Only our team sees workers’ numbers. To delete your details, call or message the help number.',
+    showNumber: 'Show number',
+    numberLimit: 'You’ve viewed many numbers. Try again in an hour.',
+    numberGone: 'This job is no longer open.',
+    contactPrefQ: 'How should workers contact you?',
+    prefBoth: 'Call and WhatsApp',
+    prefCall: 'Calls only',
+    prefWa: 'WhatsApp only',
+    employerTypeQ: 'Who are you?',
+    typePerson: 'Person',
+    typeShop: 'Shop',
+    typeCompany: 'Company',
+    companyNameQ: 'Shop or company name',
+    verifiedCompany: 'Verified company',
+    landmarkQ: 'Near which well-known place?',
+    landmarkPh: 'Example: Shahr-e Naw Park',
+    landmarkHint: 'Don’t write your exact home address. Send the exact spot on WhatsApp after the call.',
+    onMap: 'Google Maps',
+    payUnitQ: 'How is it paid?',
+    unitDay: 'Per day',
+    unitHour: 'Per hour',
+    unitJob: 'Whole job',
+    wageUnitHour: 'Afghani an hour',
+    wageUnitJob: 'Afghani for the whole job',
+    payGuide: 'Usual pay for this work: about {n} Afghani a day',
+    payGuideNational: '(Afghanistan average)',
+    payGuideApp: '(average of {app} jobs, last 30 days)',
+    payLow: 'This is below the usual pay. Usually fewer workers call.',
+    fairPay: 'Fair pay',
+    startQ: 'Start time',
+    hoursQ: 'How many hours?',
+    anyTime: 'Doesn’t matter',
+    hoursN: '{n} hours',
+    startAt: 'Starts {t}',
+    jobCode: 'Job code: {n}',
+    memberNo: 'Your registration number: {n}',
+    memberKeep: 'Write this number down. It helps when you call us.',
+    jobNotFound: 'This job is no longer open or wasn’t found.',
+    helpTitle: 'Support and contact',
+    helpIntro: 'If you have a problem or a question, contact us in any of these ways.',
+    contactPhone: 'Phone',
+    contactEmail: 'Email',
+    contactWhatsapp: 'WhatsApp channel',
+    contactFacebook: 'Facebook',
+    contactInstagram: 'Instagram',
+    contactTelegram: 'Telegram',
+    noContacts: 'Contact details are coming soon.',
+    helpReport: 'If someone asks you for money or doesn’t pay you, tap “Report” on that job. We’ll check it and block their number.',
+    helpNumber: 'When you call, have your registration number or job code ready.',
+    errCompany: 'Enter the shop or company name.'
+  }
+};
+
+const TRADES = [
+  { id: 'labour',    icon: '⛏️', fa: 'کارگر روزمزد', ps: 'ورځنی مزدور',  en: 'Daily labourer' },
+  { id: 'mason',     icon: '🧱', fa: 'مستری و گلکار', ps: 'مستري او ګلکار', en: 'Mason / builder' },
+  { id: 'painter',   icon: '🖌️', fa: 'رنگمال',       ps: 'رنګمال',        en: 'Painter' },
+  { id: 'plumber',   icon: '🚰', fa: 'نلدوان',       ps: 'نلدوان',        en: 'Plumber' },
+  { id: 'electric',  icon: '⚡', fa: 'برق‌کار',       ps: 'برق‌کار',        en: 'Electrician' },
+  { id: 'carpenter', icon: '🔨', fa: 'نجار',         ps: 'ترکاڼ',         en: 'Carpenter' },
+  { id: 'welder',    icon: '🔥', fa: 'ویلدینگ‌کار',   ps: 'ویلډینګ کار',   en: 'Welder' },
+  { id: 'tiler',     icon: '🔲', fa: 'کاشی‌کار',      ps: 'کاشي کار',      en: 'Tiler' },
+  { id: 'driver',    icon: '🚚', fa: 'دریور',        ps: 'ډرېور',         en: 'Driver' },
+  { id: 'porter',    icon: '📦', fa: 'باربر',        ps: 'بار وړونکی',    en: 'Porter / mover' },
+  { id: 'cleaner',   icon: '🧹', fa: 'صفاکار',       ps: 'صفاکار',        en: 'Cleaner' },
+  { id: 'cook',      icon: '🍳', fa: 'آشپز',         ps: 'آشپز',          en: 'Cook' },
+  { id: 'guard',     icon: '🛡️', fa: 'چوکیدار',      ps: 'چوکیدار',       en: 'Guard' },
+  { id: 'garden',    icon: '🌱', fa: 'باغبان',       ps: 'باغوان',        en: 'Gardener / farm' },
+  { id: 'tailor',    icon: '🧵', fa: 'خیاط',         ps: 'خیاط',          en: 'Tailor' },
+  { id: 'other',     icon: '➕', fa: 'کار دیگر',     ps: 'بل کار',        en: 'Other work' }
+];
+
+const AREAS = [
+  ['khairkhana', 'خیرخانه', 'Khair Khana'],
+  ['karteparwan', 'کارته پروان', 'Karte Parwan'],
+  ['taimani', 'تایمنی', 'Taimani'],
+  ['shahrenaw', 'شهر نو', 'Shahr-e Naw'],
+  ['macroyan', 'مکرویان', 'Macroyan'],
+  ['dashtebarchi', 'دشت برچی', 'Dasht-e Barchi'],
+  ['kartese', 'کارته سه', 'Karte Se'],
+  ['kartechar', 'کارته چهار', 'Karte Char'],
+  ['kartenaw', 'کارته نو', 'Karte Naw'],
+  ['pulesurkh', 'پل سرخ', 'Pul-e Surkh'],
+  ['kotesangi', 'کوته سنگی', 'Kote Sangi'],
+  ['mirwaismaidan', 'میرویس میدان', 'Mirwais Maidan'],
+  ['baharistan', 'بهارستان', 'Baharistan'],
+  ['qalaefatullah', 'قلعه فتح‌الله', 'Qala-e Fatullah'],
+  ['wazirakbarkhan', 'وزیر اکبرخان', 'Wazir Akbar Khan'],
+  ['shaheshaheed', 'شاه شهید', 'Shah-e Shaheed'],
+  ['arzanqimat', 'ارزان قیمت', 'Arzan Qimat'],
+  ['company', 'کمپنی', 'Company'],
+  ['qasaba', 'قصبه', 'Qasaba'],
+  ['khushalkhan', 'خوشحال خان', 'Khushal Khan'],
+  ['afshar', 'افشار', 'Afshar'],
+  ['saraishamali', 'سرای شمالی', 'Sarai Shamali'],
+  ['pulecharkhi', 'پل چرخی', 'Pul-e Charkhi'],
+  ['charqala', 'چهارقلعه', 'Char Qala'],
+  ['darulaman', 'دارالامان', 'Darulaman'],
+  ['dehmazang', 'ده مزنگ', 'Deh Mazang'],
+  ['kartesakhi', 'کارته سخی', 'Karte Sakhi'],
+  ['pulesokhta', 'پل سوخته', 'Pul-e Sokhta'],
+  ['silo', 'سیلو', 'Silo'],
+  ['chehelsotoon', 'چهلستون', 'Chehelsotoon'],
+  ['bagrami', 'بگرامی', 'Bagrami'],
+  ['paghman', 'پغمان', 'Paghman'],
+  ['qalaewahid', 'قلعه وحید', 'Qala-e Wahid'],
+  ['qalaezamankhan', 'قلعه زمان خان', 'Qala-e Zaman Khan'],
+  ['wazirabad', 'وزیرآباد', 'Wazirabad'],
+  ['bibimahro', 'بی بی مهرو', 'Bibi Mahro'],
+  ['sherpur', 'شیرپور', 'Sherpur'],
+  ['jamalmina', 'جمال مینه', 'Jamal Mina'],
+  ['kololapushta', 'کلوله پشته', 'Kolola Pushta']
+].map(([id, fa, en]) => ({ id, fa, ps: fa, en }));
+AREAS.push({ id: 'other', fa: 'جای دیگر در کابل', ps: 'په کابل کې بل ځای', en: 'Somewhere else in Kabul' });
+
+// Well-known places people can pick as "nearby" (they can also type their own)
+const LANDMARKS = [
+  ['پوهنتون کابل', 'د کابل پوهنتون', 'Kabul University'],
+  ['قصر دارالامان', 'د دارالامان ماڼۍ', 'Darul Aman Palace'],
+  ['پارک شهر نو', 'د شهر نو پارک', 'Shahr-e Naw Park'],
+  ['مسجد پل خشتی', 'د پل خشتي جومات', 'Pul-e Khishti Mosque'],
+  ['باغ وحش کابل', 'د کابل ژوبڼ', 'Kabul Zoo'],
+  ['باغ بابر', 'د بابر باغ', 'Babur Garden'],
+  ['زیارت سخی', 'د سخي زیارت', 'Sakhi Shrine'],
+  ['میدان هوایی کابل', 'د کابل هوايي ډګر', 'Kabul Airport'],
+  ['چمن حضوری', 'چمن حضوري', 'Chaman-e Huzuri'],
+  ['مندوی', 'منډوي', 'Mandawi market'],
+  ['پل باغ عمومی', 'د عمومي باغ پل', 'Pul-e Bagh-e Umumi'],
+  ['سینما پامیر', 'پامیر سینما', 'Pamir Cinema'],
+  ['هوتل انترکانتیننتال', 'انټرکانټیننټل هوټل', 'Intercontinental Hotel'],
+  ['تپه تلویزیون', 'د تلویزیون غونډۍ', 'TV Hill']
+].map(([fa, ps, en]) => ({ fa, ps, en }));
+
+// Pay guide: national averages from WFP market monitoring, autumn 2026 (afghani per day)
+const SKILLED = ['mason', 'painter', 'plumber', 'electric', 'carpenter', 'welder', 'tiler', 'driver', 'cook', 'tailor'];
+const PAY_BASE = { unskilled: 300, skilled: 650 };
+/* STRINGS-END */
+
+/* ---------- helpers ---------- */
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  let value;
+  if (props) {
+    for (const k in props) {
+      const v = props[k];
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'value') value = v;
+      else if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
+      else if (v === true) el.setAttribute(k, '');
+      else el.setAttribute(k, String(v));
+    }
+  }
+  for (const kid of kids.flat(Infinity)) {
+    if (kid == null || kid === false) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  if (value !== undefined) { el.value = value; if (tag === 'input') el.setAttribute('value', value); }
+  return el;
+}
+function frag(...kids) {
+  const f = document.createDocumentFragment();
+  kids.flat(Infinity).forEach(k => { if (k == null || k === false) return; f.append(k instanceof Node ? k : document.createTextNode(String(k))); });
+  return f;
+}
+const KEYP = LIVE ? '' : 'test:';
+function safeStore(kind) {
+  return {
+    get(k, d) { try { const v = window[kind].getItem(KEYP + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { window[kind].setItem(KEYP + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+    del(k) { try { window[kind].removeItem(KEYP + k); } catch (e) { /* storage unavailable */ } }
+  };
+}
+const ls = safeStore('localStorage');
+const ss = safeStore('sessionStorage');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function uuid() {
+  try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) { /* fall through */ }
+  const b = new Uint8Array(16);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(b); else for (let i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
+  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+  const x = Array.from(b, v => v.toString(16).padStart(2, '0')).join('');
+  return x.slice(0, 8) + '-' + x.slice(8, 12) + '-' + x.slice(12, 16) + '-' + x.slice(16, 20) + '-' + x.slice(20);
+}
+
+let lang = ls.get('kaaryab-lang', CONFIG.defaultLang);
+if (!STR[lang]) lang = 'fa';
+
+function t(key, vars) {
+  let s = (STR[lang] && STR[lang][key]) || STR.en[key] || key;
+  if (vars) for (const k in vars) s = s.split('{' + k + '}').join(vars[k]);
+  if (s.indexOf('{app}') !== -1) s = s.split('{app}').join(lang === 'en' ? CONFIG.appName.en : '«' + (CONFIG.appName[lang] || CONFIG.appName.fa) + '»');
+  return s;
+}
+function numIn(n, l) {
+  try { return new Intl.NumberFormat(l === 'en' ? 'en-US' : 'fa-AF', { useGrouping: false }).format(n); } catch (e) { return String(n); }
+}
+const num = n => numIn(n, lang);
+const LRI = s => '\u2066' + s + '\u2069';
+function toLatin(s) {
+  return String(s == null ? '' : s)
+    .replace(/[\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) - 0x06F0))
+    .replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x0660));
+}
+function normPhone(raw) {
+  let s = toLatin(raw).replace(/[\s\-().]/g, '');
+  if (s.indexOf('0093') === 0) s = '+' + s.slice(2);
+  if (/^93\d{9}$/.test(s)) s = '+' + s;
+  if (/^07\d{8}$/.test(s)) s = '+93' + s.slice(1);
+  if (/^7\d{8}$/.test(s)) s = '+93' + s;
+  return /^\+937\d{8}$/.test(s) ? s : null;
+}
+function displayPhone(p, l) {
+  if (!p || p.length !== 12) return p || '';
+  const s = '0' + p.slice(3);
+  const out = s.slice(0, 4) + ' ' + s.slice(4, 7) + ' ' + s.slice(7);
+  return (l || lang) === 'en' ? out : out.replace(/\d/g, d => numIn(+d, 'fa'));
+}
+const tradeById = id => TRADES.find(x => x.id === id) || TRADES[TRADES.length - 1];
+const areaById = id => AREAS.find(x => x.id === id) || AREAS[AREAS.length - 1];
+const tradeName = tr => tr[lang] || tr.en;
+const areaName = a => a[lang] || a.fa;
+function sortedAreas() {
+  const loc = lang === 'en' ? 'en' : 'fa';
+  return AREAS.filter(a => a.id !== 'other')
+    .sort((a, b) => areaName(a).localeCompare(areaName(b), loc))
+    .concat(AREAS.filter(a => a.id === 'other'));
+}
+const whenKey = w => (w === 'tomorrow' ? 'tomorrow' : w === 'week' ? 'thisWeek' : 'today');
+const whenLabel = w => t(whenKey(w));
+const workersText = n => (n === 1 ? t('workersOne') : t('workersN', { n: num(n) }));
+function ago(iso) {
+  const hrs = Math.floor((Date.now() - new Date(iso).getTime()) / 3600000);
+  if (hrs < 1) return t('postedNow');
+  if (hrs < 24) return t('postedHours', { n: num(hrs) });
+  const days = Math.floor(hrs / 24);
+  return days === 1 ? t('postedYesterday') : t('postedDays', { n: num(days) });
+}
+function enAgo(iso) {
+  if (!iso) return 'never';
+  const mins = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+  if (mins < 60) return mins <= 1 ? 'just now' : mins + ' min ago';
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs + ' h ago';
+  const days = Math.floor(hrs / 24);
+  return days + (days === 1 ? ' day ago' : ' days ago');
+}
+// A job stops showing once its day has passed.
+function stillValid(job) {
+  const age = (Date.now() - new Date(job.created_at).getTime()) / 3600000;
+  const max = job.when_day === 'today' ? 20 : job.when_day === 'tomorrow' ? 44 : 72;
+  return job.status === 'open' && age <= max;
+}
+function siteLink() { return location.origin + location.pathname; }
+function jobLink(job) { return siteLink() + (job.job_no ? '#j-' + job.job_no : '#jobs'); }
+function deviceId() {
+  let d = ls.get('kaaryab-device', null);
+  if (!d) { d = uuid(); ls.set('kaaryab-device', d); }
+  return d;
+}
+function timeLabel(st, l) {
+  if (!st) return '';
+  const hr = parseInt(st, 10), L = l || lang, n = v => numIn(v, L === 'en' ? 'en' : 'fa');
+  if (L === 'en') return (hr % 12 || 12) + (hr < 12 ? ' am' : ' pm');
+  if (L === 'ps') return hr < 12 ? n(hr) + ' سهار' : hr === 12 ? n(12) + ' غرمه' : n(hr - 12) + ' ماسپښین';
+  return hr < 12 ? n(hr) + ' صبح' : hr === 12 ? n(12) + ' ظهر' : n(hr - 12) + ' بعد از ظهر';
+}
+const unitStrKey = u => (u === 'hour' ? 'wageUnitHour' : u === 'job' ? 'wageUnitJob' : 'wageUnit');
+const landmarkName = m => m[lang] || m.fa;
+// Fair-pay guide: the app's own 30-day middle wage once there are 10+ jobs, otherwise the WFP national average
+let payGuideData = {};
+function loadPayGuide() {
+  store.payGuide().then(rows => {
+    const g = {};
+    (rows || []).forEach(r => { g[r.trade + '|' + r.pay_unit] = { median: r.median_wage, n: r.n }; });
+    payGuideData = g;
+    if (['post', 'register', 'admin'].indexOf(route()) === -1) refreshMain();
+  }).catch(() => {});
+}
+function typicalDaily(trade) {
+  const g = payGuideData[trade + '|day'];
+  if (g) return { n: g.median, src: 'app' };
+  return { n: SKILLED.indexOf(trade) !== -1 ? PAY_BASE.skilled : PAY_BASE.unskilled, src: 'national' };
+}
+function dailyEquivalent(wage, unit, hours) {
+  if (!wage) return null;
+  if (unit === 'day' || !unit) return wage;
+  if (unit === 'hour') return wage * (hours || 8);
+  return null;
+}
+function isFairPay(job) {
+  const d = dailyEquivalent(job.wage, job.pay_unit, job.hours);
+  return d !== null && d >= typicalDaily(job.trade).n;
+}
+function isLowPay(trade, unit, wage, hours) {
+  const d = dailyEquivalent(wage, unit, hours);
+  return d !== null && d < typicalDaily(trade).n * 0.8;
+}
+function mapLink(job) {
+  if (job.approx_lat != null && job.approx_lng != null) return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(job.approx_lat + ',' + job.approx_lng);
+  const a = areaById(job.area);
+  const q = [job.landmark, a.id === 'other' ? '' : a.en, 'Kabul, Afghanistan'].filter(Boolean).join(', ');
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+    const ta = h('textarea', { style: 'position:fixed;top:0;opacity:0' }, text);
+    document.body.append(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+}
+
+
+/* ---------- line icons (static, trusted markup) and the Kara mark ---------- */
+const ICONS = {
+  labour: '<path d="M14 10l-8 8"/><path d="M13 3l8 8-3 3a4.2 4.2 0 0 1-6 0l-2-2a4.2 4.2 0 0 1 0-6z"/><path d="M3 17l4 4"/>',
+  mason: '<path d="M3 21l6-6"/><path d="M9 15l2-8 8-2-2 8z"/>',
+  painter: '<rect x="4" y="3" width="13" height="6" rx="1.5"/><path d="M17 6h3v5h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/>',
+  plumber: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  electric: '<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
+  carpenter: '<path d="M14 3l7 7-2.5 2.5-7-7z"/><path d="M12.5 7.5L3 17l3 3 9.5-9.5"/>',
+  welder: '<path d="M12 3s5 4.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.7 2 3.2C12 9 12 6 12 3z"/>',
+  tiler: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/>',
+  driver: '<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  porter: '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>',
+  cleaner: '<path d="M20 3l-7.5 7.5"/><path d="M12.5 10.5L7 12l-4 9 9-4 1.5-5.5z"/><path d="M7 15l2 2"/>',
+  cook: '<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20M9 7c0-1 1-1.5 1-2.5M14 7c0-1 1-1.5 1-2.5"/>',
+  guard: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  garden: '<path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/>',
+  tailor: '<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 19M8.5 15.5L20 5"/>',
+  other: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+  people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 5a3 3 0 0 1 0 6M21 20c0-2.5-1.5-4.2-3.5-4.8"/>',
+  pin: '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/>',
+  map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  building: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/>',
+  phone: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+  chat: '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>',
+  share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  megaphone: '<path d="M3 10.5l14-6v15l-14-6z"/><path d="M7 14.6v3.4a2 2 0 0 0 4 0v-1.7"/><path d="M20.5 9.5v5"/>',
+  userplus: '<circle cx="9" cy="8" r="4"/><path d="M1 21c0-4 4-6 8-6s8 2 8 6M19 8v6M16 11h6"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  deal: '<path d="M8 13l3 3 6-6"/><circle cx="12" cy="12" r="9"/>',
+  speaker: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+  chev: '<path d="M15 6l-6 6 6 6"/>',
+  check: '<path d="M5 12l4 4 10-10"/>',
+  refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  camera: '<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>',
+  send: '<path d="M21 3L3 10.5l7 3 3 7z"/><path d="M10 13.5L21 3"/>'
+};
+const SVGNS = 'http://www.w3.org/2000/svg';
+function svgIcon(name, extraClass) {
+  const doc = new DOMParser().parseFromString('<svg xmlns="' + SVGNS + '" viewBox="0 0 24 24">' + (ICONS[name] || ICONS.other) + '</svg>', 'image/svg+xml');
+  const svg = document.importNode(doc.documentElement, true);
+  svg.setAttribute('class', 'ico' + (name === 'chev' ? ' chev' : '') + (extraClass ? ' ' + extraClass : ''));
+  svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '1.8');
+  svg.setAttribute('stroke-linecap', 'round'); svg.setAttribute('stroke-linejoin', 'round'); svg.setAttribute('aria-hidden', 'true');
+  return svg;
+}
+// The final Kara logo (from KARA-Logo-Vector.svg): the K with the handshake and the arrow, and the KARA | کارا wordmark
+const LOGO_MARK = { vb: '106 15 639 751', d: 'M349,515L347,515L346,514L343,515L341,517L340,517L333,525L331,529L331,534L334,538L336,539L341,539L343,538L347,534L349,530L352,527L353,523L354,522L353,521L352,517L351,517Z M337,499L333,498L327,501L315,515L313,519L313,523L317,528L319,529L324,529L326,528L338,513L338,512L341,508L341,504Z M320,487L317,487L316,486L315,487L311,488L298,502L298,503L296,505L296,512L300,516L302,517L306,517L308,516L320,503L324,495L323,490Z M373,551L373,552L397,576L397,577L404,584L404,585L408,589L408,590L418,601L418,602L422,606L422,607L425,610L425,611L428,614L428,615L432,619L432,620L437,626L437,627L444,635L446,639L449,642L449,643L454,649L456,653L459,656L461,660L465,664L465,665L468,668L468,669L472,673L472,674L476,678L476,679L481,684L481,685L487,691L487,692L513,718L514,718L518,722L519,722L525,727L526,727L534,733L537,734L539,736L553,743L555,743L558,745L560,745L563,747L568,748L571,750L573,750L577,752L580,752L584,754L588,754L589,755L592,755L593,756L598,756L599,757L604,757L605,758L612,758L613,759L640,759L641,760L680,760L681,759L695,759L696,760L702,760L703,759L723,759L724,760L734,760L734,759L732,759L722,754L720,752L718,752L716,750L709,747L707,745L706,745L704,743L703,743L701,741L694,737L690,733L689,733L685,729L684,729L680,725L679,725L669,715L668,715L641,688L641,687L629,674L629,673L620,663L620,662L612,653L612,652L609,649L609,648L605,644L605,643L599,636L597,632L594,629L594,628L591,625L591,624L587,620L585,616L582,613L582,612L579,609L579,608L576,605L576,604L572,600L570,596L567,593L567,592L564,589L564,588L561,585L561,584L558,581L558,580L555,577L555,576L551,572L551,571L547,567L547,566L544,563L544,562L540,558L540,557L536,553L536,552L532,548L532,547L528,543L528,542L523,537L523,536L517,530L517,529L511,523L511,522L480,491L479,491L474,486L473,486L466,480L463,479L448,487L448,496L447,497L446,501L440,508L439,508L435,511L431,512L431,514L428,520L424,524L423,524L419,527L417,527L416,528L412,528L410,532L405,537L399,540L397,540L396,541L390,541L390,542L385,547L381,549Z M298,479L293,479L291,480L282,489L281,491L281,497L284,501L286,501L287,502L291,502L293,501L297,497L297,496L302,490L303,485L302,483Z M112,152L112,760L124,760L125,759L128,759L129,760L251,760L252,759L252,729L251,728L251,661L252,660L252,643L251,642L251,630L252,629L252,518L251,517L251,503L252,502L252,472L253,471L255,471L271,479L273,479L278,482L280,482L287,475L288,475L290,473L293,473L294,472L302,474L307,479L308,482L310,482L313,480L321,480L325,482L329,486L330,488L330,491L331,492L338,492L340,493L346,499L347,501L347,505L348,506L348,508L352,509L358,515L360,519L360,524L357,530L357,532L361,535L363,535L366,537L369,537L370,538L373,538L379,535L381,530L376,525L375,525L372,522L371,522L361,514L361,512L363,510L370,514L381,523L382,523L387,527L389,527L390,528L394,528L398,526L401,520L400,517L396,513L389,509L386,506L385,506L375,498L374,498L372,496L372,493L373,492L376,492L383,498L384,498L390,503L391,503L399,510L400,510L407,515L413,515L415,514L417,512L419,508L419,505L416,501L415,501L411,497L410,497L407,494L403,492L396,486L392,484L384,477L384,475L386,473L392,476L399,482L403,484L411,491L412,491L418,496L419,496L423,499L428,499L430,498L434,494L434,487L428,481L427,481L424,478L423,478L419,474L418,474L415,471L411,469L403,462L402,462L399,459L398,459L395,456L394,456L391,453L390,453L387,450L386,450L383,447L382,447L372,439L368,439L367,440L359,440L351,449L350,449L347,452L343,454L341,454L340,455L337,455L336,456L330,456L329,455L325,455L321,453L317,449L315,445L316,442L320,437L321,434L326,428L327,425L329,423L330,420L333,417L333,416L338,412L344,409L346,409L347,408L341,408L340,407L339,408L333,408L332,409L329,409L328,410L326,410L325,411L323,411L322,412L320,412L319,413L317,413L316,414L314,414L310,416L297,418L296,417L292,417L286,414L281,413L267,406L265,406L260,403L258,403L251,399L251,377L252,376L252,369L251,368L251,185L252,184L252,152Z M739,21L736,21L732,23L725,24L721,26L718,26L717,27L714,27L710,29L707,29L706,30L703,30L702,31L695,32L694,33L688,34L684,36L681,36L680,37L677,37L676,38L673,38L672,39L669,39L668,40L661,41L657,43L654,43L653,44L646,45L642,47L639,47L638,48L631,49L627,51L624,51L623,52L615,54L617,56L651,73L652,75L647,80L646,80L640,86L639,86L623,100L619,102L608,111L607,111L596,119L593,120L582,128L579,129L572,134L567,136L565,138L556,142L554,144L545,148L543,150L523,160L521,160L498,172L496,172L494,174L470,186L468,188L463,190L461,192L458,193L453,197L447,200L444,203L443,203L440,206L439,206L434,211L433,211L428,216L428,217L423,222L423,223L419,228L418,231L416,233L414,237L414,239L412,242L412,244L410,247L410,250L408,254L408,257L407,258L407,261L406,262L406,265L405,266L405,270L404,271L404,275L403,276L403,280L402,281L402,286L401,288L436,322L437,322L437,319L438,318L438,312L439,311L441,311L443,313L446,314L448,316L456,320L458,322L459,322L461,324L468,328L471,331L472,331L477,336L478,336L483,341L484,341L496,353L496,354L499,357L499,358L503,363L504,366L506,368L507,374L496,385L495,385L492,388L491,388L480,396L464,404L462,404L457,407L455,407L452,409L450,409L447,411L445,411L444,412L442,412L441,413L439,413L435,415L427,416L426,417L419,417L418,416L414,416L413,415L410,415L406,413L403,413L402,412L400,412L399,411L397,411L396,410L394,410L393,409L391,409L390,408L388,408L384,406L381,406L380,405L374,405L373,406L365,408L362,410L360,410L357,412L355,412L352,414L350,414L340,419L337,422L337,423L333,428L331,433L328,436L328,437L323,444L323,445L326,448L328,448L329,449L336,449L346,444L355,434L357,434L358,433L365,433L366,432L374,432L378,435L379,435L383,439L387,441L391,445L392,445L395,448L396,448L400,452L401,452L405,456L406,456L409,459L410,459L413,462L414,462L418,466L419,466L426,472L430,474L433,477L436,478L452,470L454,470L470,462L472,460L477,458L479,456L482,455L484,453L488,451L491,448L492,448L496,444L497,444L509,432L509,431L515,424L523,408L524,403L526,400L526,397L527,396L527,393L528,392L528,387L529,386L529,381L530,380L530,350L529,349L528,340L527,339L525,331L519,319L517,317L513,310L497,293L496,293L490,287L489,287L480,279L479,279L465,269L460,267L455,263L439,255L438,253L446,247L451,245L453,243L458,241L460,239L484,227L486,227L497,221L499,221L512,214L514,214L528,207L530,207L541,201L543,201L591,177L593,175L598,173L600,171L612,165L620,159L623,158L625,156L626,156L628,154L629,154L631,152L632,152L634,150L641,146L644,143L645,143L648,140L649,140L652,137L653,137L657,133L658,133L661,130L662,130L667,125L668,125L685,108L687,109L688,112L690,114L700,134L702,136L706,145L707,145L708,139L709,138L710,132L711,131L711,128L712,127L712,124L714,120L714,117L715,116L715,113L716,112L716,109L717,108L717,105L718,104L718,101L719,100L719,97L720,96L720,93L721,92L722,85L724,81L724,78L725,77L726,70L728,66L729,58L731,54L731,51L732,50L732,47L733,46L733,43L734,42L734,39L735,38L735,35L736,34L736,31L738,27Z' };
+const LOGO_WORD = { vb: '14 859 785 176', d: 'M654,929L641,947L641,949L645,954L646,957L648,959L653,969L653,971L655,975L655,982L654,983L654,985L652,987L650,991L639,1002L638,1002L635,1005L625,1010L622,1010L621,1011L617,1011L616,1012L606,1012L603,1017L603,1019L608,1022L610,1022L615,1025L617,1025L620,1027L622,1027L623,1028L627,1028L628,1029L635,1029L646,1024L649,1021L650,1021L655,1016L657,1012L660,1009L665,999L665,997L667,994L667,991L668,990L668,986L669,985L669,964L668,963L668,958L667,957L666,951L664,948L664,946L658,934Z M404,879L402,883L402,885L400,888L400,890L398,893L398,895L396,898L396,900L394,903L394,905L392,908L392,910L390,913L390,915L387,920L387,922L385,925L385,927L382,932L382,934L380,937L380,939L376,947L375,952L372,957L372,959L366,971L366,973L361,983L361,985L359,988L358,992L383,992L384,988L386,985L386,983L388,980L388,978L390,975L390,973L393,969L440,969L443,975L444,980L446,983L446,985L447,986L447,988L449,992L474,992L474,989L472,986L472,984L470,981L470,979L468,976L468,974L465,969L465,967L463,964L463,962L461,959L461,957L458,952L458,950L456,947L456,945L454,942L454,940L451,935L451,933L449,930L449,928L446,922L446,920L443,915L443,913L440,908L440,906L437,901L437,899L431,887L431,885L429,882L429,880L428,879Z M416,909L418,910L419,915L421,918L421,920L423,923L423,925L425,928L425,930L427,933L427,935L431,943L431,945L432,946L431,948L402,948L401,947L401,944L405,936L406,931L408,928L408,926L410,923L410,921L412,918L412,916L414,913L414,911Z M257,879L256,880L256,992L280,992L280,955L281,954L299,954L301,958L307,966L308,969L310,971L311,974L313,976L317,984L323,992L349,992L348,988L346,986L344,982L341,979L340,976L338,974L338,973L334,968L333,965L331,963L331,962L324,952L324,950L325,949L333,945L341,937L346,926L346,921L347,920L347,912L346,911L346,905L341,895L333,887L332,887L330,885L326,883L321,882L320,881L317,881L316,880L309,880L308,879Z M280,901L281,900L309,900L310,901L312,901L316,903L321,908L322,912L323,913L323,920L322,921L321,925L315,931L311,933L304,933L303,934L282,934L280,932Z M170,880L169,884L167,887L167,889L165,892L165,894L158,908L158,910L155,916L155,918L152,923L152,925L149,931L149,933L146,938L146,940L144,943L144,945L141,950L140,955L137,960L137,962L134,967L134,969L132,972L132,974L130,977L130,979L127,984L127,986L124,992L149,992L151,988L152,983L159,969L206,969L212,981L212,983L214,986L214,988L216,992L241,992L241,990L237,982L236,977L234,974L234,972L232,969L232,967L230,964L230,962L227,957L227,955L224,950L224,948L222,945L222,943L219,938L219,936L213,924L213,922L211,919L211,917L209,914L209,912L207,909L207,907L205,904L205,902L202,897L202,895L199,890L199,888L197,885L197,883L195,879L173,879L172,880Z M182,909L184,910L186,914L187,919L189,922L189,924L191,927L191,929L193,932L193,934L195,937L195,939L199,947L198,949L191,949L190,948L168,948L167,947L169,943L169,941L171,938L171,936L173,933L173,931L176,926L176,924L177,923L177,921L178,920L180,912Z M20,879L20,992L44,992L44,959L56,946L58,946L59,947L59,948L62,951L62,952L67,958L69,962L75,969L77,973L81,977L81,978L86,984L86,985L91,991L91,992L120,992L120,991L114,984L112,980L106,973L104,969L88,949L86,945L83,942L83,941L78,935L78,934L75,930L75,927L82,920L82,919L89,912L89,911L98,902L98,901L108,891L108,890L116,882L117,879L90,879L88,880L87,882L78,891L78,892L63,908L63,909L55,917L55,918L46,927L44,926L44,880L43,879L42,880L39,880L38,879Z M610,868L606,870L601,875L600,875L592,882L591,882L591,887L592,888L592,899L593,900L593,913L594,914L594,934L595,935L595,954L596,955L596,992L597,993L601,993L603,992L606,988L608,984L608,982L610,979L611,971L612,970L612,962L613,961L613,903L612,902L612,882L611,881L611,870Z M793,866L791,866L788,868L786,868L781,871L779,871L776,873L774,873L771,875L769,875L753,883L751,883L746,886L744,886L732,892L730,894L729,894L727,897L726,903L725,904L725,907L724,908L724,912L723,913L723,918L722,919L722,922L724,924L727,925L729,927L733,929L737,933L741,934L745,938L746,938L750,942L751,942L759,950L759,951L762,954L764,958L764,959L760,963L756,965L748,966L747,967L737,967L736,968L722,968L721,967L715,967L711,965L708,962L706,958L706,950L705,949L705,887L704,886L704,870L703,868L700,869L697,872L696,872L693,875L692,875L689,878L688,878L685,881L684,881L684,885L685,886L685,895L686,896L686,907L687,908L687,924L688,925L688,957L689,958L689,968L690,969L690,973L691,974L691,976L693,980L701,988L705,990L707,990L708,991L712,991L713,992L742,992L743,991L749,991L750,990L756,989L764,985L771,979L776,969L776,966L777,965L777,958L778,957L777,947L775,944L775,942L770,935L770,934L766,930L766,929L759,922L758,922L748,913L742,910L741,908L749,904L751,904L758,900L760,900L767,896L769,896L772,894L774,894L777,892L779,892L782,890L786,889L788,887L788,885L789,884L789,881L790,880L790,877L791,876L791,873L792,872Z M529,865L529,1009L534,1009L534,865Z' };
+function logoSvg(part, cls, height) {
+  const doc = new DOMParser().parseFromString('<svg xmlns="' + SVGNS + '" viewBox="' + part.vb + '"><path fill-rule="evenodd" style="fill:var(--ink)" d="' + part.d + '"/></svg>', 'image/svg+xml');
+  const svg = document.importNode(doc.documentElement, true);
+  const v = part.vb.split(' ').map(Number);
+  svg.setAttribute('class', cls); svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('height', String(height)); svg.setAttribute('width', String(Math.round(height * v[2] / v[3])));
+  return svg;
+}
+function markSvg(cls) { return logoSvg(LOGO_MARK, cls || 'brand-icon', 38); }
+
+/* ---------- read-aloud: plays recorded clips from audio/<lang>/<key>.<ext> once audio/manifest.json exists ---------- */
+const audio = { on: false, have: {}, ext: 'mp3', playing: null, token: 0, done: null };
+async function loadAudio() {
+  if (!LIVE) return;
+  try {
+    const r = await fetch('audio/manifest.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const m = await r.json();
+    audio.ext = /^[a-z0-9]{2,4}$/.test(m.ext || '') ? m.ext : 'mp3';
+    ['fa', 'ps'].forEach(l => { audio.have[l] = new Set(Array.isArray(m[l]) ? m[l] : []); });
+    audio.on = true;
+    renderAll(false);
+  } catch (e) { /* no recordings yet */ }
+}
+function stopAudio() {
+  audio.token++;
+  if (audio.playing) { try { audio.playing.pause(); } catch (e) { /* ignore */ } audio.playing = null; }
+  if (audio.done) { const d = audio.done; audio.done = null; d(); }
+}
+function speak(keys, btn) {
+  stopAudio();
+  const have = audio.have[lang];
+  const list = have ? keys.filter(k => have.has(k)) : [];
+  if (!list.length) return;
+  const my = audio.token;
+  let i = 0;
+  if (btn) btn.setAttribute('aria-pressed', 'true');
+  audio.done = () => { if (btn) btn.setAttribute('aria-pressed', 'false'); };
+  const next = () => {
+    if (my !== audio.token) return;
+    if (i >= list.length) { const d = audio.done; audio.done = null; audio.playing = null; if (d) d(); return; }
+    const a = new Audio('audio/' + lang + '/' + list[i++] + '.' + audio.ext);
+    audio.playing = a;
+    a.onended = next; a.onerror = next;
+    const p = a.play(); if (p && p.catch) p.catch(next);
+  };
+  next();
+}
+function speakBtn(keysFn) {
+  if (!audio.on || lang === 'en' || !audio.have[lang]) return null;
+  const keys = keysFn();
+  if (!keys.length || !audio.have[lang].has(keys[0])) return null;
+  const b = h('button', { class: 'speak', type: 'button', 'aria-label': t('listen'), title: t('listen'), 'aria-pressed': 'false' }, svgIcon('speaker'));
+  b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); if (b.getAttribute('aria-pressed') === 'true') stopAudio(); else speak(keysFn(), b); });
+  return b;
+}
+function wageParts(w) {
+  if (!w || w % 50 !== 0 || w > 5999) return null;
+  const out = [], th = Math.floor(w / 1000), hu = Math.floor((w % 1000) / 100), fi = w % 100;
+  if (th) out.push('num_' + th * 1000);
+  if (hu) { if (out.length) out.push('and'); out.push('num_' + hu * 100); }
+  if (fi) { if (out.length) out.push('and'); out.push('num_50'); }
+  return out;
+}
+function jobAudioKeys(job) {
+  const n = job.workers_needed || 1;
+  const k = ['trade_' + job.trade, n <= 20 ? 'count_' + n : 'count_many', 'area_' + job.area, 'when_' + (job.when_day || 'today')];
+  const parts = wageParts(job.wage);
+  if (parts) k.push('wage_intro', ...parts, 'afghani');
+  else if (!job.wage) k.push('wage_agreed');
+  if (job.verified) k.push('verified');
+  return k;
+}
+
+/* ---------- install on phone (Android Chrome offers this once the live site qualifies) ---------- */
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; refreshMain(); });
+window.addEventListener('appinstalled', () => { installEvt = null; refreshMain(); });
+function installPanel() {
+  if (!installEvt) return null;
+  return h('div', { class: 'panel' },
+    h('h2', null, t('installTitle')),
+    h('p', null, t('installBody')),
+    h('button', { class: 'btn btn-primary', type: 'button', onclick: async () => {
+      const ev = installEvt; installEvt = null;
+      try { ev.prompt(); await ev.userChoice; } catch (e) { /* user closed it */ }
+      refreshMain();
+    } }, svgIcon('download'), ' ', t('installBtn')));
+}
+
+/* ---------- data: demo store (no database yet) ---------- */
+function demoSeed() {
+  const now = Date.now(), hr = 3600000;
+  const iso = a => new Date(now - a).toISOString();
+  const base = { status: 'open', pay_unit: 'day', start_time: null, hours: null, landmark: null, employer_type: 'person', company_name: null, company_verified: false, contact_pref: 'both', outcome: null };
+  const J = (o) => Object.assign({}, base, o);
+  return {
+    jobs: [
+      J({ id: 'd1', job_no: 1, created_at: iso(0.6 * hr), trade: 'mason', workers_needed: 2, area: 'khairkhana', when_day: 'today', wage: 700, start_time: '07:00', hours: 8, landmark: 'نمونه: نزدیک مسجد جامع', employer_name: 'نمونه: حاجی رحیم', employer_phone: '+93700000001', details: 'دیوار حویلی', verified: true, lang: 'fa' }),
+      J({ id: 'd2', job_no: 2, created_at: iso(2 * hr), trade: 'labour', workers_needed: 4, area: 'dashtebarchi', when_day: 'today', wage: 250, employer_type: 'company', company_name: 'نمونه: شرکت ساختمانی امید', company_verified: true, employer_name: 'نمونه: انجنیر صاحب', employer_phone: '+93700000002', details: 'انتقال ریگ و سمنت', verified: true, lang: 'fa', contact_pref: 'call' }),
+      J({ id: 'd3', job_no: 3, created_at: iso(5 * hr), trade: 'painter', workers_needed: 1, area: 'karteparwan', when_day: 'tomorrow', wage: null, landmark: 'پارک شهر نو', approx_lat: 34.535, approx_lng: 69.165, employer_name: 'نمونه: احمد', employer_phone: '+93700000003', details: 'رنگ دو اتاق', verified: true, lang: 'fa', contact_pref: 'whatsapp' }),
+      J({ id: 'd4', job_no: 4, created_at: iso(9 * hr), trade: 'porter', workers_needed: 3, area: 'mirwaismaidan', when_day: 'today', wage: 60, pay_unit: 'hour', hours: 6, employer_type: 'shop', company_name: 'نمونه: دوکان مواد ساختماني', employer_name: 'نمونه: ګل آغا', employer_phone: '+93700000004', details: 'د موټر بارول', verified: true, lang: 'ps' }),
+      J({ id: 'd5', job_no: 5, created_at: iso(20 * hr), trade: 'electric', workers_needed: 1, area: 'taimani', when_day: 'week', wage: 6000, pay_unit: 'job', employer_name: 'نمونه: حمید', employer_phone: '+93700000005', details: 'سیم‌کشی یک منزل', verified: false, lang: 'fa' })
+    ],
+    workers: [
+      { id: 'w1', member_no: 1, created_at: iso(30 * hr), name: 'نمونه: کریم', phone: '+93700000011', trades: ['mason', 'labour'], area: 'khairkhana', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
+      { id: 'w2', member_no: 2, created_at: iso(28 * hr), name: 'نمونه: جمیل', phone: '+93700000012', trades: ['labour', 'porter'], area: 'dashtebarchi', source: 'self', lang: 'fa', active: true, offers: 1, last_offered_at: iso(26 * hr) },
+      { id: 'w3', member_no: 3, created_at: iso(26 * hr), name: 'نمونه: نور احمد', phone: '+93700000013', trades: ['painter'], area: 'karteparwan', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
+      { id: 'w4', member_no: 4, created_at: iso(22 * hr), name: 'نمونه: ګل محمد', phone: '+93700000014', trades: ['labour'], area: 'mirwaismaidan', source: 'helper', lang: 'ps', active: true, offers: 0, last_offered_at: null },
+      { id: 'w5', member_no: 5, created_at: iso(12 * hr), name: 'نمونه: فرید', phone: '+93700000015', trades: ['electric', 'plumber'], area: 'taimani', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
+      { id: 'w6', member_no: 6, created_at: iso(8 * hr), name: 'نمونه: سمیع', phone: '+93700000016', trades: ['labour', 'mason'], area: 'khairkhana', source: 'self', lang: 'fa', active: true, offers: 2, last_offered_at: iso(5 * hr) }
+    ],
+    reports: [], blocked: [], verified: [{ phone: '+93700000002', name: 'نمونه: شرکت ساختمانی امید', created_at: iso(48 * hr) }], views: []
+  };
+}
+const demo = {
+  data: null,
+  load() {
+    if (!this.data) this.data = ls.get('kaaryab-demo-v3', null) || demoSeed();
+    ['blocked', 'verified', 'views'].forEach(k => { if (!this.data[k]) this.data[k] = []; });
+    return this.data;
+  },
+  save() { ls.set('kaaryab-demo-v3', this.data); }
+};
+function demoStore() {
+  const pub = j => { const c = Object.assign({}, j); delete c.employer_phone; delete c.owner_token; return c; };
+  return {
+    async listOpenJobs() {
+      await wait(200);
+      return demo.load().jobs.filter(j => j.status === 'open').slice().sort((a, b) => b.created_at.localeCompare(a.created_at)).map(pub);
+    },
+    async jobContact(id) {
+      await wait(150);
+      const d = demo.load(), j = d.jobs.find(x => x.id === id && x.status === 'open');
+      if (!j) throw { code: 'closed' };
+      d.views.push({ job_id: id, created_at: new Date().toISOString() }); demo.save();
+      return { phone: j.employer_phone, pref: j.contact_pref || 'both' };
+    },
+    async payGuide() { return []; },
+    async addJob(job) {
+      await wait(300);
+      const d = demo.load();
+      if (d.blocked.some(b => b.phone === job.employer_phone)) throw { code: 'blocked' };
+      const recent = d.jobs.filter(j => j.employer_phone === job.employer_phone && Date.now() - new Date(j.created_at).getTime() < 864e5).length;
+      if (recent >= 5) throw { code: 'limit' };
+      const next = d.jobs.reduce((m, j) => Math.max(m, j.job_no || 0), 0) + 1;
+      d.jobs.unshift(Object.assign({ job_no: next, created_at: new Date().toISOString(), status: 'open', verified: false, outcome: null,
+        company_verified: d.verified.some(v => v.phone === job.employer_phone) }, job));
+      demo.save();
+    },
+    async jobNo(id) { const j = demo.load().jobs.find(x => x.id === id); return j ? j.job_no : null; },
+    async closeMyJob(id, token, outcome) {
+      await wait(200);
+      const j = demo.load().jobs.find(x => x.id === id && x.owner_token === token);
+      if (j) { j.status = outcome === 'not_needed' ? 'removed' : 'filled'; j.outcome = outcome; demo.save(); }
+      return !!j;
+    },
+    async registerWorker(w) {
+      await wait(300);
+      const d = demo.load();
+      if (d.workers.some(x => x.phone === w.phone)) throw { code: 'duplicate' };
+      const next = d.workers.reduce((m, x) => Math.max(m, x.member_no || 0), 0) + 1;
+      d.workers.unshift(Object.assign({ id: uuid(), member_no: next, created_at: new Date().toISOString(), active: true, offers: 0, last_offered_at: null }, w));
+      demo.save();
+      return next;
+    },
+    async report(job_id, reason) {
+      await wait(150);
+      demo.load().reports.push({ id: uuid(), job_id, reason, created_at: new Date().toISOString() });
+      demo.save();
+    },
+    admin: {
+      async login() { await wait(200); return { access_token: 'demo' }; },
+      async myRole() { return 'owner'; },
+      async listJobs() { await wait(150); return demo.load().jobs.slice(); },
+      async updateJob(id, patch) { const j = demo.load().jobs.find(x => x.id === id); if (j) Object.assign(j, patch); demo.save(); },
+      async listWorkers() { await wait(100); return demo.load().workers.slice(); },
+      async updateWorker(id, patch) { const w = demo.load().workers.find(x => x.id === id); if (w) Object.assign(w, patch); demo.save(); },
+      async deleteWorker(id) { const d = demo.load(); d.workers = d.workers.filter(w => w.id !== id); demo.save(); },
+      async listReports() { return demo.load().reports.slice(); },
+      async listBlocked() { return demo.load().blocked.slice(); },
+      async listVerified() { return demo.load().verified.slice(); },
+      async listViews() { return demo.load().views.slice(); },
+      async blockPhone(phone, reason) {
+        const d = demo.load();
+        if (!d.blocked.some(b => b.phone === phone)) d.blocked.unshift({ phone, reason, created_at: new Date().toISOString() });
+        d.jobs.forEach(j => { if (j.employer_phone === phone && j.status === 'open') j.status = 'removed'; });
+        demo.save();
+      },
+      async unblockPhone(phone) { const d = demo.load(); d.blocked = d.blocked.filter(b => b.phone !== phone); demo.save(); },
+      async verifyCompany(phone, name) {
+        const d = demo.load();
+        if (!d.verified.some(v => v.phone === phone)) d.verified.unshift({ phone, name, created_at: new Date().toISOString() });
+        d.jobs.forEach(j => { if (j.employer_phone === phone) j.company_verified = true; });
+        demo.save();
+      },
+      async unverifyCompany(phone) {
+        const d = demo.load(); d.verified = d.verified.filter(v => v.phone !== phone);
+        d.jobs.forEach(j => { if (j.employer_phone === phone) j.company_verified = false; });
+        demo.save();
+      }
+    }
+  };
+}
+
+/* ---------- data: live store (Supabase, called with plain fetch to keep the app small) ---------- */
+function liveStore() {
+  const base = CONFIG.supabaseUrl.replace(/\/+$/, '');
+  async function call(path, opts) {
+    const o = opts || {};
+    const headers = { apikey: CONFIG.supabaseKey, 'Content-Type': 'application/json' };
+    if (o.token) headers.Authorization = 'Bearer ' + o.token;
+    else if (/^eyJ/.test(CONFIG.supabaseKey)) headers.Authorization = 'Bearer ' + CONFIG.supabaseKey;
+    if (o.prefer) headers.Prefer = o.prefer;
+    let res;
+    try {
+      res = await fetch(base + path, { method: o.method || 'GET', headers, body: o.body === undefined ? undefined : JSON.stringify(o.body) });
+    } catch (e) { throw { code: 'network' }; }
+    const text = await res.text().catch(() => '');
+    let data = null;
+    if (text) { try { data = JSON.parse(text); } catch (e) { data = null; } }
+    if (!res.ok) {
+      const msg = String((data && (data.message || data.msg || data.error_description || data.error)) || '');
+      if (msg.indexOf('blocked_phone') !== -1) throw { code: 'blocked' };
+      if (msg.indexOf('too_many_views') !== -1) throw { code: 'views' };
+      if (msg.indexOf('job_closed') !== -1) throw { code: 'closed' };
+      if (msg.indexOf('too_many_signups') !== -1) throw { code: 'limit' };
+      if (msg.indexOf('too_many_posts') !== -1) throw { code: 'limit' };
+      if (res.status === 409 || (data && data.code === '23505')) throw { code: 'duplicate' };
+      if (path.indexOf('/auth/') === 0) throw { code: 'login', message: msg };
+      if (res.status === 401 || res.status === 403 || (data && data.code === 'PGRST301')) throw { code: 'auth', message: msg };
+      throw { code: 'server', message: msg || ('HTTP ' + res.status) };
+    }
+    return data;
+  }
+  async function withAdmin(fn) {
+    try { return await fn(admin.session.access_token); }
+    catch (err) {
+      if (err && err.code === 'auth' && admin.session && admin.session.refresh_token) {
+        const s = await call('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: admin.session.refresh_token } });
+        admin.session = s; ss.set('kaaryab-admin', s);
+        return await fn(s.access_token);
+      }
+      throw err;
+    }
+  }
+  const since = days => encodeURIComponent(new Date(Date.now() - days * 864e5).toISOString());
+  const enc = encodeURIComponent;
+  const PUBLIC_COLS = 'id,job_no,created_at,trade,workers_needed,area,when_day,wage,pay_unit,start_time,hours,landmark,employer_type,company_name,company_verified,contact_pref,employer_name,details,status,verified,approx_lat,approx_lng';
+  return {
+    listOpenJobs: () => call('/rest/v1/jobs?select=' + PUBLIC_COLS + '&status=eq.open&created_at=gte.' + since(3) + '&order=created_at.desc&limit=200'),
+    jobContact: id => call('/rest/v1/rpc/job_contact', { method: 'POST', body: { p_job: id, p_device: deviceId() } }),
+    payGuide: () => call('/rest/v1/rpc/pay_guide', { method: 'POST', body: {} }),
+    addJob: job => call('/rest/v1/jobs', { method: 'POST', body: job, prefer: 'return=minimal' }),
+    jobNo: async id => { const r = await call('/rest/v1/jobs?select=job_no&id=eq.' + enc(id)); return r && r[0] ? r[0].job_no : null; },
+    closeMyJob: (id, token, outcome) => call('/rest/v1/rpc/close_my_job', { method: 'POST', body: { p_id: id, p_token: token, p_outcome: outcome } }),
+    registerWorker: w => call('/rest/v1/rpc/register_worker', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_source: w.source, p_lang: w.lang, p_device: deviceId() } }),
+    report: (job_id, reason) => call('/rest/v1/reports', { method: 'POST', body: { job_id, reason }, prefer: 'return=minimal' }),
+    admin: {
+      login: (email, password) => call('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } }),
+      myRole: () => withAdmin(tk => call('/rest/v1/rpc/my_role', { method: 'POST', body: {}, token: tk })),
+      listJobs: () => withAdmin(tk => call('/rest/v1/jobs?select=*&created_at=gte.' + since(14) + '&order=created_at.desc&limit=1000', { token: tk })),
+      updateJob: (id, patch) => withAdmin(tk => call('/rest/v1/jobs?id=eq.' + enc(id), { method: 'PATCH', body: patch, prefer: 'return=minimal', token: tk })),
+      listWorkers: () => withAdmin(tk => call('/rest/v1/workers?select=*&order=created_at.desc&limit=5000', { token: tk })),
+      updateWorker: (id, patch) => withAdmin(tk => call('/rest/v1/workers?id=eq.' + enc(id), { method: 'PATCH', body: patch, prefer: 'return=minimal', token: tk })),
+      deleteWorker: id => withAdmin(tk => call('/rest/v1/workers?id=eq.' + enc(id), { method: 'DELETE', prefer: 'return=minimal', token: tk })),
+      listReports: () => withAdmin(tk => call('/rest/v1/reports?select=job_id,reason,created_at&created_at=gte.' + since(14), { token: tk })),
+      listBlocked: () => withAdmin(tk => call('/rest/v1/blocked_phones?select=*&order=created_at.desc', { token: tk })),
+      listVerified: () => withAdmin(tk => call('/rest/v1/verified_employers?select=*&order=created_at.desc', { token: tk })),
+      listViews: () => withAdmin(tk => call('/rest/v1/contact_reveals?select=job_id,created_at&created_at=gte.' + since(14) + '&limit=20000', { token: tk })),
+      blockPhone: (phone, reason) => withAdmin(async tk => {
+        await call('/rest/v1/blocked_phones?on_conflict=phone', { method: 'POST', body: { phone, reason }, prefer: 'resolution=ignore-duplicates,return=minimal', token: tk });
+        await call('/rest/v1/jobs?employer_phone=eq.' + enc(phone) + '&status=eq.open', { method: 'PATCH', body: { status: 'removed' }, prefer: 'return=minimal', token: tk });
+      }),
+      unblockPhone: phone => withAdmin(tk => call('/rest/v1/blocked_phones?phone=eq.' + enc(phone), { method: 'DELETE', prefer: 'return=minimal', token: tk })),
+      verifyCompany: (phone, name) => withAdmin(async tk => {
+        await call('/rest/v1/verified_employers?on_conflict=phone', { method: 'POST', body: { phone, name: name || null }, prefer: 'resolution=ignore-duplicates,return=minimal', token: tk });
+        await call('/rest/v1/jobs?employer_phone=eq.' + enc(phone), { method: 'PATCH', body: { company_verified: true }, prefer: 'return=minimal', token: tk });
+      }),
+      unverifyCompany: phone => withAdmin(async tk => {
+        await call('/rest/v1/verified_employers?phone=eq.' + enc(phone), { method: 'DELETE', prefer: 'return=minimal', token: tk });
+        await call('/rest/v1/jobs?employer_phone=eq.' + enc(phone), { method: 'PATCH', body: { company_verified: false }, prefer: 'return=minimal', token: tk });
+      })
+    }
+  };
+}
+const store = LIVE ? liveStore() : demoStore();
+
+/* ---------- state ---------- */
+function freshPost() {
+  const last = ls.get('kaaryab-employer', {}) || {};
+  return { step: 1, lat: null, lng: null, mapOpen: false, trade: '', count: 1, area: '', when: 'today', unit: 'day', wage: '', start: '', hours: '', landmark: '',
+    etype: last.etype || 'person', company: last.company || '', pref: last.pref || 'both',
+    name: last.name || '', phone: last.phone || '', details: '', hp: '' };
+}
+function freshReg() { return { name: '', phone: '', trades: [], area: '', helper: false, hp: '' }; }
+const state = {
+  jobs: null, jobsError: false, jobsOffline: false, loadingJobs: false,
+  filterTrade: '', filterArea: '', reportOpen: null, revealed: {}, revealing: null, postedCode: null, regNumber: null,
+  post: freshPost(), postErrors: {}, postSending: false, postDone: false, postFormError: '',
+  reg: freshReg(), regErrors: {}, regSending: false, regDone: false, regAlready: false, regFormError: ''
+};
+const admin = {
+  session: ss.get('kaaryab-admin', null), role: null, tab: 'jobs', jobs: [], workers: [], reports: [], blocked: [], verified: [], views: [],
+  loaded: false, loading: false, error: '', matchFor: null, jobFilter: 'open', q: '', confirm: null,
+  loginError: '', loggingIn: false
+};
+let jobsLoadedAt = 0;
+let lastRoute = null;
+
+// Jobs this phone posted, so the employer can close them later.
+function myJobs() {
+  const list = ls.get('kaaryab-my-jobs', []) || [];
+  const keep = list.filter(m => Date.now() - new Date(m.created_at).getTime() < 4 * 864e5);
+  if (keep.length !== list.length) ls.set('kaaryab-my-jobs', keep);
+  return keep;
+}
+function saveMyJobs(list) { ls.set('kaaryab-my-jobs', list.slice(-10)); }
+
+function ensureJobs(force) {
+  if (state.loadingJobs) return;
+  if (!force && (state.jobsError || (state.jobs && Date.now() - jobsLoadedAt < 60000))) return;
+  state.loadingJobs = true; state.jobsError = false;
+  store.listOpenJobs().then(list => {
+    state.jobs = Array.isArray(list) ? list : [];
+    state.jobsOffline = false;
+    ls.set('kaaryab-jobs-cache', { at: Date.now(), list: state.jobs });
+  }).catch(() => {
+    const cached = ls.get('kaaryab-jobs-cache', null);
+    if (cached && Array.isArray(cached.list)) { state.jobs = cached.list; state.jobsOffline = true; }
+    else state.jobsError = true;
+  }).then(() => {
+    jobsLoadedAt = Date.now();
+    state.loadingJobs = false;
+    refreshMain();
+  });
+}
+
+/* ---------- shared pieces ---------- */
+const toastEl = h('div', { class: 'toast', role: 'status', 'aria-live': 'polite', hidden: true });
+let toastTimer;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastEl.hidden = true; }, 3400);
+}
+function demoIntercept(phone) {
+  return e => { if (LIVE) return; e.preventDefault(); toast(t('demoCall', { phone: LRI(displayPhone(phone)) })); };
+}
+function callLink(phone, label, extraClass) {
+  return h('a', { class: 'btn btn-call' + (extraClass ? ' ' + extraClass : ''), href: 'tel:' + phone, onclick: demoIntercept(phone) }, svgIcon('phone'), label);
+}
+function waLink(phone, label, extraClass) {
+  return h('a', { class: 'btn btn-wa' + (extraClass ? ' ' + extraClass : ''), href: 'https://wa.me/' + phone.slice(1), target: '_blank', rel: 'noopener', onclick: demoIntercept(phone) }, label);
+}
+function freeNotice() {
+  return h('div', { class: 'notice' },
+    h('span', { class: 'ni', 'aria-hidden': 'true' }, svgIcon('alert')),
+    h('div', null, h('strong', null, t('freeTitle')), h('p', null, t('freeBody'))),
+    speakBtn(() => ['free_warning']));
+}
+
+/* ---------- approximate-area maps (Leaflet + OpenStreetMap, free; loads only when opened) ---------- */
+const MAPCFG = {
+  tiles: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+  kabul: [34.5281, 69.1723], bounds: [[34.10, 68.60], [35.00, 69.90]], grid: 0.005, radius: 550
+};
+function snapGrid(v) { return Math.round(Math.round(v / MAPCFG.grid) * MAPCFG.grid * 1000) / 1000; }
+function inKabul(lat, lng) {
+  return typeof lat === 'number' && typeof lng === 'number' && isFinite(lat) && isFinite(lng) &&
+    lat >= MAPCFG.bounds[0][0] && lat <= MAPCFG.bounds[1][0] && lng >= MAPCFG.bounds[0][1] && lng <= MAPCFG.bounds[1][1];
+}
+let leafletLoading = null;
+function loadLeaflet() {
+  if (window.L && window.L.map) return Promise.resolve(window.L);
+  if (leafletLoading) return leafletLoading;
+  leafletLoading = new Promise((resolve, reject) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'vendor/leaflet/leaflet.css'; document.head.append(css);
+    const sc = document.createElement('script'); sc.src = 'vendor/leaflet/leaflet.js'; sc.async = true;
+    sc.onload = () => (window.L ? resolve(window.L) : reject(new Error('leaflet')));
+    sc.onerror = () => { leafletLoading = null; reject(new Error('leaflet')); };
+    document.head.append(sc);
+  });
+  return leafletLoading;
+}
+function areaCircle(L, lat, lng) {
+  return L.circle([lat, lng], { radius: MAPCFG.radius, color: '#F2A900', weight: 2.5, dashArray: '7 5', fillColor: '#F2A900', fillOpacity: 0.18, interactive: false });
+}
+function makeMap(box, lat, lng, zoom) {
+  return loadLeaflet().then(L => {
+    if (!box.isConnected) return null;
+    const m = L.map(box, { zoomControl: true, attributionControl: true, scrollWheelZoom: false, tap: false, maxBounds: MAPCFG.bounds, maxBoundsViscosity: 0.8, minZoom: 10, maxZoom: 18 });
+    m.setView([lat, lng], zoom);
+    L.tileLayer(MAPCFG.tiles, { maxZoom: 19, attribution: MAPCFG.attribution, referrerPolicy: 'strict-origin-when-cross-origin' }).addTo(m);
+    m.attributionControl.setPrefix(false);
+    setTimeout(() => { try { m.invalidateSize(); } catch (e) { /* map gone */ } }, 150);
+    return m;
+  }).catch(() => {
+    if (box.isConnected) box.replaceChildren(h('p', { class: 'map-fail' }, t('mapLoadFail')));
+    return null;
+  });
+}
+// A job's map: a soft circle of about 550 m around the blurred spot, never a pin on a house
+function jobMapBox(job) {
+  const box = h('div', { class: 'mapbox', role: 'img', 'aria-label': t('mapApprox') });
+  setTimeout(() => makeMap(box, Number(job.approx_lat), Number(job.approx_lng), 14).then(m => {
+    if (m) areaCircle(window.L, Number(job.approx_lat), Number(job.approx_lng)).addTo(m);
+  }), 0);
+  return frag(box, h('p', { class: 'map-note' }, t('mapApprox')));
+}
+function pinSvg() {
+  const doc = new DOMParser().parseFromString('<svg xmlns="' + SVGNS + '" viewBox="0 0 34 44"><path d="M17 1C8.2 1 1 8 1 16.6 1 28.5 17 43 17 43s16-14.5 16-26.4C33 8 25.8 1 17 1z" fill="#0E0E0E"/><circle cx="17" cy="16.5" r="6" fill="#FFFFFF"/></svg>', 'image/svg+xml');
+  const svg = document.importNode(doc.documentElement, true); svg.setAttribute('class', 'map-pin'); svg.setAttribute('aria-hidden', 'true');
+  return svg;
+}
+// Posting: the employer moves the map under a fixed pin (or taps "My location"); the mark is blurred before saving
+function postMapField(p) {
+  if (!p.mapOpen) {
+    if (inKabul(p.lat, p.lng)) {
+      return h('div', { class: 'map-marked' },
+        h('span', { class: 'fair' }, svgIcon('check'), t('mapMarked')),
+        h('button', { class: 'linkish', type: 'button', onclick: () => { p.mapOpen = true; refreshMain(); } }, t('mapEdit')),
+        h('button', { class: 'linkish', type: 'button', onclick: () => { p.lat = null; p.lng = null; refreshMain(); } }, t('mapClear')));
+    }
+    return frag(
+      h('button', { class: 'btn btn-quiet map-open', type: 'button', onclick: () => { p.mapOpen = true; refreshMain(); } }, svgIcon('map'), t('mapOpenBtn')),
+      h('p', { class: 'map-note' }, t('mapData')));
+  }
+  const status = h('p', { class: 'map-note', role: 'status' }, t('mapMarkHint'));
+  const box = h('div', { class: 'mapbox mapbox-tall' }, pinSvg());
+  let mapRef = null, circle = null;
+  const setMark = () => {
+    if (!mapRef) return;
+    const c = mapRef.getCenter();
+    if (!inKabul(c.lat, c.lng)) return;
+    p.lat = snapGrid(c.lat); p.lng = snapGrid(c.lng);
+    if (circle) circle.setLatLng([p.lat, p.lng]); else circle = areaCircle(window.L, p.lat, p.lng).addTo(mapRef);
+  };
+  const start = inKabul(p.lat, p.lng) ? [p.lat, p.lng, 15] : [MAPCFG.kabul[0], MAPCFG.kabul[1], 12];
+  setTimeout(() => makeMap(box, start[0], start[1], start[2]).then(m => {
+    if (!m) return;
+    mapRef = m;
+    if (inKabul(p.lat, p.lng)) circle = areaCircle(window.L, p.lat, p.lng).addTo(m);
+    m.on('dragend', setMark);
+    m.on('click', e => { m.setView(e.latlng, Math.max(m.getZoom(), 15)); setTimeout(setMark, 300); });
+  }), 0);
+  const myLoc = () => {
+    if (!navigator.geolocation) { status.textContent = t('mapLocFail'); return; }
+    status.textContent = t('loading');
+    navigator.geolocation.getCurrentPosition(pos => {
+      const la = pos.coords.latitude, ln = pos.coords.longitude;
+      if (!mapRef || !inKabul(la, ln)) { status.textContent = t('mapLocFail'); return; }
+      mapRef.setView([la, ln], 15); setTimeout(setMark, 300); status.textContent = t('mapMarkHint');
+    }, () => { status.textContent = t('mapLocFail'); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+  };
+  return frag(box, status,
+    h('div', { class: 'map-actions' },
+      h('button', { class: 'btn btn-quiet', type: 'button', onclick: myLoc }, svgIcon('pin'), t('mapMyLoc')),
+      h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { setMark(); p.mapOpen = false; refreshMain(); } }, svgIcon('check'), t('mapDone')),
+      inKabul(p.lat, p.lng) ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { p.lat = null; p.lng = null; p.mapOpen = false; refreshMain(); } }, t('mapClear')) : null));
+}
+
+function homeSquiggle(word) {
+  const doc = new DOMParser().parseFromString('<svg xmlns="' + SVGNS + '" viewBox="0 0 110 12" preserveAspectRatio="none"><path d="M3 8 Q 16 2 29 8 T 55 8 T 81 8 T 107 8" fill="none" stroke-width="5" stroke-linecap="round"/></svg>', 'image/svg+xml');
+  const svg = document.importNode(doc.documentElement, true); svg.setAttribute('aria-hidden', 'true');
+  return h('span', { class: 'squig' }, word, svg);
+}
+function waPanel() {
+  if (!/^https:\/\//.test(CONFIG.whatsappChannel)) return null;
+  return h('div', { class: 'panel wa' },
+    h('h2', null, t('waTitle')),
+    h('p', null, t('waBody')),
+    h('a', { class: 'btn btn-whats', href: CONFIG.whatsappChannel, target: '_blank', rel: 'noopener' }, t('waBtn')));
+}
+const brandSvg = () => markSvg('brand-icon');
+function header() {
+  return h('header', { class: 'top' },
+    h('div', { class: 'wrap top-inner' },
+      h('a', { class: 'brand', href: '#home' },
+        brandSvg(),
+        logoSvg(LOGO_WORD, 'brand-word', 19),
+        h('span', { class: 'brand-name vh' },
+          h('span', { class: 'brand-mark' }, CONFIG.appName.fa),
+          h('span', { class: 'brand-latin', lang: 'en' }, ' ' + CONFIG.appName.en))),
+      h('div', { class: 'top-tools' },
+        h('a', { class: 'help', href: '#help', 'aria-label': t('helpBtn') }, svgIcon('chat'), h('span', { class: 'help-lbl' }, t('helpBtn'))),
+        h('div', { class: 'langs', role: 'group', 'aria-label': 'Language / زبان / ژبه' },
+          ['fa', 'ps', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': l === lang ? 'true' : 'false', onclick: () => setLang(l) }, STR[l].langName))),
+        h('label', { class: 'lang-select' }, svgIcon('globe'),
+          h('select', { 'aria-label': 'Language / زبان / ژبه', value: lang, onchange: e => setLang(e.target.value) },
+            ['fa', 'ps', 'en'].map(l => h('option', { value: l, lang: l }, STR[l].langName)))))));
+}
+function bottomNav(r) {
+  const items = [['home', 'home', 'nav_home'], ['jobs', 'list', 'nav_jobs'], ['post', 'megaphone', 'nav_post'], ['register', 'userplus', 'nav_register']];
+  return h('nav', { class: 'bottom', 'aria-label': 'Menu' },
+    h('div', { class: 'wrap' }, items.map(([id, icon, key]) =>
+      h('a', { href: '#' + id, 'aria-current': (r === id || (r === 'job' && id === 'jobs')) ? 'page' : null },
+        h('span', { class: 'ni', 'aria-hidden': 'true' }, svgIcon(icon)), h('span', null, t(key))))));
+}
+function field(labelText, control, o) {
+  const opts = o || {};
+  const labelKids = [labelText, opts.optional ? h('small', null, ' (' + t('optional') + ')') : null];
+  return h('div', { class: 'field' },
+    opts.group ? h('p', { class: 'label', id: opts.id ? opts.id + '-label' : null }, labelKids)
+               : h('label', { class: 'label', for: opts.id }, labelKids),
+    control,
+    opts.hint ? h('p', { class: 'hint' }, opts.hint) : null,
+    opts.error ? h('p', { class: 'err', role: 'alert' }, opts.error) : null);
+}
+function tradeTiles(getSelected, onToggle, labelId) {
+  const grid = h('div', { class: 'tiles', role: 'group', 'aria-labelledby': labelId });
+  const sync = () => grid.querySelectorAll('.tile').forEach(x => x.setAttribute('aria-pressed', getSelected().indexOf(x.dataset.id) !== -1 ? 'true' : 'false'));
+  TRADES.forEach(tr => {
+    grid.append(h('button', {
+      type: 'button', class: 'tile', 'data-id': tr.id,
+      'aria-pressed': getSelected().indexOf(tr.id) !== -1 ? 'true' : 'false',
+      onclick: () => { onToggle(tr.id); sync(); }
+    }, h('span', { class: 'ti', 'aria-hidden': 'true' }, svgIcon(tr.id)), h('span', null, tradeName(tr))));
+  });
+  return grid;
+}
+function seg(options, get, set, labelId) {
+  const wrap = h('div', { class: 'seg', role: 'group', 'aria-labelledby': labelId });
+  options.forEach(([val, text]) => {
+    wrap.append(h('button', {
+      type: 'button', 'data-v': val, 'aria-pressed': get() === val ? 'true' : 'false',
+      onclick: () => { set(val); wrap.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === get() ? 'true' : 'false')); }
+    }, text));
+  });
+  return wrap;
+}
+function stepper(get, set, min, max, labelId) {
+  const out = h('output', { 'aria-live': 'polite' }, num(get()));
+  const upd = d => { const v = Math.min(max, Math.max(min, get() + d)); set(v); out.textContent = num(v); };
+  return h('div', { class: 'stepper', role: 'group', 'aria-labelledby': labelId },
+    h('button', { type: 'button', 'aria-label': 'minus', onclick: () => upd(-1) }, '−'),
+    out,
+    h('button', { type: 'button', 'aria-label': 'plus', onclick: () => upd(1) }, '+'));
+}
+function areaSelect(id, value, onChange, placeholderKey) {
+  return h('select', { id, value: value || '', onchange: e => onChange(e.target.value) },
+    h('option', { value: '' }, t(placeholderKey)),
+    sortedAreas().map(a => h('option', { value: a.id }, areaName(a))));
+}
+function tradeSelect(id, value, onChange) {
+  return h('select', { id, value: value || '', onchange: e => onChange(e.target.value) },
+    h('option', { value: '' }, t('allTrades')),
+    TRADES.map(tr => h('option', { value: tr.id }, tradeName(tr))));
+}
+function doneScreen(title, body, actions, audioKey, highlight, highlightNote) {
+  return h('div', { class: 'done', role: 'status' },
+    h('div', { class: 'done-mark', 'aria-hidden': 'true' }, svgIcon('check')),
+    h('h1', { class: 'title' }, title),
+    highlight ? h('p', { class: 'big-number' }, highlight) : null,
+    highlightNote ? h('p', { class: 'hint' }, highlightNote) : null,
+    h('p', null, body),
+    audioKey ? speakBtn(() => [audioKey]) : null,
+    h('div', { class: 'stack' }, actions));
+}
+function focusFirstError() {
+  const err = document.querySelector('.field .err');
+  if (!err) return;
+  const f = err.parentElement;
+  const ctl = f.querySelector('input:not([type=checkbox]), select, textarea, button');
+  if (f.scrollIntoView) f.scrollIntoView({ block: 'center' });
+  if (ctl) ctl.focus({ preventScroll: true });
+}
+
+/* ---------- public views ---------- */
+function jobShareText(job) {
+  const tr = tradeById(job.trade), unit = job.pay_unit || 'day';
+  return [
+    t('shareIntro') + ': ' + tr.icon + ' ' + tradeName(tr) + ', ' + workersText(job.workers_needed || 1),
+    '📍 ' + areaName(areaById(job.area)) + (job.landmark ? ' (' + job.landmark + ')' : '') + '   📅 ' + whenLabel(job.when_day) + (job.start_time ? ', ' + timeLabel(job.start_time) : ''),
+    job.wage ? '💰 ' + num(job.wage) + ' ' + t(unitStrKey(unit)) : '💰 ' + t('wageAgreed'),
+    job.job_no ? '🔢 ' + t('jobCode', { n: num(job.job_no) }) : null,
+    '⚠️ ' + t('shareFree'),
+    jobLink(job)
+  ].filter(Boolean).join('\n');
+}
+async function revealNumber(job) {
+  if (state.revealing) return;
+  state.revealing = job.id; refreshMain();
+  try {
+    const r = await store.jobContact(job.id);
+    state.revealed[job.id] = { phone: r.phone, pref: r.pref || 'both' };
+  } catch (e) {
+    toast(e && e.code === 'views' ? t('numberLimit') : e && e.code === 'closed' ? t('numberGone') : t('errNetwork'));
+    if (e && e.code === 'closed') jobsLoadedAt = 0;
+  }
+  state.revealing = null; refreshMain();
+}
+function contactActions(job) {
+  const rev = state.revealed[job.id];
+  if (!rev) {
+    return h('div', { class: 'job-actions' },
+      h('button', { class: 'btn btn-show', type: 'button', disabled: state.revealing === job.id, onclick: () => revealNumber(job) },
+        svgIcon('phone'), state.revealing === job.id ? t('loading') : t('showNumber')),
+      speakBtn(() => jobAudioKeys(job)));
+  }
+  const wa = h('a', { class: rev.pref === 'whatsapp' ? 'btn btn-call' : 'btn btn-wa', href: 'https://wa.me/' + rev.phone.slice(1), target: '_blank', rel: 'noopener', onclick: demoIntercept(rev.phone) }, svgIcon('chat'), t('whatsapp'));
+  return h('div', { class: 'reveal' },
+    h('p', { class: 'reveal-num' }, h('bdi', { dir: 'ltr' }, displayPhone(rev.phone))),
+    h('div', { class: 'job-actions' },
+      rev.pref !== 'whatsapp' ? callLink(rev.phone, t('call')) : null,
+      rev.pref !== 'call' ? wa : null,
+      speakBtn(() => jobAudioKeys(job))));
+}
+function jobCard(job) {
+  const tr = tradeById(job.trade);
+  const reportedList = ls.get('kaaryab-reported', []) || [];
+  const isReported = reportedList.indexOf(job.id) !== -1;
+  const open = state.reportOpen === job.id;
+  const unit = job.pay_unit || 'day';
+  const isBiz = job.employer_type && job.employer_type !== 'person' && job.company_name;
+  const chipEl = (...k) => h('span', { class: 'chip' }, k);
+  const mapA = h('a', { class: 'map-link', href: mapLink(job), target: '_blank', rel: 'noopener' }, svgIcon('map'), t('onMap'));
+  return h('article', { class: 'job' },
+    h('div', { class: 'job-top' },
+      h('div', { class: 'job-icon', 'aria-hidden': 'true' }, svgIcon(tr.id)),
+      h('div', { class: 'job-main' },
+        h('h3', { class: 'job-title' }, tradeName(tr)),
+        h('div', { class: 'chips' },
+          chipEl(svgIcon('people'), workersText(job.workers_needed || 1)),
+          chipEl(svgIcon('pin'), areaName(areaById(job.area))),
+          chipEl(svgIcon('calendar'), whenLabel(job.when_day)),
+          job.start_time ? chipEl(svgIcon('clock'), t('startAt', { t: timeLabel(job.start_time) })) : null,
+          job.hours ? chipEl(svgIcon('timer'), t('hoursN', { n: num(job.hours) })) : null)),
+      job.wage
+        ? h('div', { class: 'job-pay' }, h('b', null, num(job.wage)), h('small', null, t(unitStrKey(unit))),
+            isFairPay(job) ? h('span', { class: 'fair' }, svgIcon('check'), t('fairPay')) : null)
+        : h('div', { class: 'job-pay' }, h('small', null, t('wageAgreed')))),
+    h('p', { class: 'job-place' }, job.landmark ? h('span', null, svgIcon('pin'), job.landmark) : null, mapA,
+      job.approx_lat != null && job.approx_lng != null
+        ? h('button', { class: 'linkish map-toggle', type: 'button', 'aria-expanded': (state.openMaps || {})[job.id] ? 'true' : 'false',
+            onclick: () => { state.openMaps = state.openMaps || {}; state.openMaps[job.id] = !state.openMaps[job.id]; refreshMain(); } },
+            svgIcon('pin'), (state.openMaps || {})[job.id] ? t('mapHide') : t('mapShow'))
+        : null),
+    job.approx_lat != null && job.approx_lng != null && (state.openMaps || {})[job.id] ? jobMapBox(job) : null,
+    job.details ? h('p', { class: 'job-details' }, job.details) : null,
+    isBiz
+      ? h('p', { class: 'job-who' }, svgIcon('building'), job.company_name, job.company_verified ? h('span', { class: 'badge ok' }, svgIcon('shield'), t('verifiedCompany')) : null)
+      : (job.employer_name ? h('p', { class: 'job-who' }, svgIcon('user'), job.employer_name) : null),
+    h('p', { class: 'job-trust' },
+      h('span', { class: job.verified ? 'badge ok' : 'badge' }, job.verified ? svgIcon('shield') : null, job.verified ? t('verified') : t('notVerified')),
+      h('span', { class: 'muted' }, ago(job.created_at))),
+    contactActions(job),
+    h('div', { class: 'job-more' },
+      h('a', { class: 'linkish', href: 'https://wa.me/?text=' + encodeURIComponent(jobShareText(job)), target: '_blank', rel: 'noopener' }, svgIcon('share'), t('share')),
+      job.job_no ? h('span', { class: 'linkish code' }, t('jobCode', { n: num(job.job_no) })) : null,
+      isReported
+        ? h('span', { class: 'linkish' }, t('reported'))
+        : h('button', { class: 'linkish', type: 'button', 'aria-expanded': open ? 'true' : 'false', onclick: () => { state.reportOpen = open ? null : job.id; refreshMain(); } }, svgIcon('flag'), t('report'))),
+    open ? h('div', { class: 'report-row' },
+      h('p', null, t('reportWhat')),
+      h('button', { class: 'btn btn-danger', type: 'button', onclick: () => sendReport(job, 'fake_or_scam') }, t('reportFake')),
+      h('button', { class: 'btn btn-danger', type: 'button', onclick: () => sendReport(job, 'not_paid') }, t('reportUnpaid')),
+      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.reportOpen = null; refreshMain(); } }, t('cancel'))) : null);
+}
+async function sendReport(job, reason) {
+  try {
+    await store.report(job.id, reason);
+    const list = ls.get('kaaryab-reported', []) || [];
+    list.push(job.id); ls.set('kaaryab-reported', list.slice(-200));
+    state.reportOpen = null;
+    toast(t('reportThanks'));
+  } catch (e) { toast(t('errNetwork')); }
+  refreshMain();
+}
+function jobsBlock(list) {
+  if (!state.jobs) {
+    if (state.jobsError) {
+      return h('div', { class: 'empty' }, h('p', null, t('loadFailed')),
+        h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => ensureJobs(true) }, t('retry')));
+    }
+    return h('div', { 'aria-busy': 'true', 'aria-label': t('loading') }, [1, 2, 3].map(() => h('div', { class: 'skel', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'))));
+  }
+  if (!list.length) return h('div', { class: 'empty' }, h('p', null, t('noJobs')));
+  return h('div', null, list.map(jobCard));
+}
+function myJobsPanel() {
+  const now = Date.now();
+  const list = myJobs().filter(m => !m.snoozeUntil || m.snoozeUntil < now).slice(-3).reverse();
+  if (!list.length) return null;
+  const answer = async (m, outcome) => {
+    if (outcome === 'not_yet') {
+      saveMyJobs(myJobs().map(x => (x.id === m.id ? Object.assign({}, x, { snoozeUntil: Date.now() + 3 * 3600000 }) : x)));
+      refreshMain(); return;
+    }
+    try {
+      await store.closeMyJob(m.id, m.token, outcome);
+      saveMyJobs(myJobs().filter(x => x.id !== m.id));
+      jobsLoadedAt = 0; state.jobsError = false;
+      toast(t('myJobClosed'));
+    } catch (e) { toast(t('errNetwork')); }
+    refreshMain();
+  };
+  return h('section', { class: 'mine' },
+    h('h2', null, t('myJobsTitle')),
+    h('p', { class: 'hint' }, t('myJobHint')),
+    list.map(m => {
+      const tr = tradeById(m.trade);
+      return h('div', { class: 'mine-item' },
+        h('p', null, h('b', null, tr.icon + ' ' + tradeName(tr)), ', ' + workersText(m.count || 1) + ', ' + areaName(areaById(m.area)) + ' (' + ago(m.created_at) + ')',
+          m.code ? h('span', { class: 'muted small' }, '  ' + t('jobCode', { n: num(m.code) })) : null),
+        h('p', { class: 'label' }, t('myJobQ')),
+        h('div', { class: 'mine-actions' },
+          h('button', { class: 'btn btn-primary', type: 'button', onclick: () => answer(m, 'found_here') }, t('outHere')),
+          h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => answer(m, 'found_elsewhere') }, t('outElsewhere')),
+          h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => answer(m, 'not_needed') }, t('outNotNeeded')),
+          h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => answer(m, 'not_yet') }, t('outNotYet'))));
+    }));
+}
+function viewHome() {
+  ensureJobs();
+  const valid = (state.jobs || []).filter(stillValid);
+  const latest = valid.slice(0, 3);
+  return frag(
+    myJobsPanel(),
+    h('div', { class: 'home-head' },
+      h('h1', { class: 'home-title' }, t('homeTitleA'), ' ', homeSquiggle(t('homeTitleB')), t('homeTitleC') ? ' ' + t('homeTitleC') : null),
+      h('p', { class: 'home-sub' }, t('homeSub'))),
+    h('div', { class: 'doors' },
+      h('div', { class: 'door-wrap' },
+        h('a', { class: 'door door-work', href: '#jobs' },
+          h('span', { class: 'door-icon', 'aria-hidden': 'true' }, svgIcon('briefcase')),
+          h('span', { class: 'door-text' }, h('b', null, t('iWantWork')), h('span', null, t('iWantWorkSub')),
+            valid.length ? h('span', { class: 'door-count' }, t('jobsNew', { n: num(valid.length) })) : null)),
+        speakBtn(() => ['door_work'])),
+      h('div', { class: 'door-wrap' },
+        h('a', { class: 'door door-hire', href: '#post' },
+          h('span', { class: 'door-icon', 'aria-hidden': 'true' }, svgIcon('megaphone')),
+          h('span', { class: 'door-text' }, h('b', null, t('iNeedWorkers')), h('span', null, t('iNeedWorkersSub')))),
+        speakBtn(() => ['door_hire']))),
+    freeNotice(),
+    h('section', null,
+      h('h2', null, t('latestJobs')),
+      jobsBlock(latest),
+      latest.length ? h('a', { class: 'btn btn-quiet wide', href: '#jobs' }, t('seeAllJobs')) : null),
+    installPanel(),
+    waPanel(),
+    h('section', null,
+      h('h2', null, t('howTitle')),
+      h('ol', { class: 'how' },
+        h('li', null, h('span', { class: 'step', 'aria-hidden': 'true' }, svgIcon('megaphone')), t('how1')),
+        h('li', null, h('span', { class: 'step', 'aria-hidden': 'true' }, svgIcon('phone')), t('how2')),
+        h('li', null, h('span', { class: 'step', 'aria-hidden': 'true' }, svgIcon('deal')), t('how3')))),
+    h('footer', { class: 'foot' },
+      h('p', null, t('footerAbout')),
+      h('p', { class: 'disclaimer' }, t('disclaimer')),
+      normPhone(CONFIG.supportPhone) ? h('p', null, t('footerHelp', { phone: LRI(displayPhone(normPhone(CONFIG.supportPhone))) })) : null,
+      h('details', { class: 'privacy' }, h('summary', null, t('privacyTitle')), h('p', null, t('privacyBody')))));
+}
+function viewJobs() {
+  ensureJobs();
+  let list = (state.jobs || []).filter(stillValid)
+    .filter(j => (!state.filterTrade || j.trade === state.filterTrade) && (!state.filterArea || j.area === state.filterArea));
+  if (state.sortBy === 'pay') {
+    const v = j => { const d = dailyEquivalent(j.wage, j.pay_unit, j.hours); return d === null ? -1 : d; };
+    list = list.slice().sort((a, b) => v(b) - v(a));
+  }
+  return frag(
+    h('div', { class: 'title-row' },
+      h('h1', { class: 'title' }, t('jobsTitle')),
+      h('button', { class: 'linkish', type: 'button', onclick: () => ensureJobs(true) }, svgIcon('refresh'), t('refresh'))),
+    h('div', { class: 'filters' },
+      tradeSelect('f-trade', state.filterTrade, v => { state.filterTrade = v; refreshMain('f-trade'); }),
+      areaSelect('f-area', state.filterArea, v => { state.filterArea = v; refreshMain('f-area'); }, 'allAreas')),
+    state.jobs ? h('div', { class: 'list-tools' },
+      h('span', null, t('jobsCount', { n: num(list.length) })),
+      h('select', { id: 'f-sort', 'aria-label': t('sortLabel'), value: state.sortBy || 'new', onchange: e => { state.sortBy = e.target.value; refreshMain('f-sort'); } },
+        h('option', { value: 'new' }, t('sortNew')), h('option', { value: 'pay' }, t('sortPay')))) : null,
+    state.jobsOffline ? h('p', { class: 'note' }, t('offlineList')) : null,
+    jobsBlock(list),
+    h('div', { class: 'panel' }, h('p', null, t('registerCta')), h('a', { class: 'btn btn-primary', href: '#register' }, t('registerCtaBtn'))),
+    waPanel(),
+    freeNotice());
+}
+function payHints(p) {
+  const out = { guide: '', low: false };
+  if (p.trade && p.unit !== 'job') {
+    const typ = typicalDaily(p.trade);
+    out.guide = t('payGuide', { n: num(typ.n) }) + ' ' + t(typ.src === 'app' ? 'payGuideApp' : 'payGuideNational');
+  }
+  const w = parseInt(toLatin(p.wage).replace(/\D/g, ''), 10);
+  out.low = !!(p.trade && w && isLowPay(p.trade, p.unit, w, parseInt(p.hours, 10) || null));
+  return out;
+}
+function updatePayHints() {
+  const g = document.getElementById('p-guide'), low = document.getElementById('p-low');
+  if (!g || !low) return;
+  const x = payHints(state.post);
+  g.textContent = x.guide; g.hidden = !x.guide; low.hidden = !x.low;
+}
+function goStep(n) {
+  state.post.step = n; state.postErrors = {}; state.postFormError = '';
+  withTransition(() => refreshMain());
+  window.scrollTo(0, 0);
+}
+function viewPost() {
+  if (state.postDone) {
+    return doneScreen(t('postedTitle'), t('postedBody'), [
+      h('a', { class: 'btn btn-primary', href: '#home' }, t('backHome')),
+      h('a', { class: 'btn btn-quiet', href: '#jobs' }, t('seeJobs')),
+      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; state.postedCode = null; refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
+    ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null);
+  }
+  const p = state.post, e = state.postErrors, hints = payHints(p), step = p.step || 1;
+  let body;
+  if (step === 1) {
+    const companyField = field(t('companyNameQ'), h('input', { id: 'p-company', type: 'text', maxlength: 80, value: p.company, oninput: ev => { p.company = ev.target.value; } }), { id: 'p-company', error: e.company });
+    companyField.id = 'p-company-field';
+    if (p.etype === 'person') companyField.hidden = true;
+    body = [
+      field(t('qTrade'), tradeTiles(() => (p.trade ? [p.trade] : []), id => { p.trade = id; updatePayHints(); }, 'p-trade-label'), { group: true, id: 'p-trade', error: e.trade }),
+      field(t('qCount'), stepper(() => p.count, v => { p.count = v; }, 1, 50, 'p-count-label'), { group: true, id: 'p-count' }),
+      field(t('employerTypeQ'), seg([['person', t('typePerson')], ['shop', t('typeShop')], ['company', t('typeCompany')]], () => p.etype, v => {
+        p.etype = v; const f = document.getElementById('p-company-field'); if (f) f.hidden = v === 'person';
+      }, 'p-etype-label'), { group: true, id: 'p-etype' }),
+      companyField
+    ];
+  } else if (step === 2) {
+    const hourOpts = [];
+    for (let hr = 5; hr <= 19; hr++) { const v = String(hr).padStart(2, '0') + ':00'; hourOpts.push(h('option', { value: v }, timeLabel(v))); }
+    const hoursOpts = [];
+    for (let n = 1; n <= 12; n++) hoursOpts.push(h('option', { value: String(n) }, t('hoursN', { n: num(n) })));
+    body = [
+      field(t('qArea'), areaSelect('p-area', p.area, v => { p.area = v; }, 'chooseArea'), { id: 'p-area', error: e.area }),
+      field(t('landmarkQ'), frag(
+        h('input', { id: 'p-landmark', type: 'text', list: 'landmark-list', maxlength: 80, autocomplete: 'off', placeholder: t('landmarkPh'), value: p.landmark, oninput: ev => { p.landmark = ev.target.value; } }),
+        h('datalist', { id: 'landmark-list' }, LANDMARKS.map(m => h('option', { value: landmarkName(m) })))), { id: 'p-landmark', optional: true, hint: t('landmarkHint') }),
+      field(t('mapMarkQ'), postMapField(p), { group: true, id: 'p-map', optional: true }),
+      field(t('qWhen'), seg([['today', t('today')], ['tomorrow', t('tomorrow')], ['week', t('thisWeek')]], () => p.when, v => { p.when = v; }, 'p-when-label'), { group: true, id: 'p-when' }),
+      h('div', { class: 'two' },
+        field(t('startQ'), h('select', { id: 'p-start', value: p.start, onchange: ev => { p.start = ev.target.value; } }, h('option', { value: '' }, t('anyTime')), hourOpts), { id: 'p-start', optional: true }),
+        field(t('hoursQ'), h('select', { id: 'p-hours', value: p.hours, onchange: ev => { p.hours = ev.target.value; updatePayHints(); } }, h('option', { value: '' }, t('anyTime')), hoursOpts), { id: 'p-hours', optional: true }))
+    ];
+  } else {
+    body = [
+      field(t('payUnitQ'), seg([['day', t('unitDay')], ['hour', t('unitHour')], ['job', t('unitJob')]], () => p.unit, v => { p.unit = v; updatePayHints(); }, 'p-unit-label'), { group: true, id: 'p-unit' }),
+      field(t('qWage'), frag(
+        h('input', { id: 'p-wage', type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: 9, value: p.wage, oninput: ev => { p.wage = ev.target.value; updatePayHints(); } }),
+        h('p', { class: 'guide', id: 'p-guide', hidden: !hints.guide }, hints.guide),
+        h('p', { class: 'low', id: 'p-low', hidden: !hints.low, role: 'status' }, svgIcon('alert'), ' ', t('payLow'))), { id: 'p-wage', optional: true, hint: t('wageHint'), error: e.wage }),
+      field(t('qName'), h('input', { id: 'p-name', type: 'text', autocomplete: 'name', maxlength: 60, value: p.name, oninput: ev => { p.name = ev.target.value; } }), { id: 'p-name', optional: true }),
+      field(t('qPhone'), h('input', { id: 'p-phone', type: 'tel', dir: 'ltr', inputmode: 'tel', autocomplete: 'tel', maxlength: 16, placeholder: lang === 'en' ? '07XX XXX XXX' : '۰۷۰۰ ۱۲۳ ۴۵۶', value: p.phone, oninput: ev => { p.phone = ev.target.value; } }), { id: 'p-phone', hint: t('phoneShownNote'), error: e.phone }),
+      field(t('contactPrefQ'), seg([['both', t('prefBoth')], ['call', t('prefCall')], ['whatsapp', t('prefWa')]], () => p.pref, v => { p.pref = v; }, 'p-pref-label'), { group: true, id: 'p-pref' }),
+      field(t('qDetails'), h('textarea', { id: 'p-details', maxlength: 300, placeholder: t('detailsPh'), oninput: ev => { p.details = ev.target.value; } }, p.details), { id: 'p-details', optional: true }),
+      h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', oninput: ev => { p.hp = ev.target.value; } })))
+    ];
+  }
+  return frag(
+    h('h1', { class: 'title' }, t('postTitle')),
+    h('div', { class: 'steps-bar', 'aria-hidden': 'true' }, [1, 2, 3].map(n => h('span', { class: n <= step ? 'on' : null }))),
+    h('p', { class: 'step-label' }, t('stepOf', { n: num(step) }), ': ', h('b', null, t('step' + step))),
+    step === 1 ? h('p', { class: 'muted' }, t('postIntro')) : null,
+    h('form', { novalidate: true, onsubmit: submitPost },
+      state.postFormError ? h('p', { class: 'form-error', role: 'alert' }, state.postFormError) : null,
+      body,
+      h('div', { class: 'step-nav' },
+        step > 1 ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => goStep(step - 1) }, svgIcon('chev', 'flip'), t('back')) : null,
+        h('button', { class: 'btn btn-primary', type: 'submit', disabled: state.postSending },
+          step < 3 ? t('next') : (state.postSending ? t('sending') : t('postBtn')), step < 3 ? svgIcon('chev') : null))),
+    step === 3 ? freeNotice() : null);
+}
+async function submitPost(ev) {
+  ev.preventDefault();
+  if (state.postSending) return;
+  const p = state.post, e = {}, step = p.step || 1;
+  if (p.hp) { state.postDone = true; refreshMain(); return; }
+  if (!p.trade) e.trade = t('errTrade');
+  if (p.etype !== 'person' && !p.company.trim()) e.company = t('errCompany');
+  if (step >= 2 && !p.area) e.area = t('errArea');
+  let phone = null, wage = null;
+  if (step === 3) {
+    phone = normPhone(p.phone);
+    if (!phone) e.phone = t('errPhone');
+    if (String(p.wage).trim()) {
+      const n = parseInt(toLatin(p.wage).replace(/\D/g, ''), 10);
+      if (!n || n > (p.unit === 'job' ? 1000000 : 50000)) e.wage = t('errWage'); else wage = n;
+    }
+  }
+  state.postErrors = e; state.postFormError = '';
+  if (Object.keys(e).length) {
+    const back = (e.trade || e.company) ? 1 : e.area ? 2 : step;
+    if (back !== step) { p.step = back; }
+    refreshMain(); focusFirstError(); return;
+  }
+  if (step < 3) { goStep(step + 1); return; }
+  state.postSending = true; refreshMain();
+  const id = uuid(), token = uuid();
+  try {
+    await store.addJob({
+      id, owner_token: token,
+      trade: p.trade, workers_needed: p.count, area: p.area, when_day: p.when,
+      wage, pay_unit: p.unit, start_time: p.start || null, hours: p.hours ? parseInt(p.hours, 10) : null,
+      landmark: p.landmark.trim().slice(0, 80) || null,
+      employer_type: p.etype, company_name: p.etype !== 'person' ? (p.company.trim().slice(0, 80) || null) : null,
+      contact_pref: p.pref,
+      employer_name: p.name.trim().slice(0, 60) || null, employer_phone: phone,
+      details: p.details.trim().slice(0, 300) || null, lang,
+      approx_lat: inKabul(p.lat, p.lng) ? snapGrid(p.lat) : null, approx_lng: inKabul(p.lat, p.lng) ? snapGrid(p.lng) : null
+    });
+    let code = null;
+    try { code = await store.jobNo(id); } catch (err) { code = null; }
+    state.postedCode = code;
+    ls.set('kaaryab-employer', { name: p.name.trim(), phone: p.phone.trim(), etype: p.etype, company: p.company.trim(), pref: p.pref });
+    saveMyJobs(myJobs().concat([{ id, token, code, trade: p.trade, area: p.area, count: p.count, created_at: new Date().toISOString() }]));
+    state.postDone = true; jobsLoadedAt = 0; state.jobsError = false;
+  } catch (err) {
+    state.postFormError = err && err.code === 'limit' ? t('errLimit') : err && err.code === 'blocked' ? t('errBlocked') : t('errNetwork');
+  }
+  state.postSending = false;
+  refreshMain();
+  window.scrollTo(0, 0);
+}
+function viewRegister() {
+  const r = state.reg, e = state.regErrors;
+  if (state.regDone) {
+    const actions = [];
+    if (r.helper) actions.push(h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { state.reg = Object.assign(freshReg(), { helper: true, area: r.area }); state.regDone = false; state.regAlready = false; state.regNumber = null; refreshMain(); window.scrollTo(0, 0); } }, t('regAnother')));
+    actions.push(h('a', { class: r.helper ? 'btn btn-quiet' : 'btn btn-primary', href: '#jobs' }, t('seeJobs')));
+    actions.push(h('a', { class: 'btn btn-quiet', href: '#home' }, t('backHome')));
+    return doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), t('regDoneBody'), actions, 'registered_done',
+      !state.regAlready && state.regNumber ? t('memberNo', { n: num(state.regNumber) }) : null,
+      !state.regAlready && state.regNumber ? t('memberKeep') : null);
+  }
+  return frag(
+    h('h1', { class: 'title' }, t('regTitle')),
+    h('p', { class: 'muted' }, t('regIntro')),
+    h('form', { novalidate: true, onsubmit: submitRegister },
+      state.regFormError ? h('p', { class: 'form-error', role: 'alert' }, state.regFormError) : null,
+      field(t('qName'), h('input', { id: 'r-name', type: 'text', autocomplete: 'name', maxlength: 60, value: r.name, oninput: ev => { r.name = ev.target.value; } }), { id: 'r-name', error: e.name }),
+      field(t('qPhone'), h('input', { id: 'r-phone', type: 'tel', dir: 'ltr', inputmode: 'tel', autocomplete: 'tel', maxlength: 16, placeholder: lang === 'en' ? '07XX XXX XXX' : '۰۷۰۰ ۱۲۳ ۴۵۶', value: r.phone, oninput: ev => { r.phone = ev.target.value; } }), { id: 'r-phone', hint: t('privacyNote'), error: e.phone }),
+      field(t('qTrades'), tradeTiles(() => r.trades, id => { const i = r.trades.indexOf(id); if (i === -1) r.trades.push(id); else r.trades.splice(i, 1); }, 'r-trades-label'), { group: true, id: 'r-trades', error: e.trades }),
+      field(t('qWhere'), areaSelect('r-area', r.area, v => { r.area = v; }, 'chooseArea'), { id: 'r-area', error: e.area }),
+      h('div', { class: 'field' }, h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: r.helper, onchange: ev => { r.helper = ev.target.checked; } }), t('helperCheck'))),
+      h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', oninput: ev => { r.hp = ev.target.value; } }))),
+      h('button', { class: 'btn btn-primary', type: 'submit', disabled: state.regSending }, state.regSending ? t('sending') : t('regBtn'))),
+    freeNotice());
+}
+async function submitRegister(ev) {
+  ev.preventDefault();
+  if (state.regSending) return;
+  const r = state.reg, e = {};
+  if (r.hp) { state.regDone = true; refreshMain(); return; }
+  if (!r.name.trim()) e.name = t('errName');
+  const phone = normPhone(r.phone);
+  if (!phone) e.phone = t('errPhone');
+  if (!r.trades.length) e.trades = t('errTrades');
+  if (!r.area) e.area = t('errArea');
+  state.regErrors = e; state.regFormError = '';
+  if (Object.keys(e).length) { refreshMain(); focusFirstError(); return; }
+  state.regSending = true; refreshMain();
+  try {
+    state.regNumber = await store.registerWorker({ name: r.name.trim().slice(0, 60), phone, trades: r.trades.slice(0, 16), area: r.area, source: r.helper ? 'helper' : 'self', lang });
+    state.regDone = true; state.regAlready = false;
+  } catch (err) {
+    if (err && err.code === 'duplicate') { state.regDone = true; state.regAlready = true; }
+    else state.regFormError = err && err.code === 'limit' ? t('errLimit') : t('errNetwork');
+  }
+  state.regSending = false;
+  refreshMain();
+  window.scrollTo(0, 0);
+}
+function viewHelp() {
+  const isUrl = u => /^https:\/\/[^\s]+$/.test(u || '');
+  const ph = normPhone(CONFIG.supportPhone);
+  const items = [];
+  if (ph) items.push(['phone', t('contactPhone'), displayPhone(ph), 'tel:' + ph, true]);
+  if (ph) items.push(['chat', 'WhatsApp', displayPhone(ph), 'https://wa.me/' + ph.slice(1), true]);
+  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CONFIG.contactEmail || '')) items.push(['mail', t('contactEmail'), CONFIG.contactEmail, 'mailto:' + CONFIG.contactEmail, true]);
+  if (isUrl(CONFIG.whatsappChannel)) items.push(['megaphone', t('contactWhatsapp'), '', CONFIG.whatsappChannel]);
+  if (isUrl(CONFIG.facebook)) items.push(['globe', t('contactFacebook'), '', CONFIG.facebook]);
+  if (isUrl(CONFIG.instagram)) items.push(['camera', t('contactInstagram'), '', CONFIG.instagram]);
+  if (isUrl(CONFIG.telegram)) items.push(['send', t('contactTelegram'), '', CONFIG.telegram]);
+  return frag(
+    h('h1', { class: 'title' }, t('helpTitle')),
+    h('p', { class: 'muted' }, t('helpIntro')),
+    items.length
+      ? h('div', { class: 'contacts' }, items.map(([icon, label, value, href, ltr]) =>
+          h('a', { class: 'contact', href, target: href.indexOf('http') === 0 ? '_blank' : null, rel: 'noopener' },
+            h('span', { class: 'contact-icon', 'aria-hidden': 'true' }, svgIcon(icon)),
+            h('span', { class: 'contact-text' }, h('b', null, label), value ? h('bdi', { dir: ltr ? 'ltr' : null }, value) : null))))
+      : h('p', { class: 'note' }, t('noContacts')),
+    h('div', { class: 'panel' }, h('p', null, t('helpReport')), h('p', { class: 'muted small' }, t('helpNumber'))),
+    h('p', { class: 'disclaimer' }, t('disclaimer')),
+    freeNotice(),
+    h('details', { class: 'privacy' }, h('summary', null, t('privacyTitle')), h('p', null, t('privacyBody'))),
+    h('footer', { class: 'foot' }, h('p', null, t('footerAbout'))));
+}
+function routeCode() { const m = (location.hash || '').match(/^#j-(\d{1,9})$/); return m ? parseInt(m[1], 10) : null; }
+function viewSingleJob() {
+  ensureJobs();
+  const code = routeCode();
+  const job = (state.jobs || []).find(j => j.job_no === code && stillValid(j));
+  return frag(
+    h('h1', { class: 'title' }, t('jobsTitle')),
+    !state.jobs ? jobsBlock([]) : job ? jobCard(job) : h('div', { class: 'empty' }, h('p', null, t('jobNotFound'))),
+    h('a', { class: 'btn btn-quiet wide', href: '#jobs' }, t('seeAllJobs')),
+    freeNotice());
+}
+
+/* ---------- team view (#admin), English only ---------- */
+const WHEN_EN = { today: 'Today', tomorrow: 'Tomorrow', week: 'This week' };
+const OUTCOME_EN = { found_here: 'Found through Kaaryab', found_elsewhere: 'Found another way', not_needed: 'No longer needed', team_filled: 'Filled by team' };
+const chip = (text, kind) => h('span', { class: 'chip' + (kind ? ' ' + kind : '') }, text);
+const actionBtn = (label, fn, kind) => h('button', { class: 'btn btn-s ' + (kind === 'danger' ? 'btn-danger' : 'btn-quiet'), type: 'button', onclick: fn }, label);
+function confirmBtn(key, label, confirmLabel, fn) {
+  if (admin.confirm === key) return actionBtn(confirmLabel, () => { admin.confirm = null; fn(); }, 'danger');
+  return actionBtn(label, () => {
+    admin.confirm = key; refreshMain();
+    setTimeout(() => { if (admin.confirm === key) { admin.confirm = null; refreshMain(); } }, 4000);
+  }, 'danger');
+}
+
+function viewAdmin() {
+  const box = h('div', { class: 'admin', dir: 'ltr', lang: 'en' });
+  if (!admin.session) { box.append(adminLogin()); return box; }
+  if (!admin.loaded && !admin.loading && !admin.error) adminLoad();
+  if (admin.loaded && !admin.role) {
+    box.append(frag(
+      h('h1', { class: 'title' }, 'Not on the team list'),
+      h('p', null, 'This login works, but it hasn’t been added to the team. Ask the owner to add your email.'),
+      actionBtn('Sign out', adminLogout)));
+    return box;
+  }
+  box.append(frag(
+    h('div', { class: 'admin-head' },
+      h('h1', { class: 'title' }, 'Team view ', admin.role ? chip(admin.role === 'owner' ? 'Owner' : 'Team member', admin.role === 'owner' ? 'ok' : null) : null),
+      h('div', { class: 'row-actions' },
+        actionBtn('Reload', () => { admin.error = ''; adminLoad(); }),
+        actionBtn('Sign out', adminLogout))),
+    h('div', { class: 'tabs', role: 'group', 'aria-label': 'Sections' },
+      [['jobs', 'Jobs'], ['workers', 'Workers'], ['numbers', 'Numbers']].map(([id, label]) =>
+        h('button', { type: 'button', 'aria-pressed': admin.tab === id ? 'true' : 'false', onclick: () => { admin.tab = id; refreshMain(); } }, label))),
+    admin.error ? h('p', { class: 'form-error', role: 'alert' }, admin.error) : null,
+    admin.loading && !admin.loaded ? h('p', { class: 'muted' }, 'Loading…')
+      : admin.tab === 'jobs' ? adminJobs() : admin.tab === 'workers' ? adminWorkers() : adminNumbers(),
+    h('p', { class: 'small muted' }, h('a', { href: '#home' }, 'Open the public app'))));
+  return box;
+}
+function adminLogin() {
+  let email = '', password = '';
+  return frag(
+    h('h1', { class: 'title' }, 'Team sign in'),
+    !LIVE ? h('p', { class: 'note' }, 'Demo: type anything and press Sign in.') : null,
+    admin.loginError ? h('p', { class: 'form-error', role: 'alert' }, admin.loginError) : null,
+    h('form', {
+      novalidate: true,
+      onsubmit: async ev => {
+        ev.preventDefault();
+        if (admin.loggingIn) return;
+        admin.loggingIn = true; admin.loginError = '';
+        try {
+          const s = await store.admin.login(email.trim(), password);
+          admin.session = s; ss.set('kaaryab-admin', s);
+          admin.loaded = false; admin.error = '';
+        } catch (e) {
+          admin.loginError = e && e.code === 'network' ? 'No connection. Try again.' : 'Wrong email or password.';
+        }
+        admin.loggingIn = false;
+        refreshMain();
+      }
+    },
+      field('Email', h('input', { id: 'a-email', type: 'email', autocomplete: 'username', oninput: e => { email = e.target.value; } }), { id: 'a-email' }),
+      field('Password', h('input', { id: 'a-pass', type: 'password', autocomplete: 'current-password', oninput: e => { password = e.target.value; } }), { id: 'a-pass' }),
+      h('button', { class: 'btn btn-primary', type: 'submit' }, 'Sign in')));
+}
+function adminLogout() {
+  admin.session = null; ss.del('kaaryab-admin');
+  Object.assign(admin, { role: null, jobs: [], workers: [], reports: [], blocked: [], verified: [], views: [], loaded: false, error: '', matchFor: null });
+  refreshMain();
+}
+async function adminLoad() {
+  admin.loading = true; admin.error = ''; refreshMain();
+  try {
+    const res = await Promise.all([store.admin.myRole(), store.admin.listJobs(), store.admin.listWorkers(), store.admin.listReports(), store.admin.listBlocked(), store.admin.listVerified(), store.admin.listViews()]);
+    admin.role = res[0] || null;
+    admin.jobs = res[1] || []; admin.workers = res[2] || []; admin.reports = res[3] || []; admin.blocked = res[4] || [];
+    admin.verified = res[5] || []; admin.views = res[6] || [];
+    admin.loaded = true;
+  } catch (e) {
+    if (e && (e.code === 'auth' || e.code === 'login')) { admin.session = null; ss.del('kaaryab-admin'); admin.loginError = 'Please sign in again.'; }
+    else admin.error = 'Could not load data. Check the connection and press Reload.';
+  }
+  admin.loading = false;
+  refreshMain();
+}
+async function adminSave(fn, okMsg) {
+  try { await fn(); if (okMsg) toast(okMsg); }
+  catch (e) { admin.error = 'That change didn’t save. Press Reload and try again.'; }
+  refreshMain();
+}
+function adminUpdateJob(j, patch, okMsg) {
+  Object.assign(j, patch); refreshMain();
+  adminSave(() => store.admin.updateJob(j.id, patch), okMsg);
+}
+function markOffered(w) {
+  const patch = { last_offered_at: new Date().toISOString(), offers: (w.offers || 0) + 1 };
+  Object.assign(w, patch); refreshMain();
+  adminSave(() => store.admin.updateWorker(w.id, patch), w.name + ' moved to the back of the queue');
+}
+function blockEmployer(j) {
+  admin.jobs.forEach(x => { if (x.employer_phone === j.employer_phone && x.status === 'open') x.status = 'removed'; });
+  if (!admin.blocked.some(b => b.phone === j.employer_phone)) admin.blocked.unshift({ phone: j.employer_phone, reason: 'blocked from job ' + j.id, created_at: new Date().toISOString() });
+  refreshMain();
+  adminSave(() => store.admin.blockPhone(j.employer_phone, 'blocked from job ' + j.id), 'Number blocked and its open jobs removed');
+}
+function channelText(j) {
+  const tr = tradeById(j.trade), a = areaById(j.area), n = j.workers_needed || 1, unit = j.pay_unit || 'day';
+  const fa = v => numIn(v, 'fa');
+  const both = k => STR.fa[k] + ' | ' + STR.ps[k];
+  const lines = [
+    tr.icon + ' ' + tr.fa + ' | ' + tr.ps,
+    '👷 ' + (n === 1 ? 'یک کارگر' : fa(n) + ' کارگر') + ' | ' + (n === 1 ? 'یو کارګر' : fa(n) + ' کارګره'),
+    '📍 ' + a.fa + (a.ps !== a.fa ? ' | ' + a.ps : '') + (j.landmark ? ' (' + j.landmark + ')' : ''),
+    '📅 ' + both(whenKey(j.when_day)) + (j.start_time ? ' 🕗 ' + timeLabel(j.start_time, 'fa') : ''),
+    j.wage ? '💰 ' + fa(j.wage) + ' ' + STR.fa[unitStrKey(unit)] + ' | ' + fa(j.wage) + ' ' + STR.ps[unitStrKey(unit)] : '💰 ' + both('wageAgreed'),
+    j.employer_type !== 'person' && j.company_name ? '🏢 ' + j.company_name + (j.company_verified ? ' ✅' : '') : null,
+    j.details ? '📝 ' + j.details : null,
+    j.verified ? '✅ ' + both('verified') : null,
+    j.job_no ? '🔢 ' + STR.fa.jobCode.replace('{n}', fa(j.job_no)) : null,
+    '⚠️ ' + both('shareFree'),
+    '👉 ' + jobLink(j)
+  ];
+  return lines.filter(Boolean).join('\n');
+}
+function rotation(job) {
+  const ts = v => (v ? new Date(v).getTime() : 0);
+  return admin.workers
+    .filter(w => w.active && (w.trades || []).indexOf(job.trade) !== -1)
+    .sort((a, b) => ((b.area === job.area) - (a.area === job.area)) || (ts(a.last_offered_at) - ts(b.last_offered_at)) || (ts(a.created_at) - ts(b.created_at)));
+}
+function reportCounts() {
+  const c = {};
+  admin.reports.forEach(r => {
+    const x = c[r.job_id] || (c[r.job_id] = { fake: 0, unpaid: 0 });
+    if (r.reason === 'not_paid') x.unpaid++; else x.fake++;
+  });
+  return c;
+}
+function adminJobs() {
+  const reps = reportCounts();
+  const list = admin.jobs.filter(j =>
+    admin.jobFilter === 'all' ? true :
+    admin.jobFilter === 'check' ? (j.status === 'open' && (!j.verified || reps[j.id])) || (reps[j.id] && reps[j.id].unpaid) :
+    j.status === 'open');
+  return frag(
+    h('div', { class: 'tabs', role: 'group', 'aria-label': 'Filter jobs' },
+      [['open', 'Open'], ['check', 'To check'], ['all', 'Last 14 days']].map(([id, label]) =>
+        h('button', { type: 'button', 'aria-pressed': admin.jobFilter === id ? 'true' : 'false', onclick: () => { admin.jobFilter = id; refreshMain(); } }, label))),
+    list.length ? list.map(j => adminJobCard(j, reps[j.id])) : h('p', { class: 'muted' }, 'No jobs here.'));
+}
+function adminJobCard(j, rep) {
+  const tr = tradeById(j.trade);
+  const statusKind = j.status === 'open' ? 'ok' : j.status === 'removed' ? 'bad' : null;
+  const isBlocked = admin.blocked.some(b => b.phone === j.employer_phone);
+  const views = admin.views.filter(v => v.job_id === j.id).length;
+  const unit = j.pay_unit || 'day';
+  const isBiz = j.employer_type && j.employer_type !== 'person';
+  return h('article', { class: 'job' },
+    h('div', { class: 'job-top' },
+      h('div', { class: 'job-icon', 'aria-hidden': 'true' }, tr.icon),
+      h('div', { class: 'job-main' },
+        h('h3', { class: 'job-title' }, (j.job_no ? '#' + j.job_no + '  ' : '') + tr.en + ' × ' + (j.workers_needed || 1)),
+        h('div', { class: 'chips' },
+          chip(areaById(j.area).en + (j.landmark ? ' · ' + j.landmark : '')), chip(WHEN_EN[j.when_day] || 'Today'),
+          j.start_time ? chip('Starts ' + timeLabel(j.start_time, 'en')) : null,
+          j.hours ? chip(j.hours + ' h') : null,
+          chip(j.wage ? j.wage + ' AFN ' + (unit === 'hour' ? 'an hour' : unit === 'job' ? 'whole job' : 'a day') : 'Pay by phone'),
+          chip(enAgo(j.created_at))))),
+    h('div', { class: 'chips' },
+      chip(j.status, statusKind),
+      j.outcome ? chip(OUTCOME_EN[j.outcome] || j.outcome) : null,
+      j.verified ? chip('Checked', 'ok') : chip('Not checked', 'warn'),
+      isBiz ? chip((j.employer_type === 'shop' ? 'Shop' : 'Company') + (j.company_verified ? ' ✓ verified' : ''), j.company_verified ? 'ok' : null) : null,
+      chip('👁 ' + views + (views === 1 ? ' number view' : ' number views')),
+      j.contact_pref && j.contact_pref !== 'both' ? chip(j.contact_pref === 'call' ? 'Calls only' : 'WhatsApp only') : null,
+      rep && rep.fake ? chip(rep.fake + ' scam report' + (rep.fake > 1 ? 's' : ''), 'bad') : null,
+      rep && rep.unpaid ? chip(rep.unpaid + ' unpaid report' + (rep.unpaid > 1 ? 's' : ''), 'bad') : null,
+      isBlocked ? chip('Number blocked', 'bad') : null),
+    j.details ? h('p', { class: 'job-details' }, j.details) : null,
+    h('p', { class: 'small' }, 'Employer: ', j.employer_name || 'no name', isBiz && j.company_name ? ' (' + j.company_name + ')' : '', ', ', h('bdi', null, displayPhone(j.employer_phone, 'en'))),
+    h('div', { class: 'row-actions' },
+      callLink(j.employer_phone, 'Call employer', 'btn-s'),
+      !j.verified ? actionBtn('Mark checked', () => adminUpdateJob(j, { verified: true }, 'Marked as checked')) : null,
+      isBiz && !j.company_verified ? actionBtn('Verify company', () => {
+        admin.jobs.forEach(x => { if (x.employer_phone === j.employer_phone) x.company_verified = true; });
+        if (!admin.verified.some(v => v.phone === j.employer_phone)) admin.verified.unshift({ phone: j.employer_phone, name: j.company_name, created_at: new Date().toISOString() });
+        refreshMain();
+        adminSave(() => store.admin.verifyCompany(j.employer_phone, j.company_name), 'Company verified: its future jobs show the badge');
+      }) : null,
+      j.status === 'open' ? actionBtn('Copy for WhatsApp', async () => { toast((await copyText(channelText(j))) ? 'Copied. Paste it in your WhatsApp channel.' : 'Couldn’t copy on this device.'); }) : null,
+      j.status === 'open' ? actionBtn(admin.matchFor === j.id ? 'Hide workers' : 'Find workers', () => { admin.matchFor = admin.matchFor === j.id ? null : j.id; refreshMain(); }) : null,
+      j.status === 'open' ? actionBtn('Mark filled', () => adminUpdateJob(j, { status: 'filled', outcome: 'team_filled', filled_at: new Date().toISOString() }, 'Marked as filled')) : null,
+      j.status === 'open'
+        ? actionBtn('Remove', () => adminUpdateJob(j, { status: 'removed' }, 'Job removed'), 'danger')
+        : actionBtn('Reopen', () => adminUpdateJob(j, { status: 'open', outcome: null, filled_at: null }, 'Job reopened')),
+      !isBlocked ? confirmBtn('block-' + j.id, 'Block number', 'Tap again to block', () => blockEmployer(j)) : null),
+    admin.matchFor === j.id ? matchPanel(j) : null);
+}
+function matchPanel(j) {
+  const list = rotation(j);
+  return h('div', { class: 'match' },
+    h('p', { class: 'small' }, 'Call from the top. After you offer the job to someone, tap “Offered” so the next person moves up. People in the same area come first.'),
+    list.length ? list.slice(0, 15).map(w => h('div', { class: 'arow' },
+      h('div', null,
+        h('b', null, w.name), ' ', h('span', { class: 'muted small' }, areaById(w.area).en),
+        h('div', { class: 'small muted' }, w.offers ? 'Offered ' + w.offers + (w.offers === 1 ? ' time' : ' times') + ', last ' + enAgo(w.last_offered_at) : 'Not offered yet')),
+      h('div', { class: 'row-actions' },
+        callLink(w.phone, 'Call', 'btn-s'),
+        actionBtn('Offered', () => markOffered(w)))))
+      : h('p', { class: 'muted' }, 'No registered workers for this trade yet.'));
+}
+function adminWorkers() {
+  const raw = admin.q.trim().toLowerCase();
+  const qd = toLatin(raw).replace(/\D/g, '').replace(/^0+/, '');
+  const list = admin.workers.filter(w => !raw || (w.name || '').toLowerCase().indexOf(raw) !== -1 || (qd && (w.phone || '').replace(/\D/g, '').indexOf(qd) !== -1));
+  return frag(
+    field('Search by name or phone', h('input', { id: 'admin-q', type: 'search', value: admin.q, oninput: e => { admin.q = e.target.value; refreshMain('admin-q'); } }), { id: 'admin-q' }),
+    h('p', { class: 'small muted' }, list.length + ' of ' + admin.workers.length + ' workers'),
+    list.slice(0, 300).map(w => h('div', { class: 'card' },
+      h('div', null,
+        w.member_no ? h('span', { class: 'chip' }, 'No. ' + w.member_no) : null, ' ', h('b', null, w.name), ' ', h('bdi', { class: 'muted' }, displayPhone(w.phone, 'en')),
+        h('div', { class: 'chips' },
+          (w.trades || []).map(id => chip(tradeById(id).icon + ' ' + tradeById(id).en)),
+          chip(areaById(w.area).en),
+          w.source === 'helper' ? chip('Registered by helper') : null,
+          w.active ? null : chip('Paused', 'warn')),
+        h('div', { class: 'small muted' }, 'Joined ' + enAgo(w.created_at) + ', offered ' + (w.offers || 0) + (w.offers === 1 ? ' time' : ' times'))),
+      h('div', { class: 'row-actions' },
+        callLink(w.phone, 'Call', 'btn-s'),
+        actionBtn(w.active ? 'Pause' : 'Make active', () => {
+          const patch = { active: !w.active }; Object.assign(w, patch); refreshMain();
+          adminSave(() => store.admin.updateWorker(w.id, patch));
+        }),
+        admin.role === 'owner' && confirmBtn('del-' + w.id, 'Delete', 'Tap again to delete', () => {
+          admin.workers = admin.workers.filter(x => x.id !== w.id); refreshMain();
+          adminSave(() => store.admin.deleteWorker(w.id), 'Worker deleted');
+        })))));
+}
+function csvOf(rows, cols) {
+  const esc = v => {
+    if (v == null) return '';
+    let s = Array.isArray(v) ? v.join(' ') : String(v);
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  return '\uFEFF' + [cols.join(',')].concat(rows.map(r => cols.map(c => esc(r[c])).join(','))).join('\r\n');
+}
+function downloadCsv(name, text) {
+  try {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    const a = h('a', { href: url, download: name });
+    document.body.append(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  } catch (e) { toast('Download isn’t available here.'); }
+}
+function adminNumbers() {
+  const weekAgo = Date.now() - 7 * 864e5;
+  const t0 = v => new Date(v).getTime();
+  const owner = admin.role === 'owner';
+  const jobs7 = admin.jobs.filter(j => t0(j.created_at) >= weekAgo);
+  const viaApp7 = jobs7.filter(j => j.outcome === 'found_here' || j.outcome === 'team_filled').length;
+  const answered7 = jobs7.filter(j => j.outcome).length;
+  const workers7 = admin.workers.filter(w => t0(w.created_at) >= weekAgo).length;
+  const active = admin.workers.filter(w => w.active).length;
+  const offers = admin.workers.reduce((s2, w) => s2 + (w.offers || 0), 0);
+  const views7 = admin.views.filter(v => t0(v.created_at) >= weekAgo).length;
+  const byPhone = {};
+  admin.jobs.forEach(j => { byPhone[j.employer_phone] = (byPhone[j.employer_phone] || 0) + 1; });
+  const employers = Object.keys(byPhone).length;
+  const repeat = Object.keys(byPhone).filter(k => byPhone[k] > 1).length;
+  const unpaid = admin.reports.filter(r => r.reason === 'not_paid').length;
+  const fair = admin.jobs.filter(j => j.wage).length;
+  const fairN = admin.jobs.filter(j => j.wage && isFairPay(j)).length;
+  const top = key => {
+    const c = {};
+    admin.jobs.forEach(j => { c[j[key]] = (c[j[key]] || 0) + 1; });
+    return Object.keys(c).sort((a, b) => c[b] - c[a]).slice(0, 5).map(k => [k, c[k]]);
+  };
+  const outcomes = {};
+  admin.jobs.forEach(j => { const k = j.outcome || 'no_answer'; outcomes[k] = (outcomes[k] || 0) + 1; });
+  const stat = (n, label) => h('div', { class: 'stat' }, h('b', null, String(n)), h('span', null, label));
+  const day = new Date().toISOString().slice(0, 10);
+  return frag(
+    h('div', { class: 'stats' },
+      stat(admin.workers.length, 'Workers registered (total)'),
+      stat(active, 'Active workers'),
+      stat(jobs7.length, 'Jobs posted, last 7 days'),
+      stat(viaApp7, 'Filled through the app, last 7 days'),
+      stat(answered7 ? Math.round(viaApp7 / answered7 * 100) + '%' : '–', 'Of answered jobs, filled through the app'),
+      stat(views7, 'Number views, last 7 days'),
+      stat(repeat + ' of ' + employers, 'Employers who posted again (14 days)'),
+      stat(workers7, 'New workers, last 7 days'),
+      stat(fair ? Math.round(fairN / fair * 100) + '%' : '–', 'Jobs with a wage that pay fairly'),
+      stat(offers, 'Job offers made by the team'),
+      stat(admin.reports.length - unpaid + ' / ' + unpaid, 'Scam / unpaid reports (14 days)'),
+      stat(admin.verified.length, 'Verified companies')),
+    h('h2', null, 'What employers said (14 days)'),
+    h('ol', { class: 'toplist' }, Object.keys(outcomes).map(k => h('li', null, (OUTCOME_EN[k] || 'No answer yet') + ': ' + outcomes[k]))),
+    h('h2', null, 'Most requested work (14 days)'),
+    h('ol', { class: 'toplist' }, top('trade').map(([k, n]) => h('li', null, tradeById(k).en + ': ' + n))),
+    h('h2', null, 'Busiest areas (14 days)'),
+    h('ol', { class: 'toplist' }, top('area').map(([k, n]) => h('li', null, areaById(k).en + ': ' + n))),
+    owner && h('h2', null, 'Download for analysis'),
+    owner && h('p', { class: 'small muted' }, 'The workers file contains private phone numbers. Keep it safe and delete it when done.'),
+    owner && h('div', { class: 'row-actions' },
+      actionBtn('Jobs (CSV)', () => downloadCsv('jobs-' + day + '.csv', csvOf(admin.jobs, ['job_no', 'created_at', 'trade', 'workers_needed', 'area', 'landmark', 'when_day', 'start_time', 'hours', 'wage', 'pay_unit', 'employer_type', 'company_name', 'company_verified', 'employer_name', 'employer_phone', 'contact_pref', 'details', 'status', 'outcome', 'verified', 'filled_at']))),
+      actionBtn('Workers (CSV)', () => downloadCsv('workers-' + day + '.csv', csvOf(admin.workers, ['member_no', 'created_at', 'name', 'phone', 'trades', 'area', 'source', 'active', 'offers', 'last_offered_at']))),
+      actionBtn('Reports (CSV)', () => downloadCsv('reports-' + day + '.csv', csvOf(admin.reports, ['created_at', 'job_id', 'reason'])))),
+    h('h2', null, 'Verified companies'),
+    admin.verified.length
+      ? admin.verified.map(v => h('div', { class: 'arow' },
+          h('div', null, h('b', null, v.name || 'no name'), ' ', h('bdi', { class: 'muted' }, displayPhone(v.phone, 'en')), h('div', { class: 'small muted' }, 'Verified ' + enAgo(v.created_at))),
+          owner && h('div', { class: 'row-actions' }, actionBtn('Remove badge', () => {
+            admin.verified = admin.verified.filter(x => x.phone !== v.phone);
+            admin.jobs.forEach(x => { if (x.employer_phone === v.phone) x.company_verified = false; });
+            refreshMain();
+            adminSave(() => store.admin.unverifyCompany(v.phone), 'Badge removed');
+          }))))
+      : h('p', { class: 'muted' }, 'No verified companies yet. Use “Verify company” on a company’s job after you’ve called them.'),
+    h('h2', null, 'Blocked numbers'),
+    admin.blocked.length
+      ? admin.blocked.map(b => h('div', { class: 'arow' },
+          h('div', null, h('bdi', null, displayPhone(b.phone, 'en')), h('div', { class: 'small muted' }, 'Blocked ' + enAgo(b.created_at))),
+          owner && h('div', { class: 'row-actions' }, actionBtn('Unblock', () => {
+            admin.blocked = admin.blocked.filter(x => x.phone !== b.phone); refreshMain();
+            adminSave(() => store.admin.unblockPhone(b.phone), 'Number unblocked');
+          }))))
+      : h('p', { class: 'muted' }, 'No blocked numbers.'));
+}
+
+/* ---------- routing and rendering ---------- */
+function route() {
+  const r = (location.hash || '').replace(/^#/, '');
+  if (/^j-\d{1,9}$/.test(r)) return 'job';
+  return ['home', 'jobs', 'post', 'register', 'help', 'admin'].indexOf(r) !== -1 ? r : 'home';
+}
+function view(r) {
+  if (r === 'jobs') return viewJobs();
+  if (r === 'post') return viewPost();
+  if (r === 'register') return viewRegister();
+  if (r === 'help') return viewHelp();
+  if (r === 'job') return viewSingleJob();
+  if (r === 'admin') return viewAdmin();
+  return viewHome();
+}
+function refreshMain(focusId) {
+  const w = document.querySelector('#main > .wrap');
+  if (!w) return;
+  w.replaceChildren(view(route()));
+  if (focusId) {
+    const el = document.getElementById(focusId);
+    if (el) {
+      el.focus({ preventScroll: true });
+      if (el.setSelectionRange && el.type !== 'email') { try { const n = el.value.length; el.setSelectionRange(n, n); } catch (e) { /* not a text field */ } }
+    }
+  }
+}
+function renderAll(routeChanged) {
+  const r = route();
+  if (routeChanged) stopAudio();
+  if (routeChanged && lastRoute && lastRoute !== r) {
+    if (lastRoute === 'post' && state.postDone) { state.postDone = false; state.post = freshPost(); }
+    if (lastRoute === 'register' && state.regDone) { state.regDone = false; state.regAlready = false; state.reg = freshReg(); }
+    state.reportOpen = null; state.postErrors = {}; state.regErrors = {};
+  }
+  lastRoute = r;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  $app.replaceChildren(frag(
+    header(),
+    !LIVE ? h('div', { class: 'demo' }, h('div', { class: 'wrap' }, t('demoBanner'))) : null,
+    h('main', { id: 'main' }, h('div', { class: 'wrap' }, view(r))),
+    r === 'admin' ? null : bottomNav(r),
+    toastEl));
+  if (routeChanged) window.scrollTo(0, 0);
+}
+function setLang(l) {
+  stopAudio();
+  lang = l; ls.set('kaaryab-lang', l);
+  renderAll(false);
+}
+
+const $app = document.getElementById('app');
+function withTransition(fn) {
+  let reduce = false;
+  try { reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduce = false; }
+  if (reduce || typeof document.startViewTransition !== 'function') { fn(); return; }
+  try { document.startViewTransition(fn); } catch (e) { fn(); }
+}
+window.addEventListener('hashchange', () => withTransition(() => renderAll(true)));
+renderAll(true);
+loadAudio();
+loadPayGuide();
+
+// Installable app + offline shell, only on the real (live) site.
+if (LIVE) {
+  const man = document.createElement('link'); man.rel = 'manifest'; man.href = 'manifest.webmanifest'; document.head.append(man);
+  const ic = document.createElement('link'); ic.rel = 'apple-touch-icon'; ic.href = 'icons/icon-192.png'; document.head.append(ic);
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+})();
+</script>
+</body>
+</html>

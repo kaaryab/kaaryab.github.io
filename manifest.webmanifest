@@ -6,7 +6,7 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#0E0E0E",
+  "theme_color": "#FFFFFF",
   "lang": "fa",
   "dir": "rtl",
   "icons": [

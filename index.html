@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0E0E0E">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#FFFFFF">
 <title>کارا | Kara</title>
 <meta name="description" content="کار پیدا، کارگر پیدا. کار نزدیک شما در کابل، رایگان و بدون واسطه. Free daily work near you in Kabul.">
 <meta property="og:title" content="کارا | Kara">
@@ -34,7 +34,7 @@
   --chip-bg:#F2F2F2; --chip-ink:#0E0E0E;
   --focus:#F2A900;
   --r-l:22px; --r-m:14px; --r-s:10px;
-  color-scheme:light;
+  color-scheme:only light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -364,6 +364,20 @@ html[dir="ltr"]{--vt-dx:28px}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0;transform:translateX(var(--vt-dx))}}
 html[dir="ltr"] .chev{transform:scaleX(-1)}
+.mapbox{position:relative;height:210px;margin:10px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2);direction:ltr;z-index:0}
+.mapbox-tall{height:280px;margin-top:4px}
+.mapbox .leaflet-tile-pane{filter:grayscale(1) contrast(1.05)}
+.mapbox .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.85)}
+.leaflet-container{font:inherit}
+.map-pin{position:absolute;left:50%;top:50%;z-index:800;width:34px;height:44px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.map-note{margin:6px 0 0;font-size:.84rem;color:var(--ink-soft)}
+.map-fail{margin:0;padding:24px 14px;text-align:center;color:var(--ink-soft);direction:rtl}
+html[dir="ltr"] .map-fail{direction:ltr}
+.map-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.map-actions .btn{min-height:42px;padding:6px 14px;font-size:.92rem;flex:0 1 auto}
+.map-marked{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn.map-open{width:100%;justify-content:center}
+.map-toggle{display:inline-flex;align-items:center;gap:4px}
 .chev.flip{transform:scaleX(-1)}
 html[dir="ltr"] .chev.flip{transform:none}
 @media (prefers-reduced-motion:reduce){
@@ -389,10 +403,10 @@ const CONFIG = {
   supabaseUrl: 'https://kfrdhhenhzpcuzzbinzr.supabase.co',
   supabaseKey: 'sb_publishable_mHB0IF2t8D_0bTOGQOIgsw_G97kWjcI',   // publishable key: safe to be public
   supportPhone: '',      // Afghan help number your team answers, e.g. '0700123456'
-  contactEmail: '',      // official business email, e.g. 'info@yourdomain.com'
+  contactEmail: 'support@karajobs.org',      // official business email
   whatsappChannel: '',   // e.g. 'https://whatsapp.com/channel/XXXXXXXX'
   facebook: '',          // full link to the Facebook page
-  instagram: '',         // full link to the Instagram page
+  instagram: 'https://www.instagram.com/karajobs_af/',         // full link to the Instagram page
   telegram: '',          // full link to the Telegram channel
   defaultLang: 'fa'      // 'fa' (Farsi), 'ps' (Pashto) or 'en'
 };
@@ -417,6 +431,20 @@ const STR = {
     step3: 'مزد و تماس',
     next: 'ادامه',
     back: 'برگشت',
+    mapShow: 'نقشهٔ ساحه',
+    mapHide: 'بستن نقشه',
+    mapApprox: 'فقط ساحهٔ تقریبی. آدرس دقیق را کارفرما بعد از تماس می‌گوید.',
+    mapMarkQ: 'روی نقشه تقریباً نشان دهید',
+    mapOpenBtn: 'باز کردن نقشه',
+    mapData: 'نقشه کمی انترنت مصرف می‌کند.',
+    mapMarkHint: 'نقشه را حرکت دهید تا نشانه نزدیک محل کار باشد. کارگران فقط یک دایرهٔ حدود ۵۰۰ متری را می‌بینند.',
+    mapMyLoc: 'موقعیت من',
+    mapDone: 'تأیید',
+    mapEdit: 'تغییر',
+    mapClear: 'پاک کردن نشانه',
+    mapMarked: 'روی نقشه نشان داده شد',
+    mapLocFail: 'موقعیت پیدا نشد. نقشه را با دست حرکت دهید.',
+    mapLoadFail: 'نقشه باز نشد. انترنت را چک کنید.',
     tagline: 'کار نزدیک شما. رایگان و بدون واسطه.',
     iWantWork: 'کار می‌خواهم',
     iWantWorkSub: 'کارها را ببینید و مستقیم زنگ بزنید',
@@ -552,7 +580,7 @@ const STR = {
     landmarkQ: 'نزدیک کدام جای مشهور؟',
     landmarkPh: 'مثلاً: پارک شهر نو، مسجد پل خشتی',
     landmarkHint: 'آدرس دقیق خانه را ننویسید. بعد از تماس، موقعیت دقیق را در واتس‌اپ بفرستید.',
-    onMap: 'دیدن روی نقشه',
+    onMap: 'گوگل مپ',
     payUnitQ: 'مزد به چه شکل؟',
     unitDay: 'روزانه',
     unitHour: 'ساعتی',
@@ -603,6 +631,20 @@ const STR = {
     step3: 'مزدوري او اړیکه',
     next: 'دوام',
     back: 'شاته',
+    mapShow: 'د سیمې نقشه',
+    mapHide: 'نقشه بندول',
+    mapApprox: 'یوازې نږدې سیمه. دقیق پته کارګمارونکی له اړیکې وروسته وايي.',
+    mapMarkQ: 'په نقشه کې نږدې ځای وښایاست',
+    mapOpenBtn: 'نقشه پرانیستل',
+    mapData: 'نقشه لږ انټرنیټ لګوي.',
+    mapMarkHint: 'نقشه وښوروئ چې نښه د کار ځای ته نږدې شي. کارګران یوازې شاوخوا ۵۰۰ متره کړۍ ویني.',
+    mapMyLoc: 'زما موقعیت',
+    mapDone: 'تایید',
+    mapEdit: 'بدلول',
+    mapClear: 'نښه لرې کول',
+    mapMarked: 'په نقشه کې وښودل شو',
+    mapLocFail: 'موقعیت ونه موندل شو. نقشه په لاس وښوروئ.',
+    mapLoadFail: 'نقشه پرانیستل نشوه. انټرنیټ وګورئ.',
     tagline: 'ستاسو نږدې کار. وړیا او بې واسطې.',
     iWantWork: 'کار غواړم',
     iWantWorkSub: 'کارونه وګورئ او مستقیم زنګ ووهئ',
@@ -738,7 +780,7 @@ const STR = {
     landmarkQ: 'کوم مشهور ځای ته نږدې؟',
     landmarkPh: 'لکه: د شهر نو پارک، د پل خشتي جومات',
     landmarkHint: 'د کور دقیق ادرس مه لیکئ. له زنګ وروسته دقیق ځای په واټساپ کې ولېږئ.',
-    onMap: 'په نقشه کې کتل',
+    onMap: 'ګوګل مپ',
     payUnitQ: 'مزدوري څنګه؟',
     unitDay: 'ورځنۍ',
     unitHour: 'ساعتي',
@@ -789,6 +831,20 @@ const STR = {
     step3: 'Pay and contact',
     next: 'Continue',
     back: 'Back',
+    mapShow: 'Area map',
+    mapHide: 'Hide map',
+    mapApprox: 'Approximate area only. The employer gives the exact address when you call.',
+    mapMarkQ: 'Mark it roughly on the map',
+    mapOpenBtn: 'Open the map',
+    mapData: 'The map uses a little data.',
+    mapMarkHint: 'Move the map so the pin is near the job. Workers only see a circle of about 500 m.',
+    mapMyLoc: 'My location',
+    mapDone: 'Done',
+    mapEdit: 'Change',
+    mapClear: 'Remove the mark',
+    mapMarked: 'Marked on the map',
+    mapLocFail: "Couldn't find your location. Move the map by hand.",
+    mapLoadFail: "The map didn't load. Check your connection.",
     tagline: 'Work near you. Free, with no middleman.',
     iWantWork: 'I’m looking for work',
     iWantWorkSub: 'See jobs and call employers directly',
@@ -924,7 +980,7 @@ const STR = {
     landmarkQ: 'Near which well-known place?',
     landmarkPh: 'Example: Shahr-e Naw Park',
     landmarkHint: 'Don’t write your exact home address. Send the exact spot on WhatsApp after the call.',
-    onMap: 'See on map',
+    onMap: 'Google Maps',
     payUnitQ: 'How is it paid?',
     unitDay: 'Per day',
     unitHour: 'Per hour',
@@ -1072,11 +1128,12 @@ function frag(...kids) {
   kids.flat(Infinity).forEach(k => { if (k == null || k === false) return; f.append(k instanceof Node ? k : document.createTextNode(String(k))); });
   return f;
 }
+const KEYP = LIVE ? '' : 'test:';
 function safeStore(kind) {
   return {
-    get(k, d) { try { const v = window[kind].getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { window[kind].setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
-    del(k) { try { window[kind].removeItem(k); } catch (e) { /* storage unavailable */ } }
+    get(k, d) { try { const v = window[kind].getItem(KEYP + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { window[kind].setItem(KEYP + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+    del(k) { try { window[kind].removeItem(KEYP + k); } catch (e) { /* storage unavailable */ } }
   };
 }
 const ls = safeStore('localStorage');
@@ -1205,6 +1262,7 @@ function isLowPay(trade, unit, wage, hours) {
   return d !== null && d < typicalDaily(trade).n * 0.8;
 }
 function mapLink(job) {
+  if (job.approx_lat != null && job.approx_lng != null) return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(job.approx_lat + ',' + job.approx_lng);
   const a = areaById(job.area);
   const q = [job.landmark, a.id === 'other' ? '' : a.en, 'Kabul, Afghanistan'].filter(Boolean).join(', ');
   return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
@@ -1381,7 +1439,7 @@ function demoSeed() {
     jobs: [
       J({ id: 'd1', job_no: 1, created_at: iso(0.6 * hr), trade: 'mason', workers_needed: 2, area: 'khairkhana', when_day: 'today', wage: 700, start_time: '07:00', hours: 8, landmark: 'نمونه: نزدیک مسجد جامع', employer_name: 'نمونه: حاجی رحیم', employer_phone: '+93700000001', details: 'دیوار حویلی', verified: true, lang: 'fa' }),
       J({ id: 'd2', job_no: 2, created_at: iso(2 * hr), trade: 'labour', workers_needed: 4, area: 'dashtebarchi', when_day: 'today', wage: 250, employer_type: 'company', company_name: 'نمونه: شرکت ساختمانی امید', company_verified: true, employer_name: 'نمونه: انجنیر صاحب', employer_phone: '+93700000002', details: 'انتقال ریگ و سمنت', verified: true, lang: 'fa', contact_pref: 'call' }),
-      J({ id: 'd3', job_no: 3, created_at: iso(5 * hr), trade: 'painter', workers_needed: 1, area: 'karteparwan', when_day: 'tomorrow', wage: null, landmark: 'پارک شهر نو', employer_name: 'نمونه: احمد', employer_phone: '+93700000003', details: 'رنگ دو اتاق', verified: true, lang: 'fa', contact_pref: 'whatsapp' }),
+      J({ id: 'd3', job_no: 3, created_at: iso(5 * hr), trade: 'painter', workers_needed: 1, area: 'karteparwan', when_day: 'tomorrow', wage: null, landmark: 'پارک شهر نو', approx_lat: 34.535, approx_lng: 69.165, employer_name: 'نمونه: احمد', employer_phone: '+93700000003', details: 'رنگ دو اتاق', verified: true, lang: 'fa', contact_pref: 'whatsapp' }),
       J({ id: 'd4', job_no: 4, created_at: iso(9 * hr), trade: 'porter', workers_needed: 3, area: 'mirwaismaidan', when_day: 'today', wage: 60, pay_unit: 'hour', hours: 6, employer_type: 'shop', company_name: 'نمونه: دوکان مواد ساختماني', employer_name: 'نمونه: ګل آغا', employer_phone: '+93700000004', details: 'د موټر بارول', verified: true, lang: 'ps' }),
       J({ id: 'd5', job_no: 5, created_at: iso(20 * hr), trade: 'electric', workers_needed: 1, area: 'taimani', when_day: 'week', wage: 6000, pay_unit: 'job', employer_name: 'نمونه: حمید', employer_phone: '+93700000005', details: 'سیم‌کشی یک منزل', verified: false, lang: 'fa' })
     ],
@@ -1529,7 +1587,7 @@ function liveStore() {
   }
   const since = days => encodeURIComponent(new Date(Date.now() - days * 864e5).toISOString());
   const enc = encodeURIComponent;
-  const PUBLIC_COLS = 'id,job_no,created_at,trade,workers_needed,area,when_day,wage,pay_unit,start_time,hours,landmark,employer_type,company_name,company_verified,contact_pref,employer_name,details,status,verified';
+  const PUBLIC_COLS = 'id,job_no,created_at,trade,workers_needed,area,when_day,wage,pay_unit,start_time,hours,landmark,employer_type,company_name,company_verified,contact_pref,employer_name,details,status,verified,approx_lat,approx_lng';
   return {
     listOpenJobs: () => call('/rest/v1/jobs?select=' + PUBLIC_COLS + '&status=eq.open&created_at=gte.' + since(3) + '&order=created_at.desc&limit=200'),
     jobContact: id => call('/rest/v1/rpc/job_contact', { method: 'POST', body: { p_job: id, p_device: deviceId() } }),
@@ -1572,7 +1630,7 @@ const store = LIVE ? liveStore() : demoStore();
 /* ---------- state ---------- */
 function freshPost() {
   const last = ls.get('kaaryab-employer', {}) || {};
-  return { step: 1, trade: '', count: 1, area: '', when: 'today', unit: 'day', wage: '', start: '', hours: '', landmark: '',
+  return { step: 1, lat: null, lng: null, mapOpen: false, trade: '', count: 1, area: '', when: 'today', unit: 'day', wage: '', start: '', hours: '', landmark: '',
     etype: last.etype || 'person', company: last.company || '', pref: last.pref || 'both',
     name: last.name || '', phone: last.phone || '', details: '', hp: '' };
 }
@@ -1643,6 +1701,108 @@ function freeNotice() {
     h('div', null, h('strong', null, t('freeTitle')), h('p', null, t('freeBody'))),
     speakBtn(() => ['free_warning']));
 }
+
+/* ---------- approximate-area maps (Leaflet + OpenStreetMap, free; loads only when opened) ---------- */
+const MAPCFG = {
+  tiles: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+  kabul: [34.5281, 69.1723], bounds: [[34.10, 68.60], [35.00, 69.90]], grid: 0.005, radius: 550
+};
+function snapGrid(v) { return Math.round(Math.round(v / MAPCFG.grid) * MAPCFG.grid * 1000) / 1000; }
+function inKabul(lat, lng) {
+  return typeof lat === 'number' && typeof lng === 'number' && isFinite(lat) && isFinite(lng) &&
+    lat >= MAPCFG.bounds[0][0] && lat <= MAPCFG.bounds[1][0] && lng >= MAPCFG.bounds[0][1] && lng <= MAPCFG.bounds[1][1];
+}
+let leafletLoading = null;
+function loadLeaflet() {
+  if (window.L && window.L.map) return Promise.resolve(window.L);
+  if (leafletLoading) return leafletLoading;
+  leafletLoading = new Promise((resolve, reject) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'vendor/leaflet/leaflet.css'; document.head.append(css);
+    const sc = document.createElement('script'); sc.src = 'vendor/leaflet/leaflet.js'; sc.async = true;
+    sc.onload = () => (window.L ? resolve(window.L) : reject(new Error('leaflet')));
+    sc.onerror = () => { leafletLoading = null; reject(new Error('leaflet')); };
+    document.head.append(sc);
+  });
+  return leafletLoading;
+}
+function areaCircle(L, lat, lng) {
+  return L.circle([lat, lng], { radius: MAPCFG.radius, color: '#F2A900', weight: 2.5, dashArray: '7 5', fillColor: '#F2A900', fillOpacity: 0.18, interactive: false });
+}
+function makeMap(box, lat, lng, zoom) {
+  return loadLeaflet().then(L => {
+    if (!box.isConnected) return null;
+    const m = L.map(box, { zoomControl: true, attributionControl: true, scrollWheelZoom: false, tap: false, maxBounds: MAPCFG.bounds, maxBoundsViscosity: 0.8, minZoom: 10, maxZoom: 18 });
+    m.setView([lat, lng], zoom);
+    L.tileLayer(MAPCFG.tiles, { maxZoom: 19, attribution: MAPCFG.attribution, referrerPolicy: 'strict-origin-when-cross-origin' }).addTo(m);
+    m.attributionControl.setPrefix(false);
+    setTimeout(() => { try { m.invalidateSize(); } catch (e) { /* map gone */ } }, 150);
+    return m;
+  }).catch(() => {
+    if (box.isConnected) box.replaceChildren(h('p', { class: 'map-fail' }, t('mapLoadFail')));
+    return null;
+  });
+}
+// A job's map: a soft circle of about 550 m around the blurred spot, never a pin on a house
+function jobMapBox(job) {
+  const box = h('div', { class: 'mapbox', role: 'img', 'aria-label': t('mapApprox') });
+  setTimeout(() => makeMap(box, Number(job.approx_lat), Number(job.approx_lng), 14).then(m => {
+    if (m) areaCircle(window.L, Number(job.approx_lat), Number(job.approx_lng)).addTo(m);
+  }), 0);
+  return frag(box, h('p', { class: 'map-note' }, t('mapApprox')));
+}
+function pinSvg() {
+  const doc = new DOMParser().parseFromString('<svg xmlns="' + SVGNS + '" viewBox="0 0 34 44"><path d="M17 1C8.2 1 1 8 1 16.6 1 28.5 17 43 17 43s16-14.5 16-26.4C33 8 25.8 1 17 1z" fill="#0E0E0E"/><circle cx="17" cy="16.5" r="6" fill="#FFFFFF"/></svg>', 'image/svg+xml');
+  const svg = document.importNode(doc.documentElement, true); svg.setAttribute('class', 'map-pin'); svg.setAttribute('aria-hidden', 'true');
+  return svg;
+}
+// Posting: the employer moves the map under a fixed pin (or taps "My location"); the mark is blurred before saving
+function postMapField(p) {
+  if (!p.mapOpen) {
+    if (inKabul(p.lat, p.lng)) {
+      return h('div', { class: 'map-marked' },
+        h('span', { class: 'fair' }, svgIcon('check'), t('mapMarked')),
+        h('button', { class: 'linkish', type: 'button', onclick: () => { p.mapOpen = true; refreshMain(); } }, t('mapEdit')),
+        h('button', { class: 'linkish', type: 'button', onclick: () => { p.lat = null; p.lng = null; refreshMain(); } }, t('mapClear')));
+    }
+    return frag(
+      h('button', { class: 'btn btn-quiet map-open', type: 'button', onclick: () => { p.mapOpen = true; refreshMain(); } }, svgIcon('map'), t('mapOpenBtn')),
+      h('p', { class: 'map-note' }, t('mapData')));
+  }
+  const status = h('p', { class: 'map-note', role: 'status' }, t('mapMarkHint'));
+  const box = h('div', { class: 'mapbox mapbox-tall' }, pinSvg());
+  let mapRef = null, circle = null;
+  const setMark = () => {
+    if (!mapRef) return;
+    const c = mapRef.getCenter();
+    if (!inKabul(c.lat, c.lng)) return;
+    p.lat = snapGrid(c.lat); p.lng = snapGrid(c.lng);
+    if (circle) circle.setLatLng([p.lat, p.lng]); else circle = areaCircle(window.L, p.lat, p.lng).addTo(mapRef);
+  };
+  const start = inKabul(p.lat, p.lng) ? [p.lat, p.lng, 15] : [MAPCFG.kabul[0], MAPCFG.kabul[1], 12];
+  setTimeout(() => makeMap(box, start[0], start[1], start[2]).then(m => {
+    if (!m) return;
+    mapRef = m;
+    if (inKabul(p.lat, p.lng)) circle = areaCircle(window.L, p.lat, p.lng).addTo(m);
+    m.on('dragend', setMark);
+    m.on('click', e => { m.setView(e.latlng, Math.max(m.getZoom(), 15)); setTimeout(setMark, 300); });
+  }), 0);
+  const myLoc = () => {
+    if (!navigator.geolocation) { status.textContent = t('mapLocFail'); return; }
+    status.textContent = t('loading');
+    navigator.geolocation.getCurrentPosition(pos => {
+      const la = pos.coords.latitude, ln = pos.coords.longitude;
+      if (!mapRef || !inKabul(la, ln)) { status.textContent = t('mapLocFail'); return; }
+      mapRef.setView([la, ln], 15); setTimeout(setMark, 300); status.textContent = t('mapMarkHint');
+    }, () => { status.textContent = t('mapLocFail'); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+  };
+  return frag(box, status,
+    h('div', { class: 'map-actions' },
+      h('button', { class: 'btn btn-quiet', type: 'button', onclick: myLoc }, svgIcon('pin'), t('mapMyLoc')),
+      h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { setMark(); p.mapOpen = false; refreshMain(); } }, svgIcon('check'), t('mapDone')),
+      inKabul(p.lat, p.lng) ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { p.lat = null; p.lng = null; p.mapOpen = false; refreshMain(); } }, t('mapClear')) : null));
+}
+
 function homeSquiggle(word) {
   const doc = new DOMParser().parseFromString('<svg xmlns="' + SVGNS + '" viewBox="0 0 110 12" preserveAspectRatio="none"><path d="M3 8 Q 16 2 29 8 T 55 8 T 81 8 T 107 8" fill="none" stroke-width="5" stroke-linecap="round"/></svg>', 'image/svg+xml');
   const svg = document.importNode(doc.documentElement, true); svg.setAttribute('aria-hidden', 'true');
@@ -1813,7 +1973,13 @@ function jobCard(job) {
         ? h('div', { class: 'job-pay' }, h('b', null, num(job.wage)), h('small', null, t(unitStrKey(unit))),
             isFairPay(job) ? h('span', { class: 'fair' }, svgIcon('check'), t('fairPay')) : null)
         : h('div', { class: 'job-pay' }, h('small', null, t('wageAgreed')))),
-    h('p', { class: 'job-place' }, job.landmark ? h('span', null, svgIcon('pin'), job.landmark) : null, mapA),
+    h('p', { class: 'job-place' }, job.landmark ? h('span', null, svgIcon('pin'), job.landmark) : null, mapA,
+      job.approx_lat != null && job.approx_lng != null
+        ? h('button', { class: 'linkish map-toggle', type: 'button', 'aria-expanded': (state.openMaps || {})[job.id] ? 'true' : 'false',
+            onclick: () => { state.openMaps = state.openMaps || {}; state.openMaps[job.id] = !state.openMaps[job.id]; refreshMain(); } },
+            svgIcon('pin'), (state.openMaps || {})[job.id] ? t('mapHide') : t('mapShow'))
+        : null),
+    job.approx_lat != null && job.approx_lng != null && (state.openMaps || {})[job.id] ? jobMapBox(job) : null,
     job.details ? h('p', { class: 'job-details' }, job.details) : null,
     isBiz
       ? h('p', { class: 'job-who' }, svgIcon('building'), job.company_name, job.company_verified ? h('span', { class: 'badge ok' }, svgIcon('shield'), t('verifiedCompany')) : null)
@@ -2006,6 +2172,7 @@ function viewPost() {
       field(t('landmarkQ'), frag(
         h('input', { id: 'p-landmark', type: 'text', list: 'landmark-list', maxlength: 80, autocomplete: 'off', placeholder: t('landmarkPh'), value: p.landmark, oninput: ev => { p.landmark = ev.target.value; } }),
         h('datalist', { id: 'landmark-list' }, LANDMARKS.map(m => h('option', { value: landmarkName(m) })))), { id: 'p-landmark', optional: true, hint: t('landmarkHint') }),
+      field(t('mapMarkQ'), postMapField(p), { group: true, id: 'p-map', optional: true }),
       field(t('qWhen'), seg([['today', t('today')], ['tomorrow', t('tomorrow')], ['week', t('thisWeek')]], () => p.when, v => { p.when = v; }, 'p-when-label'), { group: true, id: 'p-when' }),
       h('div', { class: 'two' },
         field(t('startQ'), h('select', { id: 'p-start', value: p.start, onchange: ev => { p.start = ev.target.value; } }, h('option', { value: '' }, t('anyTime')), hourOpts), { id: 'p-start', optional: true }),
@@ -2074,7 +2241,8 @@ async function submitPost(ev) {
       employer_type: p.etype, company_name: p.etype !== 'person' ? (p.company.trim().slice(0, 80) || null) : null,
       contact_pref: p.pref,
       employer_name: p.name.trim().slice(0, 60) || null, employer_phone: phone,
-      details: p.details.trim().slice(0, 300) || null, lang
+      details: p.details.trim().slice(0, 300) || null, lang,
+      approx_lat: inKabul(p.lat, p.lng) ? snapGrid(p.lat) : null, approx_lng: inKabul(p.lat, p.lng) ? snapGrid(p.lng) : null
     });
     let code = null;
     try { code = await store.jobNo(id); } catch (err) { code = null; }

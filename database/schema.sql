@@ -455,3 +455,43 @@ create policy "owner removes verified employers" on public.verified_employers fo
 
 drop policy if exists "team reads number views" on public.contact_reveals;
 create policy "team reads number views" on public.contact_reveals for select to authenticated using (public.is_admin());
+
+-- ============================================================
+-- Version 5: approximate map location for jobs
+-- The employer can roughly mark the job on a map. Whatever is sent, the database
+-- snaps it to a grid of about 500 m before saving, so no exact spot is ever stored.
+-- Only positions inside Kabul province are accepted.
+-- ============================================================
+alter table public.jobs add column if not exists approx_lat numeric(8,5);
+alter table public.jobs add column if not exists approx_lng numeric(8,5);
+
+alter table public.jobs drop constraint if exists jobs_approx_in_kabul;
+alter table public.jobs add constraint jobs_approx_in_kabul check (
+  (approx_lat is null and approx_lng is null)
+  or (approx_lat between 34.10 and 35.00 and approx_lng between 68.60 and 69.90)
+);
+
+create or replace function public.jobs_blur_location()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  if new.approx_lat is null or new.approx_lng is null then
+    new.approx_lat := null;
+    new.approx_lng := null;
+  else
+    new.approx_lat := round(new.approx_lat / 0.005) * 0.005;
+    new.approx_lng := round(new.approx_lng / 0.005) * 0.005;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists jobs_blur_location on public.jobs;
+create trigger jobs_blur_location
+  before insert or update of approx_lat, approx_lng on public.jobs
+  for each row execute function public.jobs_blur_location();
+
+-- The public job list may show the blurred position (never the phone number)
+grant select (approx_lat, approx_lng) on public.jobs to anon;

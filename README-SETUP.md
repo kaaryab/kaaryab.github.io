@@ -250,3 +250,13 @@ No database change is needed for version 4.
 - The **CNAME** file in this folder holds `karajobs.org`. Keep it in every upload; if it is deleted, the site falls back to the GitHub address.
 - Domain, DNS and email forwarding are in the **Kara Cloudflare account** (karajobs.admin@gmail.com). DNS records for the website are 4 A records for `@` (185.199.108.153, .109, .110, .111) and a `www` CNAME to kaaryab.github.io, all **DNS only**, plus the GitHub verification TXT record. Don't delete them, and don't switch them to proxied.
 - The domain renews automatically each year (about $11.20). Keep a valid card on the Cloudflare account.
+
+
+## Version 5 (December 2026): approximate map, white layout, contacts
+
+- **Map (optional for employers):** when posting, step 2 offers "Mark it roughly on the map". The employer moves the map under a pin or taps "My location". Workers see a soft circle of about 500 m, never an exact spot: the phone blurs the mark, and the database blurs it again before saving, so an exact position is never stored. Only positions in Kabul province are accepted.
+- **Map technology:** Leaflet 1.9.4 (free, open source, in `vendor/leaflet/`, licence included) with OpenStreetMap map pictures (free, no key, credited on every map). The map loads only when someone taps it, to save people's data. If Kara ever grows very large, the map pictures can be switched to another free or paid provider by changing one line (`MAPCFG.tiles`).
+- **Always white:** the app stays white with black text even when a phone is in dark mode.
+- **Contacts:** support@karajobs.org and Instagram (karajobs_af) appear on the Support page. Add the Facebook Page link and WhatsApp details in `CONFIG` when ready.
+- **Test page:** `karajobs.org/test.html` runs the same app with sample data only, hidden from search engines, and keeps its own storage, so it never mixes with the live app. Try changes there first.
+- **Database:** adds two columns (`approx_lat`, `approx_lng`), a Kabul-only check and a blurring rule. Applied automatically by the "Update database" action.
