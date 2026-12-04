@@ -72,7 +72,7 @@ create table if not exists public.reports (
   reason text not null default 'fake_or_scam'
 );
 alter table public.reports drop constraint if exists reports_reason_check;
-alter table public.reports add constraint reports_reason_check check (reason in ('fake_or_scam', 'not_paid'));
+alter table public.reports add constraint reports_reason_check check (reason in ('fake_or_scam', 'not_paid', 'unsafe'));
 
 -- Numbers that may not post jobs any more
 create table if not exists public.blocked_phones (
@@ -495,3 +495,97 @@ create trigger jobs_blur_location
 
 -- The public job list may show the blurred position (never the phone number)
 grant select (approx_lat, approx_lng) on public.jobs to anon;
+
+
+-- ============================================================
+-- Version 5.1: a new employer's first job waits for the team's check
+-- A number is trusted once the team has checked one of its jobs, or once it is a verified company.
+-- Jobs from untrusted numbers are saved but hidden ("held") until the team marks them checked.
+-- Also: reports can say "dangerous or unsafe work" (see reports_reason_check above).
+-- ============================================================
+alter table public.jobs add column if not exists held boolean not null default false;
+
+create or replace function public.jobs_hold_new_numbers()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  new.held := not (
+    exists (select 1 from public.jobs where employer_phone = new.employer_phone and verified)
+    or exists (select 1 from public.verified_employers where phone = new.employer_phone)
+  );
+  return new;
+end;
+$$;
+
+drop trigger if exists jobs_hold_new_numbers on public.jobs;
+create trigger jobs_hold_new_numbers
+  before insert on public.jobs
+  for each row execute function public.jobs_hold_new_numbers();
+
+-- The public list never shows held jobs
+drop policy if exists "public reads open jobs" on public.jobs;
+create policy "public reads open jobs" on public.jobs
+  for select to anon
+  using (status = 'open' and not held and created_at > now() - interval '3 days');
+
+-- A held job's number can't be revealed
+create or replace function public.job_contact(p_job uuid, p_device text)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  j record;
+  v_dev text := left(nullif(p_device, ''), 64);
+  v_ip text := public.client_ip_hash();
+begin
+  select id, employer_phone, contact_pref into j from public.jobs
+   where id = p_job and status = 'open' and not held and created_at > now() - interval '3 days';
+  if not found then
+    raise exception 'job_closed';
+  end if;
+  if (v_dev is not null and (select count(*) from public.contact_reveals
+        where device = v_dev and created_at > now() - interval '1 hour') >= 40)
+     or (select count(*) from public.contact_reveals
+        where ip_hash = v_ip and created_at > now() - interval '1 hour') >= 600 then
+    raise exception 'too_many_views';
+  end if;
+  insert into public.contact_reveals (job_id, device, ip_hash) values (p_job, v_dev, v_ip);
+  if random() < 0.02 then
+    delete from public.contact_reveals where created_at < now() - interval '30 days';
+  end if;
+  return json_build_object('phone', j.employer_phone, 'pref', j.contact_pref);
+end;
+$$;
+revoke all on function public.job_contact(uuid, text) from public;
+grant execute on function public.job_contact(uuid, text) to anon, authenticated;
+
+-- The employer's phone can ask about its own job (with the secret job key): its code and whether it is held
+create or replace function public.my_job(p_id uuid, p_token uuid)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  j record;
+begin
+  select job_no, status, held into j from public.jobs where id = p_id and owner_token = p_token;
+  if not found then
+    return null;
+  end if;
+  return json_build_object('job_no', j.job_no, 'status', j.status, 'held', j.held);
+end;
+$$;
+revoke all on function public.my_job(uuid, uuid) from public;
+grant execute on function public.my_job(uuid, uuid) to anon, authenticated;
+
+-- Tidy (Security Advisor): rules that run automatically on save don't need to be callable from outside
+revoke execute on function public.limit_job_posts() from public, anon, authenticated;
+revoke execute on function public.limit_reports() from public, anon, authenticated;
+revoke execute on function public.jobs_blur_location() from public, anon, authenticated;
+revoke execute on function public.jobs_hold_new_numbers() from public, anon, authenticated;

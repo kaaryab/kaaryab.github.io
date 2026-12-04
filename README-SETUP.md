@@ -260,3 +260,12 @@ No database change is needed for version 4.
 - **Contacts:** support@karajobs.org and Instagram (karajobs_af) appear on the Support page. Add the Facebook Page link and WhatsApp details in `CONFIG` when ready.
 - **Test page:** `karajobs.org/test.html` runs the same app with sample data only, hidden from search engines, and keeps its own storage, so it never mixes with the live app. Try changes there first.
 - **Database:** adds two columns (`approx_lat`, `approx_lng`), a Kabul-only check and a blurring rule. Applied automatically by the "Update database" action.
+
+
+## Version 5.1 (4 December 2026): new employers checked first, privacy page
+
+- **New employers are checked first.** The first job from a number Kara has never checked is saved but hidden. The employer sees "Received! Our team will call you". In the team view it appears under **To check** as "Hidden until checked (new number)". After a call, tap **Checked: show this job**: the job goes public, and that number's next jobs go live straight away. Verified companies are never held. Held jobs can't be seen in the list, and their number can't be revealed. The database enforces all of this, and nobody can skip it from outside.
+- **Report "dangerous or unsafe work"**, shown to the team as "unsafe-work report".
+- **Privacy page:** `privacy.html` (Farsi, Pashto, English), linked from the footer, the last step of posting, and registration. It also serves as the privacy-policy link Google Play will ask for: https://karajobs.org/privacy.html
+- **Facebook link:** paste the Page's full link into `facebook: ''` in `CONFIG` (near the top of index.html), or send it and it will be added.
+- **Database:** adds the `held` column, the hold rule, the `my_job` check (an employer's phone can see its own job's code and status with its secret key), the new report reason, and removes outside access to the automatic rules (Security Advisor tidy-up).

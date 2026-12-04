@@ -371,6 +371,7 @@ html[dir="ltr"] .chev{transform:scaleX(-1)}
 .leaflet-container{font:inherit}
 .map-pin{position:absolute;left:50%;top:50%;z-index:800;width:34px;height:44px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 .map-note{margin:6px 0 0;font-size:.84rem;color:var(--ink-soft)}
+.privacy-line{margin-top:10px;text-align:center}
 .map-fail{margin:0;padding:24px 14px;text-align:center;color:var(--ink-soft);direction:rtl}
 html[dir="ltr"] .map-fail{direction:ltr}
 .map-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
@@ -562,6 +563,12 @@ const STR = {
     helpBtn: 'پشتیبانی',
     footerHelp: 'شماره کمک: {phone}',
     footerAbout: '{app} یک خدمت رایگان و غیرانتفاعی است.',
+    privacyFull: 'متن کامل حریم شخصی',
+    privacyAgree: 'معلومات شما فقط برای وصل کردن کار و کارگر استفاده می‌شود.',
+    reportUnsafe: 'کار خطرناک یا ناامن',
+    heldTitle: 'دریافت شد! تیم ما به شما زنگ می‌زند',
+    heldBody: 'برای امنیت کارا، با هر کارفرمای جدید یک بار تماس می‌گیریم و بعد کار او نشان داده می‌شود. معمولاً چند ساعت طول می‌کشد. بعد از آن، کارهای بعدی شما فوراً نشان داده می‌شوند.',
+    myJobWaiting: 'منتظر تماس تیم ما',
     privacyTitle: 'حریم شخصی',
     privacyBody: 'ما فقط معلوماتی را نگه می‌داریم که برای پیدا کردن کار لازم است: نام، شماره، نوع کار و ساحه. شماره کارگرها را فقط تیم ما می‌بیند. برای پاک کردن معلومات خود به شماره کمک زنگ بزنید یا پیام بدهید.',
     showNumber: 'نمایش شماره',
@@ -580,7 +587,7 @@ const STR = {
     landmarkQ: 'نزدیک کدام جای مشهور؟',
     landmarkPh: 'مثلاً: پارک شهر نو، مسجد پل خشتی',
     landmarkHint: 'آدرس دقیق خانه را ننویسید. بعد از تماس، موقعیت دقیق را در واتس‌اپ بفرستید.',
-    onMap: 'گوگل مپ',
+    onMap: 'نقشهٔ گوگل',
     payUnitQ: 'مزد به چه شکل؟',
     unitDay: 'روزانه',
     unitHour: 'ساعتی',
@@ -762,6 +769,12 @@ const STR = {
     helpBtn: 'ملاتړ',
     footerHelp: 'د مرستې شمېره: {phone}',
     footerAbout: '{app} یو وړیا او غیرانتفاعي خدمت دی.',
+    privacyFull: 'د شخصي حریم بشپړ متن',
+    privacyAgree: 'ستاسو معلومات یوازې د کار او کارګر د نښلولو لپاره کارېږي.',
+    reportUnsafe: 'خطرناک یا ناامن کار',
+    heldTitle: 'ترلاسه شو! زموږ ټیم به تاسو ته زنګ ووهي',
+    heldBody: 'د کارا د خوندیتوب لپاره، له هر نوي کارګمارونکي سره یو ځل اړیکه نیسو او بیا یې کار ښودل کېږي. معمولاً څو ساعته وخت نیسي. له هغې وروسته، ستاسو نور کارونه سمدستي ښودل کېږي.',
+    myJobWaiting: 'زموږ د ټیم زنګ ته انتظار',
     privacyTitle: 'شخصي حریم',
     privacyBody: 'موږ یوازې هغه معلومات ساتو چې د کار موندلو لپاره اړین دي: نوم، شمېره، د کار ډول او سیمه. د کارګرانو شمېرې یوازې زموږ ټیم ویني. د خپلو معلوماتو د پاکولو لپاره د مرستې شمېرې ته زنګ ووهئ یا پیغام ولېږئ.',
     showNumber: 'شمېره ښکاره کړئ',
@@ -962,6 +975,12 @@ const STR = {
     helpBtn: 'Support',
     footerHelp: 'Help number: {phone}',
     footerAbout: '{app} is a free, non-profit service.',
+    privacyFull: 'Full privacy notice',
+    privacyAgree: 'Your details are used only to connect work and workers.',
+    reportUnsafe: 'Dangerous or unsafe work',
+    heldTitle: 'Received! Our team will call you',
+    heldBody: 'To keep Kara safe, we call every new employer once before their first job is shown. This usually takes a few hours. After that, your jobs appear straight away.',
+    myJobWaiting: 'Waiting for our call',
     privacyTitle: 'Privacy',
     privacyBody: 'We keep only what’s needed to find work: name, phone, kind of work and area. Only our team sees workers’ numbers. To delete your details, call or message the help number.',
     showNumber: 'Show number',
@@ -1468,11 +1487,11 @@ function demoStore() {
   return {
     async listOpenJobs() {
       await wait(200);
-      return demo.load().jobs.filter(j => j.status === 'open').slice().sort((a, b) => b.created_at.localeCompare(a.created_at)).map(pub);
+      return demo.load().jobs.filter(j => j.status === 'open' && !j.held).slice().sort((a, b) => b.created_at.localeCompare(a.created_at)).map(pub);
     },
     async jobContact(id) {
       await wait(150);
-      const d = demo.load(), j = d.jobs.find(x => x.id === id && x.status === 'open');
+      const d = demo.load(), j = d.jobs.find(x => x.id === id && x.status === 'open' && !x.held);
       if (!j) throw { code: 'closed' };
       d.views.push({ job_id: id, created_at: new Date().toISOString() }); demo.save();
       return { phone: j.employer_phone, pref: j.contact_pref || 'both' };
@@ -1486,10 +1505,12 @@ function demoStore() {
       if (recent >= 5) throw { code: 'limit' };
       const next = d.jobs.reduce((m, j) => Math.max(m, j.job_no || 0), 0) + 1;
       d.jobs.unshift(Object.assign({ job_no: next, created_at: new Date().toISOString(), status: 'open', verified: false, outcome: null,
-        company_verified: d.verified.some(v => v.phone === job.employer_phone) }, job));
+        company_verified: d.verified.some(v => v.phone === job.employer_phone) }, job,
+        { held: !(d.jobs.some(j => j.employer_phone === job.employer_phone && j.verified) || d.verified.some(v => v.phone === job.employer_phone)) }));
       demo.save();
     },
     async jobNo(id) { const j = demo.load().jobs.find(x => x.id === id); return j ? j.job_no : null; },
+    async myJob(id, token) { const j = demo.load().jobs.find(x => x.id === id && x.owner_token === token); return j ? { job_no: j.job_no, status: j.status, held: !!j.held } : null; },
     async closeMyJob(id, token, outcome) {
       await wait(200);
       const j = demo.load().jobs.find(x => x.id === id && x.owner_token === token);
@@ -1529,6 +1550,7 @@ function demoStore() {
         demo.save();
       },
       async unblockPhone(phone) { const d = demo.load(); d.blocked = d.blocked.filter(b => b.phone !== phone); demo.save(); },
+      async releaseHeld(phone) { const d = demo.load(); d.jobs.forEach(j => { if (j.employer_phone === phone && j.held) j.held = false; }); demo.save(); },
       async verifyCompany(phone, name) {
         const d = demo.load();
         if (!d.verified.some(v => v.phone === phone)) d.verified.unshift({ phone, name, created_at: new Date().toISOString() });
@@ -1594,6 +1616,7 @@ function liveStore() {
     payGuide: () => call('/rest/v1/rpc/pay_guide', { method: 'POST', body: {} }),
     addJob: job => call('/rest/v1/jobs', { method: 'POST', body: job, prefer: 'return=minimal' }),
     jobNo: async id => { const r = await call('/rest/v1/jobs?select=job_no&id=eq.' + enc(id)); return r && r[0] ? r[0].job_no : null; },
+    myJob: (id, token) => call('/rest/v1/rpc/my_job', { method: 'POST', body: { p_id: id, p_token: token } }),
     closeMyJob: (id, token, outcome) => call('/rest/v1/rpc/close_my_job', { method: 'POST', body: { p_id: id, p_token: token, p_outcome: outcome } }),
     registerWorker: w => call('/rest/v1/rpc/register_worker', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_source: w.source, p_lang: w.lang, p_device: deviceId() } }),
     report: (job_id, reason) => call('/rest/v1/reports', { method: 'POST', body: { job_id, reason }, prefer: 'return=minimal' }),
@@ -1614,6 +1637,7 @@ function liveStore() {
         await call('/rest/v1/jobs?employer_phone=eq.' + enc(phone) + '&status=eq.open', { method: 'PATCH', body: { status: 'removed' }, prefer: 'return=minimal', token: tk });
       }),
       unblockPhone: phone => withAdmin(tk => call('/rest/v1/blocked_phones?phone=eq.' + enc(phone), { method: 'DELETE', prefer: 'return=minimal', token: tk })),
+      releaseHeld: phone => withAdmin(tk => call('/rest/v1/jobs?employer_phone=eq.' + enc(phone) + '&held=eq.true', { method: 'PATCH', body: { held: false }, prefer: 'return=minimal', token: tk })),
       verifyCompany: (phone, name) => withAdmin(async tk => {
         await call('/rest/v1/verified_employers?on_conflict=phone', { method: 'POST', body: { phone, name: name || null }, prefer: 'resolution=ignore-duplicates,return=minimal', token: tk });
         await call('/rest/v1/jobs?employer_phone=eq.' + enc(phone), { method: 'PATCH', body: { company_verified: true }, prefer: 'return=minimal', token: tk });
@@ -1657,6 +1681,21 @@ function myJobs() {
   return keep;
 }
 function saveMyJobs(list) { ls.set('kaaryab-my-jobs', list.slice(-10)); }
+let heldCheckedAt = 0;
+function refreshMyHeld() {
+  const waiting = myJobs().filter(m => m.held);
+  if (!waiting.length || Date.now() - heldCheckedAt < 60000) return;
+  heldCheckedAt = Date.now();
+  Promise.all(waiting.map(m => store.myJob(m.id, m.token).then(r => [m.id, r]).catch(() => [m.id, null]))).then(res => {
+    let changed = false;
+    const all = myJobs().map(x => {
+      const r = res.find(pair => pair[0] === x.id);
+      if (r && r[1] && !r[1].held) { changed = true; return Object.assign({}, x, { held: false, code: r[1].job_no || x.code }); }
+      return x;
+    });
+    if (changed) { saveMyJobs(all); refreshMain(); }
+  });
+}
 
 function ensureJobs(force) {
   if (state.loadingJobs) return;
@@ -1664,6 +1703,7 @@ function ensureJobs(force) {
   state.loadingJobs = true; state.jobsError = false;
   store.listOpenJobs().then(list => {
     state.jobs = Array.isArray(list) ? list : [];
+    refreshMyHeld();
     state.jobsOffline = false;
     ls.set('kaaryab-jobs-cache', { at: Date.now(), list: state.jobs });
   }).catch(() => {
@@ -1694,6 +1734,9 @@ function callLink(phone, label, extraClass) {
 }
 function waLink(phone, label, extraClass) {
   return h('a', { class: 'btn btn-wa' + (extraClass ? ' ' + extraClass : ''), href: 'https://wa.me/' + phone.slice(1), target: '_blank', rel: 'noopener', onclick: demoIntercept(phone) }, label);
+}
+function privacyLine() {
+  return h('p', { class: 'small muted privacy-line' }, t('privacyAgree'), ' ', h('a', { href: 'privacy.html' }, t('privacyFull')));
 }
 function freeNotice() {
   return h('div', { class: 'notice' },
@@ -1998,6 +2041,7 @@ function jobCard(job) {
       h('p', null, t('reportWhat')),
       h('button', { class: 'btn btn-danger', type: 'button', onclick: () => sendReport(job, 'fake_or_scam') }, t('reportFake')),
       h('button', { class: 'btn btn-danger', type: 'button', onclick: () => sendReport(job, 'not_paid') }, t('reportUnpaid')),
+      h('button', { class: 'btn btn-danger', type: 'button', onclick: () => sendReport(job, 'unsafe') }, t('reportUnsafe')),
       h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.reportOpen = null; refreshMain(); } }, t('cancel'))) : null);
 }
 async function sendReport(job, reason) {
@@ -2046,6 +2090,7 @@ function myJobsPanel() {
       return h('div', { class: 'mine-item' },
         h('p', null, h('b', null, tr.icon + ' ' + tradeName(tr)), ', ' + workersText(m.count || 1) + ', ' + areaName(areaById(m.area)) + ' (' + ago(m.created_at) + ')',
           m.code ? h('span', { class: 'muted small' }, '  ' + t('jobCode', { n: num(m.code) })) : null),
+        m.held ? h('p', { class: 'chips' }, h('span', { class: 'chip warn' }, svgIcon('clock'), t('myJobWaiting'))) : null,
         h('p', { class: 'label' }, t('myJobQ')),
         h('div', { class: 'mine-actions' },
           h('button', { class: 'btn btn-primary', type: 'button', onclick: () => answer(m, 'found_here') }, t('outHere')),
@@ -2092,7 +2137,7 @@ function viewHome() {
       h('p', null, t('footerAbout')),
       h('p', { class: 'disclaimer' }, t('disclaimer')),
       normPhone(CONFIG.supportPhone) ? h('p', null, t('footerHelp', { phone: LRI(displayPhone(normPhone(CONFIG.supportPhone))) })) : null,
-      h('details', { class: 'privacy' }, h('summary', null, t('privacyTitle')), h('p', null, t('privacyBody')))));
+      h('details', { class: 'privacy' }, h('summary', null, t('privacyTitle')), h('p', null, t('privacyBody')), h('p', null, h('a', { href: 'privacy.html' }, t('privacyFull'))))));
 }
 function viewJobs() {
   ensureJobs();
@@ -2142,10 +2187,10 @@ function goStep(n) {
 }
 function viewPost() {
   if (state.postDone) {
-    return doneScreen(t('postedTitle'), t('postedBody'), [
+    return doneScreen(state.postedHeld ? t('heldTitle') : t('postedTitle'), state.postedHeld ? t('heldBody') : t('postedBody'), [
       h('a', { class: 'btn btn-primary', href: '#home' }, t('backHome')),
       h('a', { class: 'btn btn-quiet', href: '#jobs' }, t('seeJobs')),
-      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; state.postedCode = null; refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
+      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; state.postedCode = null; state.postedHeld = false; refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
     ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null);
   }
   const p = state.post, e = state.postErrors, hints = payHints(p), step = p.step || 1;
@@ -2204,7 +2249,7 @@ function viewPost() {
         step > 1 ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => goStep(step - 1) }, svgIcon('chev', 'flip'), t('back')) : null,
         h('button', { class: 'btn btn-primary', type: 'submit', disabled: state.postSending },
           step < 3 ? t('next') : (state.postSending ? t('sending') : t('postBtn')), step < 3 ? svgIcon('chev') : null))),
-    step === 3 ? freeNotice() : null);
+    step === 3 ? frag(freeNotice(), privacyLine()) : null);
 }
 async function submitPost(ev) {
   ev.preventDefault();
@@ -2244,11 +2289,12 @@ async function submitPost(ev) {
       details: p.details.trim().slice(0, 300) || null, lang,
       approx_lat: inKabul(p.lat, p.lng) ? snapGrid(p.lat) : null, approx_lng: inKabul(p.lat, p.lng) ? snapGrid(p.lng) : null
     });
-    let code = null;
-    try { code = await store.jobNo(id); } catch (err) { code = null; }
-    state.postedCode = code;
+    let info = null;
+    try { info = await store.myJob(id, token); } catch (err) { info = null; }
+    const code = info && info.job_no ? info.job_no : null, held = !!(info && info.held);
+    state.postedCode = code; state.postedHeld = held;
     ls.set('kaaryab-employer', { name: p.name.trim(), phone: p.phone.trim(), etype: p.etype, company: p.company.trim(), pref: p.pref });
-    saveMyJobs(myJobs().concat([{ id, token, code, trade: p.trade, area: p.area, count: p.count, created_at: new Date().toISOString() }]));
+    saveMyJobs(myJobs().concat([{ id, token, code, held, trade: p.trade, area: p.area, count: p.count, created_at: new Date().toISOString() }]));
     state.postDone = true; jobsLoadedAt = 0; state.jobsError = false;
   } catch (err) {
     state.postFormError = err && err.code === 'limit' ? t('errLimit') : err && err.code === 'blocked' ? t('errBlocked') : t('errNetwork');
@@ -2280,7 +2326,7 @@ function viewRegister() {
       h('div', { class: 'field' }, h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: r.helper, onchange: ev => { r.helper = ev.target.checked; } }), t('helperCheck'))),
       h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', oninput: ev => { r.hp = ev.target.value; } }))),
       h('button', { class: 'btn btn-primary', type: 'submit', disabled: state.regSending }, state.regSending ? t('sending') : t('regBtn'))),
-    freeNotice());
+    freeNotice(), privacyLine());
 }
 async function submitRegister(ev) {
   ev.preventDefault();
@@ -2436,7 +2482,7 @@ async function adminSave(fn, okMsg) {
   refreshMain();
 }
 function adminUpdateJob(j, patch, okMsg) {
-  Object.assign(j, patch); refreshMain();
+  Object.assign(j, patch); jobsLoadedAt = 0; refreshMain();
   adminSave(() => store.admin.updateJob(j.id, patch), okMsg);
 }
 function markOffered(w) {
@@ -2478,8 +2524,8 @@ function rotation(job) {
 function reportCounts() {
   const c = {};
   admin.reports.forEach(r => {
-    const x = c[r.job_id] || (c[r.job_id] = { fake: 0, unpaid: 0 });
-    if (r.reason === 'not_paid') x.unpaid++; else x.fake++;
+    const x = c[r.job_id] || (c[r.job_id] = { fake: 0, unpaid: 0, unsafe: 0 });
+    if (r.reason === 'not_paid') x.unpaid++; else if (r.reason === 'unsafe') x.unsafe++; else x.fake++;
   });
   return c;
 }
@@ -2487,7 +2533,7 @@ function adminJobs() {
   const reps = reportCounts();
   const list = admin.jobs.filter(j =>
     admin.jobFilter === 'all' ? true :
-    admin.jobFilter === 'check' ? (j.status === 'open' && (!j.verified || reps[j.id])) || (reps[j.id] && reps[j.id].unpaid) :
+    admin.jobFilter === 'check' ? (j.status === 'open' && (j.held || !j.verified || reps[j.id])) || (reps[j.id] && (reps[j.id].unpaid || reps[j.id].unsafe)) :
     j.status === 'open');
   return frag(
     h('div', { class: 'tabs', role: 'group', 'aria-label': 'Filter jobs' },
@@ -2516,18 +2562,24 @@ function adminJobCard(j, rep) {
     h('div', { class: 'chips' },
       chip(j.status, statusKind),
       j.outcome ? chip(OUTCOME_EN[j.outcome] || j.outcome) : null,
-      j.verified ? chip('Checked', 'ok') : chip('Not checked', 'warn'),
+      j.held ? chip('Hidden until checked (new number)', 'warn') : j.verified ? chip('Checked', 'ok') : chip('Not checked', 'warn'),
       isBiz ? chip((j.employer_type === 'shop' ? 'Shop' : 'Company') + (j.company_verified ? ' ✓ verified' : ''), j.company_verified ? 'ok' : null) : null,
       chip('👁 ' + views + (views === 1 ? ' number view' : ' number views')),
       j.contact_pref && j.contact_pref !== 'both' ? chip(j.contact_pref === 'call' ? 'Calls only' : 'WhatsApp only') : null,
       rep && rep.fake ? chip(rep.fake + ' scam report' + (rep.fake > 1 ? 's' : ''), 'bad') : null,
       rep && rep.unpaid ? chip(rep.unpaid + ' unpaid report' + (rep.unpaid > 1 ? 's' : ''), 'bad') : null,
+      rep && rep.unsafe ? chip(rep.unsafe + ' unsafe-work report' + (rep.unsafe > 1 ? 's' : ''), 'bad') : null,
       isBlocked ? chip('Number blocked', 'bad') : null),
     j.details ? h('p', { class: 'job-details' }, j.details) : null,
     h('p', { class: 'small' }, 'Employer: ', j.employer_name || 'no name', isBiz && j.company_name ? ' (' + j.company_name + ')' : '', ', ', h('bdi', null, displayPhone(j.employer_phone, 'en'))),
     h('div', { class: 'row-actions' },
       callLink(j.employer_phone, 'Call employer', 'btn-s'),
-      !j.verified ? actionBtn('Mark checked', () => adminUpdateJob(j, { verified: true }, 'Marked as checked')) : null,
+      !j.verified ? actionBtn(j.held ? 'Checked: show this job' : 'Mark checked', () => {
+        const others = admin.jobs.filter(x => x !== j && x.employer_phone === j.employer_phone && x.held);
+        others.forEach(x => { x.held = false; });
+        adminUpdateJob(j, { verified: true, held: false }, j.held ? 'Checked: the job is public now, and this number’s next jobs go live straight away' : 'Marked as checked');
+        if (others.length) adminSave(() => store.admin.releaseHeld(j.employer_phone));
+      }) : null,
       isBiz && !j.company_verified ? actionBtn('Verify company', () => {
         admin.jobs.forEach(x => { if (x.employer_phone === j.employer_phone) x.company_verified = true; });
         if (!admin.verified.some(v => v.phone === j.employer_phone)) admin.verified.unshift({ phone: j.employer_phone, name: j.company_name, created_at: new Date().toISOString() });
