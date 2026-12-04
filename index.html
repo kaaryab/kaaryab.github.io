@@ -224,7 +224,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand)}
 
 /* bottom nav */
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav.bottom .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0 4px}
+nav.bottom .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 2px}
+@media (max-width:360px){.bottom a{font-size:.72rem;letter-spacing:-.01em}.bottom .ni .ico{width:22px;height:22px}}
 nav.bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;text-decoration:none;color:var(--ink-soft);font-size:.8rem;line-height:1.3;text-align:center}
 nav.bottom .ni{font-size:1.35rem;line-height:1}
 nav.bottom a[aria-current="page"]{color:var(--link);font-weight:800}
@@ -372,6 +373,9 @@ html[dir="ltr"] .chev{transform:scaleX(-1)}
 .map-pin{position:absolute;left:50%;top:50%;z-index:800;width:34px;height:44px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 .map-note{margin:6px 0 0;font-size:.84rem;color:var(--ink-soft)}
 .privacy-line{margin-top:10px;text-align:center}
+.see-workers{margin:6px 0 0;text-align:center}
+.see-workers a{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
+.my-worker .mine-actions{flex-wrap:wrap}
 .map-fail{margin:0;padding:24px 14px;text-align:center;color:var(--ink-soft);direction:rtl}
 html[dir="ltr"] .map-fail{direction:ltr}
 .map-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
@@ -495,7 +499,7 @@ const STR = {
     offlineList: 'انترنت وصل نیست. آخرین فهرست ذخیره‌شده را می‌بینید.',
     loadFailed: 'کارها بار نشد. انترنت را چک کنید.',
     retry: 'دوباره کوشش کنید',
-    registerCta: 'کار مناسب خود را نمی‌بینید؟ ثبت نام کنید تا وقتی کار پیدا شد به نوبت به شما زنگ بزنیم.',
+    registerCta: 'کار مناسب خود را نمی‌بینید؟ ثبت نام کنید تا کارفرماها شما را پیدا کنند و تیم ما هم به نوبت زنگ بزند.',
     registerCtaBtn: 'ثبت نام کنید',
     waTitle: 'کارهای روزانه در واتس‌اپ',
     waBody: 'کانال ما را دنبال کنید تا هر روز کارهای تازه را ببینید.',
@@ -563,6 +567,35 @@ const STR = {
     helpBtn: 'پشتیبانی',
     footerHelp: 'شماره کمک: {phone}',
     footerAbout: '{app} یک خدمت رایگان و غیرانتفاعی است.',
+    nav_workers: 'کارگرها',
+    workersTitle: 'کارگران آماده کار',
+    workersIntro: 'کسانی که ثبت نام کرده‌اند و می‌خواهند کارفرماها به آنها زنگ بزنند. مستقیم زنگ بزنید و کار و مزد را خودتان توافق کنید.',
+    workersCount: '{n} کارگر',
+    noWorkers: 'فعلاً کارگری با این انتخاب نیست. انتخاب دیگری را امتحان کنید یا کار اعلان کنید.',
+    workerSeen: 'آخرین فعالیت: {t}',
+    workerGone: 'این کارگر دیگر در لیست نیست.',
+    workersPostCta: 'کارگر مناسب را نمی‌بینید؟ کار اعلان کنید تا کارگران به شما زنگ بزنند.',
+    seeWorkers: 'یا کارگران آماده کار را ببینید',
+    qListed: 'چه کسی می‌تواند به شما زنگ بزند؟',
+    listedPublic: 'کارفرماها و تیم کارا',
+    listedTeam: 'فقط تیم کارا',
+    listedPublicNote: 'نام، نوع کار و ساحه شما در لیست کارگران نشان داده می‌شود. شماره شما فقط وقتی دیده می‌شود که کارفرما «نمایش شماره» را بزند.',
+    privacyNotePublic: 'شماره شما فقط با زدن «نمایش شماره» دیده می‌شود.',
+    nameHint: 'نام اول کافی است.',
+    regIntroBoth: 'ثبت نام کنید تا کارفرماهای نزدیک شما را پیدا کنند و زنگ بزنند. تیم ما هم به نوبت زنگ می‌زند.',
+    regDoneBodyPublic: 'کارفرماها حالا می‌توانند شما را در لیست کارگران ببینند و زنگ بزنند. تیم ما هم وقتی کار مناسب آمد زنگ می‌زند. ما هرگز پول نمی‌خواهیم.',
+    myProfileTitle: 'پروفایل کاری شما',
+    myProfileShown: 'کارفرماها شما را می‌بینند',
+    myProfileHidden: 'فقط تیم کارا شما را می‌بیند',
+    myProfileExpires: 'اگر تا {d} روز دیگر «هنوز دنبال کار هستم» را نزنید، از لیست پنهان می‌شوید.',
+    myProfileExpired: 'پروفایل شما بعد از ۳۰ روز از لیست پنهان شد. اگر هنوز کار می‌خواهید، دکمه زیر را بزنید.',
+    stillLooking: 'هنوز دنبال کار هستم',
+    hideMe: 'پنهان کردن از کارفرماها',
+    showMe: 'نشان دادن به کارفرماها',
+    deleteMe: 'حذف ثبت نام من',
+    deleteMeConfirm: 'دوباره بزنید تا حذف شود',
+    myProfileDeleted: 'ثبت نام شما حذف شد.',
+    myProfileSaved: 'ذخیره شد',
     privacyFull: 'متن کامل حریم شخصی',
     privacyAgree: 'معلومات شما فقط برای وصل کردن کار و کارگر استفاده می‌شود.',
     reportUnsafe: 'کار خطرناک یا ناامن',
@@ -701,7 +734,7 @@ const STR = {
     offlineList: 'انټرنېټ نشته. وروستی خوندي شوی لست ګورئ.',
     loadFailed: 'کارونه پورته نه شول. انټرنېټ وګورئ.',
     retry: 'بیا هڅه وکړئ',
-    registerCta: 'خپل مناسب کار نه وینئ؟ نوم ولیکئ چې کله کار پیدا شو، په نوبت تاسو ته زنګ ووهو.',
+    registerCta: 'خپل مناسب کار نه وینئ؟ نوم ولیکئ چې کارګمارونکي مو پیدا کړي او زموږ ټیم هم په نوبت زنګ ووهي.',
     registerCtaBtn: 'نوم ولیکئ',
     waTitle: 'ورځني کارونه په واټساپ کې',
     waBody: 'زموږ چینل تعقیب کړئ چې هره ورځ تازه کارونه ووینئ.',
@@ -769,6 +802,35 @@ const STR = {
     helpBtn: 'ملاتړ',
     footerHelp: 'د مرستې شمېره: {phone}',
     footerAbout: '{app} یو وړیا او غیرانتفاعي خدمت دی.',
+    nav_workers: 'کارګران',
+    workersTitle: 'د کار لپاره چمتو کارګران',
+    workersIntro: 'هغه کسان چې نوم یې لیکلی او غواړي کارګمارونکي ورته زنګ ووهي. مستقیم زنګ ووهئ او په کار او مزدورۍ پخپله هوکړه وکړئ.',
+    workersCount: '{n} کارګر',
+    noWorkers: 'اوس مهال د دې انتخاب سره کارګر نشته. بل انتخاب وازمویئ یا کار اعلان کړئ.',
+    workerSeen: 'وروستی فعالیت: {t}',
+    workerGone: 'دا کارګر نور په لیست کې نشته.',
+    workersPostCta: 'مناسب کارګر نه وینئ؟ کار اعلان کړئ چې کارګران تاسو ته زنګ ووهي.',
+    seeWorkers: 'یا د کار لپاره چمتو کارګران وګورئ',
+    qListed: 'څوک تاسو ته زنګ وهلی شي؟',
+    listedPublic: 'کارګمارونکي او د کارا ټیم',
+    listedTeam: 'یوازې د کارا ټیم',
+    listedPublicNote: 'ستاسو نوم، د کار ډول او سیمه د کارګرانو په لیست کې ښودل کېږي. ستاسو شمېره یوازې هغه وخت ښکاري چې کارګمارونکی «شمېره ښکاره کړئ» کېکاږي.',
+    privacyNotePublic: 'ستاسو شمېره یوازې د «شمېره ښکاره کړئ» په کېکاږلو ښکاري.',
+    nameHint: 'لومړی نوم بس دی.',
+    regIntroBoth: 'نوم ولیکئ چې نږدې کارګمارونکي تاسو پیدا کړي او زنګ ووهي. زموږ ټیم هم په نوبت زنګ وهي.',
+    regDoneBodyPublic: 'کارګمارونکي اوس کولای شي تاسو د کارګرانو په لیست کې وګوري او زنګ ووهي. زموږ ټیم هم کله چې مناسب کار راشي زنګ وهي. موږ هېڅکله پیسې نه غواړو.',
+    myProfileTitle: 'ستاسو کاري پروفایل',
+    myProfileShown: 'کارګمارونکي تاسو ویني',
+    myProfileHidden: 'یوازې د کارا ټیم تاسو ویني',
+    myProfileExpires: 'که په {d} ورځو کې «لا هم کار لټوم» ونه کېکاږئ، له لیست څخه پټېږئ.',
+    myProfileExpired: 'ستاسو پروفایل له ۳۰ ورځو وروسته له لیست څخه پټ شو. که لا هم کار غواړئ، لاندې تڼۍ کېکاږئ.',
+    stillLooking: 'لا هم کار لټوم',
+    hideMe: 'له کارګمارونکو پټول',
+    showMe: 'کارګمارونکو ته ښودل',
+    deleteMe: 'زما نوم لیکنه پاکول',
+    deleteMeConfirm: 'د پاکولو لپاره بیا کېکاږئ',
+    myProfileDeleted: 'ستاسو نوم لیکنه پاکه شوه.',
+    myProfileSaved: 'خوندي شو',
     privacyFull: 'د شخصي حریم بشپړ متن',
     privacyAgree: 'ستاسو معلومات یوازې د کار او کارګر د نښلولو لپاره کارېږي.',
     reportUnsafe: 'خطرناک یا ناامن کار',
@@ -907,7 +969,7 @@ const STR = {
     offlineList: 'No internet. Showing the last saved list.',
     loadFailed: 'Jobs didn’t load. Check your internet.',
     retry: 'Try again',
-    registerCta: 'Can’t see work for you? Register and we’ll call you in turn when work comes in.',
+    registerCta: 'Can’t see work for you? Register so employers can find you, and our team calls in turn.',
     registerCtaBtn: 'Register',
     waTitle: 'Daily jobs on WhatsApp',
     waBody: 'Follow our channel to see new jobs every day.',
@@ -975,6 +1037,35 @@ const STR = {
     helpBtn: 'Support',
     footerHelp: 'Help number: {phone}',
     footerAbout: '{app} is a free, non-profit service.',
+    nav_workers: 'Workers',
+    workersTitle: 'Workers ready for work',
+    workersIntro: 'People who registered and want employers to call them. Call directly and agree on the work and pay yourselves.',
+    workersCount: '{n} workers',
+    noWorkers: 'No workers match this yet. Try another choice, or post a job.',
+    workerSeen: 'Last active: {t}',
+    workerGone: 'This worker is no longer listed.',
+    workersPostCta: 'Can’t see the right worker? Post a job and workers will call you.',
+    seeWorkers: 'Or see workers ready for work',
+    qListed: 'Who can call you?',
+    listedPublic: 'Employers and Kara’s team',
+    listedTeam: 'Only Kara’s team',
+    listedPublicNote: 'Your name, kinds of work and area appear in the workers list. Your number is shown only when an employer taps “Show number”.',
+    privacyNotePublic: 'Your number is shown only when someone taps “Show number”.',
+    nameHint: 'Your first name is enough.',
+    regIntroBoth: 'Register so employers near you can find and call you. Our team also calls in turn.',
+    regDoneBodyPublic: 'Employers can now see you in the workers list and call you. Our team also calls when work that fits comes in. We never ask for money.',
+    myProfileTitle: 'Your worker profile',
+    myProfileShown: 'Employers can see you',
+    myProfileHidden: 'Only Kara’s team can see you',
+    myProfileExpires: 'If you don’t tap “Still looking” within {d} days, you’ll be hidden from the list.',
+    myProfileExpired: 'Your profile was hidden after 30 days. If you still want work, tap below.',
+    stillLooking: 'Still looking for work',
+    hideMe: 'Hide me from employers',
+    showMe: 'Show me to employers',
+    deleteMe: 'Delete my registration',
+    deleteMeConfirm: 'Tap again to delete',
+    myProfileDeleted: 'Your registration was deleted.',
+    myProfileSaved: 'Saved',
     privacyFull: 'Full privacy notice',
     privacyAgree: 'Your details are used only to connect work and workers.',
     reportUnsafe: 'Dangerous or unsafe work',
@@ -1463,12 +1554,12 @@ function demoSeed() {
       J({ id: 'd5', job_no: 5, created_at: iso(20 * hr), trade: 'electric', workers_needed: 1, area: 'taimani', when_day: 'week', wage: 6000, pay_unit: 'job', employer_name: 'نمونه: حمید', employer_phone: '+93700000005', details: 'سیم‌کشی یک منزل', verified: false, lang: 'fa' })
     ],
     workers: [
-      { id: 'w1', member_no: 1, created_at: iso(30 * hr), name: 'نمونه: کریم', phone: '+93700000011', trades: ['mason', 'labour'], area: 'khairkhana', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
-      { id: 'w2', member_no: 2, created_at: iso(28 * hr), name: 'نمونه: جمیل', phone: '+93700000012', trades: ['labour', 'porter'], area: 'dashtebarchi', source: 'self', lang: 'fa', active: true, offers: 1, last_offered_at: iso(26 * hr) },
-      { id: 'w3', member_no: 3, created_at: iso(26 * hr), name: 'نمونه: نور احمد', phone: '+93700000013', trades: ['painter'], area: 'karteparwan', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
-      { id: 'w4', member_no: 4, created_at: iso(22 * hr), name: 'نمونه: ګل محمد', phone: '+93700000014', trades: ['labour'], area: 'mirwaismaidan', source: 'helper', lang: 'ps', active: true, offers: 0, last_offered_at: null },
-      { id: 'w5', member_no: 5, created_at: iso(12 * hr), name: 'نمونه: فرید', phone: '+93700000015', trades: ['electric', 'plumber'], area: 'taimani', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
-      { id: 'w6', member_no: 6, created_at: iso(8 * hr), name: 'نمونه: سمیع', phone: '+93700000016', trades: ['labour', 'mason'], area: 'khairkhana', source: 'self', lang: 'fa', active: true, offers: 2, last_offered_at: iso(5 * hr) }
+      { id: 'w1', member_no: 1, created_at: iso(30 * hr), listed: true, last_active: iso(30 * hr), name: 'نمونه: کریم', phone: '+93700000011', trades: ['mason', 'labour'], area: 'khairkhana', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
+      { id: 'w2', member_no: 2, created_at: iso(28 * hr), listed: true, last_active: iso(28 * hr), name: 'نمونه: جمیل', phone: '+93700000012', trades: ['labour', 'porter'], area: 'dashtebarchi', source: 'self', lang: 'fa', active: true, offers: 1, last_offered_at: iso(26 * hr) },
+      { id: 'w3', member_no: 3, created_at: iso(26 * hr), listed: false, last_active: iso(26 * hr), name: 'نمونه: نور احمد', phone: '+93700000013', trades: ['painter'], area: 'karteparwan', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
+      { id: 'w4', member_no: 4, created_at: iso(22 * hr), listed: true, last_active: iso(22 * hr), name: 'نمونه: ګل محمد', phone: '+93700000014', trades: ['labour'], area: 'mirwaismaidan', source: 'helper', lang: 'ps', active: true, offers: 0, last_offered_at: null },
+      { id: 'w5', member_no: 5, created_at: iso(12 * hr), listed: true, last_active: iso(12 * hr), name: 'نمونه: فرید', phone: '+93700000015', trades: ['electric', 'plumber'], area: 'taimani', source: 'self', lang: 'fa', active: true, offers: 0, last_offered_at: null },
+      { id: 'w6', member_no: 6, created_at: iso(8 * hr), listed: true, last_active: iso(8 * hr), name: 'نمونه: سمیع', phone: '+93700000016', trades: ['labour', 'mason'], area: 'khairkhana', source: 'self', lang: 'fa', active: true, offers: 2, last_offered_at: iso(5 * hr) }
     ],
     reports: [], blocked: [], verified: [{ phone: '+93700000002', name: 'نمونه: شرکت ساختمانی امید', created_at: iso(48 * hr) }], views: []
   };
@@ -1522,9 +1613,44 @@ function demoStore() {
       const d = demo.load();
       if (d.workers.some(x => x.phone === w.phone)) throw { code: 'duplicate' };
       const next = d.workers.reduce((m, x) => Math.max(m, x.member_no || 0), 0) + 1;
-      d.workers.unshift(Object.assign({ id: uuid(), member_no: next, created_at: new Date().toISOString(), active: true, offers: 0, last_offered_at: null }, w));
+      d.workers.unshift(Object.assign({ id: uuid(), member_no: next, created_at: new Date().toISOString(), active: true, offers: 0, last_offered_at: null, last_viewed_at: null, last_active: new Date().toISOString() }, w, { listed: !!w.listed }));
       demo.save();
       return next;
+    },
+    async listWorkersPublic(trade, area) {
+      await wait(200);
+      const d = demo.load(), cutoff = Date.now() - 30 * 864e5;
+      return d.workers.filter(w => w.listed && w.active && new Date(w.last_active || w.created_at).getTime() > cutoff &&
+          (!trade || (w.trades || []).indexOf(trade) !== -1) && (!area || w.area === area))
+        .sort((a, b) => (a.last_viewed_at ? 1 : 0) - (b.last_viewed_at ? 1 : 0) || (a.last_viewed_at || '').localeCompare(b.last_viewed_at || '') || (b.last_active || '').localeCompare(a.last_active || ''))
+        .map(w => ({ id: w.id, name: w.name, trades: w.trades, area: w.area, joined: w.created_at, last_active: w.last_active || w.created_at }));
+    },
+    async workerContact(id) {
+      await wait(150);
+      const d = demo.load(), cutoff = Date.now() - 30 * 864e5;
+      const w = d.workers.find(x => x.id === id && x.listed && x.active && new Date(x.last_active || x.created_at).getTime() > cutoff);
+      if (!w) throw { code: 'closed' };
+      (d.workerViews || (d.workerViews = [])).push({ worker_id: id, created_at: new Date().toISOString() });
+      w.last_viewed_at = new Date().toISOString(); demo.save();
+      return { phone: w.phone };
+    },
+    async myWorker(token) {
+      const w = token && demo.load().workers.find(x => x.owner_token === token);
+      return w ? { member_no: w.member_no, listed: !!w.listed, active: w.active, last_active: w.last_active || w.created_at } : null;
+    },
+    async updateMyWorker(token, listed) {
+      await wait(150);
+      const d = demo.load(), w = token && d.workers.find(x => x.owner_token === token);
+      if (!w) return null;
+      if (listed !== null && listed !== undefined) w.listed = !!listed;
+      w.last_active = new Date().toISOString(); demo.save();
+      return { member_no: w.member_no, listed: !!w.listed, active: w.active, last_active: w.last_active };
+    },
+    async deleteMyWorker(token) {
+      await wait(150);
+      const d = demo.load(), before = d.workers.length;
+      d.workers = d.workers.filter(x => !(token && x.owner_token === token)); demo.save();
+      return d.workers.length < before;
     },
     async report(job_id, reason) {
       await wait(150);
@@ -1543,6 +1669,7 @@ function demoStore() {
       async listBlocked() { return demo.load().blocked.slice(); },
       async listVerified() { return demo.load().verified.slice(); },
       async listViews() { return demo.load().views.slice(); },
+      async listWorkerViews() { return (demo.load().workerViews || []).slice(); },
       async blockPhone(phone, reason) {
         const d = demo.load();
         if (!d.blocked.some(b => b.phone === phone)) d.blocked.unshift({ phone, reason, created_at: new Date().toISOString() });
@@ -1586,7 +1713,7 @@ function liveStore() {
       const msg = String((data && (data.message || data.msg || data.error_description || data.error)) || '');
       if (msg.indexOf('blocked_phone') !== -1) throw { code: 'blocked' };
       if (msg.indexOf('too_many_views') !== -1) throw { code: 'views' };
-      if (msg.indexOf('job_closed') !== -1) throw { code: 'closed' };
+      if (msg.indexOf('job_closed') !== -1 || msg.indexOf('worker_gone') !== -1) throw { code: 'closed' };
       if (msg.indexOf('too_many_signups') !== -1) throw { code: 'limit' };
       if (msg.indexOf('too_many_posts') !== -1) throw { code: 'limit' };
       if (res.status === 409 || (data && data.code === '23505')) throw { code: 'duplicate' };
@@ -1618,7 +1745,12 @@ function liveStore() {
     jobNo: async id => { const r = await call('/rest/v1/jobs?select=job_no&id=eq.' + enc(id)); return r && r[0] ? r[0].job_no : null; },
     myJob: (id, token) => call('/rest/v1/rpc/my_job', { method: 'POST', body: { p_id: id, p_token: token } }),
     closeMyJob: (id, token, outcome) => call('/rest/v1/rpc/close_my_job', { method: 'POST', body: { p_id: id, p_token: token, p_outcome: outcome } }),
-    registerWorker: w => call('/rest/v1/rpc/register_worker', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_source: w.source, p_lang: w.lang, p_device: deviceId() } }),
+    registerWorker: w => call('/rest/v1/rpc/register_worker2', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_source: w.source, p_lang: w.lang, p_device: deviceId(), p_listed: !!w.listed, p_token: w.owner_token || null } }),
+    listWorkersPublic: (trade, area) => call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null } }),
+    workerContact: id => call('/rest/v1/rpc/worker_contact', { method: 'POST', body: { p_worker: id, p_device: deviceId() } }),
+    myWorker: token => call('/rest/v1/rpc/my_worker', { method: 'POST', body: { p_token: token } }),
+    updateMyWorker: (token, listed) => call('/rest/v1/rpc/update_my_worker', { method: 'POST', body: { p_token: token, p_listed: listed } }),
+    deleteMyWorker: token => call('/rest/v1/rpc/delete_my_worker', { method: 'POST', body: { p_token: token } }),
     report: (job_id, reason) => call('/rest/v1/reports', { method: 'POST', body: { job_id, reason }, prefer: 'return=minimal' }),
     admin: {
       login: (email, password) => call('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } }),
@@ -1632,6 +1764,7 @@ function liveStore() {
       listBlocked: () => withAdmin(tk => call('/rest/v1/blocked_phones?select=*&order=created_at.desc', { token: tk })),
       listVerified: () => withAdmin(tk => call('/rest/v1/verified_employers?select=*&order=created_at.desc', { token: tk })),
       listViews: () => withAdmin(tk => call('/rest/v1/contact_reveals?select=job_id,created_at&created_at=gte.' + since(14) + '&limit=20000', { token: tk })),
+      listWorkerViews: () => withAdmin(tk => call('/rest/v1/worker_reveals?select=worker_id,created_at&created_at=gte.' + since(14) + '&limit=20000', { token: tk })),
       blockPhone: (phone, reason) => withAdmin(async tk => {
         await call('/rest/v1/blocked_phones?on_conflict=phone', { method: 'POST', body: { phone, reason }, prefer: 'resolution=ignore-duplicates,return=minimal', token: tk });
         await call('/rest/v1/jobs?employer_phone=eq.' + enc(phone) + '&status=eq.open', { method: 'PATCH', body: { status: 'removed' }, prefer: 'return=minimal', token: tk });
@@ -1658,10 +1791,12 @@ function freshPost() {
     etype: last.etype || 'person', company: last.company || '', pref: last.pref || 'both',
     name: last.name || '', phone: last.phone || '', details: '', hp: '' };
 }
-function freshReg() { return { name: '', phone: '', trades: [], area: '', helper: false, hp: '' }; }
+function freshReg() { return { name: '', phone: '', trades: [], area: '', helper: false, hp: '', listed: 'public' }; }
 const state = {
   jobs: null, jobsError: false, jobsOffline: false, loadingJobs: false,
   filterTrade: '', filterArea: '', reportOpen: null, revealed: {}, revealing: null, postedCode: null, regNumber: null,
+  workers: null, workersKey: '', workersError: false, loadingWorkers: false, wTrade: '', wArea: '', wRevealed: {}, wRevealing: null,
+  myWorker: null, myWorkerLoaded: false, myWorkerLoading: false, delMeArmed: false,
   post: freshPost(), postErrors: {}, postSending: false, postDone: false, postFormError: '',
   reg: freshReg(), regErrors: {}, regSending: false, regDone: false, regAlready: false, regFormError: ''
 };
@@ -1877,7 +2012,7 @@ function header() {
             ['fa', 'ps', 'en'].map(l => h('option', { value: l, lang: l }, STR[l].langName)))))));
 }
 function bottomNav(r) {
-  const items = [['home', 'home', 'nav_home'], ['jobs', 'list', 'nav_jobs'], ['post', 'megaphone', 'nav_post'], ['register', 'userplus', 'nav_register']];
+  const items = [['home', 'home', 'nav_home'], ['jobs', 'list', 'nav_jobs'], ['workers', 'people', 'nav_workers'], ['post', 'megaphone', 'nav_post'], ['register', 'userplus', 'nav_register']];
   return h('nav', { class: 'bottom', 'aria-label': 'Menu' },
     h('div', { class: 'wrap' }, items.map(([id, icon, key]) =>
       h('a', { href: '#' + id, 'aria-current': (r === id || (r === 'job' && id === 'jobs')) ? 'page' : null },
@@ -2105,6 +2240,7 @@ function viewHome() {
   const latest = valid.slice(0, 3);
   return frag(
     myJobsPanel(),
+    myWorkerPanel(),
     h('div', { class: 'home-head' },
       h('h1', { class: 'home-title' }, t('homeTitleA'), ' ', homeSquiggle(t('homeTitleB')), t('homeTitleC') ? ' ' + t('homeTitleC') : null),
       h('p', { class: 'home-sub' }, t('homeSub'))),
@@ -2120,6 +2256,7 @@ function viewHome() {
           h('span', { class: 'door-icon', 'aria-hidden': 'true' }, svgIcon('megaphone')),
           h('span', { class: 'door-text' }, h('b', null, t('iNeedWorkers')), h('span', null, t('iNeedWorkersSub')))),
         speakBtn(() => ['door_hire']))),
+    h('p', { class: 'see-workers' }, h('a', { href: '#workers' }, svgIcon('people'), t('seeWorkers'))),
     freeNotice(),
     h('section', null,
       h('h2', null, t('latestJobs')),
@@ -2139,6 +2276,120 @@ function viewHome() {
       normPhone(CONFIG.supportPhone) ? h('p', null, t('footerHelp', { phone: LRI(displayPhone(normPhone(CONFIG.supportPhone))) })) : null,
       h('details', { class: 'privacy' }, h('summary', null, t('privacyTitle')), h('p', null, t('privacyBody')), h('p', null, h('a', { href: 'privacy.html' }, t('privacyFull'))))));
 }
+
+/* ---------- workers ready for work (two-sided) ---------- */
+let workersLoadedAt = 0;
+function ensureWorkers(force) {
+  const key = (state.wTrade || '') + '|' + (state.wArea || '');
+  if (state.loadingWorkers) return;
+  if (!force && state.workers && state.workersKey === key && Date.now() - workersLoadedAt < 60000) return;
+  if (!force && state.workersError && state.workersKey === key) return;
+  state.loadingWorkers = true; state.workersError = false; state.workersKey = key;
+  store.listWorkersPublic(state.wTrade, state.wArea).then(list => {
+    state.workers = Array.isArray(list) ? list : []; workersLoadedAt = Date.now();
+  }).catch(() => { state.workersError = true; })
+    .then(() => { state.loadingWorkers = false; if (route() === 'workers') refreshMain(); });
+}
+async function revealWorker(w) {
+  if (state.wRevealing) return;
+  state.wRevealing = w.id; refreshMain();
+  try {
+    const r = await store.workerContact(w.id);
+    state.wRevealed[w.id] = r.phone;
+  } catch (e) {
+    toast(e && e.code === 'views' ? t('numberLimit') : e && e.code === 'closed' ? t('workerGone') : t('errNetwork'));
+    if (e && e.code === 'closed') workersLoadedAt = 0;
+  }
+  state.wRevealing = null; refreshMain();
+}
+function workerCard(w) {
+  const trades = (w.trades || []).map(tradeById);
+  const first = trades[0] || tradeById('other');
+  const phone = state.wRevealed[w.id];
+  return h('article', { class: 'job worker' },
+    h('div', { class: 'job-top' },
+      h('div', { class: 'job-icon', 'aria-hidden': 'true' }, svgIcon(first.id)),
+      h('div', { class: 'job-main' },
+        h('h3', { class: 'job-title' }, h('bdi', null, w.name)),
+        h('div', { class: 'chips' },
+          trades.slice(0, 3).map(tr => h('span', { class: 'chip' }, tradeName(tr))),
+          trades.length > 3 ? h('span', { class: 'chip' }, '+' + num(trades.length - 3)) : null,
+          h('span', { class: 'chip' }, svgIcon('pin'), areaName(areaById(w.area))),
+          h('span', { class: 'chip' }, svgIcon('clock'), t('workerSeen', { t: ago(w.last_active || w.joined) }))))),
+    phone
+      ? h('div', { class: 'reveal' },
+          h('p', { class: 'reveal-num' }, h('bdi', { dir: 'ltr' }, displayPhone(phone))),
+          h('div', { class: 'job-actions' },
+            callLink(phone, t('call')),
+            h('a', { class: 'btn btn-wa', href: 'https://wa.me/' + phone.slice(1), target: '_blank', rel: 'noopener', onclick: demoIntercept(phone) }, svgIcon('chat'), t('whatsapp'))))
+      : h('div', { class: 'job-actions' },
+          h('button', { class: 'btn btn-show', type: 'button', disabled: state.wRevealing === w.id, onclick: () => revealWorker(w) },
+            svgIcon('phone'), state.wRevealing === w.id ? t('loading') : t('showNumber'))));
+}
+function viewWorkers() {
+  ensureWorkers();
+  const list = state.workers || [];
+  return frag(
+    h('div', { class: 'title-row' },
+      h('h1', { class: 'title' }, t('workersTitle')),
+      h('button', { class: 'linkish', type: 'button', onclick: () => ensureWorkers(true) }, svgIcon('refresh'), t('refresh'))),
+    h('p', { class: 'muted' }, t('workersIntro')),
+    h('div', { class: 'filters' },
+      tradeSelect('w-trade', state.wTrade, v => { state.wTrade = v; ensureWorkers(); refreshMain('w-trade'); }),
+      areaSelect('w-area', state.wArea, v => { state.wArea = v; ensureWorkers(); refreshMain('w-area'); }, 'allAreas')),
+    state.workers && !state.loadingWorkers ? h('div', { class: 'list-tools' }, h('span', null, t('workersCount', { n: num(list.length) }))) : null,
+    state.workersError ? h('p', { class: 'note' }, t('errNetwork')) : null,
+    !state.workers || state.loadingWorkers ? h('p', { class: 'muted' }, t('loading'))
+      : list.length ? h('div', null, list.map(workerCard)) : h('div', { class: 'empty' }, h('p', null, t('noWorkers'))),
+    h('div', { class: 'panel' }, h('p', null, t('workersPostCta')), h('a', { class: 'btn btn-primary', href: '#post' }, t('nav_post'))),
+    freeNotice());
+}
+/* the worker's own profile, on the phone they registered with */
+function myWorkerPanel() {
+  const mine = ls.get('kaaryab-my-worker', null);
+  if (!mine || !mine.token) return null;
+  if (!state.myWorkerLoaded && !state.myWorkerLoading) {
+    state.myWorkerLoading = true;
+    store.myWorker(mine.token).then(r => {
+      state.myWorker = r; state.myWorkerLoaded = true;
+      if (r === null) ls.del('kaaryab-my-worker');
+    }).catch(() => { state.myWorkerLoaded = true; })
+      .then(() => { state.myWorkerLoading = false; if (route() === 'home') refreshMain(); });
+  }
+  const w = state.myWorker;
+  if (!w) return null;
+  const days = Math.ceil((new Date(w.last_active).getTime() + 30 * 864e5 - Date.now()) / 864e5);
+  const expired = days <= 0;
+  const shown = w.listed && w.active && !expired;
+  const act = async (fn, msg) => {
+    try {
+      const r = await fn();
+      if (r === null) { ls.del('kaaryab-my-worker'); state.myWorker = null; } else state.myWorker = r;
+      workersLoadedAt = 0; toast(msg);
+    } catch (e) { toast(t('errNetwork')); }
+    refreshMain();
+  };
+  const del = async () => {
+    if (!state.delMeArmed) {
+      state.delMeArmed = true; refreshMain();
+      setTimeout(() => { if (state.delMeArmed) { state.delMeArmed = false; refreshMain(); } }, 4000);
+      return;
+    }
+    state.delMeArmed = false;
+    try { await store.deleteMyWorker(mine.token); ls.del('kaaryab-my-worker'); state.myWorker = null; workersLoadedAt = 0; toast(t('myProfileDeleted')); }
+    catch (e) { toast(t('errNetwork')); }
+    refreshMain();
+  };
+  return h('section', { class: 'mine my-worker' },
+    h('h2', null, t('myProfileTitle')),
+    h('p', { class: 'chips' }, h('span', { class: 'chip' + (shown ? ' ok' : '') }, svgIcon('people'), shown ? t('myProfileShown') : t('myProfileHidden'))),
+    w.listed && w.active ? h('p', { class: 'hint' }, expired ? t('myProfileExpired') : t('myProfileExpires', { d: num(days) })) : null,
+    h('div', { class: 'mine-actions' },
+      w.listed ? h('button', { class: 'btn btn-primary', type: 'button', onclick: () => act(() => store.updateMyWorker(mine.token, null), t('myProfileSaved')) }, t('stillLooking')) : null,
+      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => act(() => store.updateMyWorker(mine.token, !w.listed), t('myProfileSaved')) }, w.listed ? t('hideMe') : t('showMe')),
+      h('button', { class: 'btn btn-quiet' + (state.delMeArmed ? ' btn-danger' : ''), type: 'button', onclick: del }, state.delMeArmed ? t('deleteMeConfirm') : t('deleteMe'))));
+}
+
 function viewJobs() {
   ensureJobs();
   let list = (state.jobs || []).filter(stillValid)
@@ -2189,6 +2440,7 @@ function viewPost() {
   if (state.postDone) {
     return doneScreen(state.postedHeld ? t('heldTitle') : t('postedTitle'), state.postedHeld ? t('heldBody') : t('postedBody'), [
       h('a', { class: 'btn btn-primary', href: '#home' }, t('backHome')),
+      h('a', { class: 'btn btn-quiet', href: '#workers' }, t('workersTitle')),
       h('a', { class: 'btn btn-quiet', href: '#jobs' }, t('seeJobs')),
       h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; state.postedCode = null; state.postedHeld = false; refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
     ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null);
@@ -2307,22 +2559,25 @@ function viewRegister() {
   const r = state.reg, e = state.regErrors;
   if (state.regDone) {
     const actions = [];
-    if (r.helper) actions.push(h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { state.reg = Object.assign(freshReg(), { helper: true, area: r.area }); state.regDone = false; state.regAlready = false; state.regNumber = null; refreshMain(); window.scrollTo(0, 0); } }, t('regAnother')));
+    if (r.helper) actions.push(h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { state.reg = Object.assign(freshReg(), { helper: true, area: r.area, listed: r.listed }); state.regDone = false; state.regAlready = false; state.regNumber = null; refreshMain(); window.scrollTo(0, 0); } }, t('regAnother')));
     actions.push(h('a', { class: r.helper ? 'btn btn-quiet' : 'btn btn-primary', href: '#jobs' }, t('seeJobs')));
     actions.push(h('a', { class: 'btn btn-quiet', href: '#home' }, t('backHome')));
-    return doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), t('regDoneBody'), actions, 'registered_done',
+    return doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), !state.regAlready && state.regListed ? t('regDoneBodyPublic') : t('regDoneBody'), actions, 'registered_done',
       !state.regAlready && state.regNumber ? t('memberNo', { n: num(state.regNumber) }) : null,
       !state.regAlready && state.regNumber ? t('memberKeep') : null);
   }
   return frag(
     h('h1', { class: 'title' }, t('regTitle')),
-    h('p', { class: 'muted' }, t('regIntro')),
+    h('p', { class: 'muted' }, t('regIntroBoth')),
     h('form', { novalidate: true, onsubmit: submitRegister },
       state.regFormError ? h('p', { class: 'form-error', role: 'alert' }, state.regFormError) : null,
-      field(t('qName'), h('input', { id: 'r-name', type: 'text', autocomplete: 'name', maxlength: 60, value: r.name, oninput: ev => { r.name = ev.target.value; } }), { id: 'r-name', error: e.name }),
-      field(t('qPhone'), h('input', { id: 'r-phone', type: 'tel', dir: 'ltr', inputmode: 'tel', autocomplete: 'tel', maxlength: 16, placeholder: lang === 'en' ? '07XX XXX XXX' : '۰۷۰۰ ۱۲۳ ۴۵۶', value: r.phone, oninput: ev => { r.phone = ev.target.value; } }), { id: 'r-phone', hint: t('privacyNote'), error: e.phone }),
+      field(t('qName'), h('input', { id: 'r-name', type: 'text', autocomplete: 'name', maxlength: 60, value: r.name, oninput: ev => { r.name = ev.target.value; } }), { id: 'r-name', hint: t('nameHint'), error: e.name }),
+      field(t('qPhone'), h('input', { id: 'r-phone', type: 'tel', dir: 'ltr', inputmode: 'tel', autocomplete: 'tel', maxlength: 16, placeholder: lang === 'en' ? '07XX XXX XXX' : '۰۷۰۰ ۱۲۳ ۴۵۶', value: r.phone, oninput: ev => { r.phone = ev.target.value; } }), { id: 'r-phone', hint: r.listed === 'public' ? t('privacyNotePublic') : t('privacyNote'), error: e.phone }),
       field(t('qTrades'), tradeTiles(() => r.trades, id => { const i = r.trades.indexOf(id); if (i === -1) r.trades.push(id); else r.trades.splice(i, 1); }, 'r-trades-label'), { group: true, id: 'r-trades', error: e.trades }),
       field(t('qWhere'), areaSelect('r-area', r.area, v => { r.area = v; }, 'chooseArea'), { id: 'r-area', error: e.area }),
+      field(t('qListed'), frag(
+        seg([['public', t('listedPublic')], ['team', t('listedTeam')]], () => r.listed, v => { r.listed = v; refreshMain(); }, 'r-listed-label'),
+        r.listed === 'public' ? h('p', { class: 'hint' }, t('listedPublicNote')) : null), { group: true, id: 'r-listed' }),
       h('div', { class: 'field' }, h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: r.helper, onchange: ev => { r.helper = ev.target.checked; } }), t('helperCheck'))),
       h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', oninput: ev => { r.hp = ev.target.value; } }))),
       h('button', { class: 'btn btn-primary', type: 'submit', disabled: state.regSending }, state.regSending ? t('sending') : t('regBtn'))),
@@ -2342,8 +2597,11 @@ async function submitRegister(ev) {
   if (Object.keys(e).length) { refreshMain(); focusFirstError(); return; }
   state.regSending = true; refreshMain();
   try {
-    state.regNumber = await store.registerWorker({ name: r.name.trim().slice(0, 60), phone, trades: r.trades.slice(0, 16), area: r.area, source: r.helper ? 'helper' : 'self', lang });
-    state.regDone = true; state.regAlready = false;
+    const token = r.helper ? null : uuid();
+    state.regNumber = await store.registerWorker({ name: r.name.trim().slice(0, 60), phone, trades: r.trades.slice(0, 16), area: r.area, source: r.helper ? 'helper' : 'self', lang, listed: r.listed === 'public', owner_token: token });
+    state.regDone = true; state.regAlready = false; state.regListed = r.listed === 'public';
+    if (token) { ls.set('kaaryab-my-worker', { token, no: state.regNumber, at: new Date().toISOString() }); state.myWorker = null; state.myWorkerLoaded = false; }
+    workersLoadedAt = 0;
   } catch (err) {
     if (err && err.code === 'duplicate') { state.regDone = true; state.regAlready = true; }
     else state.regFormError = err && err.code === 'limit' ? t('errLimit') : t('errNetwork');
@@ -2458,16 +2716,17 @@ function adminLogin() {
 }
 function adminLogout() {
   admin.session = null; ss.del('kaaryab-admin');
-  Object.assign(admin, { role: null, jobs: [], workers: [], reports: [], blocked: [], verified: [], views: [], loaded: false, error: '', matchFor: null });
+  Object.assign(admin, { role: null, jobs: [], workers: [], reports: [], blocked: [], verified: [], views: [], workerViews: [], loaded: false, error: '', matchFor: null });
   refreshMain();
 }
 async function adminLoad() {
   admin.loading = true; admin.error = ''; refreshMain();
   try {
-    const res = await Promise.all([store.admin.myRole(), store.admin.listJobs(), store.admin.listWorkers(), store.admin.listReports(), store.admin.listBlocked(), store.admin.listVerified(), store.admin.listViews()]);
+    const res = await Promise.all([store.admin.myRole(), store.admin.listJobs(), store.admin.listWorkers(), store.admin.listReports(), store.admin.listBlocked(), store.admin.listVerified(), store.admin.listViews(),
+      store.admin.listWorkerViews().catch(() => [])]);
     admin.role = res[0] || null;
     admin.jobs = res[1] || []; admin.workers = res[2] || []; admin.reports = res[3] || []; admin.blocked = res[4] || [];
-    admin.verified = res[5] || []; admin.views = res[6] || [];
+    admin.verified = res[5] || []; admin.views = res[6] || []; admin.workerViews = res[7] || [];
     admin.loaded = true;
   } catch (e) {
     if (e && (e.code === 'auth' || e.code === 'login')) { admin.session = null; ss.del('kaaryab-admin'); admin.loginError = 'Please sign in again.'; }
@@ -2622,6 +2881,8 @@ function adminWorkers() {
           (w.trades || []).map(id => chip(tradeById(id).icon + ' ' + tradeById(id).en)),
           chip(areaById(w.area).en),
           w.source === 'helper' ? chip('Registered by helper') : null,
+          w.listed ? chip('Public: employers can see', 'ok') : chip('Team only'),
+          (() => { const n = (admin.workerViews || []).filter(v => v.worker_id === w.id).length; return n ? chip('👁 ' + n + (n === 1 ? ' number view' : ' number views') + ' (14 days)', n >= 15 ? 'warn' : null) : null; })(),
           w.active ? null : chip('Paused', 'warn')),
         h('div', { class: 'small muted' }, 'Joined ' + enAgo(w.created_at) + ', offered ' + (w.offers || 0) + (w.offers === 1 ? ' time' : ' times'))),
       h('div', { class: 'row-actions' },
@@ -2630,6 +2891,10 @@ function adminWorkers() {
           const patch = { active: !w.active }; Object.assign(w, patch); refreshMain();
           adminSave(() => store.admin.updateWorker(w.id, patch));
         }),
+        w.listed ? actionBtn('Hide from public', () => {
+          const patch = { listed: false }; Object.assign(w, patch); refreshMain();
+          adminSave(() => store.admin.updateWorker(w.id, patch), w.name + ' is now visible to the team only');
+        }) : null,
         admin.role === 'owner' && confirmBtn('del-' + w.id, 'Delete', 'Tap again to delete', () => {
           admin.workers = admin.workers.filter(x => x.id !== w.id); refreshMain();
           adminSave(() => store.admin.deleteWorker(w.id), 'Worker deleted');
@@ -2731,10 +2996,11 @@ function adminNumbers() {
 function route() {
   const r = (location.hash || '').replace(/^#/, '');
   if (/^j-\d{1,9}$/.test(r)) return 'job';
-  return ['home', 'jobs', 'post', 'register', 'help', 'admin'].indexOf(r) !== -1 ? r : 'home';
+  return ['home', 'jobs', 'workers', 'post', 'register', 'help', 'admin'].indexOf(r) !== -1 ? r : 'home';
 }
 function view(r) {
   if (r === 'jobs') return viewJobs();
+  if (r === 'workers') return viewWorkers();
   if (r === 'post') return viewPost();
   if (r === 'register') return viewRegister();
   if (r === 'help') return viewHelp();

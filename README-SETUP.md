@@ -269,3 +269,14 @@ No database change is needed for version 4.
 - **Privacy page:** `privacy.html` (Farsi, Pashto, English), linked from the footer, the last step of posting, and registration. It also serves as the privacy-policy link Google Play will ask for: https://karajobs.org/privacy.html
 - **Facebook link:** paste the Page's full link into `facebook: ''` in `CONFIG` (near the top of index.html), or send it and it will be added.
 - **Database:** adds the `held` column, the hold rule, the `my_job` check (an employer's phone can see its own job's code and status with its secret key), the new report reason, and removes outside access to the automatic rules (Security Advisor tidy-up).
+
+
+## Version 6 (4 December 2026): two-sided, employers can find workers
+
+- **Workers tab («کارگرها»):** anyone can browse workers ready for work, filtered by kind of work and area. The list shows name, kinds of work, area and last activity, never phone numbers. Tapping «نمایش شماره» shows one number at a time, with limits (20 an hour and 60 a day per phone, 300 an hour per internet connection), and **every view is recorded** for the team.
+- **Registration choice:** "Employers and Kara's team" (default) or "Only Kara's team". Team-only workers never appear publicly, and the team can't make them public. Only the worker can.
+- **The worker's own phone:** a "Your worker profile" panel on the home page to keep the profile active ("Still looking for work"), hide or show it, or delete the registration (two taps). Profiles leave the list after 30 days without activity. Registrations made by a helper are managed by the team.
+- **Team view → Workers:** each worker shows "Public" or "Team only" and how many times their number was viewed in 14 days (amber at 15+). **Hide from public** stops misuse at once; **Pause** hides from everyone.
+- **Fair turns:** workers whose numbers haven't been viewed recently appear first.
+- **Database:** new columns on workers (listed, owner_token, last_active, last_viewed_at), the worker_reveals table (team-only), and the functions register_worker2, list_workers, worker_contact, my_worker, update_my_worker and delete_my_worker. The old register_worker still works and registers team-only.
+- **Privacy page** updated in all three languages.
