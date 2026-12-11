@@ -9,18 +9,26 @@ create table if not exists public.admins (
   email text primary key
 );
 
-create or replace function public.is_admin()
+-- Version 7: the team checks live in a private schema that the website's API cannot call,
+-- and they only count once the person has entered their two-step code ("aal2").
+create schema if not exists private;
+revoke all on schema private from public;
+grant usage on schema private to authenticated;
+
+create or replace function private.is_admin()
 returns boolean
 language sql
 stable
 security definer
 set search_path = public
 as $$
-  select exists (
+  select coalesce(auth.jwt() ->> 'aal', '') = 'aal2' and exists (
     select 1 from public.admins
     where lower(email) = lower(coalesce(auth.jwt() ->> 'email', ''))
   );
 $$;
+revoke all on function private.is_admin() from public;
+grant execute on function private.is_admin() to authenticated;
 
 -- Jobs posted by employers (shown publicly, with the employer's phone)
 create table if not exists public.jobs (
@@ -180,7 +188,7 @@ create policy "public posts jobs" on public.jobs
 drop policy if exists "team manages jobs" on public.jobs;
 create policy "team manages jobs" on public.jobs
   for all to authenticated
-  using (public.is_admin()) with check (public.is_admin());
+  using (private.is_admin()) with check (private.is_admin());
 
 drop policy if exists "public registers" on public.workers;
 create policy "public registers" on public.workers
@@ -195,18 +203,20 @@ alter table public.admins add column if not exists role text not null default 't
 alter table public.admins drop constraint if exists admins_role_check;
 alter table public.admins add constraint admins_role_check check (role in ('owner', 'team'));
 
-create or replace function public.is_owner()
+create or replace function private.is_owner()
 returns boolean
 language sql
 stable
 security definer
 set search_path = public
 as $$
-  select exists (
+  select coalesce(auth.jwt() ->> 'aal', '') = 'aal2' and exists (
     select 1 from public.admins
     where lower(email) = lower(coalesce(auth.jwt() ->> 'email', '')) and role = 'owner'
   );
 $$;
+revoke all on function private.is_owner() from public;
+grant execute on function private.is_owner() to authenticated;
 
 -- Lets the team view know which buttons to show
 create or replace function public.my_role()
@@ -218,6 +228,7 @@ set search_path = public
 as $$
   select role from public.admins
   where lower(email) = lower(coalesce(auth.jwt() ->> 'email', ''))
+    and coalesce(auth.jwt() ->> 'aal', '') = 'aal2'
   limit 1;
 $$;
 revoke all on function public.my_role() from public;
@@ -229,26 +240,26 @@ drop policy if exists "team reads workers" on public.workers;
 drop policy if exists "team adds workers" on public.workers;
 drop policy if exists "team updates workers" on public.workers;
 drop policy if exists "owner deletes workers" on public.workers;
-create policy "team reads workers" on public.workers for select to authenticated using (public.is_admin());
-create policy "team adds workers" on public.workers for insert to authenticated with check (public.is_admin());
-create policy "team updates workers" on public.workers for update to authenticated using (public.is_admin()) with check (public.is_admin());
-create policy "owner deletes workers" on public.workers for delete to authenticated using (public.is_owner());
+create policy "team reads workers" on public.workers for select to authenticated using (private.is_admin());
+create policy "team adds workers" on public.workers for insert to authenticated with check (private.is_admin());
+create policy "team updates workers" on public.workers for update to authenticated using (private.is_admin()) with check (private.is_admin());
+create policy "owner deletes workers" on public.workers for delete to authenticated using (private.is_owner());
 
 -- Reports: team can read; only the owner can delete
 drop policy if exists "team manages reports" on public.reports;
 drop policy if exists "team reads reports" on public.reports;
 drop policy if exists "owner deletes reports" on public.reports;
-create policy "team reads reports" on public.reports for select to authenticated using (public.is_admin());
-create policy "owner deletes reports" on public.reports for delete to authenticated using (public.is_owner());
+create policy "team reads reports" on public.reports for select to authenticated using (private.is_admin());
+create policy "owner deletes reports" on public.reports for delete to authenticated using (private.is_owner());
 
 -- Blocked numbers: team can see and block; only the owner can unblock
 drop policy if exists "team manages blocked numbers" on public.blocked_phones;
 drop policy if exists "team reads blocked numbers" on public.blocked_phones;
 drop policy if exists "team blocks numbers" on public.blocked_phones;
 drop policy if exists "owner unblocks numbers" on public.blocked_phones;
-create policy "team reads blocked numbers" on public.blocked_phones for select to authenticated using (public.is_admin());
-create policy "team blocks numbers" on public.blocked_phones for insert to authenticated with check (public.is_admin());
-create policy "owner unblocks numbers" on public.blocked_phones for delete to authenticated using (public.is_owner());
+create policy "team reads blocked numbers" on public.blocked_phones for select to authenticated using (private.is_admin());
+create policy "team blocks numbers" on public.blocked_phones for insert to authenticated with check (private.is_admin());
+create policy "owner unblocks numbers" on public.blocked_phones for delete to authenticated using (private.is_owner());
 
 
 -- ---------- New job details ----------
@@ -449,12 +460,12 @@ drop policy if exists "public registers" on public.workers;
 drop policy if exists "team reads verified employers" on public.verified_employers;
 drop policy if exists "team verifies employers" on public.verified_employers;
 drop policy if exists "owner removes verified employers" on public.verified_employers;
-create policy "team reads verified employers" on public.verified_employers for select to authenticated using (public.is_admin());
-create policy "team verifies employers" on public.verified_employers for insert to authenticated with check (public.is_admin());
-create policy "owner removes verified employers" on public.verified_employers for delete to authenticated using (public.is_owner());
+create policy "team reads verified employers" on public.verified_employers for select to authenticated using (private.is_admin());
+create policy "team verifies employers" on public.verified_employers for insert to authenticated with check (private.is_admin());
+create policy "owner removes verified employers" on public.verified_employers for delete to authenticated using (private.is_owner());
 
 drop policy if exists "team reads number views" on public.contact_reveals;
-create policy "team reads number views" on public.contact_reveals for select to authenticated using (public.is_admin());
+create policy "team reads number views" on public.contact_reveals for select to authenticated using (private.is_admin());
 
 -- ============================================================
 -- Version 5: approximate map location for jobs
@@ -618,7 +629,7 @@ create index if not exists worker_reveals_worker on public.worker_reveals (worke
 alter table public.worker_reveals enable row level security;
 revoke all on public.worker_reveals from anon;
 drop policy if exists "team reads worker views" on public.worker_reveals;
-create policy "team reads worker views" on public.worker_reveals for select to authenticated using (public.is_admin());
+create policy "team reads worker views" on public.worker_reveals for select to authenticated using (private.is_admin());
 grant select on public.worker_reveals to authenticated;
 
 -- Registration with the worker's choice and their secret key
@@ -836,3 +847,29 @@ begin
 end;
 $$;
 revoke execute on function public.limit_reports() from public, anon, authenticated;
+
+-- ============================================================
+-- Version 7.0: two-step sign-in for the team view
+-- Every team and owner right goes through private.is_admin() / private.is_owner() (top of
+-- this file), which only say yes when the session was signed in with the authenticator
+-- code. The old public versions were callable through the website's API; they are removed.
+-- If an access rule this file doesn't know about still uses them, the update stops here
+-- with its name and changes nothing (the whole file runs as one all-or-nothing step).
+-- ============================================================
+do $$
+declare
+  leftovers text;
+begin
+  select string_agg(distinct format('"%s" on %s', pol.polname, pol.polrelid::regclass), ', ')
+    into leftovers
+  from pg_depend d
+  join pg_policy pol on d.classid = 'pg_policy'::regclass and d.objid = pol.oid
+  where d.refobjid in (
+    select f::oid from (values (to_regprocedure('public.is_admin()')), (to_regprocedure('public.is_owner()'))) v(f)
+    where f is not null);
+  if leftovers is not null then
+    raise exception 'These access rules still use the old team check, so nothing was changed: %', leftovers;
+  end if;
+end $$;
+drop function if exists public.is_admin();
+drop function if exists public.is_owner();
