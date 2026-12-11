@@ -746,3 +746,93 @@ revoke all on function public.delete_my_worker(uuid) from public;
 grant execute on function public.my_worker(uuid) to anon, authenticated;
 grant execute on function public.update_my_worker(uuid, boolean) to anon, authenticated;
 grant execute on function public.delete_my_worker(uuid) to anon, authenticated;
+
+
+-- ============================================================
+-- Version 6.1: limits that suit shared mobile connections
+-- Many phones in Afghanistan share one internet address, so the per-address caps are raised.
+-- The main protection against copying numbers stays per phone (40 job numbers / 20 worker numbers an hour).
+-- Reports: a limit per job instead of one shared limit for everybody.
+-- ============================================================
+create or replace function public.job_contact(p_job uuid, p_device text)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  j record;
+  v_dev text := left(nullif(p_device, ''), 64);
+  v_ip text := public.client_ip_hash();
+begin
+  select id, employer_phone, contact_pref into j from public.jobs
+   where id = p_job and status = 'open' and not held and created_at > now() - interval '3 days';
+  if not found then
+    raise exception 'job_closed';
+  end if;
+  if (v_dev is not null and (select count(*) from public.contact_reveals
+        where device = v_dev and created_at > now() - interval '1 hour') >= 40)
+     or (select count(*) from public.contact_reveals
+        where ip_hash = v_ip and created_at > now() - interval '1 hour') >= 3000 then
+    raise exception 'too_many_views';
+  end if;
+  insert into public.contact_reveals (job_id, device, ip_hash) values (p_job, v_dev, v_ip);
+  if random() < 0.02 then
+    delete from public.contact_reveals where created_at < now() - interval '30 days';
+  end if;
+  return json_build_object('phone', j.employer_phone, 'pref', j.contact_pref);
+end;
+$$;
+revoke all on function public.job_contact(uuid, text) from public;
+grant execute on function public.job_contact(uuid, text) to anon, authenticated;
+
+create or replace function public.worker_contact(p_worker uuid, p_device text)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  w record;
+  v_dev text := left(nullif(p_device, ''), 64);
+  v_ip text := public.client_ip_hash();
+begin
+  select id, phone into w from public.workers
+   where id = p_worker and listed and active and last_active > now() - interval '30 days';
+  if not found then
+    raise exception 'worker_gone';
+  end if;
+  if (v_dev is not null and (select count(*) from public.worker_reveals
+        where device = v_dev and created_at > now() - interval '1 hour') >= 20)
+     or (v_dev is not null and (select count(*) from public.worker_reveals
+        where device = v_dev and created_at > now() - interval '1 day') >= 60)
+     or (select count(*) from public.worker_reveals
+        where ip_hash = v_ip and created_at > now() - interval '1 hour') >= 1500 then
+    raise exception 'too_many_views';
+  end if;
+  insert into public.worker_reveals (worker_id, device, ip_hash) values (p_worker, v_dev, v_ip);
+  update public.workers set last_viewed_at = now() where id = p_worker;
+  if random() < 0.02 then
+    delete from public.worker_reveals where created_at < now() - interval '60 days';
+  end if;
+  return json_build_object('phone', w.phone);
+end;
+$$;
+revoke all on function public.worker_contact(uuid, text) from public;
+grant execute on function public.worker_contact(uuid, text) to anon, authenticated;
+
+create or replace function public.limit_reports()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if (select count(*) from public.reports where job_id = new.job_id and created_at > now() - interval '1 hour') >= 20
+     or (select count(*) from public.reports where created_at > now() - interval '1 hour') >= 500 then
+    raise exception 'too_many_reports';
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.limit_reports() from public, anon, authenticated;
