@@ -237,6 +237,11 @@ nav.bottom a[aria-current="page"]{color:var(--link);font-weight:800}
 /* team view */
 .admin-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
 .admin-head .title{margin:0}
+.mfa-steps{margin:0 0 14px;padding-inline-start:20px}
+.mfa-steps li{margin:0 0 10px}
+.mfa-qr{display:block;width:208px;height:208px;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:var(--r-s);padding:8px;margin:8px 0 10px}
+.mfa-key{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1rem;letter-spacing:.04em;word-break:normal;overflow-wrap:anywhere;background:var(--surface-2);border-radius:var(--r-s);padding:10px 12px;margin:6px 0 10px}
+#a-code{font-size:1.4rem;letter-spacing:.3em;max-width:12ch}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
 .tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:.95rem;font-weight:700;cursor:pointer}
 .tabs button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
@@ -411,7 +416,7 @@ const CONFIG = {
   supportPhone: '',      // Afghan help number your team answers, e.g. '0700123456'
   contactEmail: 'support@karajobs.org',      // official business email
   whatsappChannel: '',   // e.g. 'https://whatsapp.com/channel/XXXXXXXX'
-  facebook: '',          // full link to the Facebook page
+  facebook: 'https://www.facebook.com/share/1GzVrporGh/',          // full link to the Facebook page
   instagram: 'https://www.instagram.com/karajobs_af/',         // full link to the Instagram page
   telegram: '',          // full link to the Telegram channel
   defaultLang: 'fa'      // 'fa' (Farsi), 'ps' (Pashto) or 'en'
@@ -1755,6 +1760,12 @@ function liveStore() {
     report: (job_id, reason) => call('/rest/v1/reports', { method: 'POST', body: { job_id, reason }, prefer: 'return=minimal' }),
     admin: {
       login: (email, password) => call('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } }),
+      // Two-step sign-in (authenticator app codes). These use the half-signed-in session from the password step.
+      authUser: tk => call('/auth/v1/user', { token: tk }),
+      mfaEnroll: tk => call('/auth/v1/factors', { method: 'POST', body: { factor_type: 'totp', issuer: 'Kara', friendly_name: 'Kara team view ' + Date.now() }, token: tk }),
+      mfaUnenroll: (tk, id) => call('/auth/v1/factors/' + enc(id), { method: 'DELETE', token: tk }),
+      mfaChallenge: (tk, id) => call('/auth/v1/factors/' + enc(id) + '/challenge', { method: 'POST', body: {}, token: tk }),
+      mfaVerify: (tk, id, challengeId, code) => call('/auth/v1/factors/' + enc(id) + '/verify', { method: 'POST', body: { challenge_id: challengeId, code }, token: tk }),
       myRole: () => withAdmin(tk => call('/rest/v1/rpc/my_role', { method: 'POST', body: {}, token: tk })),
       listJobs: () => withAdmin(tk => call('/rest/v1/jobs?select=*&created_at=gte.' + since(14) + '&order=created_at.desc&limit=1000', { token: tk })),
       updateJob: (id, patch) => withAdmin(tk => call('/rest/v1/jobs?id=eq.' + enc(id), { method: 'PATCH', body: patch, prefer: 'return=minimal', token: tk })),
@@ -1802,7 +1813,7 @@ const state = {
   reg: freshReg(), regErrors: {}, regSending: false, regDone: false, regAlready: false, regFormError: ''
 };
 const admin = {
-  session: ss.get('kaaryab-admin', null), role: null, tab: 'jobs', jobs: [], workers: [], reports: [], blocked: [], verified: [], views: [],
+  session: adminSavedSession(), mfa: null, role: null, tab: 'jobs', jobs: [], workers: [], reports: [], blocked: [], verified: [], views: [],
   loaded: false, loading: false, error: '', matchFor: null, jobFilter: 'open', q: '', confirm: null,
   loginError: '', loggingIn: false
 };
@@ -2664,7 +2675,7 @@ function confirmBtn(key, label, confirmLabel, fn) {
 
 function viewAdmin() {
   const box = h('div', { class: 'admin', dir: 'ltr', lang: 'en' });
-  if (!admin.session) { box.append(adminLogin()); return box; }
+  if (!admin.session) { box.append(admin.mfa ? adminMfa() : adminLogin()); return box; }
   if (!admin.loaded && !admin.loading && !admin.error) adminLoad();
   if (admin.loaded && !admin.role) {
     box.append(frag(
@@ -2702,8 +2713,9 @@ function adminLogin() {
         admin.loggingIn = true; admin.loginError = '';
         try {
           const s = await store.admin.login(email.trim(), password);
-          admin.session = s; ss.set('kaaryab-admin', s);
-          admin.loaded = false; admin.error = '';
+          admin.loggingIn = false;
+          await adminAfterPassword(s);
+          return;
         } catch (e) {
           admin.loginError = e && e.code === 'network' ? 'No connection. Try again.' : 'Wrong email or password.';
         }
@@ -2715,8 +2727,106 @@ function adminLogin() {
       field('Password', h('input', { id: 'a-pass', type: 'password', autocomplete: 'current-password', oninput: e => { password = e.target.value; } }), { id: 'a-pass' }),
       h('button', { class: 'btn btn-primary', type: 'submit' }, 'Sign in')));
 }
+/* ---------- two-step sign-in (version 7) ----------
+   After the password, Supabase gives a half-finished session ("aal1"). The database answers
+   team requests only for sessions finished with the authenticator code ("aal2"). */
+function jwtClaims(token) {
+  try {
+    const part = String(token || '').split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(atob(part)) || {};
+  } catch (e) { return {}; }
+}
+function adminSavedSession() {
+  const s = ss.get('kaaryab-admin', null);
+  if (!s || !s.access_token) return null;
+  if (LIVE && jwtClaims(s.access_token).aal !== 'aal2') { ss.del('kaaryab-admin'); return null; }
+  return s;
+}
+function adminSignedIn(s) {
+  admin.session = s; ss.set('kaaryab-admin', s);
+  admin.mfa = null; admin.loaded = false; admin.error = ''; admin.loginError = '';
+}
+async function adminAfterPassword(s) {
+  if (!LIVE || jwtClaims(s.access_token).aal === 'aal2') { adminSignedIn(s); refreshMain(); return; }
+  admin.mfa = { session: s, step: 'loading' }; refreshMain();
+  try {
+    const tk = s.access_token;
+    const user = await store.admin.authUser(tk);
+    const factors = ((user && user.factors) || []).filter(f => f && f.factor_type === 'totp');
+    const ready = factors.find(f => f.status === 'verified');
+    if (ready) {
+      Object.assign(admin.mfa, { step: 'code', factorId: ready.id });
+    } else {
+      // Clear any setup that was started but never finished, then start a fresh one
+      for (const f of factors) { try { await store.admin.mfaUnenroll(tk, f.id); } catch (e) { /* not needed to continue */ } }
+      const en = await store.admin.mfaEnroll(tk);
+      const qr = en && en.totp && en.totp.qr_code;
+      Object.assign(admin.mfa, { step: 'setup', factorId: en.id,
+        qr: /^data:image\/svg\+xml/.test(qr || '') ? qr : '', secret: (en && en.totp && en.totp.secret) || '', showKey: false });
+    }
+  } catch (e) {
+    admin.mfa = null;
+    admin.loginError = e && e.code === 'network' ? 'No connection. Try again.' : 'Two-step sign-in couldn’t start. Try again in a minute.';
+  }
+  refreshMain();
+}
+async function adminVerifyCode(code) {
+  const m = admin.mfa;
+  if (!m || m.busy) return;
+  code = String(code || '').replace(/\s+/g, '');
+  if (!/^[0-9]{6}$/.test(code)) { m.error = 'Type the 6-digit code from your authenticator app.'; refreshMain(); return; }
+  m.busy = true; m.error = ''; refreshMain();
+  try {
+    const ch = await store.admin.mfaChallenge(m.session.access_token, m.factorId);
+    const s = await store.admin.mfaVerify(m.session.access_token, m.factorId, ch && ch.id, code);
+    if (!s || !s.access_token) throw { code: 'login' };
+    adminSignedIn(s);
+  } catch (e) {
+    if (admin.mfa === m) {
+      m.busy = false;
+      m.error = e && e.code === 'network' ? 'No connection. Try again.'
+        : 'That code didn’t work. Use the newest code (it changes every 30 seconds), and check the phone’s clock is set automatically.';
+    }
+  }
+  refreshMain();
+}
+function adminMfa() {
+  const m = admin.mfa;
+  if (m.step === 'loading') return frag(h('h1', { class: 'title' }, 'Two-step sign-in'), h('p', { class: 'muted' }, 'Checking…'));
+  let code = '';
+  const codeForm = h('form', {
+    novalidate: true,
+    onsubmit: ev => { ev.preventDefault(); adminVerifyCode(code); }
+  },
+    field(m.step === 'setup' ? 'Code from the app' : '6-digit code',
+      h('input', { id: 'a-code', type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '7', pattern: '[0-9 ]*', oninput: e => { code = e.target.value; } }), { id: 'a-code' }),
+    h('div', { class: 'row-actions' },
+      h('button', { class: 'btn btn-primary', type: 'submit', disabled: m.busy ? true : null }, m.busy ? 'Checking…' : 'Confirm'),
+      actionBtn('Cancel', adminLogout)));
+  if (m.step === 'setup') {
+    const key = (m.secret || '').replace(/(.{4})/g, '$1 ').trim();
+    return frag(
+      h('h1', { class: 'title' }, 'Set up two-step sign-in'),
+      h('p', null, 'The team view now needs a code from an authenticator app as well as your password, so a stolen password alone can’t open it. This is a one-time setup on this login.'),
+      m.error ? h('p', { class: 'form-error', role: 'alert' }, m.error) : null,
+      h('ol', { class: 'mfa-steps' },
+        h('li', null, 'In your authenticator app, add a new account and scan this QR code.',
+          m.qr ? h('img', { class: 'mfa-qr', src: m.qr, alt: 'QR code for Kara two-step sign-in', width: '208', height: '208' }) : null,
+          m.secret ? (m.showKey
+            ? h('div', null, h('p', { class: 'small muted' }, 'Setup key (type it into the app instead of scanning; keep it private):'), h('p', { class: 'mfa-key', dir: 'ltr' }, key))
+            : actionBtn('Can’t scan? Show the setup key', () => { m.showKey = true; refreshMain(); })) : null),
+        h('li', null, 'Type the 6-digit code the app now shows for Kara, then press Confirm.')),
+      codeForm);
+  }
+  return frag(
+    h('h1', { class: 'title' }, 'Enter your code'),
+    h('p', null, 'Open your authenticator app and type the 6-digit code for Kara.'),
+    m.error ? h('p', { class: 'form-error', role: 'alert' }, m.error) : null,
+    codeForm,
+    h('p', { class: 'small muted' }, 'Lost the phone with the app? The owner can reset two-step for this login in Supabase.'));
+}
 function adminLogout() {
-  admin.session = null; ss.del('kaaryab-admin');
+  admin.session = null; admin.mfa = null; ss.del('kaaryab-admin');
   Object.assign(admin, { role: null, jobs: [], workers: [], reports: [], blocked: [], verified: [], views: [], workerViews: [], loaded: false, error: '', matchFor: null });
   refreshMain();
 }
