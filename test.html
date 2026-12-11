@@ -2736,6 +2736,19 @@ function jwtClaims(token) {
     return JSON.parse(atob(part)) || {};
   } catch (e) { return {}; }
 }
+// Supabase sends the QR code as bare SVG markup (its own add-on library normally wraps it);
+// accept either form and show it only as an <img>, never as page markup.
+function qrImageSrc(raw) {
+  raw = String(raw || '').trim();
+  if (/^data:image\/svg\+xml[;,]/i.test(raw)) {
+    const comma = raw.indexOf(',');
+    const head = raw.slice(0, comma), body = raw.slice(comma + 1);
+    if (/;base64$/i.test(head) || body.indexOf('<') === -1) return raw;   // already safe as a link
+    raw = body;                                                            // wrapped but not encoded: encode it below
+  }
+  if (/<svg[\s>]/i.test(raw) && /<\/svg>\s*$/i.test(raw)) return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(raw);
+  return '';
+}
 function adminSavedSession() {
   const s = ss.get('kaaryab-admin', null);
   if (!s || !s.access_token) return null;
@@ -2760,9 +2773,8 @@ async function adminAfterPassword(s) {
       // Clear any setup that was started but never finished, then start a fresh one
       for (const f of factors) { try { await store.admin.mfaUnenroll(tk, f.id); } catch (e) { /* not needed to continue */ } }
       const en = await store.admin.mfaEnroll(tk);
-      const qr = en && en.totp && en.totp.qr_code;
       Object.assign(admin.mfa, { step: 'setup', factorId: en.id,
-        qr: /^data:image\/svg\+xml/.test(qr || '') ? qr : '', secret: (en && en.totp && en.totp.secret) || '', showKey: false });
+        qr: qrImageSrc(en && en.totp && en.totp.qr_code), secret: (en && en.totp && en.totp.secret) || '', showKey: false });
     }
   } catch (e) {
     admin.mfa = null;
