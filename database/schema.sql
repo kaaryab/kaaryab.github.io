@@ -651,6 +651,8 @@ revoke all on function public.register_worker2(text, text, text[], text, text, t
 grant execute on function public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid) to anon, authenticated;
 
 -- The public list of workers: no phone numbers; workers not viewed recently come first (fair turns)
+-- (dropped first so that a later version can change what it returns; version 7.2 redefines it)
+drop function if exists public.list_workers(text, text);
 create or replace function public.list_workers(p_trade text default null, p_area text default null)
 returns table (id uuid, name text, trades text[], area text, joined timestamptz, last_active timestamptz)
 language sql
@@ -873,3 +875,487 @@ begin
 end $$;
 drop function if exists public.is_admin();
 drop function if exists public.is_owner();
+
+-- ============================================================
+-- Version 7.1: automatic nightly clean-up
+-- Every night at 03:30 Kabul time (23:00 UTC), private.nightly_cleanup() removes:
+--   the employer's name, phone number and written details from jobs posted 60+ days ago
+--     (kind of work, area and pay stay, with nothing that identifies a person);
+--   worker profiles with no activity for 12 months (their number-view records go with them);
+--   records of employer numbers shown after 30 days, worker numbers shown after 60 days,
+--     and sign-up records after 2 days (the periods the database already used);
+--   the scheduler's own run history after 30 days.
+-- It works in batches of 1,000 rows, skips any row someone is using at that moment, and stops
+-- after 20 seconds; whatever is left waits for the next night. It can't slow the app down.
+-- A checked employer stays trusted after their number is removed: a scrambled form of the
+-- number is kept in private.trusted_phones, so their next jobs still go live straight away.
+-- The schedule needs Supabase's Cron switched on (Integrations > Cron). Until then this file
+-- skips the schedule and still runs cleanly; run "Update database" again after switching it on.
+-- ============================================================
+
+-- Old jobs may lose their number; every new job must still have one
+alter table public.jobs alter column employer_phone drop not null;
+
+create or replace function public.jobs_need_phone()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.employer_phone is null then
+    raise exception 'phone_required';
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.jobs_need_phone() from public, anon, authenticated;
+drop trigger if exists jobs_need_phone on public.jobs;
+create trigger jobs_need_phone before insert on public.jobs
+  for each row execute function public.jobs_need_phone();
+
+-- Private settings and the scrambled numbers of checked employers (never reachable from the website)
+create table if not exists private.settings (
+  key text primary key,
+  value text not null
+);
+create table if not exists private.trusted_phones (
+  print text primary key,
+  first_checked_at timestamptz not null default now()
+);
+alter table private.settings enable row level security;
+alter table private.trusted_phones enable row level security;
+revoke all on private.settings, private.trusted_phones from public, anon, authenticated;
+-- A random value made once, in the database only (never in this file), mixed into every scrambled number
+insert into private.settings (key, value)
+  values ('phone_pepper', replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', ''))
+  on conflict (key) do nothing;
+
+create or replace function private.phone_print(p_phone text)
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select encode(sha256(convert_to(
+    (select value from private.settings where key = 'phone_pepper') || coalesce(p_phone, ''), 'UTF8')), 'hex');
+$$;
+revoke all on function private.phone_print(text) from public, anon, authenticated;
+
+-- When the team marks a job checked, remember that number as trusted
+create or replace function public.jobs_remember_checked()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.verified and new.employer_phone is not null
+     and (tg_op = 'INSERT' or not coalesce(old.verified, false)) then
+    insert into private.trusted_phones (print) values (private.phone_print(new.employer_phone))
+      on conflict (print) do nothing;
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.jobs_remember_checked() from public, anon, authenticated;
+drop trigger if exists jobs_remember_checked on public.jobs;
+create trigger jobs_remember_checked after insert or update of verified on public.jobs
+  for each row execute function public.jobs_remember_checked();
+
+-- Numbers already checked before this version
+insert into private.trusted_phones (print)
+  select distinct private.phone_print(employer_phone) from public.jobs
+  where verified and employer_phone is not null
+  on conflict (print) do nothing;
+
+-- New employers checked first (version 5.1), now also recognising trusted numbers whose old jobs were cleaned
+create or replace function public.jobs_hold_new_numbers()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  new.held := not (
+    exists (select 1 from public.jobs where employer_phone = new.employer_phone and verified)
+    or exists (select 1 from public.verified_employers where phone = new.employer_phone)
+    or exists (select 1 from private.trusted_phones where print = private.phone_print(new.employer_phone))
+  );
+  return new;
+end;
+$$;
+revoke execute on function public.jobs_hold_new_numbers() from public, anon, authenticated;
+
+-- The nightly clean-up (returns how much it removed, for the scheduler's history)
+create or replace function private.nightly_cleanup(p_seconds int default 20)
+returns json
+language plpgsql
+security definer
+set search_path = public
+set lock_timeout = '5s'
+as $$
+declare
+  t_end timestamptz := clock_timestamp() + make_interval(secs => greatest(coalesce(p_seconds, 20), 0));
+  n int;
+  n_jobs int := 0; n_workers int := 0; n_jv int := 0; n_wv int := 0; n_su int := 0; n_cron int := 0;
+begin
+  -- 1. Jobs posted 60+ days ago: keep the trust of checked numbers, then remove name, number and details
+  loop
+    with old as (
+      select id, employer_phone, verified from public.jobs
+      where coalesce(shown_at, created_at) < now() - interval '60 days'   -- shown_at: version 7.2
+        and (employer_phone is not null or employer_name is not null or details is not null)
+      limit 1000
+      for update skip locked
+    ), keep as (
+      insert into private.trusted_phones (print)
+      select distinct private.phone_print(employer_phone) from old where verified and employer_phone is not null
+      on conflict (print) do nothing
+    )
+    update public.jobs j set employer_phone = null, employer_name = null, details = null
+    from old where j.id = old.id;
+    get diagnostics n = row_count; n_jobs := n_jobs + n;
+    exit when n < 1000 or clock_timestamp() > t_end;
+  end loop;
+
+  -- 2. Worker profiles with no activity (their own, or an offer from the team) for 12 months
+  loop
+    delete from public.workers where id in (
+      select id from public.workers
+      where greatest(created_at, last_active, last_offered_at) < now() - interval '12 months'
+      limit 1000
+      for update skip locked);
+    get diagnostics n = row_count; n_workers := n_workers + n;
+    exit when n < 1000 or clock_timestamp() > t_end;
+  end loop;
+
+  -- 3. Records of numbers shown, and sign-up records
+  loop
+    delete from public.contact_reveals where id in (
+      select id from public.contact_reveals where created_at < now() - interval '30 days'
+      limit 1000 for update skip locked);
+    get diagnostics n = row_count; n_jv := n_jv + n;
+    exit when n < 1000 or clock_timestamp() > t_end;
+  end loop;
+  loop
+    delete from public.worker_reveals where id in (
+      select id from public.worker_reveals where created_at < now() - interval '60 days'
+      limit 1000 for update skip locked);
+    get diagnostics n = row_count; n_wv := n_wv + n;
+    exit when n < 1000 or clock_timestamp() > t_end;
+  end loop;
+  loop
+    delete from public.signup_log where id in (
+      select id from public.signup_log where created_at < now() - interval '2 days'
+      limit 1000 for update skip locked);
+    get diagnostics n = row_count; n_su := n_su + n;
+    exit when n < 1000 or clock_timestamp() > t_end;
+  end loop;
+
+  -- 4. The scheduler's own history (only when Cron is switched on)
+  if to_regclass('cron.job_run_details') is not null then
+    execute 'delete from cron.job_run_details where end_time < now() - interval ''30 days''';
+    get diagnostics n_cron = row_count;
+  end if;
+
+  return json_build_object('jobs_cleared', n_jobs, 'workers_removed', n_workers,
+    'job_number_views', n_jv, 'worker_number_views', n_wv, 'signups', n_su, 'cron_history', n_cron);
+end;
+$$;
+revoke all on function private.nightly_cleanup(int) from public, anon, authenticated;
+
+-- Schedule it every night at 23:00 UTC = 03:30 Kabul (same name each time, so re-running updates it, never doubles it)
+do $$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.schedule('kara-nightly-cleanup', '0 23 * * *', 'select private.nightly_cleanup(20)');
+  end if;
+end $$;
+
+-- ============================================================
+-- Version 7.2: "Other work" in the person's own words, and show times that follow the job's day
+-- 1. When "Other work" is chosen, the worker or employer can type the work (2 to 30 letters,
+--    no digits, @, :, /, < or >, so no phone numbers or links in public text).
+-- 2. A job shows while its day is current: "today" 20 hours, "tomorrow" 44 hours, "this week"
+--    7 days, counted from shown_at (when it was posted, or last shown again).
+-- 3. The employer's phone can show an open job again once it has stopped showing ("Show it
+--    again"): up to 10 times, within 30 days of posting. It counts as fresh from that moment.
+-- ============================================================
+
+create or replace function public.tidy_other_work(p text)
+returns text
+language sql
+immutable
+as $$
+  select nullif(btrim(regexp_replace(coalesce(p, ''), '\s+', ' ', 'g')), '');
+$$;
+
+alter table public.workers add column if not exists other_work text;
+alter table public.jobs add column if not exists other_work text;
+alter table public.workers drop constraint if exists workers_other_work_check;
+alter table public.workers add constraint workers_other_work_check
+  check (other_work is null or (char_length(other_work) between 2 and 30 and other_work !~ '[0-9۰-۹٠-٩@:/<>]'));
+alter table public.jobs drop constraint if exists jobs_other_work_check;
+alter table public.jobs add constraint jobs_other_work_check
+  check (other_work is null or (char_length(other_work) between 2 and 30 and other_work !~ '[0-9۰-۹٠-٩@:/<>]'));
+
+-- When a job (last) went up, and how many times it has been shown
+alter table public.jobs add column if not exists shown_at timestamptz;
+update public.jobs set shown_at = created_at where shown_at is null;
+alter table public.jobs alter column shown_at set default now();
+alter table public.jobs alter column shown_at set not null;
+alter table public.jobs add column if not exists times_shown int not null default 1;
+create index if not exists jobs_open_shown on public.jobs (status, shown_at desc);
+
+-- Tidy typed work; keep it only with "Other work"; a new job always starts fresh (nobody can post one dated ahead)
+create or replace function public.jobs_tidy()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  new.other_work := public.tidy_other_work(new.other_work);
+  if new.trade is distinct from 'other' then
+    new.other_work := null;
+  end if;
+  if tg_op = 'INSERT' then
+    new.shown_at := now();
+    new.times_shown := 1;
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.jobs_tidy() from public, anon, authenticated;
+drop trigger if exists jobs_tidy on public.jobs;
+create trigger jobs_tidy before insert or update on public.jobs
+  for each row execute function public.jobs_tidy();
+
+create or replace function public.workers_tidy()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  new.other_work := public.tidy_other_work(new.other_work);
+  if not ('other' = any (new.trades)) then
+    new.other_work := null;
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.workers_tidy() from public, anon, authenticated;
+drop trigger if exists workers_tidy on public.workers;
+create trigger workers_tidy before insert or update on public.workers
+  for each row execute function public.workers_tidy();
+
+-- Until when a job shows
+create or replace function public.job_showing_until(p_shown timestamptz, p_when text)
+returns timestamptz
+language sql
+immutable
+as $$
+  select p_shown + case p_when when 'today' then interval '20 hours'
+                               when 'tomorrow' then interval '44 hours'
+                               else interval '7 days' end;
+$$;
+grant execute on function public.job_showing_until(timestamptz, text) to anon, authenticated;
+grant execute on function public.tidy_other_work(text) to anon, authenticated;
+
+-- The public sees open, unheld jobs while their day is current
+grant select (other_work, shown_at) on public.jobs to anon;
+drop policy if exists "public reads open jobs" on public.jobs;
+create policy "public reads open jobs" on public.jobs
+  for select to anon
+  using (status = 'open' and not held and public.job_showing_until(shown_at, when_day) > now());
+
+-- A job's number, on the same rule
+create or replace function public.job_contact(p_job uuid, p_device text)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  j record;
+  v_dev text := left(nullif(p_device, ''), 64);
+  v_ip text := public.client_ip_hash();
+begin
+  select id, employer_phone, contact_pref into j from public.jobs
+   where id = p_job and status = 'open' and not held and public.job_showing_until(shown_at, when_day) > now();
+  if not found then
+    raise exception 'job_closed';
+  end if;
+  if (v_dev is not null and (select count(*) from public.contact_reveals
+        where device = v_dev and created_at > now() - interval '1 hour') >= 40)
+     or (select count(*) from public.contact_reveals
+        where ip_hash = v_ip and created_at > now() - interval '1 hour') >= 3000 then
+    raise exception 'too_many_views';
+  end if;
+  insert into public.contact_reveals (job_id, device, ip_hash) values (p_job, v_dev, v_ip);
+  if random() < 0.02 then
+    delete from public.contact_reveals where created_at < now() - interval '30 days';
+  end if;
+  return json_build_object('phone', j.employer_phone, 'pref', j.contact_pref);
+end;
+$$;
+revoke all on function public.job_contact(uuid, text) from public;
+grant execute on function public.job_contact(uuid, text) to anon, authenticated;
+
+-- The employer's phone: its job's code, whether it is held, and whether it is still showing
+create or replace function public.my_job(p_id uuid, p_token uuid)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  j record;
+  v_until timestamptz;
+begin
+  select job_no, status, held, when_day, shown_at, times_shown, created_at into j
+    from public.jobs where id = p_id and owner_token = p_token;
+  if not found then
+    return null;
+  end if;
+  v_until := public.job_showing_until(j.shown_at, j.when_day);
+  return json_build_object('job_no', j.job_no, 'status', j.status, 'held', j.held,
+    'when_day', j.when_day, 'shown_at', j.shown_at, 'showing_until', v_until,
+    'showing', j.status = 'open' and v_until > now(),
+    'can_show_again', j.status = 'open' and v_until <= now() and j.times_shown < 10
+                      and j.created_at > now() - interval '30 days');
+end;
+$$;
+revoke all on function public.my_job(uuid, uuid) from public;
+grant execute on function public.my_job(uuid, uuid) to anon, authenticated;
+
+-- "Show it again": only the employer's own phone, only once it has stopped showing
+create or replace function public.show_my_job_again(p_id uuid, p_token uuid)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  j record;
+begin
+  select id, status, employer_phone, when_day, shown_at, times_shown, created_at into j
+    from public.jobs where id = p_id and owner_token = p_token
+    for update;
+  if not found or j.status <> 'open' then
+    raise exception 'job_closed';
+  end if;
+  if exists (select 1 from public.blocked_phones where phone = j.employer_phone) then
+    raise exception 'blocked_phone';
+  end if;
+  if public.job_showing_until(j.shown_at, j.when_day) > now() then
+    raise exception 'still_showing';
+  end if;
+  if j.times_shown >= 10 or j.created_at <= now() - interval '30 days' then
+    raise exception 'show_again_limit';
+  end if;
+  update public.jobs set shown_at = now(), times_shown = times_shown + 1 where id = p_id;
+  return public.my_job(p_id, p_token);
+end;
+$$;
+revoke all on function public.show_my_job_again(uuid, uuid) from public;
+grant execute on function public.show_my_job_again(uuid, uuid) to anon, authenticated;
+
+-- Registration, now with the typed "other work"
+drop function if exists public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid);
+create or replace function public.register_worker2(p_name text, p_phone text, p_trades text[], p_area text, p_source text,
+  p_lang text, p_device text, p_listed boolean, p_token uuid, p_other_work text default null)
+returns bigint
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v bigint;
+  v_other text := public.tidy_other_work(p_other_work);
+begin
+  if v_other is not null and (char_length(v_other) not between 2 and 30 or v_other ~ '[0-9۰-۹٠-٩@:/<>]') then
+    raise exception 'bad_other_work';
+  end if;
+  v := public.register_worker(p_name, p_phone, p_trades, p_area, p_source, p_lang, p_device);
+  update public.workers set listed = coalesce(p_listed, false), owner_token = p_token, last_active = now(),
+         other_work = v_other
+   where member_no = v;
+  return v;
+end;
+$$;
+revoke all on function public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text) from public;
+grant execute on function public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text) to anon, authenticated;
+
+-- The public list of workers, now with the typed "other work"
+drop function if exists public.list_workers(text, text);
+create or replace function public.list_workers(p_trade text default null, p_area text default null)
+returns table (id uuid, name text, trades text[], area text, joined timestamptz, last_active timestamptz, other_work text)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select w.id, w.name, w.trades, w.area, w.created_at, w.last_active, w.other_work
+    from public.workers w
+   where w.listed and w.active and w.last_active > now() - interval '30 days'
+     and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
+     and (coalesce(p_area, '') = '' or w.area = p_area)
+   order by w.last_viewed_at asc nulls first, w.last_active desc
+   limit 100;
+$$;
+revoke all on function public.list_workers(text, text) from public;
+grant execute on function public.list_workers(text, text) to anon, authenticated;
+
+-- The worker's own phone: now also sees their kinds of work, and can add or change the typed "other work"
+create or replace function public.my_worker(p_token uuid)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  w record;
+begin
+  select member_no, listed, active, last_active, trades, other_work into w from public.workers where owner_token = p_token;
+  if not found then
+    return null;
+  end if;
+  return json_build_object('member_no', w.member_no, 'listed', w.listed, 'active', w.active, 'last_active', w.last_active,
+    'trades', w.trades, 'other_work', w.other_work);
+end;
+$$;
+revoke all on function public.my_worker(uuid) from public;
+grant execute on function public.my_worker(uuid) to anon, authenticated;
+
+drop function if exists public.update_my_worker(uuid, boolean);
+-- p_other_work: null = leave as it is; empty = clear it
+create or replace function public.update_my_worker(p_token uuid, p_listed boolean, p_other_work text default null)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_other text := public.tidy_other_work(p_other_work);
+  w record;
+begin
+  if v_other is not null and (char_length(v_other) not between 2 and 30 or v_other ~ '[0-9۰-۹٠-٩@:/<>]') then
+    raise exception 'bad_other_work';
+  end if;
+  update public.workers
+     set listed = coalesce(p_listed, listed), last_active = now(),
+         other_work = case when p_other_work is null then other_work else v_other end
+   where owner_token = p_token;
+  if not found then
+    return null;
+  end if;
+  return public.my_worker(p_token);
+end;
+$$;
+revoke all on function public.update_my_worker(uuid, boolean, text) from public;
+grant execute on function public.update_my_worker(uuid, boolean, text) to anon, authenticated;
+
