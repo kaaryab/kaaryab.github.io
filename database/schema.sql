@@ -999,14 +999,14 @@ as $$
 declare
   t_end timestamptz := clock_timestamp() + make_interval(secs => greatest(coalesce(p_seconds, 20), 0));
   n int;
-  n_jobs int := 0; n_workers int := 0; n_jv int := 0; n_wv int := 0; n_su int := 0; n_cron int := 0;
+  n_jobs int := 0; n_workers int := 0; n_jv int := 0; n_wv int := 0; n_su int := 0; n_cron int := 0; n_voice int := 0;
 begin
   -- 1. Jobs posted 60+ days ago: keep the trust of checked numbers, then remove name, number and details
   loop
     with old as (
       select id, employer_phone, verified from public.jobs
       where coalesce(shown_at, created_at) < now() - interval '60 days'   -- shown_at: version 7.2
-        and (employer_phone is not null or employer_name is not null or details is not null)
+        and (employer_phone is not null or employer_name is not null or details is not null or voice_id is not null)   -- voice_id: 8.1
       limit 1000
       for update skip locked
     ), keep as (
@@ -1014,7 +1014,7 @@ begin
       select distinct private.phone_print(employer_phone) from old where verified and employer_phone is not null
       on conflict (print) do nothing
     )
-    update public.jobs j set employer_phone = null, employer_name = null, details = null
+    update public.jobs j set employer_phone = null, employer_name = null, details = null, voice_id = null
     from old where j.id = old.id;
     get diagnostics n = row_count; n_jobs := n_jobs + n;
     exit when n < 1000 or clock_timestamp() > t_end;
@@ -1054,6 +1054,20 @@ begin
     exit when n < 1000 or clock_timestamp() > t_end;
   end loop;
 
+  -- 3b. Voice notes no job or worker uses any more (version 8.1), after a 2-hour grace for notes being posted
+  if to_regclass('public.voice_notes') is not null then
+    loop
+      delete from public.voice_notes v where v.id in (
+        select n.id from public.voice_notes n
+        where n.created_at < now() - interval '2 hours'
+          and not exists (select 1 from public.jobs j where j.voice_id = n.id)
+          and not exists (select 1 from public.workers w where w.voice_id = n.id)
+        limit 1000 for update skip locked);
+      get diagnostics n = row_count; n_voice := n_voice + n;
+      exit when n < 1000 or clock_timestamp() > t_end;
+    end loop;
+  end if;
+
   -- 4. The scheduler's own history (only when Cron is switched on)
   if to_regclass('cron.job_run_details') is not null then
     execute 'delete from cron.job_run_details where end_time < now() - interval ''30 days''';
@@ -1061,7 +1075,7 @@ begin
   end if;
 
   return json_build_object('jobs_cleared', n_jobs, 'workers_removed', n_workers,
-    'job_number_views', n_jv, 'worker_number_views', n_wv, 'signups', n_su, 'cron_history', n_cron);
+    'job_number_views', n_jv, 'worker_number_views', n_wv, 'signups', n_su, 'cron_history', n_cron, 'voice_notes', n_voice);
 end;
 $$;
 revoke all on function private.nightly_cleanup(int) from public, anon, authenticated;
@@ -1358,4 +1372,263 @@ end;
 $$;
 revoke all on function public.update_my_worker(uuid, boolean, text) from public;
 grant execute on function public.update_my_worker(uuid, boolean, text) to anon, authenticated;
+
+
+-- ============================================================
+-- Version 7.3: launch settings (one line each to change later, in the SQL editor)
+--   hold_new_employers: 'off' = every job goes live as soon as it is posted (owner's choice, 12 Dec 2026);
+--     'on' = a new number's first job waits for the team ("new employers checked first", version 5.1).
+--     To switch it back on:  update private.settings set value = 'on' where key = 'hold_new_employers';
+--   min_show_days: every job shows at least this many days while Kara is new ('7'); '0' = only the job's own day
+--     (today 20 h, tomorrow 44 h, this week 7 days).
+--     To change it:  update private.settings set value = '0' where key = 'min_show_days';
+-- Re-running this file never overwrites a value the owner has changed.
+-- ============================================================
+insert into private.settings (key, value) values ('hold_new_employers', 'off') on conflict (key) do nothing;
+insert into private.settings (key, value) values ('min_show_days', '7') on conflict (key) do nothing;
+
+create or replace function private.setting(p_key text)
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select value from private.settings where key = p_key;
+$$;
+revoke all on function private.setting(text) from public, anon, authenticated;
+
+-- New employers checked first, only while the switch is on
+create or replace function public.jobs_hold_new_numbers()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if coalesce(private.setting('hold_new_employers'), 'off') <> 'on' then
+    new.held := false;
+    return new;
+  end if;
+  new.held := not (
+    exists (select 1 from public.jobs where employer_phone = new.employer_phone and verified)
+    or exists (select 1 from public.verified_employers where phone = new.employer_phone)
+    or exists (select 1 from private.trusted_phones where print = private.phone_print(new.employer_phone))
+  );
+  return new;
+end;
+$$;
+revoke execute on function public.jobs_hold_new_numbers() from public, anon, authenticated;
+
+-- With the switch off, jobs still waiting go live now, counted from now (they were never shown)
+update public.jobs set held = false, shown_at = now()
+ where held and status = 'open' and coalesce(private.setting('hold_new_employers'), 'off') <> 'on';
+
+-- Until when a job shows: its own day, but at least min_show_days
+create or replace function public.job_showing_until(p_shown timestamptz, p_when text)
+returns timestamptz
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select p_shown + greatest(
+    case p_when when 'today' then interval '20 hours' when 'tomorrow' then interval '44 hours' else interval '7 days' end,
+    make_interval(days => coalesce(nullif(regexp_replace(coalesce(private.setting('min_show_days'), '0'), '\D', '', 'g'), '')::int, 0)));
+$$;
+grant execute on function public.job_showing_until(timestamptz, text) to anon, authenticated;
+
+-- ============================================================
+-- Version 8.1: voice notes (record instead of typing, or as well)
+-- A note is up to 30 seconds and 180 KB, kept in the database (no separate storage, no keys).
+-- It is added through add_voice_note (limits per phone and per connection), linked from a job
+-- (jobs.voice_id) or a worker profile (workers.voice_id), and played through get_voice_note,
+-- which only answers for notes on jobs and profiles that are shown publicly (or for the team).
+-- The nightly clean-up removes notes from 60-day-old jobs and any note nothing links to.
+-- ============================================================
+create table if not exists public.voice_notes (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  mime text not null check (mime in ('audio/webm', 'audio/ogg', 'audio/mp4', 'audio/aac', 'audio/mpeg')),
+  seconds int not null check (seconds between 1 and 30),
+  data bytea not null check (octet_length(data) between 200 and 180000),
+  device text,
+  ip_hash text
+);
+alter table public.voice_notes enable row level security;
+revoke all on public.voice_notes from public, anon, authenticated;
+create index if not exists voice_notes_recent on public.voice_notes (created_at);
+
+alter table public.jobs add column if not exists voice_id uuid;
+alter table public.workers add column if not exists voice_id uuid;
+alter table public.jobs drop constraint if exists jobs_voice_fk;
+alter table public.jobs add constraint jobs_voice_fk foreign key (voice_id) references public.voice_notes (id) on delete set null;
+alter table public.workers drop constraint if exists workers_voice_fk;
+alter table public.workers add constraint workers_voice_fk foreign key (voice_id) references public.voice_notes (id) on delete set null;
+create index if not exists jobs_voice on public.jobs (voice_id) where voice_id is not null;
+create index if not exists workers_voice on public.workers (voice_id) where voice_id is not null;
+grant select (voice_id) on public.jobs to anon;
+
+create or replace function public.add_voice_note(p_data text, p_mime text, p_seconds int, p_device text default null)
+returns uuid
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v bytea;
+  v_mime text := lower(split_part(coalesce(p_mime, ''), ';', 1));
+  v_dev text := left(nullif(p_device, ''), 64);
+  v_ip text := public.client_ip_hash();
+  v_id uuid;
+begin
+  begin
+    v := decode(coalesce(p_data, ''), 'base64');
+  exception when others then
+    raise exception 'bad_voice';
+  end;
+  if v_mime not in ('audio/webm', 'audio/ogg', 'audio/mp4', 'audio/aac', 'audio/mpeg')
+     or p_seconds is null or p_seconds < 1 or p_seconds > 30
+     or octet_length(v) < 200 or octet_length(v) > 180000 then
+    raise exception 'bad_voice';
+  end if;
+  if (v_dev is not null and (select count(*) from public.voice_notes
+        where device = v_dev and created_at > now() - interval '1 hour') >= 10)
+     or (select count(*) from public.voice_notes
+        where ip_hash = v_ip and created_at > now() - interval '1 hour') >= 300 then
+    raise exception 'too_many_voice';
+  end if;
+  insert into public.voice_notes (mime, seconds, data, device, ip_hash)
+    values (v_mime, p_seconds, v, v_dev, v_ip) returning id into v_id;
+  return v_id;
+end;
+$$;
+revoke all on function public.add_voice_note(text, text, int, text) from public;
+grant execute on function public.add_voice_note(text, text, int, text) to anon, authenticated;
+
+create or replace function public.get_voice_note(p_id uuid)
+returns json
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select json_build_object('mime', n.mime, 'seconds', n.seconds, 'data', encode(n.data, 'base64'))
+    from public.voice_notes n
+   where n.id = p_id
+     and (exists (select 1 from public.jobs j where j.voice_id = n.id and j.status = 'open' and not j.held
+                    and public.job_showing_until(j.shown_at, j.when_day) > now())
+          or exists (select 1 from public.workers w where w.voice_id = n.id and w.listed and w.active
+                    and w.last_active > now() - interval '30 days')
+          or private.is_admin());
+$$;
+revoke all on function public.get_voice_note(uuid) from public;
+grant execute on function public.get_voice_note(uuid) to anon, authenticated;
+
+-- Registration, now with an optional voice note
+drop function if exists public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text);
+create or replace function public.register_worker2(p_name text, p_phone text, p_trades text[], p_area text, p_source text,
+  p_lang text, p_device text, p_listed boolean, p_token uuid, p_other_work text default null, p_voice_id uuid default null)
+returns bigint
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v bigint;
+  v_other text := public.tidy_other_work(p_other_work);
+begin
+  if v_other is not null and (char_length(v_other) not between 2 and 30 or v_other ~ '[0-9۰-۹٠-٩@:/<>]') then
+    raise exception 'bad_other_work';
+  end if;
+  if p_voice_id is not null and not exists (select 1 from public.voice_notes where id = p_voice_id) then
+    raise exception 'bad_voice';
+  end if;
+  v := public.register_worker(p_name, p_phone, p_trades, p_area, p_source, p_lang, p_device);
+  update public.workers set listed = coalesce(p_listed, false), owner_token = p_token, last_active = now(),
+         other_work = v_other, voice_id = p_voice_id
+   where member_no = v;
+  return v;
+end;
+$$;
+revoke all on function public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text, uuid) from public;
+grant execute on function public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text, uuid) to anon, authenticated;
+
+drop function if exists public.list_workers(text, text);
+create or replace function public.list_workers(p_trade text default null, p_area text default null)
+returns table (id uuid, name text, trades text[], area text, joined timestamptz, last_active timestamptz, other_work text, voice_id uuid)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select w.id, w.name, w.trades, w.area, w.created_at, w.last_active, w.other_work, w.voice_id
+    from public.workers w
+   where w.listed and w.active and w.last_active > now() - interval '30 days'
+     and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
+     and (coalesce(p_area, '') = '' or w.area = p_area)
+   order by w.last_viewed_at asc nulls first, w.last_active desc
+   limit 100;
+$$;
+revoke all on function public.list_workers(text, text) from public;
+grant execute on function public.list_workers(text, text) to anon, authenticated;
+
+create or replace function public.my_worker(p_token uuid)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  w record;
+begin
+  select member_no, listed, active, last_active, trades, other_work, voice_id into w from public.workers where owner_token = p_token;
+  if not found then
+    return null;
+  end if;
+  return json_build_object('member_no', w.member_no, 'listed', w.listed, 'active', w.active, 'last_active', w.last_active,
+    'trades', w.trades, 'other_work', w.other_work, 'voice_id', w.voice_id);
+end;
+$$;
+revoke all on function public.my_worker(uuid) from public;
+grant execute on function public.my_worker(uuid) to anon, authenticated;
+
+drop function if exists public.update_my_worker(uuid, boolean, text);
+-- p_other_work / p_voice: null = leave as it is; empty = clear it
+create or replace function public.update_my_worker(p_token uuid, p_listed boolean, p_other_work text default null, p_voice text default null)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_other text := public.tidy_other_work(p_other_work);
+  v_voice uuid;
+begin
+  if v_other is not null and (char_length(v_other) not between 2 and 30 or v_other ~ '[0-9۰-۹٠-٩@:/<>]') then
+    raise exception 'bad_other_work';
+  end if;
+  if nullif(p_voice, '') is not null then
+    begin
+      v_voice := p_voice::uuid;
+    exception when others then
+      raise exception 'bad_voice';
+    end;
+    if not exists (select 1 from public.voice_notes where id = v_voice) then
+      raise exception 'bad_voice';
+    end if;
+  end if;
+  update public.workers
+     set listed = coalesce(p_listed, listed), last_active = now(),
+         other_work = case when p_other_work is null then other_work else v_other end,
+         voice_id = case when p_voice is null then voice_id when p_voice = '' then null else v_voice end
+   where owner_token = p_token;
+  if not found then
+    return null;
+  end if;
+  return public.my_worker(p_token);
+end;
+$$;
+revoke all on function public.update_my_worker(uuid, boolean, text, text) from public;
+grant execute on function public.update_my_worker(uuid, boolean, text, text) to anon, authenticated;
 
