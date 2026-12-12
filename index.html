@@ -277,6 +277,20 @@ nav.bottom a[aria-current="page"] .ni{background:none;padding:0;color:var(--acce
 .tchip[aria-pressed="true"]{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
 .tchip[aria-pressed="true"] .tchip-ico{color:var(--accent) !important}
 .filters.one{grid-template-columns:1fr}
+/* version 8.1: voice notes */
+.voice-box{border:1.5px dashed var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;margin:4px 0 12px}
+.voice-box .label{display:flex;align-items:center;gap:6px;margin:0;font-weight:700}
+.voice-box .hint{margin:0}
+.voice-box audio{width:100%;height:42px}
+.voice-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn-voice{background:var(--surface);color:var(--ink);border:2px solid var(--ink);min-height:48px}
+.rec-dot{width:12px;height:12px;border-radius:50%;background:#C62828;animation:recblink 1s infinite}
+@keyframes recblink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.rec-dot{animation:none}}
+.rec-time{font-weight:800;font-variant-numeric:tabular-nums}
+.btn-listen{align-self:flex-start;min-height:44px}
+.btn-listen[aria-pressed="true"]{background:var(--ink);color:#FFFFFF}
+.my-voice{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
 .mine-again{margin:10px 0 14px}
 .mine-again .btn{gap:8px}
 .my-other{margin:0 0 14px}
@@ -509,6 +523,16 @@ const STR = {
     workersReady: '{n} کارگر آماده',
     newBadge: 'تازه',
     activeNow: 'فعال',
+    voiceLabel: 'یا با صدای خود بگویید',
+    voiceHint: 'تا ۳۰ ثانیه. شماره تلفن نگویید.',
+    voiceRecord: 'ضبط صدا',
+    voiceStop: 'پایان',
+    voiceListen: 'گوش دهید',
+    voiceDelete: 'پاک کردن',
+    voiceNoMic: 'میکروفون در دسترس نیست. لطفاً بنویسید.',
+    voiceFail: 'صدا فرستاده نشد. دوباره کوشش کنید.',
+    voiceGone: 'این صدا دیگر در دسترس نیست.',
+    voiceMine: 'صدای شما',
     freeTitle: 'این خدمت رایگان است',
     freeBody: 'هرگز برای پیدا کردن کار به کسی پول ندهید. اگر کسی پول خواست، گزارش دهید.',
     latestJobs: 'تازه‌ترین کارها',
@@ -757,6 +781,16 @@ const STR = {
     workersReady: '{n} چمتو کارګران',
     newBadge: 'نوی',
     activeNow: 'فعال',
+    voiceLabel: 'یا یې په خپل غږ ووایاست',
+    voiceHint: 'تر ۳۰ ثانیو پورې. د تلیفون شمېره مه وایاست.',
+    voiceRecord: 'غږ ثبت کړئ',
+    voiceStop: 'بس',
+    voiceListen: 'واورئ',
+    voiceDelete: 'پاکول',
+    voiceNoMic: 'مایکروفون نشته. مهرباني وکړئ ولیکئ.',
+    voiceFail: 'غږ ونه لېږل شو. بیا هڅه وکړئ.',
+    voiceGone: 'دا غږ نور نشته.',
+    voiceMine: 'ستاسو غږ',
     freeTitle: 'دا خدمت وړیا دی',
     freeBody: 'هیڅکله د کار موندلو لپاره چا ته پیسې مه ورکوئ. که چا پیسې وغوښتې، راپور یې ورکړئ.',
     latestJobs: 'تازه کارونه',
@@ -1005,6 +1039,16 @@ const STR = {
     workersReady: '{n} workers ready',
     newBadge: 'New',
     activeNow: 'Active',
+    voiceLabel: 'Or say it with your voice',
+    voiceHint: 'Up to 30 seconds. Don’t say phone numbers.',
+    voiceRecord: 'Record',
+    voiceStop: 'Stop',
+    voiceListen: 'Listen',
+    voiceDelete: 'Delete',
+    voiceNoMic: 'The microphone isn’t available. Please type instead.',
+    voiceFail: 'The voice note didn’t send. Try again.',
+    voiceGone: 'This voice note isn’t available any more.',
+    voiceMine: 'Your voice note',
     freeTitle: 'This service is free',
     freeBody: 'Never pay anyone to get a job. If someone asks you for money, report it.',
     latestJobs: 'Latest jobs',
@@ -1485,6 +1529,10 @@ async function copyText(text) {
 
 /* ---------- line icons (static, trusted markup) and the Kara mark ---------- */
 const ICONS = {
+  voicemic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  voiceplay: '<path d="M8 5l11 7-11 7z"/>',
+  voicestop: '<rect x="7" y="7" width="10" height="10" rx="1.5"/>',
+  voicetrash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   labour: '<path d="M14 10l-8 8"/><path d="M13 3l8 8-3 3a4.2 4.2 0 0 1-6 0l-2-2a4.2 4.2 0 0 1 0-6z"/><path d="M3 17l4 4"/>',
   mason: '<path d="M3 21l6-6"/><path d="M9 15l2-8 8-2-2 8z"/>',
   painter: '<rect x="4" y="3" width="13" height="6" rx="1.5"/><path d="M17 6h3v5h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/>',
@@ -1736,7 +1784,7 @@ function demoStore() {
       return d.workers.filter(w => w.listed && w.active && new Date(w.last_active || w.created_at).getTime() > cutoff &&
           (!trade || (w.trades || []).indexOf(trade) !== -1) && (!area || w.area === area))
         .sort((a, b) => (a.last_viewed_at ? 1 : 0) - (b.last_viewed_at ? 1 : 0) || (a.last_viewed_at || '').localeCompare(b.last_viewed_at || '') || (b.last_active || '').localeCompare(a.last_active || ''))
-        .map(w => ({ id: w.id, name: w.name, trades: w.trades, area: w.area, joined: w.created_at, last_active: w.last_active || w.created_at, other_work: w.other_work || null }));
+        .map(w => ({ id: w.id, name: w.name, trades: w.trades, area: w.area, joined: w.created_at, last_active: w.last_active || w.created_at, other_work: w.other_work || null, voice_id: w.voice_id || null }));
     },
     async workerContact(id) {
       await wait(150);
@@ -1747,11 +1795,17 @@ function demoStore() {
       w.last_viewed_at = new Date().toISOString(); demo.save();
       return { phone: w.phone };
     },
+    async addVoice(data, mime, seconds) {
+      await wait(150);
+      const d = demo.load(); d.voices = d.voices || {};
+      const id = uuid(); d.voices[id] = { mime, seconds, data }; demo.save(); return id;
+    },
+    async getVoice(id) { await wait(80); const d = demo.load(); return (d.voices || {})[id] || null; },
     async myWorker(token) {
       const w = token && demo.load().workers.find(x => x.owner_token === token);
-      return w ? { member_no: w.member_no, listed: !!w.listed, active: w.active, last_active: w.last_active || w.created_at, trades: w.trades || [], other_work: w.other_work || null } : null;
+      return w ? { member_no: w.member_no, listed: !!w.listed, active: w.active, last_active: w.last_active || w.created_at, trades: w.trades || [], other_work: w.other_work || null, voice_id: w.voice_id || null } : null;
     },
-    async updateMyWorker(token, listed, other) {
+    async updateMyWorker(token, listed, other, voice) {
       await wait(150);
       const d = demo.load(), w = token && d.workers.find(x => x.owner_token === token);
       if (!w) return null;
@@ -1760,8 +1814,9 @@ function demoStore() {
         if (cleanOther(other) && !otherOk(other)) throw { code: 'other' };
         w.other_work = (w.trades || []).indexOf('other') !== -1 && cleanOther(other) ? cleanOther(other) : null;
       }
+      if (voice !== null && voice !== undefined) w.voice_id = voice || null;
       w.last_active = new Date().toISOString(); demo.save();
-      return { member_no: w.member_no, listed: !!w.listed, active: w.active, last_active: w.last_active, trades: w.trades || [], other_work: w.other_work || null };
+      return { member_no: w.member_no, listed: !!w.listed, active: w.active, last_active: w.last_active, trades: w.trades || [], other_work: w.other_work || null, voice_id: w.voice_id || null };
     },
     async deleteMyWorker(token) {
       await wait(150);
@@ -1836,6 +1891,7 @@ function liveStore() {
       if (msg.indexOf('bad_other_work') !== -1 || msg.indexOf('other_work_check') !== -1) throw { code: 'other' };
       if (msg.indexOf('still_showing') !== -1) throw { code: 'showing' };
       if (msg.indexOf('show_again_limit') !== -1) throw { code: 'again_limit' };
+      if (msg.indexOf('bad_voice') !== -1 || msg.indexOf('too_many_voice') !== -1) throw { code: 'voice' };
       if (res.status === 409 || (data && data.code === '23505')) throw { code: 'duplicate' };
       if (path.indexOf('/auth/') === 0) throw { code: 'login', message: msg };
       if (res.status === 401 || res.status === 403 || (data && data.code === 'PGRST301')) throw { code: 'auth', message: msg };
@@ -1856,7 +1912,7 @@ function liveStore() {
   }
   const since = days => encodeURIComponent(new Date(Date.now() - days * 864e5).toISOString());
   const enc = encodeURIComponent;
-  const PUBLIC_COLS = 'id,job_no,created_at,shown_at,trade,other_work,workers_needed,area,when_day,wage,pay_unit,start_time,hours,landmark,employer_type,company_name,company_verified,contact_pref,employer_name,details,status,verified,approx_lat,approx_lng';
+  const PUBLIC_COLS = 'id,job_no,created_at,shown_at,voice_id,trade,other_work,workers_needed,area,when_day,wage,pay_unit,start_time,hours,landmark,employer_type,company_name,company_verified,contact_pref,employer_name,details,status,verified,approx_lat,approx_lng';
   return {
     listOpenJobs: () => call('/rest/v1/jobs?select=' + PUBLIC_COLS + '&status=eq.open&shown_at=gte.' + since(7) + '&order=shown_at.desc&limit=200'),
     jobContact: id => call('/rest/v1/rpc/job_contact', { method: 'POST', body: { p_job: id, p_device: deviceId() } }),
@@ -1866,11 +1922,14 @@ function liveStore() {
     myJob: (id, token) => call('/rest/v1/rpc/my_job', { method: 'POST', body: { p_id: id, p_token: token } }),
     closeMyJob: (id, token, outcome) => call('/rest/v1/rpc/close_my_job', { method: 'POST', body: { p_id: id, p_token: token, p_outcome: outcome } }),
     showMyJobAgain: (id, token) => call('/rest/v1/rpc/show_my_job_again', { method: 'POST', body: { p_id: id, p_token: token } }),
-    registerWorker: w => call('/rest/v1/rpc/register_worker2', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_source: w.source, p_lang: w.lang, p_device: deviceId(), p_listed: !!w.listed, p_token: w.owner_token || null, p_other_work: w.other_work || null } }),
+    registerWorker: w => call('/rest/v1/rpc/register_worker2', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_source: w.source, p_lang: w.lang, p_device: deviceId(), p_listed: !!w.listed, p_token: w.owner_token || null, p_other_work: w.other_work || null, p_voice_id: w.voice_id || null } }),
     listWorkersPublic: (trade, area) => call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null } }),
     workerContact: id => call('/rest/v1/rpc/worker_contact', { method: 'POST', body: { p_worker: id, p_device: deviceId() } }),
     myWorker: token => call('/rest/v1/rpc/my_worker', { method: 'POST', body: { p_token: token } }),
-    updateMyWorker: (token, listed, other) => call('/rest/v1/rpc/update_my_worker', { method: 'POST', body: other === undefined ? { p_token: token, p_listed: listed } : { p_token: token, p_listed: listed, p_other_work: other } }),
+    updateMyWorker: (token, listed, other, voice) => call('/rest/v1/rpc/update_my_worker', { method: 'POST', body: Object.assign({ p_token: token, p_listed: listed },
+      other === undefined ? {} : { p_other_work: other }, voice === undefined ? {} : { p_voice: voice }) }),
+    addVoice: (data, mime, seconds) => call('/rest/v1/rpc/add_voice_note', { method: 'POST', body: { p_data: data, p_mime: mime, p_seconds: seconds, p_device: deviceId() } }),
+    getVoice: id => call('/rest/v1/rpc/get_voice_note', { method: 'POST', body: { p_id: id } }),
     deleteMyWorker: token => call('/rest/v1/rpc/delete_my_worker', { method: 'POST', body: { p_token: token } }),
     report: (job_id, reason) => call('/rest/v1/reports', { method: 'POST', body: { job_id, reason }, prefer: 'return=minimal' }),
     admin: {
@@ -2152,6 +2211,94 @@ const TRADE_COLOR = { labour: '#2F7D32', mason: '#B5482A', painter: '#1D4ED8', p
   welder: '#475569', tiler: '#0F766E', driver: '#B45309', porter: '#57534E', cleaner: '#0369A1', cook: '#C2410C', guard: '#1E3A8A',
   garden: '#15803D', tailor: '#BE185D', other: '#4B5563' };
 function tradeColor(id) { return TRADE_COLOR[id] || TRADE_COLOR.other; }
+/* ---------- Voice notes (version 8.1): record instead of typing, or as well ---------- */
+const VOICE_MAX = 30;
+function voiceType() {
+  if (!window.MediaRecorder || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return null;
+  for (const m of ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/aac']) {
+    try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) { /* try the next */ }
+  }
+  return '';
+}
+function voiceBox(v, label, onChange) {
+  if (voiceType() === null) return null;           // this phone can't record: typing only
+  const wrap = h('div', { class: 'voice-box' });
+  const secs = () => Math.max(0, Math.round((Date.now() - (v.started || Date.now())) / 1000));
+  const stop = () => { if (v.rec && v.rec.state !== 'inactive') v.rec.stop(); };
+  const start = async () => {
+    v.error = '';
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } }); }
+    catch (e) { v.error = t('voiceNoMic'); draw(); return; }
+    const type = voiceType();
+    let rec;
+    try { rec = new MediaRecorder(stream, Object.assign(type ? { mimeType: type } : {}, { audioBitsPerSecond: 16000 })); }
+    catch (e) { try { rec = new MediaRecorder(stream); } catch (e2) { stream.getTracks().forEach(tr => tr.stop()); v.error = t('voiceNoMic'); draw(); return; } }
+    const chunks = [];
+    rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach(tr => tr.stop()); clearInterval(v.timer);
+      const mime = (rec.mimeType || type || 'audio/webm').split(';')[0];
+      v.blob = new Blob(chunks, { type: mime }); v.mime = mime; v.seconds = Math.min(VOICE_MAX, Math.max(1, secs()));
+      v.recording = false; v.id = null;
+      if (v.url) URL.revokeObjectURL(v.url);
+      v.url = URL.createObjectURL(v.blob); draw();
+      if (onChange) onChange();
+    };
+    v.rec = rec; v.started = Date.now(); v.recording = true; rec.start(1000);
+    v.timer = setInterval(() => { if (secs() >= VOICE_MAX) stop(); else draw(); }, 500);
+    draw();
+  };
+  const clear = () => { if (v.url) URL.revokeObjectURL(v.url); v.blob = null; v.url = null; v.id = null; v.seconds = 0; draw(); if (onChange) onChange(); };
+  const mmss = n => num(Math.floor(n / 60)) + ':' + num(String(n % 60).padStart(2, '0'));
+  function draw() {
+    wrap.textContent = '';
+    wrap.append(h('p', { class: 'label' }, svgIcon('voicemic'), label || t('voiceLabel')));
+    if (v.recording) {
+      wrap.append(h('div', { class: 'voice-row' },
+        h('span', { class: 'rec-dot', 'aria-hidden': 'true' }),
+        h('span', { class: 'rec-time', 'aria-live': 'polite' }, mmss(secs()) + ' / ' + mmss(VOICE_MAX)),
+        h('button', { class: 'btn btn-primary', type: 'button', onclick: stop }, svgIcon('voicestop'), t('voiceStop'))));
+    } else if (v.url) {
+      wrap.append(h('audio', { controls: true, src: v.url, preload: 'metadata' }),
+        h('div', { class: 'voice-row' }, h('button', { class: 'btn btn-quiet', type: 'button', onclick: clear }, svgIcon('voicetrash'), t('voiceDelete'))));
+    } else {
+      wrap.append(h('div', { class: 'voice-row' }, h('button', { class: 'btn btn-voice', type: 'button', onclick: start }, svgIcon('voicemic'), t('voiceRecord'))),
+        h('p', { class: 'hint' }, t('voiceHint')));
+    }
+    if (v.error) wrap.append(h('p', { class: 'form-error', role: 'alert' }, v.error));
+  }
+  draw();
+  return wrap;
+}
+function blobToB64(blob) {
+  return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1] || ''); fr.onerror = rej; fr.readAsDataURL(blob); });
+}
+async function voiceUpload(v) {
+  if (!v || !v.blob) return null;
+  if (v.id) return v.id;
+  const id = await store.addVoice(await blobToB64(v.blob), v.mime, v.seconds);
+  v.id = id; return id;
+}
+let voicePlaying = null;
+function voicePlayBtn(id) {
+  if (!id) return null;
+  const playing = voicePlaying && voicePlaying.id === id;
+  return h('button', { class: 'btn btn-quiet btn-listen', type: 'button', 'aria-pressed': playing ? 'true' : 'false', onclick: async () => {
+    if (voicePlaying) { const was = voicePlaying.id; voicePlaying.audio.pause(); URL.revokeObjectURL(voicePlaying.url); voicePlaying = null; refreshMain(); if (was === id) return; }
+    try {
+      const n = await store.getVoice(id);
+      if (!n || !n.data) { toast(t('voiceGone')); return; }
+      const bytes = Uint8Array.from(atob(String(n.data).replace(/\s+/g, '')), c => c.charCodeAt(0));
+      const url = URL.createObjectURL(new Blob([bytes], { type: n.mime || 'audio/webm' }));
+      const audio = new Audio(url);
+      voicePlaying = { id, audio, url };
+      audio.onended = () => { if (voicePlaying && voicePlaying.id === id) { URL.revokeObjectURL(url); voicePlaying = null; refreshMain(); } };
+      refreshMain();
+      await audio.play();
+    } catch (e) { toast(t('errNetwork')); }
+  } }, svgIcon(playing ? 'voicestop' : 'voiceplay'), playing ? t('voiceStop') : t('voiceListen'));
+}
 function figureEl(color) {
   const doc = new DOMParser().parseFromString('<svg xmlns="' + SVGNS + '" viewBox="0 0 64 64"><circle cx="32" cy="24" r="12" fill="' + color + '"/><path d="M18 18c2-9 26-9 28 0z" fill="#F2A900"/><path d="M8 64c2-14 12-20 24-20s22 6 24 20z" fill="' + color + '"/></svg>', 'image/svg+xml');
   const svg = document.importNode(doc.documentElement, true); svg.setAttribute('class', 'fig'); svg.setAttribute('aria-hidden', 'true');
@@ -2336,6 +2483,7 @@ function jobCard(job) {
         : null),
     job.approx_lat != null && job.approx_lng != null && (state.openMaps || {})[job.id] ? jobMapBox(job) : null,
     job.details ? h('p', { class: 'job-details' }, job.details) : null,
+    voicePlayBtn(job.voice_id),
     isBiz
       ? h('p', { class: 'job-who' }, svgIcon('building'), job.company_name, job.company_verified ? h('span', { class: 'badge ok' }, svgIcon('shield'), t('verifiedCompany')) : null)
       : (job.employer_name ? h('p', { class: 'job-who' }, svgIcon('user'), job.employer_name) : null),
@@ -2514,7 +2662,8 @@ function workerCard(w) {
           trades.length > 3 ? h('span', { class: 'chip' }, '+' + num(trades.length - 3)) : null,
           h('span', { class: 'chip' }, svgIcon('pin'), areaName(areaById(w.area))),
           recent ? h('span', { class: 'chip active' }, h('i', { class: 'dot', 'aria-hidden': 'true' }), t('activeNow'))
-                 : h('span', { class: 'chip' }, svgIcon('clock'), t('workerSeen', { t: ago(w.last_active || w.joined) }))))),
+                 : h('span', { class: 'chip' }, svgIcon('clock'), t('workerSeen', { t: ago(w.last_active || w.joined) }))),
+        voicePlayBtn(w.voice_id))),
     phone
       ? h('div', { class: 'reveal' },
           h('p', { class: 'reveal-num' }, h('bdi', { dir: 'ltr' }, displayPhone(phone))),
@@ -2594,12 +2743,27 @@ function myWorkerPanel() {
     refreshMain();
   };
   const hasOther = (w.trades || []).indexOf('other') !== -1;
+  state.myVoice = state.myVoice || {};
+  const saveVoice = async () => {
+    try {
+      const id = await voiceUpload(state.myVoice);
+      const r = await store.updateMyWorker(mine.token, null, undefined, id || '');
+      if (r) state.myWorker = r;
+      state.myVoice = {}; workersLoadedAt = 0; toast(t('myProfileSaved'));
+    } catch (e) { state.myVoice.error = t('voiceFail'); }
+    refreshMain();
+  };
   return h('section', { class: 'mine my-worker' },
     h('h2', null, t('myProfileTitle')),
     hasOther ? h('div', { class: 'my-other' },
       field(t('myOtherWorkQ'), h('input', { id: 'my-other', type: 'text', maxlength: 30, value: otherVal, oninput: ev => { otherVal = ev.target.value; } }),
         { id: 'my-other', hint: t('otherWorkHint'), error: state.myOtherError ? t('errOtherWork') : null }),
       h('button', { class: 'btn btn-quiet', type: 'button', onclick: saveOther }, t('saveBtn'))) : null,
+    h('div', { class: 'my-voice' },
+      w.voice_id ? h('div', { class: 'voice-row' }, h('span', { class: 'label' }, t('voiceMine')), voicePlayBtn(w.voice_id),
+        h('button', { class: 'btn btn-quiet', type: 'button', onclick: async () => { try { const r = await store.updateMyWorker(mine.token, null, undefined, ''); if (r) state.myWorker = r; workersLoadedAt = 0; toast(t('myProfileSaved')); } catch (e) { toast(t('errNetwork')); } refreshMain(); } }, svgIcon('voicetrash'), t('voiceDelete'))) : null,
+      voiceBox(state.myVoice, null, () => refreshMain()),
+      state.myVoice.url ? h('button', { class: 'btn btn-primary', type: 'button', onclick: saveVoice }, t('saveBtn')) : null),
     h('p', { class: 'chips' }, h('span', { class: 'chip' + (shown ? ' ok' : '') }, svgIcon('people'), shown ? t('myProfileShown') : t('myProfileHidden'))),
     w.listed && w.active ? h('p', { class: 'hint' }, expired ? t('myProfileExpired') : t('myProfileExpires', { d: num(days) })) : null,
     h('div', { class: 'mine-actions' },
@@ -2713,6 +2877,7 @@ function viewPost() {
       field(t('qPhone'), h('input', { id: 'p-phone', type: 'tel', dir: 'ltr', inputmode: 'tel', autocomplete: 'tel', maxlength: 16, placeholder: lang === 'en' ? '07XX XXX XXX' : '۰۷۰۰ ۱۲۳ ۴۵۶', value: p.phone, oninput: ev => { p.phone = ev.target.value; } }), { id: 'p-phone', hint: t('phoneShownNote'), error: e.phone }),
       field(t('contactPrefQ'), seg([['both', t('prefBoth')], ['call', t('prefCall')], ['whatsapp', t('prefWa')]], () => p.pref, v => { p.pref = v; }, 'p-pref-label'), { group: true, id: 'p-pref' }),
       field(t('qDetails'), h('textarea', { id: 'p-details', maxlength: 300, placeholder: t('detailsPh'), oninput: ev => { p.details = ev.target.value; } }, p.details), { id: 'p-details', optional: true }),
+      voiceBox(p.voice || (p.voice = {})),
       h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', oninput: ev => { p.hp = ev.target.value; } })))
     ];
   }
@@ -2758,7 +2923,11 @@ async function submitPost(ev) {
   state.postSending = true; refreshMain();
   const id = uuid(), token = uuid();
   try {
+    let voiceId = null;
+    try { voiceId = await voiceUpload(p.voice); }
+    catch (ve) { state.postSending = false; if (p.voice) p.voice.error = t('voiceFail'); refreshMain(); return; }
     await store.addJob({
+      voice_id: voiceId,
       id, owner_token: token,
       trade: p.trade, other_work: p.trade === 'other' ? cleanOther(p.other) : null, workers_needed: p.count, area: p.area, when_day: p.when,
       wage, pay_unit: p.unit, start_time: p.start || null, hours: p.hours ? parseInt(p.hours, 10) : null,
@@ -2814,6 +2983,7 @@ function viewRegister() {
       field(t('qWhere'), areaSelect('r-area', r.area, v => { r.area = v; }, 'chooseArea'), { id: 'r-area', error: e.area }),
       field(t('qPhone'), h('input', { id: 'r-phone', type: 'tel', dir: 'ltr', inputmode: 'tel', autocomplete: 'tel', maxlength: 16, placeholder: lang === 'en' ? '07XX XXX XXX' : '۰۷۰۰ ۱۲۳ ۴۵۶', value: r.phone, oninput: ev => { r.phone = ev.target.value; } }), { id: 'r-phone', hint: r.listed === 'public' ? t('privacyNotePublic') : t('privacyNote'), error: e.phone }),
       field(t('qName'), h('input', { id: 'r-name', type: 'text', autocomplete: 'name', maxlength: 60, value: r.name, oninput: ev => { r.name = ev.target.value; } }), { id: 'r-name', hint: t('nameHint'), error: e.name }),
+      voiceBox(r.voice || (r.voice = {})),
       field(t('qListed'), frag(
         seg([['public', t('listedPublic')], ['team', t('listedTeam')]], () => r.listed, v => { r.listed = v; refreshMain(); }, 'r-listed-label'),
         r.listed === 'public' ? h('p', { class: 'hint' }, t('listedPublicNote')) : null), { group: true, id: 'r-listed' }),
@@ -2838,7 +3008,10 @@ async function submitRegister(ev) {
   state.regSending = true; refreshMain();
   try {
     const token = r.helper ? null : uuid();
-    state.regNumber = await store.registerWorker({ name: r.name.trim().slice(0, 60), phone, trades: r.trades.slice(0, 16), area: r.area, source: r.helper ? 'helper' : 'self', lang, listed: r.listed === 'public', owner_token: token,
+    let voiceId = null;
+    try { voiceId = await voiceUpload(r.voice); }
+    catch (ve) { state.regSending = false; if (r.voice) r.voice.error = t('voiceFail'); refreshMain(); return; }
+    state.regNumber = await store.registerWorker({ voice_id: voiceId, name: r.name.trim().slice(0, 60), phone, trades: r.trades.slice(0, 16), area: r.area, source: r.helper ? 'helper' : 'self', lang, listed: r.listed === 'public', owner_token: token,
       other_work: r.trades.indexOf('other') !== -1 ? cleanOther(r.other) : null });
     state.regDone = true; state.regAlready = false; state.regListed = r.listed === 'public';
     if (token) { ls.set('kaaryab-my-worker', { token, no: state.regNumber, at: new Date().toISOString() }); state.myWorker = null; state.myWorkerLoaded = false; }
