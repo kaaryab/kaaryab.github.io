@@ -476,7 +476,7 @@ const CONFIG = {
   whatsappChannel: '',   // e.g. 'https://whatsapp.com/channel/XXXXXXXX'
   facebook: 'https://www.facebook.com/share/1GzVrporGh/',          // full link to the Facebook page
   instagram: 'https://www.instagram.com/karajobs_af/',         // full link to the Instagram page
-  minShowDays: 7,        // launch period: every job shows at least this many days (keep equal to min_show_days in the database)
+  minShowDays: 60,       // a job shows until it is filled or removed, up to 60 days (the nightly clean-up removes the employer's details then); keep equal to min_show_days in the database
   telegram: '',          // full link to the Telegram channel
   defaultLang: 'fa'      // 'fa' (Farsi), 'ps' (Pashto) or 'en'
 };
