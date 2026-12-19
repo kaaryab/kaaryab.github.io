@@ -885,6 +885,7 @@ drop function if exists public.is_owner();
 --   records of employer numbers shown after 30 days, worker numbers shown after 60 days,
 --     and sign-up records after 2 days (the periods the database already used);
 --   the scheduler's own run history after 30 days.
+--   (8.1) voice notes and (8.4) work photos that no job or worker uses any more, after 2 hours.
 -- It works in batches of 1,000 rows, skips any row someone is using at that moment, and stops
 -- after 20 seconds; whatever is left waits for the next night. It can't slow the app down.
 -- A checked employer stays trusted after their number is removed: a scrambled form of the
@@ -999,7 +1000,7 @@ as $$
 declare
   t_end timestamptz := clock_timestamp() + make_interval(secs => greatest(coalesce(p_seconds, 20), 0));
   n int;
-  n_jobs int := 0; n_workers int := 0; n_jv int := 0; n_wv int := 0; n_su int := 0; n_cron int := 0; n_voice int := 0;
+  n_jobs int := 0; n_workers int := 0; n_jv int := 0; n_wv int := 0; n_su int := 0; n_cron int := 0; n_voice int := 0; n_photo int := 0;
 begin
   -- 1. Jobs posted 60+ days ago: keep the trust of checked numbers, then remove name, number and details
   loop
@@ -1068,6 +1069,19 @@ begin
     end loop;
   end if;
 
+  -- 3c. Work photos no worker uses any more (version 8.4), after the same 2-hour grace
+  if to_regclass('public.work_photos') is not null then
+    loop
+      delete from public.work_photos p where p.id in (
+        select f.id from public.work_photos f
+        where f.created_at < now() - interval '2 hours'
+          and not exists (select 1 from public.workers w where w.photo_id = f.id)
+        limit 1000 for update skip locked);
+      get diagnostics n = row_count; n_photo := n_photo + n;
+      exit when n < 1000 or clock_timestamp() > t_end;
+    end loop;
+  end if;
+
   -- 4. The scheduler's own history (only when Cron is switched on)
   if to_regclass('cron.job_run_details') is not null then
     execute 'delete from cron.job_run_details where end_time < now() - interval ''30 days''';
@@ -1075,7 +1089,7 @@ begin
   end if;
 
   return json_build_object('jobs_cleared', n_jobs, 'workers_removed', n_workers,
-    'job_number_views', n_jv, 'worker_number_views', n_wv, 'signups', n_su, 'cron_history', n_cron, 'voice_notes', n_voice);
+    'job_number_views', n_jv, 'worker_number_views', n_wv, 'signups', n_su, 'cron_history', n_cron, 'voice_notes', n_voice, 'work_photos', n_photo);
 end;
 $$;
 revoke all on function private.nightly_cleanup(int) from public, anon, authenticated;
@@ -1379,13 +1393,14 @@ grant execute on function public.update_my_worker(uuid, boolean, text) to anon, 
 --   hold_new_employers: 'off' = every job goes live as soon as it is posted (owner's choice, 12 Dec 2026);
 --     'on' = a new number's first job waits for the team ("new employers checked first", version 5.1).
 --     To switch it back on:  update private.settings set value = 'on' where key = 'hold_new_employers';
---   min_show_days: every job shows at least this many days while Kara is new ('7'); '0' = only the job's own day
+--   min_show_days: every job shows at least this many days. Owner's choice (19 Dec 2026): '60', so a job shows until it is
+--     filled or removed, up to the 60 days after which the nightly clean-up removes the employer's details. '0' = only the job's own day
 --     (today 20 h, tomorrow 44 h, this week 7 days).
 --     To change it:  update private.settings set value = '0' where key = 'min_show_days';
 -- Re-running this file never overwrites a value the owner has changed.
 -- ============================================================
 insert into private.settings (key, value) values ('hold_new_employers', 'off') on conflict (key) do nothing;
-insert into private.settings (key, value) values ('min_show_days', '7') on conflict (key) do nothing;
+insert into private.settings (key, value) values ('min_show_days', '60') on conflict (key) do nothing;
 
 create or replace function private.setting(p_key text)
 returns text
@@ -1631,4 +1646,266 @@ end;
 $$;
 revoke all on function public.update_my_worker(uuid, boolean, text, text) from public;
 grant execute on function public.update_my_worker(uuid, boolean, text, text) to anon, authenticated;
+
+-- ============================================================
+-- Version 8.4: stronger worker profiles (owner's choice, 19 Dec 2026)
+-- All optional for the worker: years of experience, one line about their work (no numbers or links),
+-- whether they have their own tools (for drivers: their own vehicle), and one photo of their work.
+-- A work photo is kept in the database like a voice note (up to 250 KB, JPEG or WebP, no keys) and shows
+-- publicly only after the team approves it. The team can also mark a worker "Kara has talked to them"
+-- (kara_checked_at) after a real conversation, for example on WhatsApp. The public list shows the
+-- approved photo, the badge and the new details; nothing else about the worker becomes public.
+-- ============================================================
+alter table public.workers add column if not exists experience text;
+alter table public.workers drop constraint if exists workers_experience_check;
+alter table public.workers add constraint workers_experience_check check (experience in ('lt1', 'y1_3', 'y3_10', 'y10p'));
+alter table public.workers add column if not exists intro text;
+alter table public.workers drop constraint if exists workers_intro_check;
+alter table public.workers add constraint workers_intro_check check (char_length(intro) between 2 and 80 and intro !~ '[0-9۰-۹٠-٩@:/<>]');
+alter table public.workers add column if not exists own_tools boolean;
+alter table public.workers add column if not exists kara_checked_at timestamptz;
+alter table public.workers add column if not exists photo_id uuid;
+
+create table if not exists public.work_photos (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  mime text not null check (mime in ('image/jpeg', 'image/webp')),
+  data bytea not null check (octet_length(data) between 1000 and 250000),
+  approved boolean not null default false,
+  device text,
+  ip_hash text
+);
+alter table public.work_photos enable row level security;
+revoke all on public.work_photos from public, anon, authenticated;
+grant select (id, created_at, mime, approved) on public.work_photos to authenticated;
+grant update (approved) on public.work_photos to authenticated;
+drop policy if exists "team reads work photos" on public.work_photos;
+create policy "team reads work photos" on public.work_photos for select to authenticated using (private.is_admin());
+drop policy if exists "team approves work photos" on public.work_photos;
+create policy "team approves work photos" on public.work_photos for update to authenticated using (private.is_admin()) with check (private.is_admin());
+create index if not exists work_photos_recent on public.work_photos (created_at);
+alter table public.workers drop constraint if exists workers_photo_fk;
+alter table public.workers add constraint workers_photo_fk foreign key (photo_id) references public.work_photos (id) on delete set null;
+create index if not exists workers_photo on public.workers (photo_id) where photo_id is not null;
+
+-- A new photo: anyone may add one (limits per phone and per connection); it shows nowhere until a worker links it and the team approves it
+create or replace function public.add_work_photo(p_data text, p_mime text, p_device text default null)
+returns uuid
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v bytea;
+  v_mime text := lower(split_part(coalesce(p_mime, ''), ';', 1));
+  v_dev text := left(nullif(p_device, ''), 64);
+  v_ip text := public.client_ip_hash();
+  v_id uuid;
+begin
+  begin
+    v := decode(coalesce(p_data, ''), 'base64');
+  exception when others then
+    raise exception 'bad_photo';
+  end;
+  if v_mime not in ('image/jpeg', 'image/webp') or octet_length(v) < 1000 or octet_length(v) > 250000 then
+    raise exception 'bad_photo';
+  end if;
+  -- the bytes must really be a JPEG or WebP picture
+  if not ((v_mime = 'image/jpeg' and substring(v from 1 for 3) = '\xffd8ff'::bytea)
+       or (v_mime = 'image/webp' and substring(v from 1 for 4) = '\x52494646'::bytea and substring(v from 9 for 4) = '\x57454250'::bytea)) then
+    raise exception 'bad_photo';
+  end if;
+  if (v_dev is not null and (select count(*) from public.work_photos
+        where device = v_dev and created_at > now() - interval '1 hour') >= 6)
+     or (select count(*) from public.work_photos
+        where ip_hash = v_ip and created_at > now() - interval '1 hour') >= 200 then
+    raise exception 'too_many_photos';
+  end if;
+  insert into public.work_photos (mime, data, device, ip_hash) values (v_mime, v, v_dev, v_ip) returning id into v_id;
+  return v_id;
+end;
+$$;
+revoke all on function public.add_work_photo(text, text, text) from public;
+grant execute on function public.add_work_photo(text, text, text) to anon, authenticated;
+
+-- Showing a photo: only an approved photo on a worker who is shown publicly (or any photo, for the team)
+create or replace function public.get_work_photo(p_id uuid)
+returns json
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select json_build_object('mime', p.mime, 'data', encode(p.data, 'base64'))
+    from public.work_photos p
+   where p.id = p_id
+     and ((p.approved and exists (select 1 from public.workers w where w.photo_id = p.id and w.listed and w.active
+                                   and w.last_active > now() - interval '30 days'))
+          or private.is_admin());
+$$;
+revoke all on function public.get_work_photo(uuid) from public;
+grant execute on function public.get_work_photo(uuid) to anon, authenticated;
+
+-- A photo a worker may link: new (under 2 hours), not yet approved, and not on anyone's profile
+create or replace function private.photo_linkable(p_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (select 1 from public.work_photos p where p.id = p_id and not p.approved and p.created_at > now() - interval '2 hours')
+     and not exists (select 1 from public.workers w where w.photo_id = p_id);
+$$;
+revoke all on function private.photo_linkable(uuid) from public, anon, authenticated;
+
+drop function if exists public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text, uuid);
+create or replace function public.register_worker2(p_name text, p_phone text, p_trades text[], p_area text, p_source text,
+  p_lang text, p_device text, p_listed boolean, p_token uuid, p_other_work text default null, p_voice_id uuid default null,
+  p_experience text default null, p_intro text default null, p_own_tools boolean default null, p_photo_id uuid default null)
+returns bigint
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v bigint;
+  v_other text := public.tidy_other_work(p_other_work);
+  v_intro text := public.tidy_other_work(p_intro);
+begin
+  if v_other is not null and (char_length(v_other) not between 2 and 30 or v_other ~ '[0-9۰-۹٠-٩@:/<>]') then
+    raise exception 'bad_other_work';
+  end if;
+  if p_voice_id is not null and not exists (select 1 from public.voice_notes where id = p_voice_id) then
+    raise exception 'bad_voice';
+  end if;
+  if p_experience is not null and p_experience not in ('lt1', 'y1_3', 'y3_10', 'y10p') then
+    raise exception 'bad_experience';
+  end if;
+  if v_intro is not null and (char_length(v_intro) not between 2 and 80 or v_intro ~ '[0-9۰-۹٠-٩@:/<>]') then
+    raise exception 'bad_intro';
+  end if;
+  if p_photo_id is not null and not private.photo_linkable(p_photo_id) then
+    raise exception 'bad_photo';
+  end if;
+  v := public.register_worker(p_name, p_phone, p_trades, p_area, p_source, p_lang, p_device);
+  update public.workers set listed = coalesce(p_listed, false), owner_token = p_token, last_active = now(),
+         other_work = v_other, voice_id = p_voice_id,
+         experience = p_experience, intro = v_intro, own_tools = p_own_tools, photo_id = p_photo_id
+   where member_no = v;
+  return v;
+end;
+$$;
+revoke all on function public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text, uuid, text, text, boolean, uuid) from public;
+grant execute on function public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text, uuid, text, text, boolean, uuid) to anon, authenticated;
+
+drop function if exists public.list_workers(text, text);
+create or replace function public.list_workers(p_trade text default null, p_area text default null)
+returns table (id uuid, name text, trades text[], area text, joined timestamptz, last_active timestamptz, other_work text, voice_id uuid,
+               experience text, intro text, own_tools boolean, kara_checked boolean, photo_id uuid)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select w.id, w.name, w.trades, w.area, w.created_at, w.last_active, w.other_work, w.voice_id,
+         w.experience, w.intro, w.own_tools, w.kara_checked_at is not null,
+         case when exists (select 1 from public.work_photos p where p.id = w.photo_id and p.approved) then w.photo_id end
+    from public.workers w
+   where w.listed and w.active and w.last_active > now() - interval '30 days'
+     and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
+     and (coalesce(p_area, '') = '' or w.area = p_area)
+   order by w.last_viewed_at asc nulls first, w.last_active desc
+   limit 100;
+$$;
+revoke all on function public.list_workers(text, text) from public;
+grant execute on function public.list_workers(text, text) to anon, authenticated;
+
+create or replace function public.my_worker(p_token uuid)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  w record;
+begin
+  select member_no, listed, active, last_active, trades, other_work, voice_id, experience, intro, own_tools, kara_checked_at, photo_id
+    into w from public.workers where owner_token = p_token;
+  if not found then
+    return null;
+  end if;
+  return json_build_object('member_no', w.member_no, 'listed', w.listed, 'active', w.active, 'last_active', w.last_active,
+    'trades', w.trades, 'other_work', w.other_work, 'voice_id', w.voice_id,
+    'experience', w.experience, 'intro', w.intro, 'own_tools', w.own_tools, 'kara_checked', w.kara_checked_at is not null,
+    'photo_id', w.photo_id, 'photo_approved', coalesce((select p.approved from public.work_photos p where p.id = w.photo_id), false));
+end;
+$$;
+revoke all on function public.my_worker(uuid) from public;
+grant execute on function public.my_worker(uuid) to anon, authenticated;
+
+drop function if exists public.update_my_worker(uuid, boolean, text, text);
+-- Every p_ value: null = leave as it is; '' = clear it. p_own_tools is 'yes' or 'no'; p_photo is a new photo's id.
+create or replace function public.update_my_worker(p_token uuid, p_listed boolean, p_other_work text default null, p_voice text default null,
+  p_experience text default null, p_intro text default null, p_own_tools text default null, p_photo text default null)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_other text := public.tidy_other_work(p_other_work);
+  v_intro text := public.tidy_other_work(p_intro);
+  v_voice uuid;
+  v_photo uuid;
+begin
+  if v_other is not null and (char_length(v_other) not between 2 and 30 or v_other ~ '[0-9۰-۹٠-٩@:/<>]') then
+    raise exception 'bad_other_work';
+  end if;
+  if nullif(p_voice, '') is not null then
+    begin
+      v_voice := p_voice::uuid;
+    exception when others then
+      raise exception 'bad_voice';
+    end;
+    if not exists (select 1 from public.voice_notes where id = v_voice) then
+      raise exception 'bad_voice';
+    end if;
+  end if;
+  if nullif(p_experience, '') is not null and p_experience not in ('lt1', 'y1_3', 'y3_10', 'y10p') then
+    raise exception 'bad_experience';
+  end if;
+  if v_intro is not null and (char_length(v_intro) not between 2 and 80 or v_intro ~ '[0-9۰-۹٠-٩@:/<>]') then
+    raise exception 'bad_intro';
+  end if;
+  if p_own_tools is not null and p_own_tools not in ('', 'yes', 'no') then
+    raise exception 'bad_tools';
+  end if;
+  if nullif(p_photo, '') is not null then
+    begin
+      v_photo := p_photo::uuid;
+    exception when others then
+      raise exception 'bad_photo';
+    end;
+    if not private.photo_linkable(v_photo) then
+      raise exception 'bad_photo';
+    end if;
+  end if;
+  update public.workers
+     set listed = coalesce(p_listed, listed), last_active = now(),
+         other_work = case when p_other_work is null then other_work else v_other end,
+         voice_id = case when p_voice is null then voice_id when p_voice = '' then null else v_voice end,
+         experience = case when p_experience is null then experience else nullif(p_experience, '') end,
+         intro = case when p_intro is null then intro else v_intro end,
+         own_tools = case when p_own_tools is null then own_tools when p_own_tools = '' then null else p_own_tools = 'yes' end,
+         photo_id = case when p_photo is null then photo_id when p_photo = '' then null else v_photo end
+   where owner_token = p_token;
+  if not found then
+    return null;
+  end if;
+  return public.my_worker(p_token);
+end;
+$$;
+revoke all on function public.update_my_worker(uuid, boolean, text, text, text, text, text, text) from public;
+grant execute on function public.update_my_worker(uuid, boolean, text, text, text, text, text, text) to anon, authenticated;
 

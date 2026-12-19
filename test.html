@@ -454,6 +454,23 @@ html[dir="ltr"] .chev.flip{transform:none}
   .home-title .squig path{stroke-dashoffset:0}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}
 }
+/* 8.4: worker cards with a scene or a work photo, and stronger profiles */
+.job.worker.job-scene .job-body{padding:14px 16px 2px}
+.scene.w-scene{height:130px}
+.scene .w-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.scene .w-tag{position:absolute;bottom:10px;inset-inline-start:12px;background:rgba(0,0,0,.62);color:#FFFFFF;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:700}
+.chip.checked{background:#E7F3E8;color:#1E5A22;font-weight:700}
+.w-summary{margin:2px 0 6px;color:#3A3A3A;font-size:.95rem;font-weight:600}
+.w-intro{margin:8px 0 4px;font-size:1rem;line-height:1.6;color:#1A1A1A;background:#F6F3EC;border-radius:12px;padding:8px 12px}
+.stronger{margin:8px 0 14px;padding:14px 14px 4px;border:1.5px dashed #D9D2C3;border-radius:16px;background:#FFFCF5}
+.stronger-title{font-size:1.1rem;margin:0 0 4px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1.5px solid #D6D6D6;background:#FFFFFF;color:#0E0E0E;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:#0E0E0E;color:#FFFFFF;border-color:#0E0E0E}
+.photo-pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative}
+.photo-pick img{width:120px;height:90px;object-fit:cover;border-radius:12px;border:1px solid #E2E2E2}
+.photo-pick input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.admin-photo{width:180px;height:135px;object-fit:cover;border-radius:10px;display:block;margin:8px 0}
 </style>
 </head>
 <body>
@@ -519,7 +536,7 @@ const STR = {
     iWantWork: 'کار می‌خواهم',
     iWantWorkSub: 'کارها را ببینید و مستقیم زنگ بزنید',
     iNeedWorkers: 'کارگر می‌خواهم',
-    iNeedWorkersSub: 'در یک دقیقه کار اعلان کنید',
+    iNeedWorkersSub: 'کارگرها را ببینید و مستقیم زنگ بزنید',
     jobsNew: '{n} کار تازه',
     workersReady: '{n} کارگر آماده',
     newBadge: 'تازه',
@@ -536,6 +553,38 @@ const STR = {
     voiceFail: 'صدا فرستاده نشد. دوباره کوشش کنید.',
     voiceGone: 'این صدا دیگر در دسترس نیست.',
     voiceMine: 'صدای شما',
+    strongerTitle: 'پروفایل قوی‌تر',
+    strongerSub: 'اختیاری است، ولی کارفرماها به کارگری که تجربه و کارش را می‌بینند بیشتر زنگ می‌زنند.',
+    expQ: 'چند سال تجربه دارید؟',
+    exp_lt1: 'کمتر از ۱ سال',
+    exp_y1_3: '۱ تا ۳ سال',
+    exp_y3_10: '۳ تا ۱۰ سال',
+    exp_y10p: 'بیشتر از ۱۰ سال',
+    expShort_lt1: 'کمتر از ۱ سال تجربه',
+    expShort_y1_3: '۱ تا ۳ سال تجربه',
+    expShort_y3_10: '۳ تا ۱۰ سال تجربه',
+    expShort_y10p: 'بیشتر از ۱۰ سال تجربه',
+    toolsQ: 'ابزار کار خود را دارید؟',
+    vehicleQ: 'موتر خود را دارید؟',
+    ynYes: 'بلی',
+    ynNo: 'نخیر',
+    ownTools: 'ابزار خود را دارد',
+    ownVehicle: 'موتر خود را دارد',
+    introQ: 'یک جمله دربارهٔ کار خود',
+    introHint: 'مثلاً: سیم‌کشی خانه و نصب سولر. شماره تلفن ننویسید.',
+    errIntro: 'از ۲ تا ۸۰ حرف بنویسید، بدون شماره یا لینک.',
+    photoQ: 'عکس کار شما',
+    photoHint: 'عکس کاری که کرده‌اید، مثلاً دیوار یا سیم‌کشی. عکس آدم یا مدارک نگذارید. بعد از دیدن تیم کارا نشان داده می‌شود.',
+    photoChoose: 'انتخاب عکس',
+    photoRemove: 'حذف عکس',
+    photoPending: 'عکس شما بعد از دیدن تیم کارا نشان داده می‌شود',
+    photoShown: 'عکس شما به کارفرماها نشان داده می‌شود',
+    photoFail: 'عکس فرستاده نشد. دوباره کوشش کنید.',
+    photoBad: 'این فایل عکس نیست. یک عکس دیگر انتخاب کنید.',
+    workPhotoAlt: 'عکس کار این کارگر',
+    workPhotoTag: 'عکس کار',
+    karaChecked: 'کارا با او صحبت کرده',
+    orPostJob: 'یا در یک دقیقه کار اعلان کنید',
     freeTitle: 'این خدمت رایگان است',
     freeBody: 'هرگز برای پیدا کردن کار به کسی پول ندهید. اگر کسی پول خواست، گزارش دهید.',
     latestJobs: 'تازه‌ترین کارها',
@@ -776,7 +825,7 @@ const STR = {
     iWantWork: 'کار غواړم',
     iWantWorkSub: 'کارونه وګورئ او مستقیم زنګ ووهئ',
     iNeedWorkers: 'کارګر غواړم',
-    iNeedWorkersSub: 'په یوه دقیقه کې کار اعلان کړئ',
+    iNeedWorkersSub: 'کارګران وګورئ او مستقیم زنګ ووهئ',
     jobsNew: '{n} تازه کارونه',
     workersReady: '{n} چمتو کارګران',
     newBadge: 'نوی',
@@ -793,6 +842,38 @@ const STR = {
     voiceFail: 'غږ ونه لېږل شو. بیا هڅه وکړئ.',
     voiceGone: 'دا غږ نور نشته.',
     voiceMine: 'ستاسو غږ',
+    strongerTitle: 'قوي پروفایل',
+    strongerSub: 'اختیاري دی، خو کارګمارونکي هغه کارګر ته ډېر زنګ وهي چې تجربه او کار یې وویني.',
+    expQ: 'څو کاله تجربه لرئ؟',
+    exp_lt1: 'له ۱ کال لږ',
+    exp_y1_3: '۱ تر ۳ کاله',
+    exp_y3_10: '۳ تر ۱۰ کاله',
+    exp_y10p: 'له ۱۰ کالو زیات',
+    expShort_lt1: 'له ۱ کال لږ تجربه',
+    expShort_y1_3: '۱ تر ۳ کاله تجربه',
+    expShort_y3_10: '۳ تر ۱۰ کاله تجربه',
+    expShort_y10p: 'له ۱۰ کالو زیاته تجربه',
+    toolsQ: 'د کار خپل وسایل لرئ؟',
+    vehicleQ: 'خپل موټر لرئ؟',
+    ynYes: 'هو',
+    ynNo: 'نه',
+    ownTools: 'خپل وسایل لري',
+    ownVehicle: 'خپل موټر لري',
+    introQ: 'د خپل کار په اړه یوه جمله',
+    introHint: 'لکه: د کور سیم‌کشي او د سولر نصب. د تلیفون شمېره مه لیکئ.',
+    errIntro: 'له ۲ تر ۸۰ تورو پورې ولیکئ، پرته له شمېرې یا لینک.',
+    photoQ: 'ستاسو د کار عکس',
+    photoHint: 'د هغه کار عکس چې تاسو کړی، لکه دېوال یا سیم‌کشي. د انسان یا اسنادو عکس مه اچوئ. د کارا ټیم له کتنې وروسته ښکاره کېږي.',
+    photoChoose: 'عکس وټاکئ',
+    photoRemove: 'عکس لرې کړئ',
+    photoPending: 'ستاسو عکس د کارا ټیم له کتنې وروسته ښکاره کېږي',
+    photoShown: 'ستاسو عکس کارګمارونکو ته ښکاري',
+    photoFail: 'عکس ونه لېږل شو. بیا هڅه وکړئ.',
+    photoBad: 'دا فایل عکس نه دی. بل عکس وټاکئ.',
+    workPhotoAlt: 'د دې کارګر د کار عکس',
+    workPhotoTag: 'د کار عکس',
+    karaChecked: 'کارا ورسره خبرې کړې',
+    orPostJob: 'یا په یوه دقیقه کې کار اعلان کړئ',
     freeTitle: 'دا خدمت وړیا دی',
     freeBody: 'هیڅکله د کار موندلو لپاره چا ته پیسې مه ورکوئ. که چا پیسې وغوښتې، راپور یې ورکړئ.',
     latestJobs: 'تازه کارونه',
@@ -1033,7 +1114,7 @@ const STR = {
     iWantWork: 'I’m looking for work',
     iWantWorkSub: 'See jobs and call employers directly',
     iNeedWorkers: 'I need workers',
-    iNeedWorkersSub: 'Post a job in one minute',
+    iNeedWorkersSub: 'See workers and call them directly',
     jobsNew: '{n} new jobs',
     workersReady: '{n} workers ready',
     newBadge: 'New',
@@ -1050,6 +1131,38 @@ const STR = {
     voiceFail: 'The voice note didn’t send. Try again.',
     voiceGone: 'This voice note isn’t available any more.',
     voiceMine: 'Your voice note',
+    strongerTitle: 'A stronger profile',
+    strongerSub: 'Optional, but employers call workers more when they can see their experience and their work.',
+    expQ: 'How many years of experience do you have?',
+    exp_lt1: 'Under 1 year',
+    exp_y1_3: '1–3 years',
+    exp_y3_10: '3–10 years',
+    exp_y10p: 'Over 10 years',
+    expShort_lt1: 'Under 1 year of experience',
+    expShort_y1_3: '1–3 years of experience',
+    expShort_y3_10: '3–10 years of experience',
+    expShort_y10p: 'Over 10 years of experience',
+    toolsQ: 'Do you have your own tools?',
+    vehicleQ: 'Do you have your own vehicle?',
+    ynYes: 'Yes',
+    ynNo: 'No',
+    ownTools: 'Has own tools',
+    ownVehicle: 'Has own vehicle',
+    introQ: 'One line about your work',
+    introHint: 'For example: house wiring and solar installation. Don’t write phone numbers.',
+    errIntro: 'Write 2 to 80 letters, without numbers or links.',
+    photoQ: 'A photo of your work',
+    photoHint: 'A photo of work you’ve done, like a wall or wiring. No photos of people or documents. It shows once Kara’s team has checked it.',
+    photoChoose: 'Choose a photo',
+    photoRemove: 'Remove the photo',
+    photoPending: 'Your photo will show once Kara’s team has checked it',
+    photoShown: 'Employers can see your photo',
+    photoFail: 'The photo couldn’t be sent. Please try again.',
+    photoBad: 'That file isn’t a photo. Please choose another.',
+    workPhotoAlt: 'A photo of this worker’s work',
+    workPhotoTag: 'Their work',
+    karaChecked: 'Kara has talked to them',
+    orPostJob: 'Or post a job in one minute',
     freeTitle: 'This service is free',
     freeBody: 'Never pay anyone to get a job. If someone asks you for money, report it.',
     latestJobs: 'Latest jobs',
@@ -1770,9 +1883,12 @@ function demoStore() {
       await wait(300);
       const d = demo.load();
       if (d.workers.some(x => x.phone === w.phone)) throw { code: 'duplicate' };
+      if (cleanOther(w.intro) && !introOk(w.intro)) throw { code: 'intro' };
+      if (w.photo_id && !(d.photos && d.photos[w.photo_id] && !d.photos[w.photo_id].approved && !d.workers.some(x => x.photo_id === w.photo_id))) throw { code: 'photo' };
       const next = d.workers.reduce((m, x) => Math.max(m, x.member_no || 0), 0) + 1;
       d.workers.unshift(Object.assign({ id: uuid(), member_no: next, created_at: new Date().toISOString(), active: true, offers: 0, last_offered_at: null, last_viewed_at: null, last_active: new Date().toISOString() }, w,
-        { listed: !!w.listed, other_work: (w.trades || []).indexOf('other') !== -1 && w.other_work ? cleanOther(w.other_work) : null }));
+        { listed: !!w.listed, other_work: (w.trades || []).indexOf('other') !== -1 && w.other_work ? cleanOther(w.other_work) : null,
+          intro: cleanOther(w.intro) || null, experience: w.experience || null, own_tools: w.own_tools === undefined ? null : w.own_tools, photo_id: w.photo_id || null }));
       demo.save();
       return next;
     },
@@ -1782,7 +1898,9 @@ function demoStore() {
       return d.workers.filter(w => w.listed && w.active && new Date(w.last_active || w.created_at).getTime() > cutoff &&
           (!trade || (w.trades || []).indexOf(trade) !== -1) && (!area || w.area === area))
         .sort((a, b) => (a.last_viewed_at ? 1 : 0) - (b.last_viewed_at ? 1 : 0) || (a.last_viewed_at || '').localeCompare(b.last_viewed_at || '') || (b.last_active || '').localeCompare(a.last_active || ''))
-        .map(w => ({ id: w.id, name: w.name, trades: w.trades, area: w.area, joined: w.created_at, last_active: w.last_active || w.created_at, other_work: w.other_work || null, voice_id: w.voice_id || null }));
+        .map(w => ({ id: w.id, name: w.name, trades: w.trades, area: w.area, joined: w.created_at, last_active: w.last_active || w.created_at, other_work: w.other_work || null, voice_id: w.voice_id || null,
+          experience: w.experience || null, intro: w.intro || null, own_tools: w.own_tools === undefined ? null : w.own_tools, kara_checked: !!w.kara_checked_at,
+          photo_id: w.photo_id && d.photos && d.photos[w.photo_id] && d.photos[w.photo_id].approved ? w.photo_id : null }));
     },
     async workerContact(id) {
       await wait(150);
@@ -1799,11 +1917,24 @@ function demoStore() {
       const id = uuid(); d.voices[id] = { mime, seconds, data }; demo.save(); return id;
     },
     async getVoice(id) { await wait(80); const d = demo.load(); return (d.voices || {})[id] || null; },
-    async myWorker(token) {
-      const w = token && demo.load().workers.find(x => x.owner_token === token);
-      return w ? { member_no: w.member_no, listed: !!w.listed, active: w.active, last_active: w.last_active || w.created_at, trades: w.trades || [], other_work: w.other_work || null, voice_id: w.voice_id || null } : null;
+    async addPhoto(data, mime) {
+      await wait(150);
+      const d = demo.load(); d.photos = d.photos || {};
+      const id = uuid(); d.photos[id] = { mime, data, approved: false, created_at: new Date().toISOString() }; demo.save(); return id;
     },
-    async updateMyWorker(token, listed, other, voice) {
+    async getPhoto(id) {
+      await wait(80);
+      const d = demo.load(), p = (d.photos || {})[id], cutoff = Date.now() - 30 * 864e5;
+      const shown = p && p.approved && d.workers.some(w => w.photo_id === id && w.listed && w.active && new Date(w.last_active || w.created_at).getTime() > cutoff);
+      return shown ? { mime: p.mime, data: p.data } : null;
+    },
+    async myWorker(token) {
+      const d = demo.load(), w = token && d.workers.find(x => x.owner_token === token);
+      return w ? { member_no: w.member_no, listed: !!w.listed, active: w.active, last_active: w.last_active || w.created_at, trades: w.trades || [], other_work: w.other_work || null, voice_id: w.voice_id || null,
+        experience: w.experience || null, intro: w.intro || null, own_tools: w.own_tools === undefined ? null : w.own_tools, kara_checked: !!w.kara_checked_at,
+        photo_id: w.photo_id || null, photo_approved: !!(w.photo_id && d.photos && d.photos[w.photo_id] && d.photos[w.photo_id].approved) } : null;
+    },
+    async updateMyWorker(token, listed, other, voice, extra) {
       await wait(150);
       const d = demo.load(), w = token && d.workers.find(x => x.owner_token === token);
       if (!w) return null;
@@ -1813,8 +1944,17 @@ function demoStore() {
         w.other_work = (w.trades || []).indexOf('other') !== -1 && cleanOther(other) ? cleanOther(other) : null;
       }
       if (voice !== null && voice !== undefined) w.voice_id = voice || null;
+      const x = extra || {};
+      if (x.intro !== undefined && x.intro !== null && cleanOther(x.intro) && !introOk(x.intro)) throw { code: 'intro' };
+      if (x.photo && !(d.photos && d.photos[x.photo] && !d.photos[x.photo].approved && !d.workers.some(o => o.photo_id === x.photo))) throw { code: 'photo' };
+      if (x.experience !== undefined && x.experience !== null) w.experience = x.experience || null;
+      if (x.intro !== undefined && x.intro !== null) w.intro = cleanOther(x.intro) || null;
+      if (x.own_tools !== undefined && x.own_tools !== null) w.own_tools = x.own_tools === '' ? null : x.own_tools === 'yes';
+      if (x.photo !== undefined && x.photo !== null) w.photo_id = x.photo || null;
       w.last_active = new Date().toISOString(); demo.save();
-      return { member_no: w.member_no, listed: !!w.listed, active: w.active, last_active: w.last_active, trades: w.trades || [], other_work: w.other_work || null, voice_id: w.voice_id || null };
+      return { member_no: w.member_no, listed: !!w.listed, active: w.active, last_active: w.last_active || w.created_at, trades: w.trades || [], other_work: w.other_work || null, voice_id: w.voice_id || null,
+        experience: w.experience || null, intro: w.intro || null, own_tools: w.own_tools === undefined ? null : w.own_tools, kara_checked: !!w.kara_checked_at,
+        photo_id: w.photo_id || null, photo_approved: !!(w.photo_id && d.photos && d.photos[w.photo_id] && d.photos[w.photo_id].approved) };
     },
     async deleteMyWorker(token) {
       await wait(150);
@@ -1834,6 +1974,9 @@ function demoStore() {
       async updateJob(id, patch) { const j = demo.load().jobs.find(x => x.id === id); if (j) Object.assign(j, patch); demo.save(); },
       async listWorkers() { await wait(100); return demo.load().workers.slice(); },
       async updateWorker(id, patch) { const w = demo.load().workers.find(x => x.id === id); if (w) Object.assign(w, patch); demo.save(); },
+      async listPhotos() { await wait(80); return Object.entries(demo.load().photos || {}).map(([id, p]) => ({ id, approved: !!p.approved, created_at: p.created_at })); },
+      async setPhotoApproved(id, approved) { const d = demo.load(); if (d.photos && d.photos[id]) d.photos[id].approved = !!approved; demo.save(); },
+      async getPhoto(id) { await wait(80); const p = (demo.load().photos || {})[id]; return p ? { mime: p.mime, data: p.data } : null; },
       async deleteWorker(id) { const d = demo.load(); d.workers = d.workers.filter(w => w.id !== id); demo.save(); },
       async listReports() { return demo.load().reports.slice(); },
       async listBlocked() { return demo.load().blocked.slice(); },
@@ -1890,6 +2033,9 @@ function liveStore() {
       if (msg.indexOf('still_showing') !== -1) throw { code: 'showing' };
       if (msg.indexOf('show_again_limit') !== -1) throw { code: 'again_limit' };
       if (msg.indexOf('bad_voice') !== -1 || msg.indexOf('too_many_voice') !== -1) throw { code: 'voice' };
+      if (msg.indexOf('bad_intro') !== -1 || msg.indexOf('workers_intro_check') !== -1) throw { code: 'intro' };
+      if (msg.indexOf('bad_photo') !== -1 || msg.indexOf('too_many_photos') !== -1) throw { code: 'photo' };
+      if (msg.indexOf('bad_experience') !== -1 || msg.indexOf('bad_tools') !== -1) throw { code: 'profile' };
       if (res.status === 409 || (data && data.code === '23505')) throw { code: 'duplicate' };
       if (path.indexOf('/auth/') === 0) throw { code: 'login', message: msg };
       if (res.status === 401 || res.status === 403 || (data && data.code === 'PGRST301')) throw { code: 'auth', message: msg };
@@ -1920,12 +2066,16 @@ function liveStore() {
     myJob: (id, token) => call('/rest/v1/rpc/my_job', { method: 'POST', body: { p_id: id, p_token: token } }),
     closeMyJob: (id, token, outcome) => call('/rest/v1/rpc/close_my_job', { method: 'POST', body: { p_id: id, p_token: token, p_outcome: outcome } }),
     showMyJobAgain: (id, token) => call('/rest/v1/rpc/show_my_job_again', { method: 'POST', body: { p_id: id, p_token: token } }),
-    registerWorker: w => call('/rest/v1/rpc/register_worker2', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_source: w.source, p_lang: w.lang, p_device: deviceId(), p_listed: !!w.listed, p_token: w.owner_token || null, p_other_work: w.other_work || null, p_voice_id: w.voice_id || null } }),
+    registerWorker: w => call('/rest/v1/rpc/register_worker2', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_source: w.source, p_lang: w.lang, p_device: deviceId(), p_listed: !!w.listed, p_token: w.owner_token || null, p_other_work: w.other_work || null, p_voice_id: w.voice_id || null , p_experience: w.experience || null, p_intro: w.intro || null, p_own_tools: w.own_tools === undefined ? null : w.own_tools, p_photo_id: w.photo_id || null} }),
     listWorkersPublic: (trade, area) => call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null } }),
     workerContact: id => call('/rest/v1/rpc/worker_contact', { method: 'POST', body: { p_worker: id, p_device: deviceId() } }),
     myWorker: token => call('/rest/v1/rpc/my_worker', { method: 'POST', body: { p_token: token } }),
-    updateMyWorker: (token, listed, other, voice) => call('/rest/v1/rpc/update_my_worker', { method: 'POST', body: Object.assign({ p_token: token, p_listed: listed },
-      other === undefined ? {} : { p_other_work: other }, voice === undefined ? {} : { p_voice: voice }) }),
+    updateMyWorker: (token, listed, other, voice, extra) => call('/rest/v1/rpc/update_my_worker', { method: 'POST', body: Object.assign({ p_token: token, p_listed: listed },
+      other === undefined ? {} : { p_other_work: other }, voice === undefined ? {} : { p_voice: voice },
+      extra && extra.experience !== undefined ? { p_experience: extra.experience } : {}, extra && extra.intro !== undefined ? { p_intro: extra.intro } : {},
+      extra && extra.own_tools !== undefined ? { p_own_tools: extra.own_tools } : {}, extra && extra.photo !== undefined ? { p_photo: extra.photo } : {}) }),
+    addPhoto: (data, mime) => call('/rest/v1/rpc/add_work_photo', { method: 'POST', body: { p_data: data, p_mime: mime, p_device: deviceId() } }),
+    getPhoto: id => call('/rest/v1/rpc/get_work_photo', { method: 'POST', body: { p_id: id } }),
     addVoice: (data, mime, seconds) => call('/rest/v1/rpc/add_voice_note', { method: 'POST', body: { p_data: data, p_mime: mime, p_seconds: seconds, p_device: deviceId() } }),
     getVoice: id => call('/rest/v1/rpc/get_voice_note', { method: 'POST', body: { p_id: id } }),
     deleteMyWorker: token => call('/rest/v1/rpc/delete_my_worker', { method: 'POST', body: { p_token: token } }),
@@ -1943,6 +2093,9 @@ function liveStore() {
       updateJob: (id, patch) => withAdmin(tk => call('/rest/v1/jobs?id=eq.' + enc(id), { method: 'PATCH', body: patch, prefer: 'return=minimal', token: tk })),
       listWorkers: () => withAdmin(tk => call('/rest/v1/workers?select=*&order=created_at.desc&limit=5000', { token: tk })),
       updateWorker: (id, patch) => withAdmin(tk => call('/rest/v1/workers?id=eq.' + enc(id), { method: 'PATCH', body: patch, prefer: 'return=minimal', token: tk })),
+      listPhotos: () => withAdmin(tk => call('/rest/v1/work_photos?select=id,approved,created_at&order=created_at.desc&limit=2000', { token: tk })),
+      setPhotoApproved: (id, approved) => withAdmin(tk => call('/rest/v1/work_photos?id=eq.' + enc(id), { method: 'PATCH', body: { approved }, prefer: 'return=minimal', token: tk })),
+      getPhoto: id => withAdmin(tk => call('/rest/v1/rpc/get_work_photo', { method: 'POST', body: { p_id: id }, token: tk })),
       deleteWorker: id => withAdmin(tk => call('/rest/v1/workers?id=eq.' + enc(id), { method: 'DELETE', prefer: 'return=minimal', token: tk })),
       listReports: () => withAdmin(tk => call('/rest/v1/reports?select=job_id,reason,created_at&created_at=gte.' + since(Math.max(14, (CONFIG.minShowDays || 0) + 1)), { token: tk })),
       listBlocked: () => withAdmin(tk => call('/rest/v1/blocked_phones?select=*&order=created_at.desc', { token: tk })),
@@ -1975,7 +2128,7 @@ function freshPost() {
     etype: last.etype || 'person', company: last.company || '', pref: last.pref || 'both',
     name: last.name || '', phone: last.phone || '', details: '', hp: '', other: '' };
 }
-function freshReg() { return { other: '', name: '', phone: '', trades: [], area: '', helper: false, hp: '', listed: 'public' }; }   // 8.2: everyone is listed; workers can hide themselves later
+function freshReg() { return { other: '', name: '', phone: '', trades: [], area: '', helper: false, hp: '', listed: 'public', experience: '', tools: null, intro: '', photo: {} }; }   // 8.2: everyone is listed; workers can hide themselves later
 const state = {
   jobs: null, jobsError: false, jobsOffline: false, loadingJobs: false,
   filterTrade: '', filterArea: '', reportOpen: null, revealed: {}, revealing: null, postedCode: null, regNumber: null,
@@ -2277,6 +2430,84 @@ async function voiceUpload(v) {
   if (v.id) return v.id;
   const id = await store.addVoice(await blobToB64(v.blob), v.mime, v.seconds);
   v.id = id; return id;
+}
+/* ---------- 8.4: stronger worker profiles ---------- */
+const EXP = ['lt1', 'y1_3', 'y3_10', 'y10p'];
+function introOk(v) { const c = cleanOther(v); return c.length >= 2 && c.length <= 80 && !/[0-9۰-۹٠-٩@:\/<>]/.test(c); }
+function toolsLabelText(trades) { return (trades || []).indexOf('driver') !== -1 ? t('vehicleQ') : t('toolsQ'); }
+function workerSummary(w) {   // only what the worker entered, nothing guessed
+  const out = [];
+  if (w.experience && EXP.indexOf(w.experience) !== -1) out.push(t('expShort_' + w.experience));
+  if (w.own_tools === true) out.push((w.trades || []).indexOf('driver') !== -1 ? t('ownVehicle') : t('ownTools'));
+  return out;
+}
+// tap a choice to pick it; tap it again to clear it
+function segChoice(items, get, set, labelId) {
+  const box = h('div', { class: 'seg', role: 'group', 'aria-labelledby': labelId });
+  const draw = () => {
+    box.textContent = '';
+    items.forEach(([v, label]) => box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === v ? 'true' : 'false',
+      onclick: () => { set(get() === v ? null : v); draw(); } }, label)));
+  };
+  draw(); return box;
+}
+// Work photos: made smaller on the phone (which also drops location data), shown only after the team approves them
+const PHOTOS = {};
+function photoEl(id, cls, loader, fallback) {
+  const img = h('img', { class: cls || 'w-photo', alt: t('workPhotoAlt'), decoding: 'async' });
+  const key = (loader ? 'team:' : '') + id;
+  const set = u => {
+    if (u) img.src = u;
+    else if (fallback) { const f = fallback(); img.replaceWith(f); }
+    else img.remove();
+  };
+  if (typeof PHOTOS[key] === 'string') set(PHOTOS[key]);
+  else {
+    if (!PHOTOS[key]) PHOTOS[key] = (loader || store.getPhoto)(id).then(p => {
+      if (!p || !p.data) return '';
+      const bytes = Uint8Array.from(atob(String(p.data).replace(/\s+/g, '')), c => c.charCodeAt(0));
+      return URL.createObjectURL(new Blob([bytes], { type: p.mime || 'image/jpeg' }));
+    }).catch(() => '').then(u => (PHOTOS[key] = u));
+    PHOTOS[key].then(u => { if (typeof u === 'string') set(u); });
+  }
+  return img;
+}
+async function shrinkPhoto(file) {
+  if (!file || !/^image\//.test(file.type || '')) throw { code: 'type' };
+  const src = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+    const k = Math.min(1, 1024 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    let q = 0.82, blob = null;
+    for (;;) { blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q)); if (!blob || blob.size <= 240000 || q < 0.45) break; q -= 0.1; }
+    if (!blob || blob.size < 1000 || blob.size > 250000) throw { code: 'type' };
+    return { blob, mime: 'image/jpeg', url: URL.createObjectURL(blob) };
+  } finally { URL.revokeObjectURL(src); }
+}
+async function photoUpload(p) {
+  if (!p || !p.blob) return null;
+  if (p.id) return p.id;
+  const id = await store.addPhoto(await blobToB64(p.blob), p.mime);
+  p.id = id; return id;
+}
+function photoPicker(p, id, onChange) {
+  const done = () => (onChange ? onChange() : refreshMain());
+  const input = h('input', { id, type: 'file', accept: 'image/*', onchange: async ev => {
+    const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
+    if (!f) return;
+    p.error = '';
+    try { const r = await shrinkPhoto(f); if (p.url) URL.revokeObjectURL(p.url); delete p.id; Object.assign(p, r); }
+    catch (e) { p.error = t('photoBad'); }
+    done();
+  } });
+  return h('div', { class: 'photo-pick' },
+    p.url ? h('img', { src: p.url, alt: t('workPhotoAlt') }) : null,
+    h('label', { class: 'btn btn-quiet', for: id }, svgIcon('camera'), t('photoChoose')), input,
+    p.url ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { URL.revokeObjectURL(p.url); Object.keys(p).forEach(k => delete p[k]); done(); } }, t('photoRemove')) : null,
+    p.error ? h('p', { class: 'err', role: 'alert' }, p.error) : null);
 }
 let voicePlaying = null;
 function voicePlayBtn(id) {
@@ -2597,12 +2828,12 @@ function viewHome() {
             valid.length ? h('span', { class: 'door-count' }, t('jobsNew', { n: num(valid.length) })) : null)),
         speakBtn(() => ['door_work'])),
       h('div', { class: 'door-wrap' },
-        h('a', { class: 'door door-hire', href: '#post' },
-          h('span', { class: 'door-icon', 'aria-hidden': 'true' }, svgIcon('megaphone')),
+        h('a', { class: 'door door-hire', href: '#workers' },
+          h('span', { class: 'door-icon', 'aria-hidden': 'true' }, svgIcon('people')),
           h('span', { class: 'door-text' }, h('b', null, t('iNeedWorkers')), h('span', null, t('iNeedWorkersSub')),
             ready ? h('span', { class: 'door-count' }, t('workersReady', { n: num(ready) })) : null)),
         speakBtn(() => ['door_hire']))),
-    h('p', { class: 'see-workers' }, h('a', { href: '#workers' }, svgIcon('people'), t('seeWorkers')))),
+    h('p', { class: 'see-workers' }, h('a', { href: '#post' }, svgIcon('megaphone'), t('orPostJob')))),
     freeNotice(),
     h('section', null,
       h('h2', null, t('latestJobs')),
@@ -2648,19 +2879,31 @@ function workerCard(w) {
   const phone = state.wRevealed[w.id];
   const c = tradeColor(first.id);
   const recent = Date.now() - new Date(w.last_active || w.joined).getTime() < 72 * 3600000;
-  return h('article', { class: 'job worker' },
+  const summary = workerSummary(w);
+  const sceneBox = h('div', { class: 'scene w-scene' });
+  if (w.photo_id) {
+    const tag = h('span', { class: 'w-tag' }, t('workPhotoTag'));
+    sceneBox.appendChild(photoEl(w.photo_id, 'w-photo', null, () => { tag.remove(); return sceneEl(first.id); }));
+    sceneBox.appendChild(tag);
+  } else sceneBox.appendChild(sceneEl(first.id));
+  return h('article', { class: 'job job-scene worker' },
+    sceneBox,
+    h('div', { class: 'job-body' },
     h('div', { class: 'job-top' },
       h('div', { class: 'w-av-wrap', 'aria-hidden': 'true' },
         h('div', { class: 'w-avatar', style: 'background:' + c + '22' }, figureEl(c)),
         h('span', { class: 'w-badge', style: 'color:' + c }, svgIcon(first.id))),
       h('div', { class: 'job-main' },
         h('h3', { class: 'job-title' }, h('bdi', null, w.name)),
+        summary.length ? h('p', { class: 'w-summary' }, summary.join(' · ')) : null,
         h('div', { class: 'chips' },
+          w.kara_checked ? h('span', { class: 'chip checked' }, svgIcon('check'), t('karaChecked')) : null,
           trades.slice(0, 3).map(tr => h('span', { class: 'chip trade', style: 'background:' + tradeColor(tr.id) + '1F;color:' + tradeColor(tr.id) }, tr.id === 'other' && w.other_work ? h('bdi', null, w.other_work) : tradeName(tr))),
           trades.length > 3 ? h('span', { class: 'chip' }, '+' + num(trades.length - 3)) : null,
           h('span', { class: 'chip' }, svgIcon('pin'), areaName(areaById(w.area))),
           recent ? h('span', { class: 'chip active' }, h('i', { class: 'dot', 'aria-hidden': 'true' }), t('activeNow'))
                  : h('span', { class: 'chip' }, svgIcon('clock'), t('workerSeen', { t: ago(w.last_active || w.joined) }))),
+        w.intro ? h('p', { class: 'w-intro' }, h('bdi', null, w.intro)) : null,
         voicePlayBtn(w.voice_id))),
     phone
       ? h('div', { class: 'reveal' },
@@ -2670,7 +2913,7 @@ function workerCard(w) {
             h('a', { class: 'btn btn-wa', href: 'https://wa.me/' + phone.slice(1), target: '_blank', rel: 'noopener', onclick: demoIntercept(phone) }, svgIcon('chat'), t('whatsapp'))))
       : h('div', { class: 'job-actions' },
           h('button', { class: 'btn btn-show', type: 'button', disabled: state.wRevealing === w.id, onclick: () => revealWorker(w) },
-            svgIcon('phone'), state.wRevealing === w.id ? t('loading') : t('showNumber'))));
+            svgIcon('phone'), state.wRevealing === w.id ? t('loading') : t('showNumber')))));
 }
 function viewWorkers() {
   ensureWorkers();
@@ -2692,6 +2935,46 @@ function viewWorkers() {
       : list.length ? h('div', null, list.map(workerCard)) : h('div', { class: 'empty' }, h('p', null, t('noWorkers'))),
     h('div', { class: 'panel' }, h('p', null, t('workersPostCta')), h('a', { class: 'btn btn-primary', href: '#post' }, t('nav_post'))),
     freeNotice());
+}
+function myStronger(mine, w) {
+  const save = async extra => {
+    try {
+      const r = await store.updateMyWorker(mine.token, null, undefined, undefined, extra);
+      if (r) state.myWorker = r;
+      workersLoadedAt = 0; toast(t('myProfileSaved'));
+      return true;
+    } catch (e) {
+      if (e && e.code === 'intro') state.myIntroError = true;
+      else if (e && e.code === 'photo') { state.myPhoto = state.myPhoto || {}; state.myPhoto.error = t('photoFail'); delete state.myPhoto.id; }
+      else toast(t('errNetwork'));
+      return false;
+    } finally { refreshMain(); }
+  };
+  let introVal = state.myIntroDraft !== undefined ? state.myIntroDraft : (w.intro || '');
+  state.myPhoto = state.myPhoto || {};
+  const savePhoto = async () => {
+    let id;
+    try { id = await photoUpload(state.myPhoto); } catch (e) { state.myPhoto.error = t('photoFail'); refreshMain(); return; }
+    if (await save({ photo: id })) { if (state.myPhoto.url) URL.revokeObjectURL(state.myPhoto.url); state.myPhoto = {}; refreshMain(); }
+  };
+  return h('div', { class: 'stronger my-stronger' },
+    h('h3', { class: 'stronger-title' }, t('strongerTitle')),
+    w.kara_checked ? h('p', { class: 'chips' }, h('span', { class: 'chip checked' }, svgIcon('check'), t('karaChecked'))) : null,
+    field(t('expQ'), segChoice(EXP.map(k => [k, t('exp_' + k)]), () => w.experience || null, v => save({ experience: v || '' }), 'my-exp-label'), { group: true, id: 'my-exp' }),
+    field(toolsLabelText(w.trades), segChoice([['yes', t('ynYes')], ['no', t('ynNo')]], () => (w.own_tools === true ? 'yes' : w.own_tools === false ? 'no' : null), v => save({ own_tools: v || '' }), 'my-tools-label'), { group: true, id: 'my-tools' }),
+    field(t('introQ'), h('input', { id: 'my-intro', type: 'text', maxlength: 80, value: introVal, oninput: ev => { introVal = ev.target.value; state.myIntroDraft = introVal; } }),
+      { id: 'my-intro', hint: t('introHint'), error: state.myIntroError ? t('errIntro') : null }),
+    h('button', { class: 'btn btn-quiet', type: 'button', onclick: async () => {
+      if (cleanOther(introVal) && !introOk(introVal)) { state.myIntroError = true; refreshMain('my-intro'); return; }
+      state.myIntroError = false;
+      if (await save({ intro: cleanOther(introVal) })) state.myIntroDraft = undefined;
+    } }, t('saveBtn')),
+    field(t('photoQ'), h('div', null,
+        w.photo_id && !state.myPhoto.url ? h('p', { class: 'chips' }, h('span', { class: 'chip' + (w.photo_approved ? ' ok' : '') }, svgIcon('camera'), w.photo_approved ? t('photoShown') : t('photoPending')),
+          h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => save({ photo: '' }) }, t('photoRemove'))) : null,
+        photoPicker(state.myPhoto, 'my-photo'),
+        state.myPhoto.url ? h('button', { class: 'btn btn-primary', type: 'button', onclick: savePhoto }, t('saveBtn')) : null),
+      { group: true, id: 'my-photo-f', hint: t('photoHint') }));
 }
 /* the worker's own profile, on the phone they registered with */
 function myWorkerPanel() {
@@ -2762,6 +3045,7 @@ function myWorkerPanel() {
         h('button', { class: 'btn btn-quiet', type: 'button', onclick: async () => { try { const r = await store.updateMyWorker(mine.token, null, undefined, ''); if (r) state.myWorker = r; workersLoadedAt = 0; toast(t('myProfileSaved')); } catch (e) { toast(t('errNetwork')); } refreshMain(); } }, svgIcon('voicetrash'), t('voiceDelete'))) : null,
       voiceBox(state.myVoice, null, () => refreshMain()),
       state.myVoice.url ? h('button', { class: 'btn btn-primary', type: 'button', onclick: saveVoice }, t('saveBtn')) : null),
+    myStronger(mine, w),
     h('p', { class: 'chips' }, h('span', { class: 'chip' + (shown ? ' ok' : '') }, svgIcon('people'), shown ? t('myProfileShown') : t('myProfileHidden'))),
     w.listed && w.active ? h('p', { class: 'hint' }, expired ? t('myProfileExpired') : t('myProfileExpires', { d: num(days) })) : null,
     h('div', { class: 'mine-actions' },
@@ -2971,6 +3255,7 @@ function viewRegister() {
       field(t('qTrades'), tradeTiles(() => r.trades, id => {
         const i = r.trades.indexOf(id); if (i === -1) r.trades.push(id); else r.trades.splice(i, 1);
         const f = document.getElementById('r-other-field'); if (f) f.hidden = r.trades.indexOf('other') === -1;
+        const tl = document.getElementById('r-tools-label'); if (tl && tl.firstChild) tl.firstChild.textContent = toolsLabelText(r.trades);
       }, 'r-trades-label'), { group: true, id: 'r-trades', error: e.trades }),
       (() => {
         const f = field(t('otherWorkQ'), h('input', { id: 'r-other', type: 'text', maxlength: 30, value: r.other, oninput: ev => { r.other = ev.target.value; } }),
@@ -2982,6 +3267,13 @@ function viewRegister() {
       field(t('qPhone'), h('input', { id: 'r-phone', type: 'tel', dir: 'ltr', inputmode: 'tel', autocomplete: 'tel', maxlength: 16, placeholder: lang === 'en' ? '07XX XXX XXX' : '۰۷۰۰ ۱۲۳ ۴۵۶', value: r.phone, oninput: ev => { r.phone = ev.target.value; } }), { id: 'r-phone', hint: r.listed === 'public' ? t('privacyNotePublic') : t('privacyNote'), error: e.phone }),
       field(t('qName'), h('input', { id: 'r-name', type: 'text', autocomplete: 'name', maxlength: 60, value: r.name, oninput: ev => { r.name = ev.target.value; } }), { id: 'r-name', hint: t('nameHint'), error: e.name }),
       voiceBox(r.voice || (r.voice = {})),
+      h('section', { class: 'stronger', 'aria-labelledby': 'r-stronger-title' },
+        h('h2', { class: 'stronger-title', id: 'r-stronger-title' }, t('strongerTitle')),
+        h('p', { class: 'hint' }, t('strongerSub')),
+        field(t('expQ'), segChoice(EXP.map(k => [k, t('exp_' + k)]), () => r.experience || null, v => { r.experience = v || ''; }, 'r-exp-label'), { group: true, id: 'r-exp', optional: true }),
+        field(toolsLabelText(r.trades), segChoice([['yes', t('ynYes')], ['no', t('ynNo')]], () => r.tools, v => { r.tools = v; }, 'r-tools-label'), { group: true, id: 'r-tools', optional: true }),
+        field(t('introQ'), h('input', { id: 'r-intro', type: 'text', maxlength: 80, value: r.intro || '', oninput: ev => { r.intro = ev.target.value; } }), { id: 'r-intro', hint: t('introHint'), error: e.intro, optional: true }),
+        field(t('photoQ'), photoPicker(r.photo || (r.photo = {}), 'r-photo'), { group: true, id: 'r-photo-f', hint: t('photoHint'), error: e.photo, optional: true })),
       h('p', { class: 'hint listed-note', id: 'r-listed-note' }, t('listedPublicNote') + ' ' + (r.helper ? t('helperConsent') : t('canHideLater'))),
       h('div', { class: 'field' }, h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: r.helper, onchange: ev => { r.helper = ev.target.checked; } }), t('helperCheck'))),
       h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', oninput: ev => { r.hp = ev.target.value; } }))),
@@ -2999,6 +3291,7 @@ async function submitRegister(ev) {
   if (!r.trades.length) e.trades = t('errTrades');
   if (r.trades.indexOf('other') !== -1 && !otherOk(r.other)) e.other = t('errOtherWork');
   if (!r.area) e.area = t('errArea');
+  if (cleanOther(r.intro) && !introOk(r.intro)) e.intro = t('errIntro');
   state.regErrors = e; state.regFormError = '';
   if (Object.keys(e).length) { refreshMain(); focusFirstError(); return; }
   state.regSending = true; refreshMain();
@@ -3007,14 +3300,21 @@ async function submitRegister(ev) {
     let voiceId = null;
     try { voiceId = await voiceUpload(r.voice); }
     catch (ve) { state.regSending = false; if (r.voice) r.voice.error = t('voiceFail'); refreshMain(); return; }
+    let photoId = null;
+    try { photoId = await photoUpload(r.photo); }
+    catch (pe) { state.regSending = false; state.regErrors = { photo: t('photoFail') }; refreshMain(); focusFirstError(); return; }
     state.regNumber = await store.registerWorker({ voice_id: voiceId, name: r.name.trim().slice(0, 60), phone, trades: r.trades.slice(0, 16), area: r.area, source: r.helper ? 'helper' : 'self', lang, listed: r.listed === 'public', owner_token: token,
-      other_work: r.trades.indexOf('other') !== -1 ? cleanOther(r.other) : null });
+      other_work: r.trades.indexOf('other') !== -1 ? cleanOther(r.other) : null,
+      experience: EXP.indexOf(r.experience) !== -1 ? r.experience : null, intro: cleanOther(r.intro) || null,
+      own_tools: r.tools === 'yes' ? true : r.tools === 'no' ? false : null, photo_id: photoId });
     state.regDone = true; state.regAlready = false; state.regListed = r.listed === 'public';
     if (token) { ls.set('kaaryab-my-worker', { token, no: state.regNumber, at: new Date().toISOString() }); state.myWorker = null; state.myWorkerLoaded = false; }
     workersLoadedAt = 0;
   } catch (err) {
     if (err && err.code === 'duplicate') { state.regDone = true; state.regAlready = true; }
     else if (err && err.code === 'other') { state.regErrors = { other: t('errOtherWork') }; }
+    else if (err && err.code === 'intro') { state.regErrors = { intro: t('errIntro') }; }
+    else if (err && err.code === 'photo') { if (r.photo) delete r.photo.id; state.regErrors = { photo: t('photoFail') }; }
     else state.regFormError = err && err.code === 'limit' ? t('errLimit') : t('errNetwork');
   }
   state.regSending = false;
@@ -3253,10 +3553,10 @@ async function adminLoad() {
   admin.loading = true; admin.error = ''; refreshMain();
   try {
     const res = await Promise.all([store.admin.myRole(), store.admin.listJobs(), store.admin.listWorkers(), store.admin.listReports(), store.admin.listBlocked(), store.admin.listVerified(), store.admin.listViews(),
-      store.admin.listWorkerViews().catch(() => [])]);
+      store.admin.listWorkerViews().catch(() => []), store.admin.listPhotos().catch(() => [])]);
     admin.role = res[0] || null;
     admin.jobs = res[1] || []; admin.workers = res[2] || []; admin.reports = res[3] || []; admin.blocked = res[4] || [];
-    admin.verified = res[5] || []; admin.views = res[6] || []; admin.workerViews = res[7] || [];
+    admin.verified = res[5] || []; admin.views = res[6] || []; admin.workerViews = res[7] || []; admin.photos = res[8] || [];
     admin.loaded = true;
   } catch (e) {
     if (e && (e.code === 'auth' || e.code === 'login')) { admin.session = null; ss.del('kaaryab-admin'); admin.loginError = 'Please sign in again.'; }
@@ -3266,7 +3566,7 @@ async function adminLoad() {
   refreshMain();
 }
 async function adminSave(fn, okMsg) {
-  try { await fn(); if (okMsg) toast(okMsg); }
+  try { await fn(); if (okMsg) toast(okMsg); workersLoadedAt = 0; jobsLoadedAt = 0; }   // 8.4: the public lists show the change straight away
   catch (e) { admin.error = 'That change didn’t save. Press Reload and try again.'; }
   refreshMain();
 }
@@ -3403,9 +3703,12 @@ function adminWorkers() {
   const raw = admin.q.trim().toLowerCase();
   const qd = toLatin(raw).replace(/\D/g, '').replace(/^0+/, '');
   const list = admin.workers.filter(w => !raw || (w.name || '').toLowerCase().indexOf(raw) !== -1 || (qd && (w.phone || '').replace(/\D/g, '').indexOf(qd) !== -1));
+  const photoOk = id => ((admin.photos || []).find(p => p.id === id) || {}).approved;
+  const waiting = admin.workers.filter(w => w.photo_id && !photoOk(w.photo_id)).length;
   return frag(
     field('Search by name or phone', h('input', { id: 'admin-q', type: 'search', value: admin.q, oninput: e => { admin.q = e.target.value; refreshMain('admin-q'); } }), { id: 'admin-q' }),
     h('p', { class: 'small muted' }, list.length + ' of ' + admin.workers.length + ' workers'),
+    waiting ? h('p', { class: 'chips' }, chip('📷 ' + waiting + (waiting === 1 ? ' work photo waits' : ' work photos wait') + ' for your check', 'warn')) : null,
     list.slice(0, 300).map(w => h('div', { class: 'card' },
       h('div', null,
         w.member_no ? h('span', { class: 'chip' }, 'No. ' + w.member_no) : null, ' ', h('b', null, w.name), ' ', h('bdi', { class: 'muted' }, displayPhone(w.phone, 'en')),
@@ -3415,7 +3718,13 @@ function adminWorkers() {
           w.source === 'helper' ? chip('Registered by helper') : null,
           w.listed ? chip('Public: employers can see', 'ok') : chip('Team only'),
           (() => { const n = (admin.workerViews || []).filter(v => v.worker_id === w.id).length; return n ? chip('👁 ' + n + (n === 1 ? ' number view' : ' number views') + ' (14 days)', n >= 15 ? 'warn' : null) : null; })(),
-          w.active ? null : chip('Paused', 'warn')),
+          w.active ? null : chip('Paused', 'warn'),
+          w.kara_checked_at ? chip('✓ Kara has talked to them', 'ok') : null,
+          w.experience ? chip(({ lt1: 'Under 1 year', y1_3: '1–3 years', y3_10: '3–10 years', y10p: 'Over 10 years' })[w.experience] || w.experience) : null,
+          w.own_tools === true ? chip((w.trades || []).indexOf('driver') !== -1 ? 'Own vehicle' : 'Own tools') : w.own_tools === false ? chip('No own tools') : null),
+        w.intro ? h('p', { class: 'small' }, '“', h('bdi', null, w.intro), '”') : null,
+        w.photo_id ? h('div', null, photoEl(w.photo_id, 'admin-photo', store.admin.getPhoto),
+          photoOk(w.photo_id) ? chip('Photo approved: employers see it', 'ok') : chip('Photo waits for your check: no faces, no documents, only their work', 'warn')) : null,
         h('div', { class: 'small muted' }, 'Joined ' + enAgo(w.created_at) + ', offered ' + (w.offers || 0) + (w.offers === 1 ? ' time' : ' times'))),
       h('div', { class: 'row-actions' },
         callLink(w.phone, 'Call', 'btn-s'),
@@ -3423,6 +3732,22 @@ function adminWorkers() {
           const patch = { active: !w.active }; Object.assign(w, patch); refreshMain();
           adminSave(() => store.admin.updateWorker(w.id, patch));
         }),
+        actionBtn(w.kara_checked_at ? 'Undo “talked to Kara”' : '✓ Talked to Kara', () => {
+          const patch = { kara_checked_at: w.kara_checked_at ? null : new Date().toISOString() }; Object.assign(w, patch); refreshMain();
+          adminSave(() => store.admin.updateWorker(w.id, patch), patch.kara_checked_at ? w.name + ' now shows “Kara has talked to them”' : 'Badge removed');
+        }),
+        w.photo_id && !photoOk(w.photo_id) ? actionBtn('Approve photo', () => {
+          const ph = (admin.photos = admin.photos || []).find(x => x.id === w.photo_id); if (ph) ph.approved = true; else admin.photos.push({ id: w.photo_id, approved: true }); refreshMain();
+          adminSave(() => store.admin.setPhotoApproved(w.photo_id, true), 'Photo approved: employers can see it');
+        }) : null,
+        w.photo_id ? actionBtn('Remove photo', () => {
+          const id = w.photo_id; w.photo_id = null; refreshMain();
+          adminSave(() => store.admin.updateWorker(w.id, { photo_id: null }), 'Photo removed');
+        }, 'danger') : null,
+        w.intro ? actionBtn('Clear their line', () => {
+          const patch = { intro: null }; Object.assign(w, patch); refreshMain();
+          adminSave(() => store.admin.updateWorker(w.id, patch), 'Line cleared');
+        }) : null,
         w.other_work ? actionBtn('Clear typed work', () => {
           const patch = { other_work: null }; Object.assign(w, patch); refreshMain();
           adminSave(() => store.admin.updateWorker(w.id, patch), 'Typed work cleared');
