@@ -1912,7 +1912,7 @@ function liveStore() {
   const enc = encodeURIComponent;
   const PUBLIC_COLS = 'id,job_no,created_at,shown_at,voice_id,trade,other_work,workers_needed,area,when_day,wage,pay_unit,start_time,hours,landmark,employer_type,company_name,company_verified,contact_pref,employer_name,details,status,verified,approx_lat,approx_lng';
   return {
-    listOpenJobs: () => call('/rest/v1/jobs?select=' + PUBLIC_COLS + '&status=eq.open&shown_at=gte.' + since(7) + '&order=shown_at.desc&limit=200'),
+    listOpenJobs: () => call('/rest/v1/jobs?select=' + PUBLIC_COLS + '&status=eq.open&shown_at=gte.' + since(Math.max(8, (CONFIG.minShowDays || 0) + 1)) + '&order=shown_at.desc&limit=200'),   // the database decides exactly which jobs still show
     jobContact: id => call('/rest/v1/rpc/job_contact', { method: 'POST', body: { p_job: id, p_device: deviceId() } }),
     payGuide: () => call('/rest/v1/rpc/pay_guide', { method: 'POST', body: {} }),
     addJob: job => call('/rest/v1/jobs', { method: 'POST', body: job, prefer: 'return=minimal' }),
@@ -1939,15 +1939,15 @@ function liveStore() {
       mfaChallenge: (tk, id) => call('/auth/v1/factors/' + enc(id) + '/challenge', { method: 'POST', body: {}, token: tk }),
       mfaVerify: (tk, id, challengeId, code) => call('/auth/v1/factors/' + enc(id) + '/verify', { method: 'POST', body: { challenge_id: challengeId, code }, token: tk }),
       myRole: () => withAdmin(tk => call('/rest/v1/rpc/my_role', { method: 'POST', body: {}, token: tk })),
-      listJobs: () => withAdmin(tk => call('/rest/v1/jobs?select=*&shown_at=gte.' + since(14) + '&order=shown_at.desc&limit=1000', { token: tk })),
+      listJobs: () => withAdmin(tk => call('/rest/v1/jobs?select=*&shown_at=gte.' + since(Math.max(14, (CONFIG.minShowDays || 0) + 1)) + '&order=shown_at.desc&limit=1000', { token: tk })),
       updateJob: (id, patch) => withAdmin(tk => call('/rest/v1/jobs?id=eq.' + enc(id), { method: 'PATCH', body: patch, prefer: 'return=minimal', token: tk })),
       listWorkers: () => withAdmin(tk => call('/rest/v1/workers?select=*&order=created_at.desc&limit=5000', { token: tk })),
       updateWorker: (id, patch) => withAdmin(tk => call('/rest/v1/workers?id=eq.' + enc(id), { method: 'PATCH', body: patch, prefer: 'return=minimal', token: tk })),
       deleteWorker: id => withAdmin(tk => call('/rest/v1/workers?id=eq.' + enc(id), { method: 'DELETE', prefer: 'return=minimal', token: tk })),
-      listReports: () => withAdmin(tk => call('/rest/v1/reports?select=job_id,reason,created_at&created_at=gte.' + since(14), { token: tk })),
+      listReports: () => withAdmin(tk => call('/rest/v1/reports?select=job_id,reason,created_at&created_at=gte.' + since(Math.max(14, (CONFIG.minShowDays || 0) + 1)), { token: tk })),
       listBlocked: () => withAdmin(tk => call('/rest/v1/blocked_phones?select=*&order=created_at.desc', { token: tk })),
       listVerified: () => withAdmin(tk => call('/rest/v1/verified_employers?select=*&order=created_at.desc', { token: tk })),
-      listViews: () => withAdmin(tk => call('/rest/v1/contact_reveals?select=job_id,created_at&created_at=gte.' + since(14) + '&limit=20000', { token: tk })),
+      listViews: () => withAdmin(tk => call('/rest/v1/contact_reveals?select=job_id,created_at&created_at=gte.' + since(30) + '&limit=20000', { token: tk })),   // number-view records are kept 30 days
       listWorkerViews: () => withAdmin(tk => call('/rest/v1/worker_reveals?select=worker_id,created_at&created_at=gte.' + since(14) + '&limit=20000', { token: tk })),
       blockPhone: (phone, reason) => withAdmin(async tk => {
         await call('/rest/v1/blocked_phones?on_conflict=phone', { method: 'POST', body: { phone, reason }, prefer: 'resolution=ignore-duplicates,return=minimal', token: tk });
@@ -3326,7 +3326,7 @@ function adminJobs() {
     j.status === 'open');
   return frag(
     h('div', { class: 'tabs', role: 'group', 'aria-label': 'Filter jobs' },
-      [['open', 'Open'], ['check', 'To check'], ['all', 'Last 14 days']].map(([id, label]) =>
+      [['open', 'Open'], ['check', 'To check'], ['all', 'Last ' + Math.max(14, CONFIG.minShowDays || 0) + ' days']].map(([id, label]) =>
         h('button', { type: 'button', 'aria-pressed': admin.jobFilter === id ? 'true' : 'false', onclick: () => { admin.jobFilter = id; refreshMain(); } }, label))),
     list.length ? list.map(j => adminJobCard(j, reps[j.id])) : h('p', { class: 'muted' }, 'No jobs here.'));
 }
@@ -3459,8 +3459,10 @@ function downloadCsv(name, text) {
 function adminNumbers() {
   const weekAgo = Date.now() - 7 * 864e5;
   const t0 = v => new Date(v).getTime();
+  const d14 = Date.now() - 14 * 864e5;   // the Numbers tab always counts the last 14 days (the team view may load more)
+  const jobs14 = admin.jobs.filter(j => t0(j.created_at) >= d14), reports14 = admin.reports.filter(r => t0(r.created_at) >= d14);
   const owner = admin.role === 'owner';
-  const jobs7 = admin.jobs.filter(j => t0(j.created_at) >= weekAgo);
+  const jobs7 = jobs14.filter(j => t0(j.created_at) >= weekAgo);
   const viaApp7 = jobs7.filter(j => j.outcome === 'found_here' || j.outcome === 'team_filled').length;
   const answered7 = jobs7.filter(j => j.outcome).length;
   const workers7 = admin.workers.filter(w => t0(w.created_at) >= weekAgo).length;
@@ -3468,19 +3470,19 @@ function adminNumbers() {
   const offers = admin.workers.reduce((s2, w) => s2 + (w.offers || 0), 0);
   const views7 = admin.views.filter(v => t0(v.created_at) >= weekAgo).length;
   const byPhone = {};
-  admin.jobs.forEach(j => { byPhone[j.employer_phone] = (byPhone[j.employer_phone] || 0) + 1; });
+  jobs14.forEach(j => { byPhone[j.employer_phone] = (byPhone[j.employer_phone] || 0) + 1; });
   const employers = Object.keys(byPhone).length;
   const repeat = Object.keys(byPhone).filter(k => byPhone[k] > 1).length;
-  const unpaid = admin.reports.filter(r => r.reason === 'not_paid').length;
-  const fair = admin.jobs.filter(j => j.wage).length;
-  const fairN = admin.jobs.filter(j => j.wage && isFairPay(j)).length;
+  const unpaid = reports14.filter(r => r.reason === 'not_paid').length;
+  const fair = jobs14.filter(j => j.wage).length;
+  const fairN = jobs14.filter(j => j.wage && isFairPay(j)).length;
   const top = key => {
     const c = {};
-    admin.jobs.forEach(j => { c[j[key]] = (c[j[key]] || 0) + 1; });
+    jobs14.forEach(j => { c[j[key]] = (c[j[key]] || 0) + 1; });
     return Object.keys(c).sort((a, b) => c[b] - c[a]).slice(0, 5).map(k => [k, c[k]]);
   };
   const outcomes = {};
-  admin.jobs.forEach(j => { const k = j.outcome || 'no_answer'; outcomes[k] = (outcomes[k] || 0) + 1; });
+  jobs14.forEach(j => { const k = j.outcome || 'no_answer'; outcomes[k] = (outcomes[k] || 0) + 1; });
   const stat = (n, label) => h('div', { class: 'stat' }, h('b', null, String(n)), h('span', null, label));
   const day = new Date().toISOString().slice(0, 10);
   return frag(
@@ -3495,7 +3497,7 @@ function adminNumbers() {
       stat(workers7, 'New workers, last 7 days'),
       stat(fair ? Math.round(fairN / fair * 100) + '%' : '–', 'Jobs with a wage that pay fairly'),
       stat(offers, 'Job offers made by the team'),
-      stat(admin.reports.length - unpaid + ' / ' + unpaid, 'Scam / unpaid reports (14 days)'),
+      stat(reports14.length - unpaid + ' / ' + unpaid, 'Scam / unpaid reports (14 days)'),
       stat(admin.verified.length, 'Verified companies')),
     h('h2', null, 'What employers said (14 days)'),
     h('ol', { class: 'toplist' }, Object.keys(outcomes).map(k => h('li', null, (OUTCOME_EN[k] || 'No answer yet') + ': ' + outcomes[k]))),
