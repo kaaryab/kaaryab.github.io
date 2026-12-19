@@ -617,6 +617,22 @@ nav.bottom a[aria-current="page"] .ni{color:var(--brand)}
 .pf-text{padding:12px 14px 14px}
 .pf-voice{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
 .pf-safe{margin:4px 2px 0}
+/* 8.5.1: the home hero gets its vibrancy back: deep lapis panel, faint eight-point star tilework, big white title, saffron key word */
+.hero.pro-hero{background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='.07' stroke-width='1.5'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3C/g%3E%3C/svg%3E") center/64px 64px repeat;color:#FFFFFF;border-radius:22px;padding:20px 16px 16px;margin:4px 0 16px;box-shadow:0 14px 30px -14px rgba(23,47,110,.55)}
+.pro-hero .eyebrow{color:#F6C453}
+.pro-hero .eyebrow i{background:#F6C453}
+.pro-hero .home-title{color:#FFFFFF;font-size:2.05rem;line-height:1.3;letter-spacing:-.005em}
+.pro-hero .home-title .hl{color:var(--accent)}
+.pro-hero .home-sub{color:rgba(255,255,255,.86);margin:6px 0 16px}
+.pro-hero .kpis{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+.pro-hero .kpi{background:rgba(9,22,56,.35)}
+.pro-hero .kpi b{color:#FFFFFF;font-size:1.55rem}
+.pro-hero .kpi span{color:rgba(255,255,255,.78)}
+.pro-hero .doors{border:0;box-shadow:0 10px 24px -12px rgba(0,0,0,.45);margin:0 0 12px}
+.pro-hero .see-workers{margin:4px 0 2px}
+.pro-hero .see-workers a{color:#FFFFFF}
+.pro-hero .see-workers a .ico{color:#F6C453}
+.title{font-size:1.6rem;line-height:1.4}
 </style>
 </head>
 <body>
@@ -3100,7 +3116,10 @@ function viewHome() {
       h('p', { class: 'eyebrow' }, h('i', { 'aria-hidden': 'true' }), t('eyebrowKabul')),
       h('h1', { class: 'home-title' }, t('homeTitleA'), ' ', h('span', { class: 'hl' }, t('homeTitleB')), t('homeTitleC') ? ' ' + t('homeTitleC') : null),
       h('p', { class: 'home-sub' }, t('homeSub')),
-      h('div', { class: 'kpis' }, kpi(num(ready), t('kpiWorkers')), kpi(num(valid.length), t('kpiJobs')), kpi(num(areasN), t('kpiAreas'))),
+      h('div', { class: 'kpis' },
+        kpi(state.workers ? num(ready) : state.workersError ? '—' : '…', t('kpiWorkers')),
+        kpi(state.jobs ? num(valid.length) : state.jobsError ? '—' : '…', t('kpiJobs')),
+        kpi(num(areasN), t('kpiAreas'))),
       h('div', { class: 'doors' },
         door('door-work', '#jobs', 'briefcase', t('iWantWork'), t('iWantWorkSub'), valid.length ? t('jobsNew', { n: num(valid.length) }) : null, 'door_work'),
         door('door-hire', '#workers', 'people', t('iNeedWorkers'), t('iNeedWorkersSub'), ready ? t('workersReady', { n: num(ready) }) : null, 'door_hire')),
