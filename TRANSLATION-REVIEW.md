@@ -366,3 +366,20 @@ Add places people really use for directions, and remove any that are wrong or se
 | orPostJob | یا در یک دقیقه کار اعلان کنید | یا په یوه دقیقه کې کار اعلان کړئ |
 | privacy page | new paragraph on work photos and the badge; jobs now show up to 60 days | same, in Pashto |
 
+## Version 8.5 (19 Dec 2026): Kara Pro design, worker profile page, automatic descriptions; please check the Pashto
+| Key | Farsi | Pashto (please check) |
+|---|---|---|
+| eyebrowKabul | کابل · رایگان و بدون واسطه | کابل · وړیا او بې واسطې |
+| kpiWorkers / kpiJobs / kpiAreas | کارگر آماده / کار باز / ساحهٔ کابل | چمتو کارګران / پرانیستي کارونه / د کابل سیمې |
+| stExp / stArea / stSeen / stWhen / stPosted | تجربه / ساحه / فعالیت / چه وقت / اعلان | تجربه / سیمه / فعالیت / کله / اعلان |
+| stTools / stVehicle / toolsHas / toolsNone | ابزار / موتر / خودش دارد / ندارد | وسایل / موټر / خپل لري / نه لري |
+| autoWithExp | {trades} در {area}، با {exp} تجربه. | {trades} په {area} کې، د {exp} تجربې سره. |
+| autoNoExp | {trades} در {area}. | {trades} په {area} کې. |
+| autoTools / autoVehicle | ابزار کار خود را دارد. / موتر خود را دارد. | د کار خپل وسایل لري. / خپل موټر لري. |
+| voiceWorker | صدای کارگر | د کارګر غږ |
+| profileSafe | کارا رایگان است و پول نمی‌گیرد. کار و مزد را مستقیم با کارگر توافق کنید. | کارا وړیا ده او پیسې نه اخلي. کار او مزد مستقیم له کارګر سره هوکړه کړئ. |
+| workerNotListed | این کارگر دیگر در لیست نیست. | دا کارګر نور په لیست کې نشته. |
+| regPart1 | بخش ۱ · کار و تماس | ۱ برخه · کار او اړیکه |
+| step1Short / step2Short / step3Short | کار / کجا و کی / مزد و تماس | کار / چېرته او کله / مزد او اړیکه |
+| newestFirst / seeAll / openProfile | تازه‌ترین اول / همه / دیدن پروفایل | نوي لومړی / ټول / پروفایل وګورئ |
+
