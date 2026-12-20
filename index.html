@@ -2923,14 +2923,14 @@ function voiceBox(v, label, onChange) {
       v.blob = new Blob(chunks, { type: mime }); v.mime = mime; v.seconds = Math.min(VOICE_MAX, Math.max(1, secs()));
       v.recording = false; v.id = null;
       if (v.url) URL.revokeObjectURL(v.url);
-      v.url = URL.createObjectURL(v.blob); draw();
+      v.url = URL.createObjectURL(v.blob); draw(); updateBadgeBox();   // 8.6.2: the badge step for the voice turns green at once
       if (onChange) onChange();
     };
     v.rec = rec; v.started = Date.now(); v.recording = true; rec.start(1000);
     v.timer = setInterval(() => { if (secs() >= VOICE_MAX) stop(); else draw(); }, 500);
     draw();
   };
-  const clear = () => { if (v.url) URL.revokeObjectURL(v.url); v.blob = null; v.url = null; v.id = null; v.seconds = 0; draw(); if (onChange) onChange(); };
+  const clear = () => { if (v.url) URL.revokeObjectURL(v.url); v.blob = null; v.url = null; v.id = null; v.seconds = 0; draw(); updateBadgeBox(); if (onChange) onChange(); };
   const mmss = n => num(Math.floor(n / 60)) + ':' + String(n % 60).padStart(2, '0').split('').map(d => num(+d)).join('');
   function draw() {
     wrap.textContent = '';
