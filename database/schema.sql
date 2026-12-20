@@ -2563,3 +2563,14 @@ begin
 exception when others then null;
 end;
 $$;
+
+
+-- =====================================================================
+-- Version 8.11 (20 Dec 2026): team WhatsApp suggestions from the Matches tab
+-- The team opens WhatsApp with a ready message (nothing is sent automatically). These record when the
+-- team last messaged someone, and who asked for no more messages (they replied «نه»).
+-- =====================================================================
+alter table public.workers add column if not exists team_msg_at timestamptz;
+alter table public.workers add column if not exists no_msg boolean not null default false;
+alter table public.jobs add column if not exists team_msg_at timestamptz;
+alter table public.jobs add column if not exists no_msg boolean not null default false;
