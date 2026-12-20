@@ -409,3 +409,12 @@ Place names (provinces, capitals, districts) are written the same in Farsi and P
 | mediaPaused | ضبط صدا و عکس برای چند وقت کوتاه متوقف است. ثبت شما بدون آن انجام می‌شود. | د غږ او انځور ثبت لږ وخت لپاره ودرول شوی. ستاسو ثبت پرته له هغه کېږي. |
 | privacy page | new sentence: voice note and work photo deleted after 45 days without activity | please check the Pashto sentence |
 
+## Version 8.7 (20 Dec 2026): follow-up pop-up; please check the Pashto
+| Key | Farsi | Pashto (please check) |
+|---|---|---|
+| fuLater | بعداً | وروسته |
+| fuYourJob | کار شما: | ستاسو کار: |
+| fuHidden | پروفایل شما پنهان شد. هر وقت خواستید، از «پروفایل کاری شما» دوباره نشان دهید. | ستاسو پروفایل پټ شو. هر وخت چې وغواړئ، له «ستاسو کاري پروفایل» څخه یې بیا وښایاست. |
+| fuStillThanks | ممنون! پروفایل شما برای کارفرماها نشان داده می‌شود. | مننه! ستاسو پروفایل کارفرمایانو ته ښودل کېږي. |
+| privacy page | workers deleted after 60 days without activity (was 12 months) | please check the Pashto sentence |
+

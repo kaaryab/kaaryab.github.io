@@ -720,6 +720,19 @@ html[data-nav="back"]::view-transition-new(root){animation:kara-undim .22s ease 
 .hbar.warn i{background:#E8A200}
 .hbar.bad i{background:#C81E1E}
 .hbar span{position:absolute;inset:0;font-size:.68rem;line-height:14px;text-align:center;font-weight:800;color:var(--ink)}
+/* ===== version 8.7: follow-up pop-up, team statuses ===== */
+.fu-sheet-wrap{position:fixed;inset:0;z-index:50;background:rgba(14,23,38,.45);display:flex;align-items:flex-end;justify-content:center;padding:0 0 env(safe-area-inset-bottom,0px)}
+.fu-sheet{width:100%;max-width:560px;background:var(--surface);border-radius:22px 22px 0 0;padding:20px 18px 18px;box-shadow:0 -12px 40px rgba(14,23,38,.25);text-align:start}
+.fu-ico{display:inline-flex;width:48px;height:48px;border-radius:14px;background:var(--lapis-tint);color:var(--brand);align-items:center;justify-content:center;margin:0 0 6px}
+.fu-sheet .fu-q{font-size:1.25rem;margin:0 0 4px}
+.fu-what{margin:0 0 12px;color:var(--ink-soft);font-size:.92rem}
+.fu-sheet .fu-actions{display:grid;gap:8px}
+.fu-later{display:block;margin:12px auto 0;background:none;border:0;color:var(--ink-3);font:inherit;font-weight:700;min-height:44px;cursor:pointer}
+.today-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.today-strip div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.today-strip b{display:block;font-size:1.3rem}
+.today-strip span{font-size:.75rem;color:var(--ink-3);font-weight:700}
+.today-strip p{grid-column:1/-1;margin:0}
 </style>
 </head>
 <body>
@@ -802,6 +815,10 @@ const STR = {
     voiceFail: 'صدا فرستاده نشد. دوباره کوشش کنید.',
     voiceGone: 'این صدا دیگر در دسترس نیست.',
     voiceMine: 'صدای شما',
+    fuLater: 'بعداً',
+    fuHidden: 'پروفایل شما پنهان شد. هر وقت خواستید، از «پروفایل کاری شما» دوباره نشان دهید.',
+    fuYourJob: 'کار شما:',
+    fuStillThanks: 'ممنون! پروفایل شما برای کارفرماها نشان داده می‌شود.',
     mediaPaused: 'ضبط صدا و عکس برای چند وقت کوتاه متوقف است. ثبت شما بدون آن انجام می‌شود.',
     startPage: 'صفحهٔ اول',
     workersTitleP: 'کارگران آماده در {p}',
@@ -1161,6 +1178,10 @@ const STR = {
     voiceFail: 'غږ ونه لېږل شو. بیا هڅه وکړئ.',
     voiceGone: 'دا غږ نور نشته.',
     voiceMine: 'ستاسو غږ',
+    fuLater: 'وروسته',
+    fuHidden: 'ستاسو پروفایل پټ شو. هر وخت چې وغواړئ، له «ستاسو کاري پروفایل» څخه یې بیا وښایاست.',
+    fuYourJob: 'ستاسو کار:',
+    fuStillThanks: 'مننه! ستاسو پروفایل کارفرمایانو ته ښودل کېږي.',
     mediaPaused: 'د غږ او انځور ثبت لږ وخت لپاره ودرول شوی. ستاسو ثبت پرته له هغه کېږي.',
     startPage: 'لومړی مخ',
     workersTitleP: 'په {p} کې چمتو کارګران',
@@ -1520,6 +1541,10 @@ const STR = {
     voiceFail: 'The voice note didn’t send. Try again.',
     voiceGone: 'This voice note isn’t available any more.',
     voiceMine: 'Your voice note',
+    fuLater: 'Later',
+    fuHidden: 'Your profile is now hidden. You can show it again any time from “Your work profile”.',
+    fuYourJob: 'Your job:',
+    fuStillThanks: 'Thank you! Employers can still see your profile.',
     mediaPaused: 'Voice notes and photos are paused for a short while. You can still register without them.',
     startPage: 'Start',
     workersTitleP: 'Workers ready in {p}',
@@ -2356,7 +2381,8 @@ const demo = {
   data: null,
   load() {
     if (!this.data) this.data = ls.get('kaaryab-demo-v3', null) || demoSeed();
-    ['blocked', 'verified', 'views'].forEach(k => { if (!this.data[k]) this.data[k] = []; });
+    ['blocked', 'verified', 'views', 'reports', 'workerViews', 'workerAnswers', 'jobs', 'workers'].forEach(k => { if (!this.data[k]) this.data[k] = []; });
+    ['photos', 'voices'].forEach(k => { if (!this.data[k]) this.data[k] = {}; });
     return this.data;
   },
   save() { ls.set('kaaryab-demo-v3', this.data); }
@@ -2473,7 +2499,7 @@ function demoStore() {
     async myWorker(token) {
       const d = demo.load(), w = token && d.workers.find(x => x.owner_token === token);
       return w ? { member_no: w.member_no, listed: !!w.listed, active: w.active, last_active: w.last_active || w.created_at, trades: w.trades || [],
-        created_at: w.created_at, name: w.name, province: w.province || 'kabul', area: w.area, area_other: w.area_other || null, other_work: w.other_work || null, voice_id: w.voice_id || null,
+        created_at: w.created_at, name: w.name, province: w.province || 'kabul', area: w.area, area_other: w.area_other || null, last_answer: w.last_answer || null, other_work: w.other_work || null, voice_id: w.voice_id || null,
         experience: w.experience || null, intro: w.intro || null, own_tools: w.own_tools === undefined ? null : w.own_tools, kara_checked: !!w.kara_checked_at,
         photo_id: w.photo_id || null, photo_approved: !!(w.photo_id && d.photos && d.photos[w.photo_id] && d.photos[w.photo_id].approved) } : null;
     },
@@ -2482,7 +2508,9 @@ function demoStore() {
       const d = demo.load(), w = token && d.workers.find(x => x.owner_token === token);
       if (!w) return null;
       (d.workerAnswers || (d.workerAnswers = [])).push({ worker_id: w.id, answer, created_at: new Date().toISOString() });
-      w.last_active = new Date().toISOString(); demo.save();
+      w.last_active = new Date().toISOString(); w.last_answer = answer; w.last_answer_at = w.last_active;
+      if (answer === 'found_here' || answer === 'found_elsewhere') w.listed = false;
+      demo.save();
       return this.myWorker(token);
     },
     async updateMyWorker(token, listed, other, voice, extra) {
@@ -3374,23 +3402,77 @@ function jobsBlock(list) {
   if (!list.length) return h('div', { class: 'empty' }, h('p', null, t('noJobs')));
   return h('div', null, list.map(jobCard));
 }
+async function answerMyJob(m, outcome) {
+  if (outcome === 'not_yet') {
+    saveMyJobs(myJobs().map(x => (x.id === m.id ? Object.assign({}, x, { snoozeUntil: Date.now() + 3 * 864e5 }) : x)));   // 8.7: ask again in three days
+    refreshMain(); return;
+  }
+  try {
+    await store.closeMyJob(m.id, m.token, outcome);
+    saveMyJobs(myJobs().filter(x => x.id !== m.id));
+    jobsLoadedAt = 0; state.jobsError = false;
+    toast(t('myJobClosed'));
+  } catch (e) { toast(t('errNetwork')); }
+  refreshMain();
+}
+/* 8.7: the follow-up pop-up, shown when someone opens Kara two days after posting or registering */
+function dueJob() {
+  const now = Date.now();
+  return myJobs().filter(m => m.token && now - new Date(m.created_at || now).getTime() > 2 * 864e5 && (!m.snoozeUntil || m.snoozeUntil < now))
+    .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))[0] || null;
+}
+function workerDue() {
+  const w = state.myWorker, mine = ls.get('kaaryab-my-worker', null);
+  if (!w || !mine || !mine.token || !w.listed || !w.created_at) return false;
+  if (w.last_answer === 'found_here' || w.last_answer === 'found_elsewhere') return false;
+  const now = Date.now();
+  return now - new Date(w.created_at).getTime() > 2 * 864e5 && now - (+ls.get('kara-wfu', 0) || 0) > 7 * 864e5 && now - (+ls.get('kara-wfu-later', 0) || 0) > 864e5;
+}
+function followupSheet(r) {
+  if (r !== 'home' || state.fuSheetClosed) return null;
+  const job = dueJob(), worker = !job && workerDue();
+  if (!job && !worker) return null;
+  const close = () => { state.fuSheetClosed = true; refreshMain(); };
+  const btn = (label, cls, fn, key) => h('button', { type: 'button', class: 'btn ' + cls, 'data-fu': key, onclick: fn }, label);
+  let body;
+  if (job) {
+    const tr = tradeById(job.trade);
+    const later = () => { saveMyJobs(myJobs().map(x => (x.id === job.id ? Object.assign({}, x, { snoozeUntil: Date.now() + 864e5 }) : x))); close(); };
+    body = [h('p', { class: 'fu-q', id: 'fu-title' }, t('fuJobQ')),
+      h('p', { class: 'fu-what' }, t('fuYourJob') + ' ', h('b', null, tr.icon + ' ', job.trade === 'other' && job.other ? h('bdi', null, job.other) : tradeName(tr)), ' · ' + placeLabel(job, true) + (job.code ? ' · ' + t('jobCode', { n: num(job.code) }) : '')),
+      h('div', { class: 'fu-actions' },
+        btn(t('outHere'), 'btn-primary', () => answerMyJob(job, 'found_here'), 'found_here'),
+        btn(t('outElsewhere'), 'btn-quiet', () => answerMyJob(job, 'found_elsewhere'), 'found_elsewhere'),
+        btn(t('outNotYet'), 'btn-quiet', () => answerMyJob(job, 'not_yet'), 'not_yet'),
+        btn(t('outNotNeeded'), 'btn-quiet', () => answerMyJob(job, 'not_needed'), 'not_needed')),
+      h('button', { type: 'button', class: 'linkish fu-later', onclick: later }, t('fuLater'))];
+  } else {
+    const mine = ls.get('kaaryab-my-worker', null);
+    const answerW = async a => {
+      try {
+        const res = await store.answerWorkerFollowup(mine.token, a);
+        if (res) state.myWorker = res;
+        ls.set('kara-wfu', Date.now()); workersLoadedAt = 0;
+        toast(a === 'still_looking' ? t('fuStillThanks') : t('fuHidden'));
+      } catch (e) { toast(t('errNetwork')); }
+      refreshMain();
+    };
+    const later = () => { ls.set('kara-wfu-later', Date.now()); close(); };
+    body = [h('p', { class: 'fu-q', id: 'fu-title' }, t('fuWorkerQ')), h('p', { class: 'fu-what' }, t('fuHint')),
+      h('div', { class: 'fu-actions' },
+        btn(t('fuYesHere'), 'btn-primary', () => answerW('found_here'), 'found_here'),
+        btn(t('fuYesElse'), 'btn-quiet', () => answerW('found_elsewhere'), 'found_elsewhere'),
+        btn(t('fuStill'), 'btn-quiet', () => answerW('still_looking'), 'still_looking')),
+      h('button', { type: 'button', class: 'linkish fu-later', onclick: later }, t('fuLater'))];
+  }
+  return h('div', { class: 'fu-sheet-wrap', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'fu-title' },
+    h('div', { class: 'fu-sheet' }, h('span', { class: 'fu-ico', 'aria-hidden': 'true' }, svgIcon(job ? 'briefcase' : 'people')), body));
+}
 function myJobsPanel() {
   const now = Date.now();
   const list = myJobs().filter(m => !m.snoozeUntil || m.snoozeUntil < now).slice(-3).reverse();
   if (!list.length) return null;
-  const answer = async (m, outcome) => {
-    if (outcome === 'not_yet') {
-      saveMyJobs(myJobs().map(x => (x.id === m.id ? Object.assign({}, x, { snoozeUntil: Date.now() + 2 * 864e5 }) : x)));   // 8.6: ask again in two days
-      refreshMain(); return;
-    }
-    try {
-      await store.closeMyJob(m.id, m.token, outcome);
-      saveMyJobs(myJobs().filter(x => x.id !== m.id));
-      jobsLoadedAt = 0; state.jobsError = false;
-      toast(t('myJobClosed'));
-    } catch (e) { toast(t('errNetwork')); }
-    refreshMain();
-  };
+  const answer = answerMyJob;
   const again = async m => {
     try {
       const r = await store.showMyJobAgain(m.id, m.token);
@@ -3421,7 +3503,6 @@ function myJobsPanel() {
           h('p', { class: 'label' }, t('showAgainQ')),
           h('button', { class: 'btn btn-primary', type: 'button', onclick: () => again(m) }, svgIcon('refresh'), t('showAgainBtn'))) : null,
         h('p', { class: 'label' }, t('myJobQ')),
-        Date.now() - new Date(m.created_at || 0).getTime() > 2 * 864e5 ? h('p', { class: 'fu-q' }, t('fuJobQ')) : null,
         h('div', { class: 'mine-actions' },
           h('button', { class: 'btn btn-primary', type: 'button', onclick: () => answer(m, 'found_here') }, t('outHere')),
           h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => answer(m, 'found_elsewhere') }, t('outElsewhere')),
@@ -3443,6 +3524,7 @@ function viewHome() {
       h('span', { class: 'door-chev', 'aria-hidden': 'true' }, svgIcon('chev'))),
     speakBtn(() => [speakKey]));
   return frag(
+    followupSheet('home'),   // 8.7: inside the page, so it appears as soon as the worker's own record arrives
     myJobsPanel(),
     myWorkerPanel(),
     h('section', { class: 'hero pro-hero' },
@@ -3680,7 +3762,7 @@ function myWorkerPanel() {
     } catch (e) { state.myVoice.error = t('voiceFail'); }
     refreshMain();
   };
-  const fuDue = w.created_at && Date.now() - new Date(w.created_at).getTime() > 2 * 864e5 && Date.now() - (+ls.get('kara-wfu', 0) || 0) > 7 * 864e5;
+  const fuDue = w.created_at && w.last_answer !== 'found_here' && w.last_answer !== 'found_elsewhere' && w.listed && Date.now() - new Date(w.created_at).getTime() > 2 * 864e5 && Date.now() - (+ls.get('kara-wfu', 0) || 0) > 7 * 864e5;
   const answerFu = async a => {
     try { const r = await store.answerWorkerFollowup(mine.token, a); if (r) state.myWorker = r; ls.set('kara-wfu', Date.now()); toast(t('fuThanks')); }
     catch (e) { toast(t('errNetwork')); }
@@ -4316,6 +4398,7 @@ function adminJobs() {
     admin.jobFilter === 'check' ? (j.status === 'open' && (j.held || !j.verified || reps[j.id])) || (reps[j.id] && (reps[j.id].unpaid || reps[j.id].unsafe)) :
     j.status === 'open');
   return frag(
+    teamToday(),
     h('div', { class: 'tabs', role: 'group', 'aria-label': 'Filter jobs' },
       [['open', 'Open'], ['check', 'To check'], ['all', 'Last ' + Math.max(14, CONFIG.minShowDays || 0) + ' days']].map(([id, label]) =>
         h('button', { type: 'button', 'aria-pressed': admin.jobFilter === id ? 'true' : 'false', onclick: () => { admin.jobFilter = id; refreshMain(); } }, label))),
@@ -4334,7 +4417,9 @@ function adminJobCard(j, rep) {
       h('div', { class: 'job-main' },
         h('h3', { class: 'job-title' }, (j.job_no ? '#' + j.job_no + '  ' : '') + tr.en, j.trade === 'other' && j.other_work ? h('span', null, ': ', h('bdi', null, j.other_work)) : null, ' × ' + (j.workers_needed || 1)),
         h('div', { class: 'chips' },
-          chip(areaById(j.area).en + (j.landmark ? ' · ' + j.landmark : '')), chip(WHEN_EN[j.when_day] || 'Today'),
+          Date.now() - new Date(j.created_at).getTime() < 864e5 ? chip('🟢 New today', 'ok') : null,
+          !j.outcome && j.status === 'open' && Date.now() - new Date(j.created_at).getTime() > 2 * 864e5 ? chip('🟡 Asked in the app, no answer yet', 'warn') : null,
+          chip(placeLabel(j, true) + (j.landmark ? ' · ' + j.landmark : '')), chip(WHEN_EN[j.when_day] || 'Today'),
           (j.times_shown || 1) > 1 ? chip('Shown again ×' + ((j.times_shown || 1) - 1)) : null,
           j.status === 'open' && !stillValid(j) ? chip('No longer showing', 'warn') : null,
           j.start_time ? chip('Starts ' + timeLabel(j.start_time, 'en')) : null,
@@ -4390,23 +4475,65 @@ function matchPanel(j) {
         actionBtn('Offered', () => markOffered(w)))))
       : h('p', { class: 'muted' }, 'No registered workers for this trade yet.'));
 }
+function workerStatus(w) {
+  const now = Date.now(), age = now - new Date(w.created_at).getTime(), idle = now - new Date(w.last_active || w.created_at).getTime();
+  if (w.last_answer === 'found_here' || w.last_answer === 'found_elsewhere') return 'found';
+  if (idle > 30 * 864e5) return 'inactive';
+  if (age < 864e5) return 'new';
+  if (w.last_answer === 'still_looking') return 'looking';
+  if (age > 2 * 864e5) return 'noanswer';
+  return 'recent';
+}
+function wfMatch(w, id) {
+  const st = workerStatus(w);
+  return id === 'all' ? true : id === 'answered' ? (st === 'found' || st === 'looking') : st === id;
+}
+function workerStatusChips(w) {
+  const st = workerStatus(w), ago = v => enAgo(v);
+  const idleDays = Math.floor((Date.now() - new Date(w.last_active || w.created_at).getTime()) / 864e5);
+  return st === 'found' ? chip('✅ Found work' + (w.last_answer === 'found_here' ? ' through Kara' : ' elsewhere') + ' · ' + ago(w.last_answer_at), 'ok')
+    : st === 'inactive' ? chip('⚪ Inactive ' + idleDays + ' days: hidden, deleted in ' + Math.max(0, 60 - idleDays) + ' days', 'warn')
+    : st === 'new' ? chip('🟢 New today', 'ok')
+    : st === 'looking' ? chip('🔵 Still looking · answered ' + ago(w.last_answer_at))
+    : st === 'noanswer' ? chip('🟡 Asked in the app, no answer yet', 'warn') : null;
+}
+function teamToday() {
+  const day = Date.now() - 864e5;
+  const nw = admin.workers.filter(w => new Date(w.created_at).getTime() > day), nj = admin.jobs.filter(j => new Date(j.created_at).getTime() > day);
+  const ans = admin.workers.filter(w => w.last_answer_at && new Date(w.last_answer_at).getTime() > day).length;
+  const byProv = {};
+  nw.concat(nj).forEach(x => { const k = provName(provById(x.province || 'kabul')); byProv[k] = (byProv[k] || 0) + 1; });
+  const where = Object.keys(byProv).sort((a, b) => byProv[b] - byProv[a]).map(k => k + ' ' + byProv[k]).join(' · ');
+  return h('div', { class: 'today-strip' },
+    h('div', null, h('b', null, String(nw.length)), h('span', null, 'new workers today')),
+    h('div', null, h('b', null, String(nj.length)), h('span', null, 'new jobs today')),
+    h('div', null, h('b', null, String(ans)), h('span', null, 'answers today')),
+    where ? h('p', { class: 'small muted' }, 'Where: ' + where) : null);
+}
 function adminWorkers() {
   const raw = admin.q.trim().toLowerCase();
   const qd = toLatin(raw).replace(/\D/g, '').replace(/^0+/, '');
   const list = admin.workers.filter(w => !raw || (w.name || '').toLowerCase().indexOf(raw) !== -1 || (qd && (w.phone || '').replace(/\D/g, '').indexOf(qd) !== -1));
   const photoOk = id => ((admin.photos || []).find(p => p.id === id) || {}).approved;
   const waiting = admin.workers.filter(w => w.photo_id && !photoOk(w.photo_id)).length;
+  const shown = list.filter(w => wfMatch(w, admin.wf || 'all'));
   return frag(
+    teamToday(),
+    h('div', { class: 'tabs', role: 'group', 'aria-label': 'Filter workers' },
+      [['all', 'All'], ['new', '🟢 New today'], ['noanswer', '🟡 No answer yet'], ['answered', '✅ Answered'], ['inactive', '⚪ Inactive']].map(([id, label]) =>
+        h('button', { type: 'button', 'data-wf': id, 'aria-pressed': (admin.wf || 'all') === id ? 'true' : 'false', onclick: () => { admin.wf = id; refreshMain(); } },
+          label + (id === 'all' ? '' : ' (' + admin.workers.filter(w => wfMatch(w, id)).length + ')')))),
     field('Search by name or phone', h('input', { id: 'admin-q', type: 'search', value: admin.q, oninput: e => { admin.q = e.target.value; refreshMain('admin-q'); } }), { id: 'admin-q' }),
-    h('p', { class: 'small muted' }, list.length + ' of ' + admin.workers.length + ' workers'),
+    h('p', { class: 'small muted' }, shown.length + ' of ' + admin.workers.length + ' workers'),
     waiting ? h('p', { class: 'chips' }, chip('📷 ' + waiting + (waiting === 1 ? ' work photo waits' : ' work photos wait') + ' for your check', 'warn')) : null,
-    list.slice(0, 300).map(w => h('div', { class: 'card' },
+    shown.slice(0, 300).map(w => h('div', { class: 'card' },
       h('div', null,
         w.member_no ? h('span', { class: 'chip' }, 'No. ' + w.member_no) : null, ' ', h('b', null, w.name), ' ', h('bdi', { class: 'muted' }, displayPhone(w.phone, 'en')),
         h('div', { class: 'chips' },
           (w.trades || []).map(id => chip(tradeById(id).icon + ' ' + tradeById(id).en + (id === 'other' && w.other_work ? ': ' + w.other_work : ''))),
           chip(placeLabel(w, true)),
           w.source === 'helper' ? chip('Registered by helper') : null,
+          workerStatusChips(w),
           w.listed ? chip('Public: employers can see', 'ok') : chip('Team only'),
           (() => { const n = (admin.workerViews || []).filter(v => v.worker_id === w.id).length; return n ? chip('👁 ' + n + (n === 1 ? ' number view' : ' number views') + ' (14 days)', n >= 15 ? 'warn' : null) : null; })(),
           w.active ? null : chip('Paused', 'warn'),
@@ -4418,6 +4545,14 @@ function adminWorkers() {
           photoOk(w.photo_id) ? chip('Photo approved: employers see it', 'ok') : chip('Photo waits for your check: no faces, no documents, only their work', 'warn')) : null,
         h('div', { class: 'small muted' }, 'Joined ' + enAgo(w.created_at) + ', offered ' + (w.offers || 0) + (w.offers === 1 ? ' time' : ' times'))),
       h('div', { class: 'row-actions' },
+        workerStatus(w) !== 'found' ? actionBtn('Mark: found work', () => {
+          const patch = { last_answer: 'found_elsewhere', last_answer_at: new Date().toISOString(), listed: false }; Object.assign(w, patch); refreshMain();
+          adminSave(() => store.admin.updateWorker(w.id, patch), (w.name || 'Worker') + ' marked as found work (hidden from the list)');
+        }) : null,
+        workerStatus(w) !== 'looking' ? actionBtn('Mark: still looking', () => {
+          const now = new Date().toISOString(), patch = { last_answer: 'still_looking', last_answer_at: now, last_active: now, listed: true }; Object.assign(w, patch); refreshMain();
+          adminSave(() => store.admin.updateWorker(w.id, patch), (w.name || 'Worker') + ' marked as still looking (listed again for 30 days)');
+        }) : null,
         callLink(w.phone, 'Call', 'btn-s'),
         actionBtn(w.active ? 'Pause' : 'Make active', () => {
           const patch = { active: !w.active }; Object.assign(w, patch); refreshMain();
