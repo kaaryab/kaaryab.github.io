@@ -684,6 +684,29 @@ select[disabled]{opacity:.55}
 .fu-q{margin:0 0 4px;font-weight:800;font-size:1.05rem;color:var(--brand)}
 .fu-actions{display:grid;gap:8px;margin-top:8px}
 .mine-item .fu-q{margin:6px 0 2px}
+/* ===== version 8.6.1: back / home bar and in-app page transitions ===== */
+.pagebar{border-top:1px solid var(--line);background:var(--surface)}
+.pagebar-in{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.pb-back,.pb-home{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--brand);font:inherit;font-weight:800;font-size:.95rem;text-decoration:none;cursor:pointer}
+.pb-home{color:var(--ink-soft);font-weight:700}
+.pb-back .ico,.pb-home .ico{width:20px;height:20px}
+.title-prov{display:inline-flex;align-items:center;gap:4px;margin:0 0 10px;padding:2px 12px;border-radius:999px;background:var(--lapis-tint);color:var(--brand);font-size:.88rem;font-weight:800;text-decoration:none}
+.title-prov .ico{width:15px;height:15px}
+header.top{view-transition-name:kara-header}
+nav.bottom{view-transition-name:kara-nav}
+html{--nav-dx:-34%}
+html[dir="ltr"]{--nav-dx:34%}
+::view-transition{pointer-events:none}   /* taps go to the page, never get lost in an animation */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+html[data-nav="forward"]::view-transition-new(root){animation:kara-in .26s cubic-bezier(.2,.8,.2,1) both}
+html[data-nav="forward"]::view-transition-old(root){animation:kara-dim .26s ease both}
+html[data-nav="back"]::view-transition-old(root){animation:kara-out .22s cubic-bezier(.4,0,.6,1) both;z-index:2}
+html[data-nav="back"]::view-transition-new(root){animation:kara-undim .22s ease both}
+@keyframes kara-in{from{transform:translateX(var(--nav-dx));opacity:.4}to{transform:none;opacity:1}}
+@keyframes kara-out{from{transform:none;opacity:1}to{transform:translateX(var(--nav-dx));opacity:0}}
+@keyframes kara-dim{from{opacity:1}to{opacity:.55}}
+@keyframes kara-undim{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none !important}}
 </style>
 </head>
 <body>
@@ -766,6 +789,7 @@ const STR = {
     voiceFail: 'صدا فرستاده نشد. دوباره کوشش کنید.',
     voiceGone: 'این صدا دیگر در دسترس نیست.',
     voiceMine: 'صدای شما',
+    workersTitleP: 'کارگران آماده در {p}',
     provGateTitle: 'ولایت خود را انتخاب کنید',
     provGateSub: 'کارها و کارگرهای همان ولایت را می‌بینید. هر وقت خواستید، از بالای صفحه عوض کنید.',
     allAfghanistan: 'همه افغانستان',
@@ -1122,6 +1146,7 @@ const STR = {
     voiceFail: 'غږ ونه لېږل شو. بیا هڅه وکړئ.',
     voiceGone: 'دا غږ نور نشته.',
     voiceMine: 'ستاسو غږ',
+    workersTitleP: 'په {p} کې چمتو کارګران',
     provGateTitle: 'خپل ولایت وټاکئ',
     provGateSub: 'د هماغه ولایت کارونه او کارګران به وګورئ. هر وخت چې وغواړئ، د پاڼې له پاسه یې بدل کړئ.',
     allAfghanistan: 'ټول افغانستان',
@@ -1478,6 +1503,7 @@ const STR = {
     voiceFail: 'The voice note didn’t send. Try again.',
     voiceGone: 'This voice note isn’t available any more.',
     voiceMine: 'Your voice note',
+    workersTitleP: 'Workers ready in {p}',
     provGateTitle: 'Choose your province',
     provGateSub: 'You’ll see jobs and workers in that province. You can change it any time at the top of the page.',
     allAfghanistan: 'All of Afghanistan',
@@ -1906,6 +1932,10 @@ function placeFields(prefix, o, e) {
       { id: prefix + '-area', error: e.area }),
     o.area === 'other' ? field(t('otherAreaQ'), h('input', { id: prefix + '-area-other', type: 'text', maxlength: 40, value: o.area_other || '', oninput: ev => { o.area_other = ev.target.value; } }),
       { id: prefix + '-area-other', hint: t('otherAreaHint'), error: e.area_other }) : null);
+}
+function titleProv() {
+  if (!state.prov || state.prov === 'all') return null;
+  return h('a', { class: 'title-prov', href: '#province', onclick: () => { state.provReturn = location.hash || '#home'; } }, svgIcon('pin'), provName(provById(state.prov)));
 }
 function provNote(n) {
   if (!state.prov || state.prov === 'all' || state.prov === 'kabul' || n >= 5) return null;
@@ -3447,7 +3477,7 @@ function workerCard(w, i) {
 function viewWorkerProfile() {
   ensureWorkers();
   const m = (location.hash || '').match(/^#w-([0-9a-fA-F-]{8,40})$/), id = m ? m[1] : null;
-  const back = h('a', { class: 'back-link', href: '#workers' }, svgIcon('chev', 'flip'), t('nav_workers'));
+  const back = null;   // 8.6.1: the back / home bar replaces the page's own link
   const w = (state.workers || []).find(x => x.id === id);
   const w2 = w || (state.allWorkers || []).find(x => x.id === id);
   if (!w2 && state.workers && !state.loadingWorkers && !state.allWorkers && !state.allWorkersLoading) {
@@ -3482,7 +3512,7 @@ function viewWorkers() {
   const list = state.workers || [];
   return frag(
     h('div', { class: 'title-row' },
-      h('h1', { class: 'title' }, t('workersTitle')),
+      h('h1', { class: 'title' }, state.prov && state.prov !== 'all' ? t('workersTitleP', { p: provName(provById(state.prov)) }) : t('workersTitle')),
       h('button', { class: 'linkish', type: 'button', onclick: () => ensureWorkers(true) }, svgIcon('refresh'), t('refresh'))),
     h('p', { class: 'muted' }, t('workersIntro')),
     h('div', { class: 'trade-chips', role: 'group', 'aria-label': t('allTrades') },
@@ -3739,6 +3769,7 @@ function viewPost() {
   }
   return frag(
     h('h1', { class: 'title' }, t('postTitle')),
+    titleProv(),
     h('ol', { class: 'pstepper', 'aria-hidden': 'true' }, [1, 2, 3].map(n => h('li', { class: n < step ? 'done' : n === step ? 'on' : null }, h('span', { class: 'ps-n' }, num(n)), h('span', { class: 'ps-l' }, t('step' + n + 'Short'))))),
     h('p', { class: 'step-label' }, t('stepOf', { n: num(step) }), ': ', h('b', null, t('step' + step))),
     step === 1 ? h('p', { class: 'muted' }, t('postIntro')) : null,
@@ -3833,7 +3864,7 @@ function viewRegister() {
       !state.regAlready && state.regNumber ? t('memberKeep') : null);
   }
   return frag(
-    h('h1', { class: 'title' }, t('regTitle')),
+    h('h1', { class: 'title' }, t('regTitle')), titleProv(),
     h('p', { class: 'muted' }, t('regIntroBoth')),
     h('form', { novalidate: true, onsubmit: submitRegister, oninput: () => updateBadgeBox() },
       state.regFormError ? h('p', { class: 'form-error', role: 'alert' }, state.regFormError) : null,
@@ -4444,8 +4475,8 @@ function adminNumbers() {
 }
 
 /* ---------- routing and rendering ---------- */
-function route() {
-  const r = (location.hash || '').replace(/^#/, '');
+function route(hh) {
+  const r = ((hh === undefined ? location.hash : hh) || '').replace(/^#/, '');
   if (/^j-\d{1,9}$/.test(r)) return 'job';
   if (/^w-[0-9a-fA-F-]{8,40}$/.test(r)) return 'worker';
   return ['home', 'jobs', 'workers', 'post', 'register', 'help', 'admin', 'province'].indexOf(r) !== -1 ? r : 'home';
@@ -4513,11 +4544,14 @@ function renderAll(routeChanged) {
   lastRoute = r;
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  const hd = header(), pb = pageBar(r);
+  if (pb) hd.appendChild(pb);
+  const gate = !state.prov && ['admin', 'help'].indexOf(r) === -1;
   $app.replaceChildren(frag(
-    header(),
+    hd,
     !LIVE ? h('div', { class: 'demo' }, h('div', { class: 'wrap' }, t('demoBanner'))) : null,
     h('main', { id: 'main' }, h('div', { class: 'wrap' }, view(r))),
-    r === 'admin' ? null : bottomNav(r),
+    r === 'admin' || gate ? null : bottomNav(r),
     toastEl));
   if (routeChanged) window.scrollTo(0, 0);
 }
@@ -4534,7 +4568,32 @@ function withTransition(fn) {
   if (reduce || typeof document.startViewTransition !== 'function') { fn(); return; }
   try { document.startViewTransition(fn); } catch (e) { fn(); }
 }
-window.addEventListener('hashchange', () => withTransition(() => renderAll(true)));
+/* 8.6.1: back / home bar and in-app page transitions */
+const TABS = ['home', 'jobs', 'workers', 'post', 'register'];
+let navStack = [location.hash || '#home'];
+function navDirection(newHash) {
+  const prev = navStack[navStack.length - 1];
+  if (newHash === prev) return 'tab';
+  if (navStack.length > 1 && navStack[navStack.length - 2] === newHash) { navStack.pop(); return 'back'; }
+  navStack.push(newHash); if (navStack.length > 40) navStack = navStack.slice(-40);
+  const a = route(prev), b = route(newHash);
+  if (TABS.indexOf(a) !== -1 && TABS.indexOf(b) !== -1) return 'tab';
+  return TABS.indexOf(b) !== -1 ? 'back' : 'forward';
+}
+function goBack() {
+  if (navStack.length > 1) history.back();
+  else location.hash = '#home';
+}
+function pageBar(r) {
+  if (r === 'home' || r === 'admin' || (!state.prov && r !== 'province' && r !== 'help')) return null;
+  return h('div', { class: 'pagebar' }, h('div', { class: 'wrap pagebar-in' },
+    h('button', { type: 'button', class: 'pb-back', onclick: goBack }, svgIcon('chev', 'flip'), h('span', null, t('back'))),
+    h('a', { class: 'pb-home', href: '#home' }, svgIcon('home'), h('span', null, t('nav_home')))));
+}
+window.addEventListener('hashchange', () => {
+  document.documentElement.dataset.nav = navDirection(location.hash || '#home');
+  withTransition(() => renderAll(true));
+});
 renderAll(true);
 loadAudio();
 loadPayGuide();
