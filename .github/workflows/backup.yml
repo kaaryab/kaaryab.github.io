@@ -43,9 +43,12 @@ jobs:
           BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
         run: |
           set -euo pipefail
+          # Remove any spaces or line breaks that sneak in when a secret is pasted (same as the database workflow)
+          DB_URL="$(printf '%s' "$SUPABASE_DB_URL" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+          export KARA_PASS="$(printf '%s' "$BACKUP_PASSWORD" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
           STAMP=$(date -u +%Y-%m-%d)
-          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges --schema=public --schema=private --format=custom --file=kara.dump
-          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in kara.dump -out "kara-backup-$STAMP.dump.enc" -pass env:BACKUP_PASSWORD
+          /usr/lib/postgresql/17/bin/pg_dump "$DB_URL" --no-owner --no-privileges --schema=public --schema=private --format=custom --file=kara.dump
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in kara.dump -out "kara-backup-$STAMP.dump.enc" -pass env:KARA_PASS
           rm -f kara.dump
           ls -la kara-backup-*.dump.enc
 
