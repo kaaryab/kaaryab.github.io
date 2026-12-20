@@ -433,3 +433,7 @@ Place names (provinces, capitals, districts) are written the same in Farsi and P
 ## Version 8.9 (20 Dec 2026): ad codes; please check the Pashto
 | privacy page | new sentence about the ad code kept with a registration or job | please check the Pashto sentence |
 
+## Version 8.11 (20 Dec 2026): team WhatsApp suggestions; please check the Pashto
+| team messages | the ready WhatsApp messages to employers and workers (in the code: msgForEmployer, msgForWorker) | please check the Pashto wording |
+| privacy page | new sentence about WhatsApp suggestions and replying «نه» | please check the Pashto sentence |
+

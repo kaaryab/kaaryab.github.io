@@ -749,6 +749,9 @@ html[data-nav="back"]::view-transition-new(root){animation:kara-undim .22s ease 
 .ads-table table{width:100%;border-collapse:collapse;font-size:.92rem}
 .ads-table th,.ads-table td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start}
 .chip.bad{background:#FDE8E8;color:#9B1C1C}
+/* ===== version 8.11: team WhatsApp ===== */
+a.wa-team{background:#E8F7EE;color:#0B6B3A;border:1px solid #BFE6CF;text-decoration:none}
+a.wa-team:hover{background:#D5F0E0}
 </style>
 </head>
 <body>
@@ -4589,6 +4592,7 @@ function adminJobCard(j, rep) {
           j.held && j.hold_reason === 'reports' ? chip('⚠️ Held: reported as scam or unsafe by 3+ different people', 'bad') : null,
           !j.held && j.check_words ? chip('👀 Live, but mentions commission, passport, advance, deposit or fees: take a quick look', 'warn') : null,
           j.ad_code ? chip('📣 Ad: ' + j.ad_code) : null,
+          msgChip(j), j.no_msg ? chip('🚫 No WhatsApp messages') : null,
           !j.outcome && j.status === 'open' && Date.now() - new Date(j.created_at).getTime() > 2 * 864e5 ? chip('🟡 Asked in the app, no answer yet', 'warn') : null,
           chip(placeLabel(j, true) + (j.landmark ? ' · ' + j.landmark : '')), chip(WHEN_EN[j.when_day] || 'Today'),
           (j.times_shown || 1) > 1 ? chip('Shown again ×' + ((j.times_shown || 1) - 1)) : null,
@@ -4706,6 +4710,7 @@ function adminWorkers() {
           w.source === 'helper' ? chip('Registered by helper') : null,
           workerStatusChips(w),
           w.ad_code ? chip('📣 Ad: ' + w.ad_code) : null,
+          msgChip(w), w.no_msg ? chip('🚫 No WhatsApp messages') : null,
           w.listed ? chip('Public: employers can see', 'ok') : chip('Team only'),
           (() => { const n = (admin.workerViews || []).filter(v => v.worker_id === w.id).length; return n ? chip('👁 ' + n + (n === 1 ? ' number view' : ' number views') + ' (14 days)', n >= 15 ? 'warn' : null) : null; })(),
           w.active ? null : chip('Paused', 'warn'),
@@ -4797,6 +4802,47 @@ function adminHealth() {
     h('p', { class: 'small muted' }, 'Clean-up of old media: ' + ago(x.last_media_cleanup) + (x.cleaned_bytes ? ' (' + mb(x.cleaned_bytes) + ' freed so far)' : '') + ' · Nightly job: ' + (x.cron_on ? 'on, last ran ' + ago(x.last_nightly) : 'NOT switched on (the guard still protects uploads)')),
     h('p', { class: 'small muted' }, 'Monthly data sent out (5 GB on the free plan) is shown in Supabase › Usage; check it once a week.'));
 }
+/* ---------- 8.11: team WhatsApp suggestions (opens WhatsApp with a ready message; nothing is sent by itself) ---------- */
+function inLang(L, fn) { const keep = lang; lang = STR[L] ? L : 'fa'; try { return fn(); } finally { lang = keep; } }
+const faNum = (n, L) => (L === 'en' ? String(n) : String(n).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]));
+function waHref(phone, text) { return 'https://wa.me/' + String(phone || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(text); }
+function msgForEmployer(j, workers) {
+  const L = j.lang === 'ps' ? 'ps' : 'fa';
+  return inLang(L, () => {
+    const tr = tradeById(j.trade), what = j.trade === 'other' && j.other_work ? j.other_work : tradeName(tr), place = placeLabel(j, true);
+    const list = workers.slice(0, 5).map((w, i) => faNum(i + 1, L) + '. ' + w.name + ' – ' + placeLabel(w, true) + ': https://karajobs.org/#w-' + w.id).join('\n');
+    return L === 'ps'
+      ? 'سلام! د کارا له ټیم څخه یو 🌸\nستاسو د کار «' + what + '» لپاره په ' + place + ' کې' + (j.job_no ? ' (د کار کوډ ' + faNum(j.job_no, L) + ')' : '') + '، دا کارګران په کارا کې نوم لیکلی:\n' + list +
+        '\nپر لینک ټک وکړئ، پروفایل وګورئ او مستقیم زنګ ووهئ. کارا وړیا ده او هېڅکله پیسې نه غواړي.\nکه نور پیغامونه نه غواړئ، «نه» ولیکئ.'
+      : 'سلام! از تیم کارا هستیم 🌸\nبرای کار شما «' + what + '» در ' + place + (j.job_no ? ' (کد کار ' + faNum(j.job_no, L) + ')' : '') + '، این کارگرها در کارا ثبت نام کرده‌اند:\n' + list +
+        '\nروی لینک بزنید، پروفایل را ببینید و مستقیم زنگ بزنید. کارا رایگان است و هیچ‌وقت پول نمی‌خواهد.\nاگر نمی‌خواهید دیگر پیام بگیرید، «نه» بنویسید.';
+  });
+}
+function msgForWorker(w, j) {
+  const L = w.lang === 'ps' ? 'ps' : 'fa';
+  return inLang(L, () => {
+    const tr = tradeById(j.trade), what = j.trade === 'other' && j.other_work ? j.other_work : tradeName(tr), place = placeLabel(j, true);
+    return L === 'ps'
+      ? 'سلام ' + w.name + '! د کارا له ټیم څخه یو 🌸\nپه ' + place + ' کې د «' + what + '» یو کار اعلان شوی چې تاسو ته برابر دی:\nhttps://karajobs.org/#j-' + j.job_no +
+        '\nد کار په پاڼه کې «' + t('showNumber') + '» ټک کړئ او مستقیم له کارفرما سره خبرې وکړئ. کارا وړیا ده او هېڅکله پیسې نه غواړي.\nکه نور پیغامونه نه غواړئ، «نه» ولیکئ.'
+      : 'سلام ' + w.name + '! از تیم کارا هستیم 🌸\nیک کار «' + what + '» در ' + place + ' اعلان شده که به شما می‌خورد:\nhttps://karajobs.org/#j-' + j.job_no +
+        '\nدر صفحهٔ کار «' + t('showNumber') + '» را بزنید و مستقیم با کارفرما صحبت کنید. کارا رایگان است و هیچ‌وقت پول نمی‌خواهد؛ اگر کسی پول خواست، گزارش دهید.\nاگر نمی‌خواهید دیگر پیام بگیرید، «نه» بنویسید.';
+  });
+}
+function waTeamBtn(label, phone, text, onMark, key) {
+  return h('a', { class: 'btn btn-s wa-team', href: waHref(phone, text), target: '_blank', rel: 'noopener', 'data-wa': key,
+    onclick: () => { onMark(); } }, '💬 ' + label);
+}
+const msgChip = x => (x.team_msg_at ? chip('💬 Messaged ' + enAgo(x.team_msg_at), 'ok') : null);
+function markMessaged(kind, x) {
+  const patch = { team_msg_at: new Date().toISOString() }; Object.assign(x, patch);
+  adminSave(() => (kind === 'job' ? store.admin.updateJob(x.id, patch) : store.admin.updateWorker(x.id, patch)), 'Marked as messaged');
+  setTimeout(refreshMain, 50);
+}
+function markNoMsg(kind, x) {
+  const patch = { no_msg: true }; Object.assign(x, patch); refreshMain();
+  adminSave(() => (kind === 'job' ? store.admin.updateJob(x.id, patch) : store.admin.updateWorker(x.id, patch)), 'No more WhatsApp messages to this person');
+}
 function teamMatches(j) {
   const prov = j.province || 'kabul', cutoff = Date.now() - 30 * 864e5;
   return admin.workers.filter(w => w.listed && w.active && new Date(w.last_active || w.created_at).getTime() > cutoff &&
@@ -4818,11 +4864,18 @@ function adminMatches() {
       return h('div', { class: 'card match-card' + (m.length ? '' : ' nomatch'), 'data-job': j.job_no || '' },
         h('div', null, h('b', null, (j.job_no ? '#' + j.job_no + '  ' : '') + tr.icon + ' ' + tr.en + (j.trade === 'other' && j.other_work ? ': ' + j.other_work : '') + ' × ' + (j.workers_needed || 1)),
           ' ', h('span', { class: 'muted' }, placeLabel(j, true)),
-          h('div', { class: 'chips' }, m.length ? chip(m.length + (m.length === 1 ? ' matching worker' : ' matching workers'), 'ok') : chip('⚠️ No matching workers yet', 'warn'))),
+          h('div', { class: 'chips' }, m.length ? chip(m.length + (m.length === 1 ? ' matching worker' : ' matching workers'), 'ok') : chip('⚠️ No matching workers yet', 'warn'), msgChip(j),
+            j.no_msg ? chip('🚫 Asked for no messages') : null, j.contact_pref === 'call' ? chip('Prefers calls') : null),
+          m.length && !j.no_msg && j.employer_phone ? h('div', { class: 'row-actions' },
+            waTeamBtn('WhatsApp employer: suggest ' + Math.min(m.length, 5) + (Math.min(m.length, 5) === 1 ? ' worker' : ' workers'), j.employer_phone, msgForEmployer(j, m), () => markMessaged('job', j), 'job-' + (j.job_no || '')),
+            actionBtn('No more messages', () => markNoMsg('job', j))) : null),
         m.slice(0, 8).map(w => h('div', { class: 'arow' },
           h('div', null, h('b', null, w.name), ' ', h('bdi', { class: 'muted' }, displayPhone(w.phone, 'en')), ' ',
             h('span', { class: 'small muted' }, placeLabel(w, true)), sameArea(w, j) ? chip('Same district', 'ok') : null),
-          h('div', { class: 'row-actions' }, callLink(w.phone, 'Call', 'btn-s')))),
+          h('div', { class: 'row-actions' }, msgChip(w), w.no_msg ? chip('🚫 Asked for no messages') : null,
+            !w.no_msg ? waTeamBtn('WhatsApp worker', w.phone, msgForWorker(w, j), () => markMessaged('worker', w), 'worker-' + (w.member_no || '')) : null,
+            !w.no_msg ? actionBtn('No more messages', () => markNoMsg('worker', w)) : null,
+            callLink(w.phone, 'Call', 'btn-s')))),
         m.length > 8 ? h('p', { class: 'small muted' }, '+ ' + (m.length - 8) + ' more in this province') : null);
     }) : h('p', { class: 'muted' }, 'No open jobs right now.'));
 }
