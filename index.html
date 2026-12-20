@@ -788,6 +788,7 @@ const STR = {
     voiceFail: 'صدا فرستاده نشد. دوباره کوشش کنید.',
     voiceGone: 'این صدا دیگر در دسترس نیست.',
     voiceMine: 'صدای شما',
+    startPage: 'صفحهٔ اول',
     workersTitleP: 'کارگران آماده در {p}',
     provGateTitle: 'ولایت خود را انتخاب کنید',
     provGateSub: 'کارها و کارگرهای همان ولایت را می‌بینید. هر وقت خواستید، از بالای صفحه عوض کنید.',
@@ -1145,6 +1146,7 @@ const STR = {
     voiceFail: 'غږ ونه لېږل شو. بیا هڅه وکړئ.',
     voiceGone: 'دا غږ نور نشته.',
     voiceMine: 'ستاسو غږ',
+    startPage: 'لومړی مخ',
     workersTitleP: 'په {p} کې چمتو کارګران',
     provGateTitle: 'خپل ولایت وټاکئ',
     provGateSub: 'د هماغه ولایت کارونه او کارګران به وګورئ. هر وخت چې وغواړئ، د پاڼې له پاسه یې بدل کړئ.',
@@ -1502,6 +1504,7 @@ const STR = {
     voiceFail: 'The voice note didn’t send. Try again.',
     voiceGone: 'This voice note isn’t available any more.',
     voiceMine: 'Your voice note',
+    startPage: 'Start',
     workersTitleP: 'Workers ready in {p}',
     provGateTitle: 'Choose your province',
     provGateSub: 'You’ll see jobs and workers in that province. You can change it any time at the top of the page.',
@@ -3700,17 +3703,28 @@ function updatePayHints() {
   g.textContent = x.guide; g.hidden = !x.guide; low.hidden = !x.low;
 }
 function goStep(n) {
-  state.post.step = n; state.postErrors = {}; state.postFormError = '';
-  withTransition(() => refreshMain());
-  window.scrollTo(0, 0);
+  const p = state.post; state.postErrors = {}; state.postFormError = '';
+  p.maxStep = Math.max(p.maxStep || 1, n);
+  const target = n > 1 ? '#post-' + n : '#post';
+  if (location.hash === target || (n === 1 && !location.hash)) { p.step = n; withTransition(() => refreshMain()); window.scrollTo(0, 0); return; }
+  if (navStack.length > 1 && navStack[navStack.length - 2] === target) { history.back(); return; }   // the form's own «برگشت» = the browser's back
+  p.step = n; location.hash = target;
 }
 function viewPost() {
+  const hm = (location.hash || '').match(/^#post-(2|3|done)$/), hs = hm ? hm[1] : null;
+  if (state.postDone && hs !== 'done') { state.postDone = false; state.post = freshPost(); state.postedCode = null; state.postedHeld = false; }
+  if (!state.postDone) {
+    const p0 = state.post, max = p0.maxStep || 1;
+    let want = hs === '2' ? 2 : hs === '3' ? 3 : 1;
+    if (hs === 'done' || want > max) { want = Math.min(want, max); setHashQuietly(want > 1 ? '#post-' + want : '#post'); }
+    p0.step = want;
+  }
   if (state.postDone) {
     return doneScreen(state.postedHeld ? t('heldTitle') : t('postedTitle'), state.postedHeld ? t('heldBody') : t('postedBody'), [
       h('a', { class: 'btn btn-primary', href: '#home' }, t('backHome')),
       h('a', { class: 'btn btn-quiet', href: '#workers' }, t('workersTitle')),
       h('a', { class: 'btn btn-quiet', href: '#jobs' }, t('seeJobs')),
-      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; state.postedCode = null; state.postedHeld = false; refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
+      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; state.postedCode = null; state.postedHeld = false; setHashQuietly('#post'); refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
     ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null);
   }
   const p = state.post, e = state.postErrors, hints = payHints(p), step = p.step || 1;
@@ -3785,7 +3799,7 @@ async function submitPost(ev) {
   ev.preventDefault();
   if (state.postSending) return;
   const p = state.post, e = {}, step = p.step || 1;
-  if (p.hp) { state.postDone = true; refreshMain(); return; }
+  if (p.hp) { state.postDone = true; setHashQuietly('#post-done'); refreshMain(); return; }
   if (!p.trade) e.trade = t('errTrade');
   if (p.trade === 'other' && !otherOk(p.other)) e.other = t('errOtherWork');
   if (p.etype !== 'person' && !p.company.trim()) e.company = t('errCompany');
@@ -3804,7 +3818,7 @@ async function submitPost(ev) {
   state.postErrors = e; state.postFormError = '';
   if (Object.keys(e).length) {
     const back = (e.trade || e.other || e.company) ? 1 : (e.area || e.province || e.area_other) ? 2 : step;
-    if (back !== step) { p.step = back; }
+    if (back !== step) { p.step = back; setHashQuietly(back > 1 ? '#post-' + back : '#post'); }
     refreshMain(); focusFirstError(); return;
   }
   if (step < 3) { goStep(step + 1); return; }
@@ -3833,9 +3847,9 @@ async function submitPost(ev) {
     ls.set('kaaryab-employer', { name: p.name.trim(), phone: p.phone.trim(), etype: p.etype, company: p.company.trim(), pref: p.pref });
     const postedAt = new Date().toISOString();
     saveMyJobs(myJobs().concat([{ id, token, code, held, trade: p.trade, other: p.trade === 'other' ? cleanOther(p.other) : null, area: p.area, province: p.province || 'kabul', area_other: p.area === 'other' ? cleanOther(p.area_other) : null, count: p.count, when: p.when, created_at: postedAt, shown_at: postedAt, showing: true }]));
-    state.postDone = true; jobsLoadedAt = 0; state.jobsError = false;
+    state.postDone = true; jobsLoadedAt = 0; state.jobsError = false; setHashQuietly('#post-done');
   } catch (err) {
-    if (err && err.code === 'other') { state.postErrors = { other: t('errOtherWork') }; p.step = 1; }
+    if (err && err.code === 'other') { state.postErrors = { other: t('errOtherWork') }; p.step = 1; setHashQuietly('#post'); }
     else state.postFormError = err && err.code === 'limit' ? t('errLimit') : err && err.code === 'blocked' ? t('errBlocked') : t('errNetwork');
   }
   state.postSending = false;
@@ -4478,11 +4492,12 @@ function route(hh) {
   const r = ((hh === undefined ? location.hash : hh) || '').replace(/^#/, '');
   if (/^j-\d{1,9}$/.test(r)) return 'job';
   if (/^w-[0-9a-fA-F-]{8,40}$/.test(r)) return 'worker';
+  if (/^post-(2|3|done)$/.test(r)) return 'post';
   return ['home', 'jobs', 'workers', 'post', 'register', 'help', 'admin', 'province'].indexOf(r) !== -1 ? r : 'home';
 }
 function view(r) {
   if (r === 'province') return viewProvinceGate();
-  if (!state.prov && ['admin', 'help'].indexOf(r) === -1) { state.provReturn = location.hash || '#home'; return viewProvinceGate(); }
+  if (!state.prov && ['admin', 'help'].indexOf(r) === -1) { state.provReturn = location.hash && location.hash !== '#province' ? location.hash : '#home'; setHashQuietly('#province'); navStack = ['#province']; return viewProvinceGate(); }
   if (r === 'jobs') return viewJobs();
   if (r === 'workers') return viewWorkers();
   if (r === 'post') return viewPost();
@@ -4517,7 +4532,8 @@ function setProv(id) {
   }
   state.prov = id; ls.set('kara-prov', id);
   const back = state.provReturn || '#home'; state.provReturn = null;
-  if (location.hash === back) renderAll(true); else location.hash = back;
+  if (navStack.length > 1 && navStack[navStack.length - 2] === back) history.back();
+  else if (location.hash === back) renderAll(true); else location.hash = back;
 }
 function viewProvinceGate() {
   const btn = (id, label, sub, cls) => h('button', { type: 'button', class: 'prov-btn' + (cls ? ' ' + cls : ''), 'data-prov': id, 'aria-pressed': state.prov === id ? 'true' : 'false', onclick: () => setProv(id) },
@@ -4574,25 +4590,62 @@ function navDirection(newHash) {
   const prev = navStack[navStack.length - 1];
   if (newHash === prev) return 'tab';
   if (navStack.length > 1 && navStack[navStack.length - 2] === newHash) { navStack.pop(); return 'back'; }
-  navStack.push(newHash); if (navStack.length > 40) navStack = navStack.slice(-40);
-  const a = route(prev), b = route(newHash);
-  if (TABS.indexOf(a) !== -1 && TABS.indexOf(b) !== -1) return 'tab';
-  return TABS.indexOf(b) !== -1 ? 'back' : 'forward';
+  navStack.push(newHash); if (navStack.length > 60) navStack = navStack.slice(-60);
+  const ra = route(prev), rb = route(newHash);
+  return TABS.indexOf(ra) !== -1 && TABS.indexOf(rb) !== -1 && ra !== rb ? 'tab' : 'forward';
+}
+const pageBase = () => location.pathname + location.search;
+function setHashQuietly(hh) {   // change the address without a new history entry (and without a page change event)
+  try { history.replaceState(null, '', pageBase() + hh); } catch (e) { /* very old browsers */ }
+  navStack[navStack.length - 1] = hh;
+}
+// where «برگشت» leads when there is no earlier page in this visit
+function parentHash(r) {
+  if (r === 'province') return null;
+  if (r === 'home') return '#province';
+  if (r === 'job') return '#jobs';
+  if (r === 'worker') return '#workers';
+  if (r === 'post') { const m = (location.hash || '').match(/^#post-(2|3)$/); return m ? (m[1] === '2' ? '#post' : '#post-2') : '#home'; }
+  return '#home';
 }
 function goBack() {
-  if (navStack.length > 1) history.back();
-  else location.hash = '#home';
+  if (navStack.length > 1) { history.back(); return; }
+  const ph = parentHash(route());
+  if (!ph) return;
+  document.documentElement.dataset.nav = 'back';
+  navStack = [ph];
+  try { history.replaceState(null, '', pageBase() + ph); } catch (e) { location.replace(ph); return; }
+  withTransition(() => renderAll(true));
+}
+function goStart() {   // «صفحهٔ اول»: back to the province chooser; choosing there opens that city's home
+  state.provReturn = '#home';
+  const i = navStack.lastIndexOf('#province');
+  if (i >= 0 && i < navStack.length - 1) { const k = navStack.length - 1 - i; navStack = navStack.slice(0, i + 1).concat([navStack[navStack.length - 1]]); history.go(-k); return; }
+  if (route() !== 'province') location.hash = '#province';
 }
 function pageBar(r) {
-  if (r === 'home' || r === 'admin' || (!state.prov && r !== 'province' && r !== 'help')) return null;
+  if (r === 'admin' || !state.prov) return null;
+  const atStart = r === 'province', canBack = !atStart || navStack.length > 1;
+  if (atStart && !canBack) return null;
   return h('div', { class: 'pagebar' }, h('div', { class: 'wrap pagebar-in' },
-    h('button', { type: 'button', class: 'pb-back', onclick: goBack }, svgIcon('chev', 'flip'), h('span', null, t('back'))),
-    h('a', { class: 'pb-home', href: '#home' }, svgIcon('home'), h('span', null, t('nav_home')))));
+    canBack ? h('button', { type: 'button', class: 'pb-back', onclick: goBack }, svgIcon('chev', 'flip'), h('span', null, t('back'))) : h('span'),
+    atStart ? h('span') : h('button', { type: 'button', class: 'pb-home', onclick: goStart }, svgIcon('map'), h('span', null, t('startPage')))));
 }
 window.addEventListener('hashchange', () => {
   document.documentElement.dataset.nav = navDirection(location.hash || '#home');
   withTransition(() => renderAll(true));
 });
+(function seedHistory() {
+  if (!state.prov) return;                       // first visit: the chooser comes first anyway
+  const hh = location.hash || '', r0 = route(hh);
+  if (r0 === 'province' || r0 === 'admin') return;
+  try {
+    history.replaceState(null, '', pageBase() + '#province');
+    if (r0 !== 'home') history.pushState(null, '', pageBase() + '#home');
+    history.pushState(null, '', pageBase() + (hh || '#home'));
+    navStack = r0 === 'home' ? ['#province', hh || '#home'] : ['#province', '#home', hh];
+  } catch (e) { navStack = [hh || '#home']; }
+})();
 renderAll(true);
 loadAudio();
 loadPayGuide();
