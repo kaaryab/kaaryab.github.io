@@ -2450,3 +2450,116 @@ end;
 $$;
 revoke all on function public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text, uuid, text, text, boolean, uuid, text, text, text) from public;
 grant execute on function public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text, uuid, text, text, boolean, uuid, text, text, text) to anon, authenticated;
+
+
+-- =====================================================================
+-- Version 8.10 (20 Dec 2026): email alerts to support when people join
+-- Every 15 minutes (Supabase Cron), one email to the support inbox, only if someone new joined.
+-- Names, kinds of work and places only: never phone numbers. At most 90 emails a day (Resend's
+-- free plan allows 100). The Resend key lives only in Supabase Vault (name: resend_api_key).
+-- Needs the pg_net extension (Database > Extensions). Nothing breaks if the key or pg_net is missing:
+-- the function just reports it and waits.
+-- =====================================================================
+create table if not exists private.alert_state (
+  id int primary key default 1 check (id = 1),
+  last_sent_at timestamptz not null default now(),
+  day date not null default current_date,
+  sent_today int not null default 0,
+  last_result text
+);
+insert into private.alert_state (id) values (1) on conflict (id) do nothing;
+
+create or replace function private.html_text(t text)
+returns text
+language sql
+immutable
+as $$ select replace(replace(replace(replace(coalesce(t, ''), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), '"', '&quot;') $$;
+
+create or replace function private.send_signup_alert(p_to text default 'karajobs.media@gmail.com')
+returns text
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  st record; v_key text; v_since timestamptz; v_now timestamptz := now();
+  nw int; nj int; v_subject text; v_html text; w record; j record; v_result text;
+begin
+  select * into st from private.alert_state where id = 1 for update;
+  if st.day <> current_date then
+    update private.alert_state set day = current_date, sent_today = 0 where id = 1;
+    st.sent_today := 0;
+  end if;
+  if st.sent_today >= 90 then
+    update private.alert_state set last_result = 'daily cap reached' where id = 1;
+    return 'daily cap reached';
+  end if;
+  v_since := st.last_sent_at;
+  select count(*) into nw from public.workers where created_at > v_since and created_at <= v_now;
+  select count(*) into nj from public.jobs where created_at > v_since and created_at <= v_now;
+  if nw = 0 and nj = 0 then
+    return 'nothing new';
+  end if;
+  begin
+    select decrypted_secret into v_key from vault.decrypted_secrets where name = 'resend_api_key' limit 1;
+  exception when others then v_key := null;
+  end;
+  if v_key is null or v_key = '' then
+    update private.alert_state set last_result = 'no key in Vault (resend_api_key)' where id = 1;
+    return 'no key in Vault (resend_api_key)';
+  end if;
+  v_subject := 'Kara: ' || nw || ' new worker' || case when nw = 1 then '' else 's' end || ', ' || nj || ' new job' || case when nj = 1 then '' else 's' end;
+  v_html := '<div style="font-family:Arial,sans-serif;font-size:14px;color:#111">'
+    || '<p><b>' || private.html_text(v_subject) || '</b> since ' || to_char(v_since at time zone 'Asia/Kabul', 'DD Mon HH24:MI') || ' (Kabul time).</p>';
+  if nw > 0 then
+    v_html := v_html || '<p><b>Workers</b></p><ul>';
+    for w in select member_no, name, trades, province, area, area_other, listed from public.workers
+              where created_at > v_since and created_at <= v_now order by created_at limit 40 loop
+      v_html := v_html || '<li>No. ' || coalesce(w.member_no::text, '?') || ' · ' || private.html_text(w.name) || ' · '
+        || private.html_text(array_to_string(w.trades, ', ')) || ' · ' || private.html_text(coalesce(w.province, 'kabul')) || ' / '
+        || private.html_text(case when w.area = 'other' then coalesce(w.area_other, 'other') else w.area end)
+        || case when w.listed then '' else ' · team only' end || '</li>';
+    end loop;
+    if nw > 40 then v_html := v_html || '<li>… and ' || (nw - 40) || ' more</li>'; end if;
+    v_html := v_html || '</ul>';
+  end if;
+  if nj > 0 then
+    v_html := v_html || '<p><b>Jobs</b></p><ul>';
+    for j in select job_no, trade, other_work, province, area, area_other, workers_needed, held, hold_reason, check_words from public.jobs
+              where created_at > v_since and created_at <= v_now order by created_at limit 40 loop
+      v_html := v_html || '<li>#' || coalesce(j.job_no::text, '?') || ' · ' || private.html_text(case when j.trade = 'other' then coalesce(j.other_work, 'other') else j.trade end)
+        || ' × ' || coalesce(j.workers_needed, 1) || ' · ' || private.html_text(coalesce(j.province, 'kabul')) || ' / '
+        || private.html_text(case when j.area = 'other' then coalesce(j.area_other, 'other') else j.area end)
+        || case when j.held and j.hold_reason = 'money_words' then ' · <b style="color:#9B1C1C">HELD: mentions fees/visa, check it</b>'
+                when j.held then ' · <b>held for checking</b>'
+                when j.check_words then ' · 👀 take a quick look' else '' end || '</li>';
+    end loop;
+    if nj > 40 then v_html := v_html || '<li>… and ' || (nj - 40) || ' more</li>'; end if;
+    v_html := v_html || '</ul>';
+  end if;
+  v_html := v_html || '<p><a href="https://karajobs.org/#admin">Open the team view</a> to see details and phone numbers.</p>'
+    || '<p style="color:#777;font-size:12px">Sent by Kara every 15 minutes when someone joins. No phone numbers are put in emails.</p></div>';
+  begin
+    perform net.http_post(
+      url := 'https://api.resend.com/emails',
+      body := jsonb_build_object('from', 'Kara alerts <alerts@karajobs.org>', 'to', jsonb_build_array(p_to), 'subject', v_subject, 'html', v_html),
+      headers := jsonb_build_object('Authorization', 'Bearer ' || v_key, 'Content-Type', 'application/json'));
+    v_result := 'sent: ' || v_subject;
+  exception when others then
+    update private.alert_state set last_result = 'could not send (is pg_net switched on?): ' || left(sqlerrm, 120) where id = 1;
+    return 'could not send (is pg_net switched on?)';
+  end;
+  update private.alert_state set last_sent_at = v_now, sent_today = sent_today + 1, last_result = v_result where id = 1;
+  return v_result;
+end;
+$$;
+revoke all on function private.send_signup_alert(text) from public;
+
+do $$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.schedule('kara-signup-alerts', '*/15 * * * *', 'select private.send_signup_alert()');
+  end if;
+exception when others then null;
+end;
+$$;
