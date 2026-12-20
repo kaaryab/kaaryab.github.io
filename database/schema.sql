@@ -2284,3 +2284,169 @@ end;
 $$;
 revoke all on function public.answer_worker_followup(uuid, text) from public;
 grant execute on function public.answer_worker_followup(uuid, text) to anon, authenticated;
+
+
+-- =====================================================================
+-- Version 8.9 (20 Dec 2026): scam filter, automatic hold after reports, ad codes
+-- =====================================================================
+alter table public.jobs add column if not exists hold_reason text;
+alter table public.jobs drop constraint if exists jobs_hold_reason_check;
+alter table public.jobs add constraint jobs_hold_reason_check check (hold_reason is null or hold_reason in ('money_words', 'reports'));
+alter table public.reports add column if not exists ip_hash text;
+alter table public.jobs add column if not exists ad_code text;
+alter table public.workers add column if not exists ad_code text;
+alter table public.jobs drop constraint if exists jobs_ad_code_check;
+alter table public.jobs add constraint jobs_ad_code_check check (ad_code is null or ad_code ~ '^[a-z0-9-]{1,24}$');
+alter table public.workers drop constraint if exists workers_ad_code_check;
+alter table public.workers add constraint workers_ad_code_check check (ad_code is null or ad_code ~ '^[a-z0-9-]{1,24}$');
+
+-- 1 · two levels, so genuine employers are never held:
+--   strong signs that the WORKER is asked to pay (fees, deposits, sending money) or visas / work abroad: the job is held for the team
+--   weak signs that are usually innocent (commission, passport, advance): the job goes live at once, marked for a quick look
+alter table public.jobs add column if not exists check_words boolean not null default false;
+create or replace function private.money_words(t text)
+returns boolean
+language sql
+immutable
+as $$
+  select coalesce(t, '') ~* (
+    'فیس ?(ی |ٔ )?(ثبت|نام ?نویسی|بدهید|بدهی|بپردازید|پرداخت ?کنید|لازم ?است|دارد|می‌گیریم|میگیریم)|هزینه‌? ?(ی |ٔ )?(ثبت|نام ?نویسی)'
+    || '|پول ?(ثبت|نام ?نویسی|بدهید|بپردازید|پرداخت ?کنید|بفرستید|واریز ?کنید)|ودیعه ?(بدهید|بگذارید|بپردازید|لازم ?است)'
+    || '|ثبت ?نام[^.،\n]{0,25}(بپردازید|بدهید|پرداخت ?کنید)|پیش ?‌?پرداخت ?(بدهید|بپردازید|کنید)|کمیشن ?(بدهید|بپردازید)'
+    || '|ویزه|ویزا|کار ?در ?خارج|خارج ?از ?کشور|بیرون ?از ?کشور|پیسې ?(راکړئ|ولېږئ|ورکړئ)'
+    || '|(registration|application|joining|processing|training) fees?|pay (a |the |an )?(fee|deposit)|send (us |me )?money|deposit first'
+    || '|you (must|have to|should) pay|pay (us|me)\M|pay before|\mvisas?\M|\mabroad\M|western union|money ?gram'
+  );
+$$;
+create or replace function private.soft_money_words(t text)
+returns boolean
+language sql
+immutable
+as $$
+  select coalesce(t, '') ~* ('کمیشن|کمیسیون|کمېشن|پاسپورت|پیش ?‌?پرداخت|ودیعه|فیس|\mcommission|\mpassport|\madvance\M|\mdeposit|\mfees?\M');
+$$;
+
+create or replace function private.jobs_scam_check()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  txt text := concat_ws(' ', new.details, new.other_work, new.company_name, new.employer_name, new.landmark);
+begin
+  if private.money_words(txt) then
+    new.held := true;
+    new.hold_reason := 'money_words';
+  elsif private.soft_money_words(txt) then
+    new.check_words := true;   -- live at once; the team takes a quick look
+  end if;
+  return new;
+end;
+$$;
+-- named zz_ so it runs after every other check (Postgres runs triggers in name order)
+drop trigger if exists zz_jobs_scam_check on public.jobs;
+create trigger zz_jobs_scam_check before insert on public.jobs for each row execute function private.jobs_scam_check();
+
+-- when the team releases a held job, the reason goes too
+create or replace function private.jobs_clear_hold_reason()
+returns trigger
+language plpgsql
+as $$
+begin
+  if old.held and not new.held then
+    new.hold_reason := null;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists zz_jobs_clear_hold_reason on public.jobs;
+create trigger zz_jobs_clear_hold_reason before update of held on public.jobs for each row execute function private.jobs_clear_hold_reason();
+
+-- 2 · three «scam» or «unsafe» reports from different connections within 14 days hide the job until the team checks it
+create or replace function private.reports_fingerprint()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  new.ip_hash := public.client_ip_hash();
+  return new;
+end;
+$$;
+drop trigger if exists reports_fingerprint on public.reports;
+create trigger reports_fingerprint before insert on public.reports for each row execute function private.reports_fingerprint();
+
+create or replace function private.reports_auto_hold()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.reason in ('fake_or_scam', 'unsafe') and (
+      select count(distinct ip_hash) from public.reports
+       where job_id = new.job_id and reason in ('fake_or_scam', 'unsafe') and created_at > now() - interval '14 days') >= 3 then
+    update public.jobs set held = true, hold_reason = 'reports' where id = new.job_id and status = 'open' and not held;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists reports_auto_hold on public.reports;
+create trigger reports_auto_hold after insert on public.reports for each row execute function private.reports_auto_hold();
+
+-- 3 · ad codes: which ad brought each registration (karajobs.org/?ad=nat1)
+drop function if exists public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text, uuid, text, text, boolean, uuid, text, text);
+create or replace function public.register_worker2(p_name text, p_phone text, p_trades text[], p_area text, p_source text,
+  p_lang text, p_device text, p_listed boolean, p_token uuid, p_other_work text default null, p_voice_id uuid default null,
+  p_experience text default null, p_intro text default null, p_own_tools boolean default null, p_photo_id uuid default null,
+  p_province text default 'kabul', p_area_other text default null, p_ad text default null)
+returns bigint
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v bigint;
+  v_other text := public.tidy_other_work(p_other_work);
+  v_intro text := public.tidy_other_work(p_intro);
+  v_place text := public.tidy_other_work(p_area_other);
+  v_prov text := coalesce(nullif(p_province, ''), 'kabul');
+  v_ad text := lower(nullif(trim(coalesce(p_ad, '')), ''));
+begin
+  if v_prov not in ('kabul', 'herat', 'balkh', 'kandahar', 'nangarhar', 'kunduz', 'badakhshan', 'badghis', 'baghlan', 'bamyan', 'daykundi', 'farah', 'faryab', 'ghazni', 'ghor', 'helmand', 'jowzjan', 'kapisa', 'khost', 'kunar', 'laghman', 'logar', 'nimruz', 'nuristan', 'paktika', 'paktia', 'panjshir', 'parwan', 'samangan', 'sarepol', 'takhar', 'uruzgan', 'wardak', 'zabul') then
+    raise exception 'bad_province';
+  end if;
+  if v_ad is not null and v_ad !~ '^[a-z0-9-]{1,24}$' then
+    v_ad := null;   -- a strange code is ignored, never an error for the person registering
+  end if;
+  if p_area = 'other' and (v_place is null or char_length(v_place) not between 2 and 40 or v_place ~ '[0-9۰-۹٠-٩@:/<>]') then
+    raise exception 'bad_area_other';
+  end if;
+  if v_other is not null and (char_length(v_other) not between 2 and 30 or v_other ~ '[0-9۰-۹٠-٩@:/<>]') then
+    raise exception 'bad_other_work';
+  end if;
+  if p_voice_id is not null and not exists (select 1 from public.voice_notes where id = p_voice_id) then
+    raise exception 'bad_voice';
+  end if;
+  if p_experience is not null and p_experience not in ('lt1', 'y1_3', 'y3_10', 'y10p') then
+    raise exception 'bad_experience';
+  end if;
+  if v_intro is not null and (char_length(v_intro) not between 2 and 80 or v_intro ~ '[0-9۰-۹٠-٩@:/<>]') then
+    raise exception 'bad_intro';
+  end if;
+  if p_photo_id is not null and not private.photo_linkable(p_photo_id) then
+    raise exception 'bad_photo';
+  end if;
+  v := public.register_worker(p_name, p_phone, p_trades, p_area, p_source, p_lang, p_device);
+  update public.workers set listed = coalesce(p_listed, false), owner_token = p_token, last_active = now(),
+         other_work = v_other, voice_id = p_voice_id,
+         experience = p_experience, intro = v_intro, own_tools = p_own_tools, photo_id = p_photo_id,
+         province = v_prov, area_other = case when p_area = 'other' then v_place end, ad_code = v_ad
+   where member_no = v;
+  return v;
+end;
+$$;
+revoke all on function public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text, uuid, text, text, boolean, uuid, text, text, text) from public;
+grant execute on function public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text, uuid, text, text, boolean, uuid, text, text, text) to anon, authenticated;
