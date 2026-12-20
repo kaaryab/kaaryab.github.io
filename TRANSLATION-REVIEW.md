@@ -383,3 +383,23 @@ Add places people really use for directions, and remove any that are wrong or se
 | step1Short / step2Short / step3Short | کار / کجا و کی / مزد و تماس | کار / چېرته او کله / مزد او اړیکه |
 | newestFirst / seeAll / openProfile | تازه‌ترین اول / همه / دیدن پروفایل | نوي لومړی / ټول / پروفایل وګورئ |
 
+## Version 8.6 (20 Dec 2026): all of Afghanistan, automatic badge, two-day follow-up; please check the Pashto
+Place names (provinces, capitals, districts) are written the same in Farsi and Pashto in the app; the full list is in kara-provinces-districts-review.csv.
+| Key | Farsi | Pashto (please check) |
+|---|---|---|
+| provGateTitle / provGateSub | ولایت خود را انتخاب کنید / کارها و کارگرهای همان ولایت را می‌بینید… | خپل ولایت وټاکئ / د هماغه ولایت کارونه او کارګران به وګورئ… |
+| allAfghanistan / allAfghanistanSub | همه افغانستان / همه کارها و کارگرها، در همه ولایت‌ها | ټول افغانستان / ټول کارونه او کارګران، په ټولو ولایتونو کې |
+| bigCities / otherProvinces | شهرهای بزرگ / ولایت‌های دیگر | لوی ښارونه / نور ولایتونه |
+| qProvince / chooseProvince / errProvince | در کدام ولایت؟ / ولایت را انتخاب کنید / لطفاً ولایت را انتخاب کنید. | په کوم ولایت کې؟ / ولایت وټاکئ / مهرباني وکړئ ولایت وټاکئ. |
+| qDistrict / grpCapital / grpKabulCity / grpDistricts | کدام ولسوالی یا ساحه؟ / مرکز ولایت / شهر کابل / ولسوالی‌ها | کومه ولسوالۍ یا سیمه؟ / د ولایت مرکز / د کابل ښار / ولسوالۍ |
+| otherAreaOpt / otherAreaQ / otherAreaHint | جای دیگر (خودتان بنویسید) / نام جای خود را بنویسید / مثلاً نام قریه یا ولسوالی… | بل ځای (پخپله یې ولیکئ) / د خپل ځای نوم ولیکئ / لکه د کلي یا ولسوالۍ نوم… |
+| errOtherArea / otherAreaShort | نام جای را بنویسید (۲ تا ۴۰ حرف، بدون عدد). / جای دیگر | د ځای نوم ولیکئ (۲ تر ۴۰ توري، بې له عدد). / بل ځای |
+| kpiProvinces / kpiDistricts / eyebrowProv | ولایت / ولسوالی و ساحه / {p} · رایگان و بدون واسطه | ولایتونه / ولسوالۍ او سیمې / {p} · وړیا او بې واسطې |
+| jobsTitle / shareIntro | کارها در {p} / کار در {p} | په {p} کې کارونه / په {p} کې کار |
+| provNew | کارا تازه در {p} شروع شده… | کارا په {p} کې نوې پیل شوې… |
+| badgeComplete / badgeHow / badgeDone | پروفایل کامل / نشان «پروفایل کامل»: نام، معرفی کوتاه و صدای خود را اضافه کنید. / عالی! … | بشپړ پروفایل / د «بشپړ پروفایل» نښه: … / ښه! … |
+| badgeName / badgeIntro / badgeVoice / myBadgeMissing | نام / معرفی کوتاه / صدا / برای نشان «پروفایل کامل»… | نوم / لنډه پېژندنه / غږ / د «بشپړ پروفایل» نښې لپاره… |
+| fuJobQ / fuWorkerQ | کارگر پیدا کردید؟ / از طریق کارا کار پیدا کردید؟ | کارګر مو پیدا کړ؟ / د کارا له لارې مو کار پیدا کړ؟ |
+| fuYesHere / fuYesElse / fuStill / fuThanks / fuHint | بله، از کارا / بله، از جای دیگر / هنوز می‌گردم / ممنون! … / فقط یک لمس… | هو، له کارا / هو، له بل ځای / لا لټوم / مننه! … / یوازې یو ټک… |
+| privacy page | the new paragraph on yes/no answers and the province wording | please check the Pashto paragraph too |
+

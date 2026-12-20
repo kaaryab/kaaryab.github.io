@@ -633,6 +633,56 @@ nav.bottom a[aria-current="page"] .ni{color:var(--brand)}
 .pro-hero .see-workers a{color:#FFFFFF}
 .pro-hero .see-workers a .ico{color:#F6C453}
 .title{font-size:1.6rem;line-height:1.4}
+/* ===== version 8.6: all of Afghanistan ===== */
+.prov-gate{padding:6px 0 10px;text-align:center}
+.prov-gate .title{margin:6px 0 4px}
+.prov-gate > .muted{margin:0 0 16px;font-size:.95rem}
+.prov-gate-ico{display:inline-flex;width:56px;height:56px;border-radius:16px;background:var(--lapis-tint);color:var(--brand);align-items:center;justify-content:center}
+.prov-gate-ico .ico{width:28px;height:28px}
+.prov-h{font-size:.85rem;font-weight:800;color:var(--ink-3);margin:18px 2px 8px;text-align:start}
+.prov-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.prov-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:52px;padding:10px 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.prov-btn b{font-size:1rem;font-weight:800;line-height:1.4}
+.prov-btn span{font-size:.78rem;color:var(--ink-3);font-weight:600}
+.prov-grid.big .prov-btn{min-height:64px;box-shadow:var(--shadow)}
+.prov-grid.big .prov-btn b{font-size:1.1rem}
+.prov-btn[aria-pressed="true"]{border-color:var(--brand);background:var(--lapis-tint);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.prov-btn.prov-all{width:100%;align-items:center;text-align:center;background:var(--brand);color:#FFFFFF;border-color:var(--brand);min-height:64px}
+.prov-btn.prov-all span{color:rgba(255,255,255,.8)}
+.prov-pill{display:inline-flex;align-items:center;gap:4px;min-height:36px;max-width:9.5rem;padding:0 10px;border-radius:10px;background:var(--brand);color:#FFFFFF;font-size:.85rem;font-weight:800;text-decoration:none;white-space:nowrap}
+.prov-pill span{overflow:hidden;text-overflow:ellipsis}
+.prov-pill .ico{width:16px;height:16px;flex:none}
+@media (max-width:360px){.prov-pill{max-width:6.5rem}}
+@media (max-width:340px){.brand-word{display:none}.top-tools{gap:4px}.prov-pill{padding:0 8px}}
+.prov-link{display:inline-flex;align-items:center;gap:3px;color:var(--brand);font-weight:800;text-decoration:none}
+.prov-link .ico{width:14px;height:14px}
+.prov-field .label{font-size:1.05rem}
+.prov-field .label .ico{width:18px;height:18px;color:var(--brand);vertical-align:-3px}
+select.prov-select{min-height:56px;font-size:1.1rem;font-weight:800;border:2px solid var(--brand);background:var(--lapis-tint);color:var(--ink)}
+select[disabled]{opacity:.55}
+.prov-note{margin:0 0 12px}
+.chip.complete{background:var(--brand);color:#FFFFFF}
+.chip.complete .ico{color:var(--accent)}
+.chip.complete.big{min-height:32px;padding:0 14px;font-size:.88rem}
+.thumb-ok{position:absolute;bottom:3px;inset-inline-end:3px;width:20px;height:20px;border-radius:50%;background:var(--brand);color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #FFFFFF}
+.thumb-ok .ico{width:13px;height:13px}
+.pf-cover .thumb-ok{width:30px;height:30px;bottom:10px;inset-inline-end:12px}
+.pf-cover .thumb-ok .ico{width:18px;height:18px}
+.badge-box{background:var(--surface);border:1.5px dashed var(--line-2);border-radius:16px;padding:12px 14px;margin:0 0 14px}
+.badge-box.done{border-style:solid;border-color:var(--brand);background:var(--lapis-tint)}
+.badge-box-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-size:.88rem;font-weight:700;color:var(--ink-soft)}
+.badge-steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.badge-step{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 10px;border-radius:999px;background:var(--chip-bg);color:var(--ink-3);font-size:.8rem;font-weight:700}
+.badge-step i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink-3)}
+.badge-step.ok{background:var(--ok-bg);color:var(--ok)}
+.badge-step .ico{width:14px;height:14px}
+.badge-bar{height:6px;border-radius:999px;background:var(--chip-bg);overflow:hidden}
+.badge-bar i{display:block;height:100%;background:var(--brand);border-radius:999px}
+.badge-missing{margin:0 0 10px}
+.fu-card{background:var(--lapis-tint);border:1.5px solid var(--brand);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.fu-q{margin:0 0 4px;font-weight:800;font-size:1.05rem;color:var(--brand)}
+.fu-actions{display:grid;gap:8px;margin-top:8px}
+.mine-item .fu-q{margin:6px 0 2px}
 </style>
 </head>
 <body>
@@ -715,6 +765,44 @@ const STR = {
     voiceFail: 'صدا فرستاده نشد. دوباره کوشش کنید.',
     voiceGone: 'این صدا دیگر در دسترس نیست.',
     voiceMine: 'صدای شما',
+    provGateTitle: 'ولایت خود را انتخاب کنید',
+    provGateSub: 'کارها و کارگرهای همان ولایت را می‌بینید. هر وقت خواستید، از بالای صفحه عوض کنید.',
+    allAfghanistan: 'همه افغانستان',
+    allAfghanistanShort: 'افغانستان',
+    allAfghanistanSub: 'همه کارها و کارگرها، در همه ولایت‌ها',
+    bigCities: 'شهرهای بزرگ',
+    otherProvinces: 'ولایت‌های دیگر',
+    provLabel: 'ولایت',
+    qProvince: 'در کدام ولایت؟',
+    chooseProvince: 'ولایت را انتخاب کنید',
+    errProvince: 'لطفاً ولایت را انتخاب کنید.',
+    qDistrict: 'کدام ولسوالی یا ساحه؟',
+    grpCapital: 'مرکز ولایت',
+    grpKabulCity: 'شهر کابل',
+    grpDistricts: 'ولسوالی‌ها',
+    otherAreaOpt: 'جای دیگر (خودتان بنویسید)',
+    otherAreaQ: 'نام جای خود را بنویسید',
+    otherAreaHint: 'مثلاً نام قریه یا ولسوالی. بدون شماره تلفن.',
+    errOtherArea: 'نام جای را بنویسید (۲ تا ۴۰ حرف، بدون عدد).',
+    otherAreaShort: 'جای دیگر',
+    kpiProvinces: 'ولایت',
+    kpiDistricts: 'ولسوالی و ساحه',
+    eyebrowProv: '{p} · رایگان و بدون واسطه',
+    provNew: 'کارا تازه در {p} شروع شده. از اولین کسانی باشید که کار اعلان می‌کنند یا نام خود را ثبت می‌کنند.',
+    badgeComplete: 'پروفایل کامل',
+    badgeHow: 'نشان «پروفایل کامل»: نام، معرفی کوتاه و صدای خود را اضافه کنید.',
+    badgeName: 'نام',
+    badgeIntro: 'معرفی کوتاه',
+    badgeVoice: 'صدا',
+    badgeDone: 'عالی! نشان «پروفایل کامل» را می‌گیرید.',
+    myBadgeMissing: 'برای نشان «پروفایل کامل»، معرفی کوتاه و صدای خود را اضافه کنید.',
+    fuJobQ: 'کارگر پیدا کردید؟',
+    fuWorkerQ: 'از طریق کارا کار پیدا کردید؟',
+    fuYesHere: 'بله، از کارا',
+    fuYesElse: 'بله، از جای دیگر',
+    fuStill: 'هنوز می‌گردم',
+    fuThanks: 'ممنون! جواب شما به کارا کمک می‌کند.',
+    fuHint: 'فقط یک لمس؛ کمک می‌کند کارا بهتر شود.',
     eyebrowKabul: 'کابل · رایگان و بدون واسطه',
     kpiWorkers: 'کارگر آماده',
     kpiJobs: 'کار باز',
@@ -784,7 +872,7 @@ const STR = {
     nav_jobs: 'کارها',
     nav_post: 'اعلان کار',
     nav_register: 'ثبت نام',
-    jobsTitle: 'کارها در کابل',
+    jobsTitle: 'کارها در {p}',
     refresh: 'تازه کردن',
     allTrades: 'همه نوع کار',
     allAreas: 'همه ساحه‌ها',
@@ -799,7 +887,7 @@ const STR = {
     whatsapp: 'واتس‌اپ',
     listen: 'شنیدن',
     share: 'فرستادن به دوست',
-    shareIntro: 'کار در کابل',
+    shareIntro: 'کار در {p}',
     shareFree: 'رایگان است. هرگز برای کار پول ندهید.',
     report: 'گزارش',
     reportWhat: 'چه مشکلی بود؟',
@@ -1033,6 +1121,44 @@ const STR = {
     voiceFail: 'غږ ونه لېږل شو. بیا هڅه وکړئ.',
     voiceGone: 'دا غږ نور نشته.',
     voiceMine: 'ستاسو غږ',
+    provGateTitle: 'خپل ولایت وټاکئ',
+    provGateSub: 'د هماغه ولایت کارونه او کارګران به وګورئ. هر وخت چې وغواړئ، د پاڼې له پاسه یې بدل کړئ.',
+    allAfghanistan: 'ټول افغانستان',
+    allAfghanistanShort: 'افغانستان',
+    allAfghanistanSub: 'ټول کارونه او کارګران، په ټولو ولایتونو کې',
+    bigCities: 'لوی ښارونه',
+    otherProvinces: 'نور ولایتونه',
+    provLabel: 'ولایت',
+    qProvince: 'په کوم ولایت کې؟',
+    chooseProvince: 'ولایت وټاکئ',
+    errProvince: 'مهرباني وکړئ ولایت وټاکئ.',
+    qDistrict: 'کومه ولسوالۍ یا سیمه؟',
+    grpCapital: 'د ولایت مرکز',
+    grpKabulCity: 'د کابل ښار',
+    grpDistricts: 'ولسوالۍ',
+    otherAreaOpt: 'بل ځای (پخپله یې ولیکئ)',
+    otherAreaQ: 'د خپل ځای نوم ولیکئ',
+    otherAreaHint: 'لکه د کلي یا ولسوالۍ نوم. د تلیفون شمېره مه لیکئ.',
+    errOtherArea: 'د ځای نوم ولیکئ (۲ تر ۴۰ توري، بې له عدد).',
+    otherAreaShort: 'بل ځای',
+    kpiProvinces: 'ولایتونه',
+    kpiDistricts: 'ولسوالۍ او سیمې',
+    eyebrowProv: '{p} · وړیا او بې واسطې',
+    provNew: 'کارا په {p} کې نوې پیل شوې. له لومړنیو کسانو څخه اوسئ چې کار اعلانوي یا خپل نوم ثبتوي.',
+    badgeComplete: 'بشپړ پروفایل',
+    badgeHow: 'د «بشپړ پروفایل» نښه: خپل نوم، لنډه پېژندنه او غږ ورزیات کړئ.',
+    badgeName: 'نوم',
+    badgeIntro: 'لنډه پېژندنه',
+    badgeVoice: 'غږ',
+    badgeDone: 'ښه! د «بشپړ پروفایل» نښه به ترلاسه کړئ.',
+    myBadgeMissing: 'د «بشپړ پروفایل» نښې لپاره، لنډه پېژندنه او خپل غږ ورزیات کړئ.',
+    fuJobQ: 'کارګر مو پیدا کړ؟',
+    fuWorkerQ: 'د کارا له لارې مو کار پیدا کړ؟',
+    fuYesHere: 'هو، له کارا',
+    fuYesElse: 'هو، له بل ځای',
+    fuStill: 'لا لټوم',
+    fuThanks: 'مننه! ستاسو ځواب له کارا سره مرسته کوي.',
+    fuHint: 'یوازې یو ټک؛ کارا ښه کوي.',
     eyebrowKabul: 'کابل · وړیا او بې واسطې',
     kpiWorkers: 'چمتو کارګران',
     kpiJobs: 'پرانیستي کارونه',
@@ -1102,7 +1228,7 @@ const STR = {
     nav_jobs: 'کارونه',
     nav_post: 'د کار اعلان',
     nav_register: 'نوم لیکنه',
-    jobsTitle: 'په کابل کې کارونه',
+    jobsTitle: 'په {p} کې کارونه',
     refresh: 'تازه کول',
     allTrades: 'هر ډول کار',
     allAreas: 'ټولې سیمې',
@@ -1117,7 +1243,7 @@ const STR = {
     whatsapp: 'واټساپ',
     listen: 'اورېدل',
     share: 'ملګري ته لېږل',
-    shareIntro: 'په کابل کې کار',
+    shareIntro: 'په {p} کې کار',
     shareFree: 'وړیا دی. هیڅکله د کار لپاره پیسې مه ورکوئ.',
     report: 'راپور',
     reportWhat: 'څه ستونزه وه؟',
@@ -1351,6 +1477,44 @@ const STR = {
     voiceFail: 'The voice note didn’t send. Try again.',
     voiceGone: 'This voice note isn’t available any more.',
     voiceMine: 'Your voice note',
+    provGateTitle: 'Choose your province',
+    provGateSub: 'You’ll see jobs and workers in that province. You can change it any time at the top of the page.',
+    allAfghanistan: 'All of Afghanistan',
+    allAfghanistanShort: 'Afghanistan',
+    allAfghanistanSub: 'Every job and worker, in every province',
+    bigCities: 'Big cities',
+    otherProvinces: 'Other provinces',
+    provLabel: 'Province',
+    qProvince: 'Which province?',
+    chooseProvince: 'Choose a province',
+    errProvince: 'Please choose a province.',
+    qDistrict: 'Which district or area?',
+    grpCapital: 'Provincial capital',
+    grpKabulCity: 'Kabul city',
+    grpDistricts: 'Districts',
+    otherAreaOpt: 'Somewhere else (type it)',
+    otherAreaQ: 'Type the name of your place',
+    otherAreaHint: 'For example, your village or district. No phone numbers.',
+    errOtherArea: 'Type the place name (2–40 letters, no numbers).',
+    otherAreaShort: 'Elsewhere',
+    kpiProvinces: 'provinces',
+    kpiDistricts: 'districts & areas',
+    eyebrowProv: '{p} · free, no middlemen',
+    provNew: 'Kara has just started in {p}. Be among the first to post a job or register.',
+    badgeComplete: 'Complete profile',
+    badgeHow: 'For the “Complete profile” badge, add your name, a short intro and your voice.',
+    badgeName: 'Name',
+    badgeIntro: 'Short intro',
+    badgeVoice: 'Voice',
+    badgeDone: 'Great! You’ll get the “Complete profile” badge.',
+    myBadgeMissing: 'For the “Complete profile” badge, add a short intro and your voice.',
+    fuJobQ: 'Did you find a worker?',
+    fuWorkerQ: 'Did you find work through Kara?',
+    fuYesHere: 'Yes, through Kara',
+    fuYesElse: 'Yes, somewhere else',
+    fuStill: 'Still looking',
+    fuThanks: 'Thank you! Your answer helps Kara.',
+    fuHint: 'Just one tap; it helps make Kara better.',
     eyebrowKabul: 'Kabul · free, no middlemen',
     kpiWorkers: 'workers ready',
     kpiJobs: 'open jobs',
@@ -1420,7 +1584,7 @@ const STR = {
     nav_jobs: 'Jobs',
     nav_post: 'Post a job',
     nav_register: 'Register',
-    jobsTitle: 'Jobs in Kabul',
+    jobsTitle: 'Jobs in {p}',
     refresh: 'Refresh',
     allTrades: 'All kinds of work',
     allAreas: 'All areas',
@@ -1435,7 +1599,7 @@ const STR = {
     whatsapp: 'WhatsApp',
     listen: 'Listen',
     share: 'Send to a friend',
-    shareIntro: 'Job in Kabul',
+    shareIntro: 'Job in {p}',
     shareFree: 'Free. Never pay for a job.',
     report: 'Report',
     reportWhat: 'What was wrong?',
@@ -1680,6 +1844,76 @@ const AREAS = [
   ['kololapushta', 'کلوله پشته', 'Kolola Pushta']
 ].map(([id, fa, en]) => ({ id, fa, ps: fa, en }));
 AREAS.push({ id: 'other', fa: 'جای دیگر در کابل', ps: 'په کابل کې بل ځای', en: 'Somewhere else in Kabul' });
+/* ---------- 8.6: all 34 provinces and their districts (from the AGCHO / humanitarian list, checked 20 Dec 2026) ---------- */
+const PROVINCES = [{"id":"kabul","en":"Kabul","fa":"کابل","center":null,"districts":[{"id":"kabul-istalif","fa":"استالف","en":"Istalif"},{"id":"kabul-bagrami","fa":"بگرامی","en":"Bagrami"},{"id":"kabul-paghman","fa":"پغمان","en":"Paghman"},{"id":"kabul-chahar-asyab","fa":"چهاراسیاب","en":"Chahar Asyab"},{"id":"kabul-khaki-jabbar","fa":"خاکجبار","en":"Khaki Jabbar"},{"id":"kabul-deh-sabz","fa":"ده سبز","en":"Deh Sabz"},{"id":"kabul-surobi","fa":"سروبی","en":"Surobi"},{"id":"kabul-shakardara-farza","fa":"شکر دره","en":"Shakardara Farza"},{"id":"kabul-farza","fa":"فرزه","en":"Farza"},{"id":"kabul-qaarabagh","fa":"قره باغ","en":"Qaarabagh"},{"id":"kabul-kalakan","fa":"کلکان","en":"Kalakan"},{"id":"kabul-guldara","fa":"گلدره","en":"Guldara"},{"id":"kabul-mussahi-bagrami","fa":"موسی","en":"Mussahi Bagrami"},{"id":"kabul-mir-bacha-kot","fa":"میر بچه کوت","en":"Mir Bacha Kot"}]},{"id":"herat","en":"Herat","fa":"هرات","center":{"id":"herat-city","fa":"شهر هرات","en":"Herat city"},"districts":[{"id":"herat-adraskan","fa":"ادرسکن","en":"Adraskan"},{"id":"herat-enjil","fa":"انجیل","en":"Enjil"},{"id":"herat-obe","fa":"اوبی","en":"Obe"},{"id":"herat-pashtun-zarghun","fa":"پشتون زرغون","en":"Pashtun Zarghun"},{"id":"herat-chisht-e-sharif","fa":"چشت شریف","en":"Chisht e Sharif"},{"id":"herat-darb-iraq","fa":"درب عراق","en":"Darb Iraq"},{"id":"herat-darwaza-malik","fa":"دروازه ملک","en":"Darwaza Malik"},{"id":"herat-zinda-jan","fa":"زنده جان","en":"Zinda Jan"},{"id":"herat-shindand","fa":"شیندند","en":"Shindand"},{"id":"herat-ghoryan","fa":"غوریان","en":"Ghoryan"},{"id":"herat-farsi","fa":"فارسی","en":"Farsi"},{"id":"herat-karukh","fa":"کارخ","en":"Karukh"},{"id":"herat-kushk","fa":"کشک","en":"Kushk"},{"id":"herat-kushki-kuhna","fa":"کشک کهنه","en":"Kushki Kuhna"},{"id":"herat-kohsan","fa":"کوهسان","en":"Kohsan"},{"id":"herat-guzara","fa":"گذره","en":"Guzara"},{"id":"herat-gulran","fa":"گلران","en":"Gulran"}]},{"id":"balkh","en":"Balkh","fa":"بلخ","center":{"id":"balkh-city","fa":"شهر مزار شریف","en":"Mazar-i-Sharif city"},"districts":[{"id":"balkh-chahar-bolak","fa":"چار پولک","en":"Chahar Bolak"},{"id":"balkh-chahar-kint","fa":"چار کنت","en":"Chahar Kint"},{"id":"balkh-chimtal","fa":"چمتال","en":"Chimtal"},{"id":"balkh-khulmi","fa":"خلم","en":"Khulmi"},{"id":"balkh-dawlatabad","fa":"دولت‌آباد","en":"Dawlatabad"},{"id":"balkh-dihdadi","fa":"دهدادی","en":"Dihdadi"},{"id":"balkh-zari","fa":"زاری","en":"Zari"},{"id":"balkh-shortepa","fa":"شورتپه","en":"Shortepa"},{"id":"balkh-sholgara","fa":"شولگره","en":"Sholgara"},{"id":"balkh-kishindih","fa":"کشنده","en":"Kishindih"},{"id":"balkh-kaldar","fa":"کلدار","en":"Kaldar"},{"id":"balkh-marmul","fa":"مارمل","en":"Marmul"},{"id":"balkh-nahr-e-shahi","fa":"نهر شاهی","en":"NAHR-E-SHAHI"}]},{"id":"kandahar","en":"Kandahar","fa":"قندهار","center":{"id":"kandahar-city","fa":"شهر قندهار","en":"Kandahar city"},"districts":[{"id":"kandahar-arghistan","fa":"ارغستان","en":"Arghistan"},{"id":"kandahar-arghandab","fa":"ارغنداب","en":"Arghandab"},{"id":"kandahar-panjwaye","fa":"پنجوایی","en":"Panjwaye"},{"id":"kandahar-khakrez","fa":"خاکریز","en":"Khakrez"},{"id":"kandahar-daman","fa":"دامان","en":"Daman"},{"id":"kandahar-reg","fa":"ریگ","en":"Reg"},{"id":"kandahar-zharai","fa":"ژیری","en":"Zharai"},{"id":"kandahar-spin-boldak","fa":"سپین بولدک","en":"Spin Boldak"},{"id":"kandahar-shah-wali-kot","fa":"شاه ولی کوت","en":"Shah Wali Kot"},{"id":"kandahar-shorabak","fa":"شوراوک","en":"Shorabak"},{"id":"kandahar-ghorak","fa":"غورک","en":"Ghorak"},{"id":"kandahar-maruf","fa":"معروف","en":"Maruf"},{"id":"kandahar-miyan-nasheen","fa":"میانشین","en":"Miyan Nasheen"},{"id":"kandahar-maywand","fa":"میوند","en":"Maywand"},{"id":"kandahar-naish","fa":"نیش","en":"Naish"}]},{"id":"nangarhar","en":"Nangarhar","fa":"ننگرهار","center":{"id":"nangarhar-city","fa":"شهر جلال‌آباد","en":"Jalalabad city"},"districts":[{"id":"nangarhar-achin","fa":"اچین","en":"Achin"},{"id":"nangarhar-bati-kot","fa":"بتی کوت","en":"Bati Kot"},{"id":"nangarhar-behsud","fa":"بیهسود","en":"Behsud"},{"id":"nangarhar-pachir-wa-agam","fa":"پچیر وآگام","en":"Pachir Wa Agam"},{"id":"nangarhar-chaparhar","fa":"چپر هار","en":"Chaparhar"},{"id":"nangarhar-hisarak","fa":"حصارک","en":"Hisarak"},{"id":"nangarhar-khogyani","fa":"خوگیانی","en":"Khogyani"},{"id":"nangarhar-kuz-kunar-khewa","fa":"خیوه","en":"Kuz Kunar (Khewa)"},{"id":"nangarhar-dara-e-noor","fa":"دره نور","en":"Dara-e-Noor"},{"id":"nangarhar-dur-baba","fa":"دور بابا","en":"Dur Baba"},{"id":"nangarhar-dih-bala","fa":"ده بالا","en":"Dih Bala"},{"id":"nangarhar-rodat","fa":"رودات","en":"Rodat"},{"id":"nangarhar-surkh-rod","fa":"سرخ رود","en":"Surkh Rod"},{"id":"nangarhar-sherzad","fa":"شیرزاد","en":"Sherzad"},{"id":"nangarhar-shinwar","fa":"شینوار","en":"Shinwar"},{"id":"nangarhar-ghani-khail","fa":"غنی خیل","en":"Ghani Khail"},{"id":"nangarhar-kama","fa":"کما","en":"Kama"},{"id":"nangarhar-goshta","fa":"گوشته","en":"Goshta"},{"id":"nangarhar-lal-pur","fa":"لال پور","en":"Lal Pur"},{"id":"nangarhar-muhmand-dara","fa":"موهمند دره","en":"Muhmand Dara"},{"id":"nangarhar-nazyan","fa":"نازیان","en":"Nazyan"}]},{"id":"kunduz","en":"Kunduz","fa":"کندز","center":{"id":"kunduz-city","fa":"شهر کندز","en":"Kunduz city"},"districts":[{"id":"kunduz-archi","fa":"ارچی","en":"Archi"},{"id":"kunduz-imam-sahib","fa":"امام صیب","en":"Imam Sahib"},{"id":"kunduz-chahar-dara","fa":"چار دره","en":"Chahar Dara"},{"id":"kunduz-khan-abad","fa":"خان آباد","en":"Khan Abad"},{"id":"kunduz-ali-abad","fa":"علی آباد","en":"Ali Abad"},{"id":"kunduz-qalay-i-zal","fa":"قلعه ذال","en":"Qalay-I-Zal"},{"id":"kunduz-kunduz","fa":"کندوز","en":"Kunduz"}]},{"id":"badakhshan","en":"Badakhshan","fa":"بدخشان","center":{"id":"badakhshan-city","fa":"شهر فیض‌آباد","en":"Fayzabad city"},"districts":[{"id":"badakhshan-arghanj-khwa","fa":"ارغنجخواه","en":"Arghanj Khwa"},{"id":"badakhshan-argo","fa":"ارگو","en":"Argo"},{"id":"badakhshan-ishkashim","fa":"اشکاشم","en":"Ishkashim"},{"id":"badakhshan-baharak","fa":"بهارک","en":"Baharak"},{"id":"badakhshan-tagab","fa":"تگاب","en":"Tagab"},{"id":"badakhshan-tishkan","fa":"تیشکان","en":"Tishkan"},{"id":"badakhshan-jurm","fa":"جورم","en":"Jurm"},{"id":"badakhshan-khash","fa":"خاش","en":"Khash"},{"id":"badakhshan-khwahan","fa":"خواهان","en":"Khwahan"},{"id":"badakhshan-darayim","fa":"درایم","en":"Darayim"},{"id":"badakhshan-ragh","fa":"راغ","en":"Ragh"},{"id":"badakhshan-zebak","fa":"زیباک","en":"Zebak"},{"id":"badakhshan-shighnan","fa":"شغنان","en":"Shighnan"},{"id":"badakhshan-shekay","fa":"شکی","en":"Shekay"},{"id":"badakhshan-shuhada","fa":"شهدا","en":"Shuhada"},{"id":"badakhshan-shahri-buzurg","fa":"شهری بزگ","en":"Shahri Buzurg"},{"id":"badakhshan-kishim","fa":"کشم","en":"Kishim"},{"id":"badakhshan-kuran-wa-munjan","fa":"کوران و منجان","en":"Kuran Wa Munjan"},{"id":"badakhshan-kuf-ab","fa":"کوف آب","en":"Kuf Ab"},{"id":"badakhshan-kohistan","fa":"کوهستان","en":"Kohistan"},{"id":"badakhshan-maimay","fa":"ماهمی","en":"Maimay"},{"id":"badakhshan-nusay","fa":"نسی","en":"Nusay"},{"id":"badakhshan-wakhan","fa":"واخان","en":"Wakhan"},{"id":"badakhshan-wurduj","fa":"وردوج","en":"Wurduj"},{"id":"badakhshan-yaftali","fa":"یافت علی","en":"Yaftali"},{"id":"badakhshan-yawan","fa":"یاوان","en":"Yawan"},{"id":"badakhshan-yamgan","fa":"یمگان","en":"Yamgan"}]},{"id":"badghis","en":"Badghis","fa":"بادغیس","center":{"id":"badghis-city","fa":"شهر قلعه نو","en":"Qala-i-Naw city"},"districts":[{"id":"badghis-ab-kamari","fa":"آب کمری","en":"Ab Kamari"},{"id":"badghis-murghab","fa":"بالا مرغاب","en":"Murghab"},{"id":"badghis-jawand","fa":"جوند","en":"Jawand"},{"id":"badghis-ghormach","fa":"غورماچ","en":"Ghormach"},{"id":"badghis-qadis","fa":"قادس","en":"Qadis"},{"id":"badghis-muqur","fa":"مقر","en":"Muqur"}]},{"id":"baghlan","en":"Baghlan","fa":"بغلان","center":{"id":"baghlan-city","fa":"شهر پل خمری","en":"Pul-i-Khumri city"},"districts":[{"id":"baghlan-andarab","fa":"اندراب","en":"Andarab"},{"id":"baghlan-burka","fa":"برکه","en":"Burka"},{"id":"baghlan-baghlani-jadid","fa":"بغلان جدید","en":"Baghlani Jadid"},{"id":"baghlan-puli-hisar","fa":"پل حصار","en":"Puli Hisar"},{"id":"baghlan-tala-wa-barfak","fa":"تاله و برفک","en":"Tala Wa Barfak"},{"id":"baghlan-khinjan","fa":"خنجان","en":"Khinjan"},{"id":"baghlan-khwaja-hijran","fa":"خواجه هجران","en":"Khwaja Hijran"},{"id":"baghlan-khost-wa-feren","fa":"خوست و فرنگ","en":"Khost wa Feren"},{"id":"baghlan-dushi","fa":"دوشی","en":"Dushi"},{"id":"baghlan-dih-salah","fa":"ده صالح","en":"Dih Salah"},{"id":"baghlan-dahana-i-ghuri","fa":"دهنه غوری","en":"Dahana i Ghuri"},{"id":"baghlan-farang-wa-ghar","fa":"فرنگ او غارو","en":"Farang wa Ghar"},{"id":"baghlan-guzargahi-nur","fa":"گذرگاه نور","en":"Guzargahi Nur"},{"id":"baghlan-nahrin","fa":"ناهرین","en":"Nahrin"}]},{"id":"bamyan","en":"Bamyan","fa":"بامیان","center":{"id":"bamyan-city","fa":"شهر بامیان","en":"Bamyan city"},"districts":[{"id":"bamyan-panjab","fa":"پنجاب","en":"Panjab"},{"id":"bamyan-sayghan","fa":"سیغان","en":"Sayghan"},{"id":"bamyan-shibar","fa":"شیبر","en":"Shibar"},{"id":"bamyan-kahmard","fa":"کهمرد","en":"Kahmard"},{"id":"bamyan-waras","fa":"ورث","en":"Waras"},{"id":"bamyan-yakawlang","fa":"یکاولنگ","en":"Yakawlang"}]},{"id":"daykundi","en":"Daykundi","fa":"دایکندی","center":{"id":"daykundi-city","fa":"شهر نیلی","en":"Nili city"},"districts":[{"id":"daykundi-ishtarlay","fa":"اشترلی","en":"Ishtarlay"},{"id":"daykundi-khadir","fa":"خادر","en":"Khadir"},{"id":"daykundi-sangtakht","fa":"سنگ تخت","en":"Sangtakht"},{"id":"daykundi-shahristan","fa":"شهرستان","en":"Shahristan"},{"id":"daykundi-kajran","fa":"کجران","en":"Kajran"},{"id":"daykundi-kiti","fa":"کیتی","en":"Kiti"},{"id":"daykundi-gizab","fa":"گیزاب","en":"Gizab"},{"id":"daykundi-miramor","fa":"میرامور","en":"Miramor"}]},{"id":"farah","en":"Farah","fa":"فراه","center":{"id":"farah-city","fa":"شهر فراه","en":"Farah city"},"districts":[{"id":"farah-anar-dara","fa":"انار دره","en":"Anar Dara"},{"id":"farah-bala-buluk","fa":"بالا بلوک","en":"Bala Buluk"},{"id":"farah-bakwa","fa":"بکواه","en":"Bakwa"},{"id":"farah-pur-chaman","fa":"پرچمن","en":"Pur Chaman"},{"id":"farah-pusht-rod","fa":"پشت رود","en":"Pusht Rod"},{"id":"farah-khaki-safed","fa":"خاک سفید","en":"Khaki Safed"},{"id":"farah-lash-wa-juwayn","fa":"دلاش و جواین","en":"Lash wa Juwayn"},{"id":"farah-shib-koh","fa":"شیب کوه","en":"Shib Koh"},{"id":"farah-qala-i-kah","fa":"قلعه کاه","en":"Qala i Kah"},{"id":"farah-gulistan","fa":"گلستان","en":"Gulistan"}]},{"id":"faryab","en":"Faryab","fa":"فاریاب","center":{"id":"faryab-city","fa":"شهر میمنه","en":"Maymana city"},"districts":[{"id":"faryab-almar","fa":"المار","en":"Almar"},{"id":"faryab-andkhoy","fa":"اندخوی","en":"Andkhoy"},{"id":"faryab-bilchiragh","fa":"بیلچراغ","en":"Bilchiragh"},{"id":"faryab-khani-chahar-bagh","fa":"خان چارباغ","en":"Khani Chahar Bagh"},{"id":"faryab-khwaja-sabz-posh","fa":"خواجه سبز پوش","en":"Khwaja Sabz Posh"},{"id":"faryab-dawlat-abad","fa":"دولت‌آباد","en":"Dawlat Abad"},{"id":"faryab-shirin-tagab","fa":"شیرین تگاب","en":"Shirin Tagab"},{"id":"faryab-qurghan","fa":"قرغان","en":"Qurghan"},{"id":"faryab-qaramqol","fa":"قرمقل","en":"Qaramqol"},{"id":"faryab-qaysar","fa":"قیصار","en":"Qaysar"},{"id":"faryab-kohistan","fa":"کوهستان","en":"Kohistan"},{"id":"faryab-gurziwan","fa":"گرزیوان","en":"Gurziwan"},{"id":"faryab-pashtun-kot","fa":"‎پشتون کوت","en":"Pashtun Kot"}]},{"id":"ghazni","en":"Ghazni","fa":"غزنی","center":{"id":"ghazni-city","fa":"شهر غزنی","en":"Ghazni city"},"districts":[{"id":"ghazni-ab-band","fa":"آب بند","en":"Ab Band"},{"id":"ghazni-ajristan","fa":"اجرستان","en":"Ajristan"},{"id":"ghazni-andar","fa":"اندر","en":"Andar"},{"id":"ghazni-jaghuri","fa":"جاغوری","en":"Jaghuri"},{"id":"ghazni-jeghatoo","fa":"جغتو","en":"Jeghatoo"},{"id":"ghazni-khwaja-umari","fa":"خواجه عمری","en":"Khwaja Umari"},{"id":"ghazni-khugiani","fa":"خوگیانی","en":"Khugiani"},{"id":"ghazni-dih-yak","fa":"ده یک","en":"Dih Yak"},{"id":"ghazni-rashidan","fa":"راشیدان","en":"Rashidan"},{"id":"ghazni-zana-khan","fa":"زنا خان","en":"Zana Khan"},{"id":"ghazni-qarabagh","fa":"قره باغ","en":"Qarabagh"},{"id":"ghazni-giro","fa":"گیرو","en":"Giro"},{"id":"ghazni-gelan","fa":"گیلان","en":"Gelan"},{"id":"ghazni-malistan","fa":"مالستان","en":"Malistan"},{"id":"ghazni-muqur","fa":"مقر","en":"Muqur"},{"id":"ghazni-nawur","fa":"ناور","en":"Nawur"},{"id":"ghazni-nawa","fa":"ناوه","en":"Nawa"},{"id":"ghazni-waghaz","fa":"واغاز","en":"Waghaz"}]},{"id":"ghor","en":"Ghor","fa":"غور","center":{"id":"ghor-city","fa":"شهر فیروزکوه (چغچران)","en":"Firozkoh (Chaghcharan) city"},"districts":[{"id":"ghor-pasaband","fa":"پسابند","en":"Pasaband"},{"id":"ghor-taywara","fa":"تایواره","en":"Taywara"},{"id":"ghor-tulak","fa":"تولک","en":"Tulak"},{"id":"ghor-charsada","fa":"چارسده","en":"Charsada"},{"id":"ghor-chaghcharan","fa":"چغچران","en":"Chaghcharan"},{"id":"ghor-dawlat-yar","fa":"دولت یار","en":"Dawlat Yar"},{"id":"ghor-du-layna","fa":"دولینه","en":"Du Layna"},{"id":"ghor-saghar","fa":"ساغر","en":"Saghar"},{"id":"ghor-shahrak","fa":"شهرک","en":"Shahrak"},{"id":"ghor-lal-wa-sarjangal","fa":"لعل و سر جنگل","en":"Lal Wa Sarjangal"}]},{"id":"helmand","en":"Helmand","fa":"هلمند","center":{"id":"helmand-city","fa":"شهر لشکرگاه","en":"Lashkar Gah city"},"districts":[{"id":"helmand-baghran","fa":"باغران","en":"Baghran"},{"id":"helmand-khanashin","fa":"خانیشین","en":"Khanashin"},{"id":"helmand-dishu","fa":"دیشو","en":"Dishu"},{"id":"helmand-sangin","fa":"سنگین","en":"Sangin"},{"id":"helmand-shurabak","fa":"شورآبک","en":"Shurabak"},{"id":"helmand-kajaki","fa":"کجکی","en":"Kajaki"},{"id":"helmand-garmsir","fa":"گرمسیر","en":"Garmsir"},{"id":"helmand-gerishk","fa":"گریشک","en":"Gerishk"},{"id":"helmand-musa-qala","fa":"موسی قلعه","en":"Musa Qala"},{"id":"helmand-nad-ali","fa":"نادعلی","en":"Nad Ali"},{"id":"helmand-nawa-i-barakzayi","fa":"ناوه بارکزای","en":"Nawa-I-Barakzayi"},{"id":"helmand-nawzad","fa":"نوزاد","en":"Nawzad"},{"id":"helmand-washir","fa":"واشیر","en":"Washir"}]},{"id":"jowzjan","en":"Jowzjan","fa":"جوزجان","center":{"id":"jowzjan-city","fa":"شهر شبرغان","en":"Sheberghan city"},"districts":[{"id":"jowzjan-aqcha","fa":"آقچه","en":"Aqcha"},{"id":"jowzjan-khaniqa","fa":"خانقاه","en":"Khaniqa"},{"id":"jowzjan-khamyab","fa":"خمآب","en":"Khamyab"},{"id":"jowzjan-khwaja-du-koh","fa":"خواجه دو کوه","en":"Khwaja Du Koh"},{"id":"jowzjan-darzab","fa":"درزآب","en":"Darzab"},{"id":"jowzjan-fayzabad","fa":"فیض آباد","en":"Fayzabad"},{"id":"jowzjan-qarqin","fa":"قرقین","en":"Qarqin"},{"id":"jowzjan-qush-tepa","fa":"قوش تپه","en":"Qush Tepa"},{"id":"jowzjan-mardyan","fa":"مردیان","en":"Mardyan"},{"id":"jowzjan-mingajik","fa":"منگجیک","en":"Mingajik"}]},{"id":"kapisa","en":"Kapisa","fa":"کاپیسا","center":{"id":"kapisa-city","fa":"شهر محمود راقی","en":"Mahmud-i-Raqi city"},"districts":[{"id":"kapisa-alasay","fa":"آلاسای","en":"Alasay"},{"id":"kapisa-tagab","fa":"تگاب","en":"Tagab"},{"id":"kapisa-hesa-awal","fa":"حصه اول","en":"Hesa Awal"},{"id":"kapisa-hesa-awal-kohistan","fa":"حصه اول کوهستان","en":"Hesa Awal Kohistan"},{"id":"kapisa-hesa-dowm","fa":"حصه دوم","en":"Hesa Dowm"},{"id":"kapisa-hesa-duwum-kohistan","fa":"حصه دوم کوهستان","en":"Hesa Duwum Kohistan"},{"id":"kapisa-koh-band","fa":"کوه بند","en":"Koh Band"},{"id":"kapisa-kuhistan","fa":"کوهستان","en":"Kuhistan"},{"id":"kapisa-nijrab","fa":"نجراب","en":"Nijrab"}]},{"id":"khost","en":"Khost","fa":"خوست","center":{"id":"khost-city","fa":"شهر خوست","en":"Khost city"},"districts":[{"id":"khost-baak","fa":"باک","en":"Baak"},{"id":"khost-tani","fa":"تنی","en":"Tani"},{"id":"khost-tirzayi-ali-sher","fa":"تیره زی","en":"Tirzayi ( Ali Sher )"},{"id":"khost-jaji-maidan","fa":"جاجی میدان","en":"Jaji Maidan"},{"id":"khost-sabari","fa":"سبری","en":"Sabari"},{"id":"khost-spera","fa":"سپیره","en":"Spera"},{"id":"khost-shamal","fa":"شمال","en":"Shamal"},{"id":"khost-qalandar","fa":"قلندر","en":"Qalandar"},{"id":"khost-gurbuz","fa":"گوربز","en":"Gurbuz"},{"id":"khost-mandozai","fa":"مندوزی","en":"Mandozai"},{"id":"khost-musa-khel","fa":"موسی خیل","en":"Musa Khel"},{"id":"khost-nadir-shah-kot","fa":"نادرشاه کوت","en":"Nadir Shah Kot"}]},{"id":"kunar","en":"Kunar","fa":"کنر","center":{"id":"kunar-city","fa":"شهر اسعدآباد","en":"Asadabad city"},"districts":[{"id":"kunar-bar-kunar","fa":"بر کنر","en":"Bar Kunar"},{"id":"kunar-chapa-dara","fa":"چپه دره","en":"Chapa Dara"},{"id":"kunar-chawkay","fa":"چوکی","en":"Chawkay"},{"id":"kunar-khas-kunar","fa":"خاص کنر","en":"Khas Kunar"},{"id":"kunar-dangam","fa":"دانگام","en":"Dangam"},{"id":"kunar-dara-i-pech","fa":"دره پیچ","en":"Dara-I-Pech"},{"id":"kunar-sirkanay","fa":"سرکانو","en":"Sirkanay"},{"id":"kunar-shaygal-wa-shiltan","fa":"شیگل او شیلتن","en":"Shaygal Wa Shiltan"},{"id":"kunar-ghaziabad","fa":"غازی اباد","en":"Ghaziabad"},{"id":"kunar-marawara","fa":"مروره","en":"Marawara"},{"id":"kunar-nari","fa":"ناری","en":"Nari"},{"id":"kunar-narang-wa-badil","fa":"نرنگ و بادیل","en":"Narang Wa Badil"},{"id":"kunar-nurgal","fa":"نورگل","en":"Nurgal"},{"id":"kunar-wata-pur","fa":"وته پور","en":"Wata Pur"}]},{"id":"laghman","en":"Laghman","fa":"لغمان","center":{"id":"laghman-city","fa":"شهر مهترلام","en":"Mehtarlam city"},"districts":[{"id":"laghman-alishing","fa":"الیشنگ","en":"Alishing"},{"id":"laghman-alingar","fa":"الینگار","en":"Alingar"},{"id":"laghman-dawlat-shah","fa":"دولت شاه","en":"Dawlat Shah"},{"id":"laghman-qarghayi","fa":"قرغه یی","en":"Qarghayi"}]},{"id":"logar","en":"Logar","fa":"لوگر","center":{"id":"logar-city","fa":"شهر پل علم","en":"Pul-i-Alam city"},"districts":[{"id":"logar-azra","fa":"ازره","en":"Azra"},{"id":"logar-baraki-barak","fa":"برکی برک","en":"Baraki Barak"},{"id":"logar-charkh","fa":"چرخ","en":"Charkh"},{"id":"logar-kharwar","fa":"خروار","en":"Kharwar"},{"id":"logar-khoshi","fa":"خوشی","en":"Khoshi"},{"id":"logar-mohammad-agha","fa":"محمدآغه","en":"Mohammad Agha"}]},{"id":"nimruz","en":"Nimruz","fa":"نیمروز","center":{"id":"nimruz-city","fa":"شهر زرنج","en":"Zaranj city"},"districts":[{"id":"nimruz-chakhansur","fa":"چخانسور","en":"Chakhansur"},{"id":"nimruz-chahar-burjak","fa":"چهاربورجه","en":"Chahar Burjak"},{"id":"nimruz-khash-rod","fa":"خاش رود","en":"Khash Rod"},{"id":"nimruz-zaranj","fa":"زرنچ","en":"Zaranj"},{"id":"nimruz-kang","fa":"کنگ","en":"Kang"}]},{"id":"nuristan","en":"Nuristan","fa":"نورستان","center":{"id":"nuristan-city","fa":"شهر پارون","en":"Parun city"},"districts":[{"id":"nuristan-bargi-matal","fa":"برگیمتال","en":"Bargi Matal"},{"id":"nuristan-du-ab","fa":"دو آب","en":"Du Ab"},{"id":"nuristan-kamdesh","fa":"کامدیش","en":"Kamdesh"},{"id":"nuristan-mandol","fa":"مندول","en":"Mandol"},{"id":"nuristan-nurgaram","fa":"نورگرام","en":"Nurgaram"},{"id":"nuristan-wama","fa":"واما","en":"Wama"},{"id":"nuristan-waygal","fa":"وایگل","en":"Waygal"}]},{"id":"paktika","en":"Paktika","fa":"پکتیکا","center":{"id":"paktika-city","fa":"شهر شرنه","en":"Sharana city"},"districts":[{"id":"paktika-urgun","fa":"اورگون","en":"Urgun"},{"id":"paktika-omna","fa":"اومنا","en":"Omna"},{"id":"paktika-terwa","fa":"تیروه","en":"Terwa"},{"id":"paktika-jani-khel","fa":"جانی خیل","en":"Jani Khel"},{"id":"paktika-dila","fa":"دیله","en":"Dila"},{"id":"paktika-zarghun-shahr","fa":"زرغون شهر","en":"Zarghun Shahr"},{"id":"paktika-ziruk","fa":"زیروک","en":"Ziruk"},{"id":"paktika-sarobi","fa":"سروبی","en":"Sarobi"},{"id":"paktika-sar-hawza","fa":"سره حوزه","en":"Sar Hawza"},{"id":"paktika-sharan","fa":"شرن","en":"Sharan"},{"id":"paktika-gomal","fa":"گومال","en":"Gomal"},{"id":"paktika-gayan","fa":"گیان","en":"Gayan"},{"id":"paktika-mata-khan","fa":"مته خان","en":"Mata Khan"},{"id":"paktika-nika","fa":"نیکه","en":"Nika"},{"id":"paktika-waza-khwa","fa":"وازه خوا","en":"Waza Khwa"},{"id":"paktika-wor-mamay","fa":"ور مامی","en":"Wor Mamay"},{"id":"paktika-yahya-khel","fa":"یحی خیل","en":"Yahya Khel"},{"id":"paktika-yosuf-khel","fa":"یوسف خیل","en":"Yosuf Khel"}]},{"id":"paktia","en":"Paktia","fa":"پکتیا","center":{"id":"paktia-city","fa":"شهر گردیز","en":"Gardez city"},"districts":[{"id":"paktia-ahmadabad","fa":"احمد آباد","en":"Ahmadabad"},{"id":"paktia-barmal","fa":"برمل","en":"Barmal"},{"id":"paktia-jaji","fa":"جاجی اریوب","en":"Jaji"},{"id":"paktia-jani-khail","fa":"جانی خیل","en":"Jani Khail"},{"id":"paktia-chamkani","fa":"چمکنی","en":"Chamkani"},{"id":"paktia-dand-wa-patan","fa":"دند او پتان","en":"Dand Wa Patan"},{"id":"paktia-zurmat","fa":"زرمت","en":"Zurmat"},{"id":"paktia-sayed-karam","fa":"سید کرم","en":"Sayed Karam"},{"id":"paktia-shwak","fa":"شواک","en":"Shwak"},{"id":"paktia-lazha-ahmad-khel","fa":"لژه احمد خیل","en":"Lazha Ahmad Khel"},{"id":"paktia-mirzaka","fa":"میرزاکا","en":"Mirzaka"},{"id":"paktia-wuza-zadran","fa":"وزی زدران","en":"Wuza Zadran"}]},{"id":"panjshir","en":"Panjshir","fa":"پنجشیر","center":{"id":"panjshir-city","fa":"شهر بازارک","en":"Bazarak city"},"districts":[{"id":"panjshir-anaba","fa":"انابه","en":"Anaba"},{"id":"panjshir-paryan","fa":"پریان","en":"Paryan"},{"id":"panjshir-khenj","fa":"خنج","en":"Khenj"},{"id":"panjshir-darah","fa":"دره","en":"Darah"},{"id":"panjshir-rokha","fa":"روخه","en":"Rokha"},{"id":"panjshir-shotul","fa":"شوتل","en":"Shotul"}]},{"id":"parwan","en":"Parwan","fa":"پروان","center":{"id":"parwan-city","fa":"شهر چاریکار","en":"Charikar city"},"districts":[{"id":"parwan-bagram","fa":"بگرام","en":"Bagram"},{"id":"parwan-jabal-saraj","fa":"جبل سراج","en":"Jabal Saraj"},{"id":"parwan-salang","fa":"سالنگ","en":"Salang"},{"id":"parwan-surkhi-parsa","fa":"سرخ پارسا","en":"Surkhi Parsa"},{"id":"parwan-sayed-khel","fa":"سید خیل","en":"Sayed Khel"},{"id":"parwan-shekh-ali","fa":"شیخ علی","en":"Shekh Ali"},{"id":"parwan-shinwari","fa":"شینواری","en":"Shinwari"},{"id":"parwan-ghorband","fa":"غوربند","en":"Ghorband"},{"id":"parwan-kohi-safi","fa":"کوه صافی","en":"Kohi Safi"}]},{"id":"samangan","en":"Samangan","fa":"سمنگان","center":{"id":"samangan-city","fa":"شهر ایبک","en":"Aybak city"},"districts":[{"id":"samangan-hazrati-sultan","fa":"حضرت سلطان","en":"Hazrati Sultan"},{"id":"samangan-khuram-wa-sarbagh","fa":"خرم و سرباغ","en":"Khuram Wa Sarbagh"},{"id":"samangan-dara-i-sufi-balla","fa":"دره صوف بالا","en":"Dara-I-Sufi Balla"},{"id":"samangan-dara-i-sufi-payan","fa":"دره صوف پایان","en":"Dara-I-Sufi Payan"},{"id":"samangan-ruyi-du-ab","fa":"روی دو آب","en":"Ruyi Du Ab"},{"id":"samangan-feroz-nakhchir","fa":"فیروز نخچیر","en":"Feroz Nakhchir"}]},{"id":"sarepol","en":"Sar-e Pol","fa":"سرپل","center":{"id":"sarepol-city","fa":"شهر سرپل","en":"Sar-e Pol city"},"districts":[{"id":"sarepol-balkhab","fa":"بلخاب","en":"Balkhab"},{"id":"sarepol-sangcharak","fa":"سنگچارک","en":"Sangcharak"},{"id":"sarepol-sozma-qala","fa":"سوزمان قلعه","en":"Sozma Qala"},{"id":"sarepol-sayyad","fa":"سیاد","en":"Sayyad"},{"id":"sarepol-kohistanat","fa":"کوهستانات","en":"Kohistanat"},{"id":"sarepol-gosfandi","fa":"گوسفندی","en":"Gosfandi"}]},{"id":"takhar","en":"Takhar","fa":"تخار","center":{"id":"takhar-city","fa":"شهر تالقان","en":"Taloqan city"},"districts":[{"id":"takhar-ishkamish","fa":"اشکامش","en":"Ishkamish"},{"id":"takhar-bangi","fa":"بنگی","en":"Bangi"},{"id":"takhar-baharak","fa":"بهارک","en":"Baharak"},{"id":"takhar-chal-ahib","fa":"چال","en":"Chal ahib"},{"id":"takhar-chah-ab","fa":"چاه آب","en":"Chah Ab"},{"id":"takhar-khwaja-baha","fa":"خواجه بهاوالدین","en":"Khwaja Baha"},{"id":"takhar-khwaja-ghar","fa":"خواجه غار","en":"Khwaja Ghar"},{"id":"takhar-darqad-bad","fa":"درقد","en":"Darqad bad"},{"id":"takhar-dashti-qala","fa":"دشت قلعه","en":"Dashti Qala"},{"id":"takhar-rustaq","fa":"روستاق","en":"Rustaq"},{"id":"takhar-farkhar-i-zal","fa":"فرخار","en":"Farkhar I-Zal"},{"id":"takhar-kalafgan","fa":"کلفگان","en":"Kalafgan"},{"id":"takhar-namak-ab","fa":"نمک آب","en":"Namak Ab"},{"id":"takhar-warsaj","fa":"ورسج","en":"Warsaj"},{"id":"takhar-hazar-sumuch","fa":"هزار سموچ","en":"Hazar Sumuch"},{"id":"takhar-yangi-qala","fa":"ینگی قلعه","en":"Yangi Qala"}]},{"id":"uruzgan","en":"Uruzgan","fa":"ارزگان","center":{"id":"uruzgan-city","fa":"شهر ترینکوت","en":"Tarinkot city"},"districts":[{"id":"uruzgan-khas-uruzgan","fa":"ارزگان خاص","en":"Khas Uruzgan"},{"id":"uruzgan-chora","fa":"چوره","en":"Chora"},{"id":"uruzgan-deh-rahwod","fa":"دهراوود","en":"Deh Rahwod"},{"id":"uruzgan-shahidi-hassas","fa":"شهید حساس","en":"Shahidi Hassas"}]},{"id":"wardak","en":"Maidan Wardak","fa":"میدان وردک","center":{"id":"wardak-city","fa":"شهر میدان شهر","en":"Maidan Shahr city"},"districts":[{"id":"wardak-jaghatu","fa":"جغتو","en":"Jaghatu"},{"id":"wardak-jalrez","fa":"جلریز","en":"Jalrez"},{"id":"wardak-chaki-wardak","fa":"چک وردگ","en":"Chaki Wardak"},{"id":"wardak-hisa-i-awali-bihsud","fa":"حصۀاول بهسود","en":"Hisa-I-Awali Bihsud"},{"id":"wardak-day-mirdad","fa":"دایمیرداد","en":"Day Mirdad"},{"id":"wardak-saydabad","fa":"سیدآباد","en":"Saydabad"},{"id":"wardak-nirkh","fa":"نرخ","en":"Nirkh"}]},{"id":"zabul","en":"Zabul","fa":"زابل","center":{"id":"zabul-city","fa":"شهر قلات","en":"Qalat city"},"districts":[{"id":"zabul-atghar","fa":"اتغار","en":"Atghar"},{"id":"zabul-argahandab","fa":"ارغنداب","en":"Argahandab"},{"id":"zabul-tarnak-wa-jaldak","fa":"ترنک او جلدک","en":"Tarnak Wa Jaldak"},{"id":"zabul-daychopan","fa":"دای چوپان","en":"Daychopan"},{"id":"zabul-shah-joy","fa":"شاه جوی","en":"Shah Joy"},{"id":"zabul-shamulzayi","fa":"شمولزی","en":"Shamulzayi"},{"id":"zabul-shinkay","fa":"شینکی","en":"Shinkay"},{"id":"zabul-kakar","fa":"کاکر","en":"Kakar"},{"id":"zabul-mizan","fa":"میزان","en":"Mizan"},{"id":"zabul-naw-bahar","fa":"نو بهار","en":"Naw Bahar"}]}];
+const BIG_CITIES = ['kabul', 'herat', 'balkh', 'kandahar', 'nangarhar', 'kunduz'];
+const provById = id => PROVINCES.find(x => x.id === id) || null;
+const provName = x => (x ? (lang === 'en' ? x.en : x.fa) : t('allAfghanistan'));
+const provCapital = x => (x && x.center ? (lang === 'en' ? x.center.en : x.center.fa) : '');
+function provSorted() {
+  const loc = lang === 'en' ? 'en' : 'fa';
+  return PROVINCES.filter(x => BIG_CITIES.indexOf(x.id) === -1).sort((a, b) => provName(a).localeCompare(provName(b), loc));
+}
+const showProv = () => state.prov === 'all';
+function districtName(pid, aid) {
+  const pr = provById(pid);
+  for (const q of (pr ? [pr] : PROVINCES)) {
+    if (q.center && q.center.id === aid) return lang === 'en' ? q.center.en : q.center.fa;
+    const d = q.districts.find(x => x.id === aid); if (d) return lang === 'en' ? d.en : d.fa;
+  }
+  return null;
+}
+function areaLabel(pid, aid, other) {
+  const prov = pid || 'kabul';
+  if (aid === 'other') return other ? other : (prov === 'kabul' ? areaName(AREAS[AREAS.length - 1]) : t('otherAreaShort'));
+  const k = AREAS.find(x => x.id === aid);
+  if (k) return areaName(k);
+  return districtName(prov, aid) || aid || '';
+}
+function placeLabel(x, withProv) {
+  const pid = (x && x.province) || 'kabul', a = areaLabel(pid, x && x.area, x && x.area_other);
+  return withProv ? a + (lang === 'en' ? ', ' : '، ') + provName(provById(pid)) : a;
+}
+const areaOtherOk = v => { const c = cleanOther(v || ''); return !!c && c.length >= 2 && c.length <= 40 && !/[0-9۰-۹٠-٩@:\/<>]/.test(c); };
+// Picker for one province: Kabul keeps its city areas then its districts; other provinces start with their capital; «جای دیگر» last
+function areaPicker(id, pid, value, onChange, placeholderKey) {
+  const pr = provById(pid), opt = (v, label) => h('option', { value: v }, label);
+  const kids = [h('option', { value: '' }, t(placeholderKey))];
+  if (pr) {
+    if (pid === 'kabul') kids.push(h('optgroup', { label: t('grpKabulCity') }, sortedAreas().filter(a => a.id !== 'other').map(a => opt(a.id, areaName(a)))));
+    else kids.push(h('optgroup', { label: t('grpCapital') }, opt(pr.center.id, provCapital(pr))));
+    const ds = lang === 'en' ? pr.districts.slice().sort((a, b) => a.en.localeCompare(b.en, 'en')) : pr.districts;
+    kids.push(h('optgroup', { label: t('grpDistricts') }, ds.map(d => opt(d.id, lang === 'en' ? d.en : d.fa))));
+    kids.push(opt('other', t('otherAreaOpt')));
+  }
+  return h('select', { id, value: value || '', disabled: !pr, onchange: e => onChange(e.target.value) }, kids);
+}
+function provPicker(id, value, onChange) {
+  const opt = x => h('option', { value: x.id }, provName(x));
+  return h('select', { id, class: 'prov-select', value: value || '', onchange: e => onChange(e.target.value) },
+    h('option', { value: '' }, t('chooseProvince')),
+    h('optgroup', { label: t('bigCities') }, BIG_CITIES.map(provById).map(opt)),
+    h('optgroup', { label: t('otherProvinces') }, provSorted().map(opt)));
+}
+// Province, district and «جای دیگر» fields for a form; o is the form state (province, area, area_other), e its errors
+function placeFields(prefix, o, e) {
+  return frag(
+    h('div', { class: 'prov-field' },
+      field(h('span', null, svgIcon('pin'), ' ', t('qProvince')), provPicker(prefix + '-prov', o.province, v => { o.province = v; o.area = ''; o.area_other = ''; refreshMain(prefix + '-prov'); }),
+        { id: prefix + '-prov', error: e.province })),
+    field(t('qDistrict'), areaPicker(prefix + '-area', o.province, o.area, v => { const re = (v === 'other') !== (o.area === 'other'); o.area = v; if (re) refreshMain(prefix + '-area'); }, o.province ? 'chooseArea' : 'chooseProvince'),
+      { id: prefix + '-area', error: e.area }),
+    o.area === 'other' ? field(t('otherAreaQ'), h('input', { id: prefix + '-area-other', type: 'text', maxlength: 40, value: o.area_other || '', oninput: ev => { o.area_other = ev.target.value; } }),
+      { id: prefix + '-area-other', hint: t('otherAreaHint'), error: e.area_other }) : null);
+}
+function provNote(n) {
+  if (!state.prov || state.prov === 'all' || state.prov === 'kabul' || n >= 5) return null;
+  return h('p', { class: 'note prov-note' }, t('provNew', { p: provName(provById(state.prov)) }));
+}
+// 8.6: the automatic badge: a name, a short intro and a voice note
+const profileComplete = w => !!(w && (w.name || '').trim() && (w.intro || '').trim() && w.voice_id);
+const badgeComplete = big => h('span', { class: 'chip complete' + (big ? ' big' : '') }, svgIcon('check'), t('badgeComplete'));
+
 
 // Well-known places people can pick as "nearby" (they can also type their own)
 const LANDMARKS = [
@@ -1862,6 +2096,7 @@ function dailyEquivalent(wage, unit, hours) {
   return null;
 }
 function isFairPay(job) {
+  if ((job.province || 'kabul') !== 'kabul') return false;   // 8.6: the pay guide is Kabul's
   const d = dailyEquivalent(job.wage, job.pay_unit, job.hours);
   return d !== null && d >= typicalDaily(job.trade).n;
 }
@@ -1871,8 +2106,9 @@ function isLowPay(trade, unit, wage, hours) {
 }
 function mapLink(job) {
   if (job.approx_lat != null && job.approx_lng != null) return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(job.approx_lat + ',' + job.approx_lng);
-  const a = areaById(job.area);
-  const q = [job.landmark, a.id === 'other' ? '' : a.en, 'Kabul, Afghanistan'].filter(Boolean).join(', ');
+  const pr = provById(job.province || 'kabul'), en = lang; lang = 'en';
+  const q = [job.landmark, job.area === 'other' ? (job.area_other || '') : areaLabel(job.province, job.area), (pr ? (pr.id === 'kabul' ? 'Kabul' : pr.en) : '') + ', Afghanistan'].filter(Boolean).join(', ');
+  lang = en;
   return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 }
 async function copyText(text) {
@@ -2141,14 +2377,15 @@ function demoStore() {
       demo.save();
       return next;
     },
-    async listWorkersPublic(trade, area) {
+    async listWorkersPublic(trade, area, prov) {
       await wait(200);
       const d = demo.load(), cutoff = Date.now() - 30 * 864e5;
       return d.workers.filter(w => w.listed && w.active && new Date(w.last_active || w.created_at).getTime() > cutoff &&
-          (!trade || (w.trades || []).indexOf(trade) !== -1) && (!area || w.area === area))
+          (!trade || (w.trades || []).indexOf(trade) !== -1) && (!area || w.area === area) && (!prov || (w.province || 'kabul') === prov))
         .sort((a, b) => (a.last_viewed_at ? 1 : 0) - (b.last_viewed_at ? 1 : 0) || (a.last_viewed_at || '').localeCompare(b.last_viewed_at || '') || (b.last_active || '').localeCompare(a.last_active || ''))
         .map(w => ({ id: w.id, name: w.name, trades: w.trades, area: w.area, joined: w.created_at, last_active: w.last_active || w.created_at, other_work: w.other_work || null, voice_id: w.voice_id || null,
           experience: w.experience || null, intro: w.intro || null, own_tools: w.own_tools === undefined ? null : w.own_tools, kara_checked: !!w.kara_checked_at,
+          province: w.province || 'kabul', area_other: w.area_other || null,
           photo_id: w.photo_id && d.photos && d.photos[w.photo_id] && d.photos[w.photo_id].approved ? w.photo_id : null }));
     },
     async workerContact(id) {
@@ -2179,9 +2416,18 @@ function demoStore() {
     },
     async myWorker(token) {
       const d = demo.load(), w = token && d.workers.find(x => x.owner_token === token);
-      return w ? { member_no: w.member_no, listed: !!w.listed, active: w.active, last_active: w.last_active || w.created_at, trades: w.trades || [], other_work: w.other_work || null, voice_id: w.voice_id || null,
+      return w ? { member_no: w.member_no, listed: !!w.listed, active: w.active, last_active: w.last_active || w.created_at, trades: w.trades || [],
+        created_at: w.created_at, name: w.name, province: w.province || 'kabul', area: w.area, area_other: w.area_other || null, other_work: w.other_work || null, voice_id: w.voice_id || null,
         experience: w.experience || null, intro: w.intro || null, own_tools: w.own_tools === undefined ? null : w.own_tools, kara_checked: !!w.kara_checked_at,
         photo_id: w.photo_id || null, photo_approved: !!(w.photo_id && d.photos && d.photos[w.photo_id] && d.photos[w.photo_id].approved) } : null;
+    },
+    async answerWorkerFollowup(token, answer) {
+      await wait(120);
+      const d = demo.load(), w = token && d.workers.find(x => x.owner_token === token);
+      if (!w) return null;
+      (d.workerAnswers || (d.workerAnswers = [])).push({ worker_id: w.id, answer, created_at: new Date().toISOString() });
+      w.last_active = new Date().toISOString(); demo.save();
+      return this.myWorker(token);
     },
     async updateMyWorker(token, listed, other, voice, extra) {
       await wait(150);
@@ -2305,7 +2551,7 @@ function liveStore() {
   }
   const since = days => encodeURIComponent(new Date(Date.now() - days * 864e5).toISOString());
   const enc = encodeURIComponent;
-  const PUBLIC_COLS = 'id,job_no,created_at,shown_at,voice_id,trade,other_work,workers_needed,area,when_day,wage,pay_unit,start_time,hours,landmark,employer_type,company_name,company_verified,contact_pref,employer_name,details,status,verified,approx_lat,approx_lng';
+  const PUBLIC_COLS = 'id,job_no,province,area_other,created_at,shown_at,voice_id,trade,other_work,workers_needed,area,when_day,wage,pay_unit,start_time,hours,landmark,employer_type,company_name,company_verified,contact_pref,employer_name,details,status,verified,approx_lat,approx_lng';
   return {
     listOpenJobs: () => call('/rest/v1/jobs?select=' + PUBLIC_COLS + '&status=eq.open&shown_at=gte.' + since(Math.max(8, (CONFIG.minShowDays || 0) + 1)) + '&order=shown_at.desc&limit=200'),   // the database decides exactly which jobs still show
     jobContact: id => call('/rest/v1/rpc/job_contact', { method: 'POST', body: { p_job: id, p_device: deviceId() } }),
@@ -2315,8 +2561,9 @@ function liveStore() {
     myJob: (id, token) => call('/rest/v1/rpc/my_job', { method: 'POST', body: { p_id: id, p_token: token } }),
     closeMyJob: (id, token, outcome) => call('/rest/v1/rpc/close_my_job', { method: 'POST', body: { p_id: id, p_token: token, p_outcome: outcome } }),
     showMyJobAgain: (id, token) => call('/rest/v1/rpc/show_my_job_again', { method: 'POST', body: { p_id: id, p_token: token } }),
-    registerWorker: w => call('/rest/v1/rpc/register_worker2', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_source: w.source, p_lang: w.lang, p_device: deviceId(), p_listed: !!w.listed, p_token: w.owner_token || null, p_other_work: w.other_work || null, p_voice_id: w.voice_id || null , p_experience: w.experience || null, p_intro: w.intro || null, p_own_tools: w.own_tools === undefined ? null : w.own_tools, p_photo_id: w.photo_id || null} }),
-    listWorkersPublic: (trade, area) => call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null } }),
+    registerWorker: w => call('/rest/v1/rpc/register_worker2', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_province: w.province || 'kabul', p_area_other: w.area === 'other' ? (w.area_other || null) : null, p_source: w.source, p_lang: w.lang, p_device: deviceId(), p_listed: !!w.listed, p_token: w.owner_token || null, p_other_work: w.other_work || null, p_voice_id: w.voice_id || null , p_experience: w.experience || null, p_intro: w.intro || null, p_own_tools: w.own_tools === undefined ? null : w.own_tools, p_photo_id: w.photo_id || null} }),
+    listWorkersPublic: (trade, area, prov) => call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null } }),
+    answerWorkerFollowup: (token, answer) => call('/rest/v1/rpc/answer_worker_followup', { method: 'POST', body: { p_token: token, p_answer: answer } }),
     workerContact: id => call('/rest/v1/rpc/worker_contact', { method: 'POST', body: { p_worker: id, p_device: deviceId() } }),
     myWorker: token => call('/rest/v1/rpc/my_worker', { method: 'POST', body: { p_token: token } }),
     updateMyWorker: (token, listed, other, voice, extra) => call('/rest/v1/rpc/update_my_worker', { method: 'POST', body: Object.assign({ p_token: token, p_listed: listed },
@@ -2371,13 +2618,14 @@ function liveStore() {
 const store = LIVE ? liveStore() : demoStore();
 
 /* ---------- state ---------- */
+function savedProv() { const v = ls.get('kara-prov', null); return v && v !== 'all' && PROVINCES.some(x => x.id === v) ? v : ''; }
 function freshPost() {
   const last = ls.get('kaaryab-employer', {}) || {};
-  return { step: 1, lat: null, lng: null, mapOpen: false, trade: '', count: 1, area: '', when: 'today', unit: 'day', wage: '', start: '', hours: '', landmark: '',
+  return { step: 1, lat: null, lng: null, mapOpen: false, trade: '', count: 1, area: '', area_other: '', province: savedProv(), when: 'today', unit: 'day', wage: '', start: '', hours: '', landmark: '',
     etype: last.etype || 'person', company: last.company || '', pref: last.pref || 'both',
     name: last.name || '', phone: last.phone || '', details: '', hp: '', other: '' };
 }
-function freshReg() { return { other: '', name: '', phone: '', trades: [], area: '', helper: false, hp: '', listed: 'public', experience: '', tools: null, intro: '', photo: {} }; }   // 8.2: everyone is listed; workers can hide themselves later
+function freshReg() { return { other: '', name: '', phone: '', trades: [], area: '', area_other: '', province: savedProv(), helper: false, hp: '', listed: 'public', experience: '', tools: null, intro: '', photo: {} }; }   // 8.2: everyone is listed; workers can hide themselves later
 const state = {
   jobs: null, jobsError: false, jobsOffline: false, loadingJobs: false,
   filterTrade: '', filterArea: '', reportOpen: null, revealed: {}, revealing: null, postedCode: null, regNumber: null,
@@ -2692,7 +2940,7 @@ function workerTradeLine(w) {
 // Written only from what the worker entered; shown plainly (no quotes) so it is never taken for their own words
 function workerAutoText(w) {
   const names = (w.trades || []).slice(0, 2).map(id => (id === 'other' && w.other_work ? w.other_work : tradeName(tradeById(id))));
-  const vars = { trades: names.join(t('andWord')), area: areaName(areaById(w.area)) };
+  const vars = { trades: names.join(t('andWord')), area: placeLabel(w, showProv()) };
   let out = w.experience && EXP.indexOf(w.experience) !== -1 ? t('autoWithExp', Object.assign({ exp: t('exp_' + w.experience) }, vars)) : t('autoNoExp', vars);
   if (w.own_tools === true) out += ' ' + ((w.trades || []).indexOf('driver') !== -1 ? t('autoVehicle') : t('autoTools'));
   return out;
@@ -2705,6 +2953,7 @@ function workerThumb(w, cls) {
   const first = tradeById((w.trades || [])[0] || 'other');
   const box = h('div', { class: (cls || 'pc-thumb') + ' w-scene' });
   box.appendChild(w.photo_id ? photoEl(w.photo_id, 'w-photo', null, () => sceneEl(first.id)) : sceneEl(first.id));
+  if (profileComplete(w)) box.appendChild(h('span', { class: 'thumb-ok', 'aria-hidden': 'true' }, svgIcon('check')));
   return box;
 }
 function workerReveal(w) {
@@ -2847,6 +3096,7 @@ function header() {
           h('span', { class: 'brand-mark' }, CONFIG.appName.fa),
           h('span', { class: 'brand-latin', lang: 'en' }, ' ' + CONFIG.appName.en))),
       h('div', { class: 'top-tools' },
+        state.prov ? h('a', { class: 'prov-pill', href: '#province', onclick: () => { state.provReturn = location.hash && location.hash !== '#province' ? location.hash : '#home'; } }, svgIcon('pin'), h('span', null, provName(provById(state.prov)))) : null,
         h('a', { class: 'help', href: '#help', 'aria-label': t('helpBtn') }, svgIcon('chat'), h('span', { class: 'help-lbl' }, t('helpBtn'))),
         h('div', { class: 'langs', role: 'group', 'aria-label': 'Language / زبان / ژبه' },
           ['fa', 'ps', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': l === lang ? 'true' : 'false', onclick: () => setLang(l) }, STR[l].langName))),
@@ -2934,8 +3184,8 @@ function focusFirstError() {
 function jobShareText(job) {
   const tr = tradeById(job.trade), unit = job.pay_unit || 'day';
   return [
-    t('shareIntro') + ': ' + tr.icon + ' ' + tradeText(job.trade, job.other_work) + ', ' + workersText(job.workers_needed || 1),
-    '📍 ' + areaName(areaById(job.area)) + (job.landmark ? ' (' + job.landmark + ')' : '') + '   📅 ' + whenLabel(job.when_day) + (job.start_time ? ', ' + timeLabel(job.start_time) : ''),
+    t('shareIntro', { p: provName(provById(job.province || 'kabul')) }) + ': ' + tr.icon + ' ' + tradeText(job.trade, job.other_work) + ', ' + workersText(job.workers_needed || 1),
+    '📍 ' + placeLabel(job, showProv()) + (job.landmark ? ' (' + job.landmark + ')' : '') + '   📅 ' + whenLabel(job.when_day) + (job.start_time ? ', ' + timeLabel(job.start_time) : ''),
     job.wage ? '💰 ' + num(job.wage) + ' ' + t(unitStrKey(unit)) : '💰 ' + t('wageAgreed'),
     job.job_no ? '🔢 ' + t('jobCode', { n: num(job.job_no) }) : null,
     '⚠️ ' + t('shareFree'),
@@ -2991,7 +3241,7 @@ function jobCard(job, i) {
           jobAgeHours(job) < 24 ? h('span', { class: 'chip new' }, t('newBadge')) : null, posNo(i)),
         h('span', { class: 'pc-sub' }, workersText(job.workers_needed || 1))),
       h('div', { class: 'job-pay' }, job.wage ? [h('b', null, num(job.wage)), h('small', null, t(unitStrKey(unit)))] : h('span', { class: 'chip' }, t('wageAgreed')))),
-    statGrid([[t('stArea'), areaName(areaById(job.area))], [t('stWhen'), dayPassed(job) ? '—' : whenLabel(job.when_day)], [t('stPosted'), ago(job.shown_at || job.created_at)]]),
+    statGrid([[t('stArea'), placeLabel(job, showProv())], [t('stWhen'), dayPassed(job) ? '—' : whenLabel(job.when_day)], [t('stPosted'), ago(job.shown_at || job.created_at)]]),
     h('div', { class: 'job-body pc-body' },
     extra.length ? h('div', { class: 'chips' }, extra) : null,
     h('p', { class: 'job-place' }, job.landmark ? h('span', null, svgIcon('pin'), job.landmark) : null, mapA,
@@ -3048,7 +3298,7 @@ function myJobsPanel() {
   if (!list.length) return null;
   const answer = async (m, outcome) => {
     if (outcome === 'not_yet') {
-      saveMyJobs(myJobs().map(x => (x.id === m.id ? Object.assign({}, x, { snoozeUntil: Date.now() + 3 * 3600000 }) : x)));
+      saveMyJobs(myJobs().map(x => (x.id === m.id ? Object.assign({}, x, { snoozeUntil: Date.now() + 2 * 864e5 }) : x)));   // 8.6: ask again in two days
       refreshMain(); return;
     }
     try {
@@ -3081,7 +3331,7 @@ function myJobsPanel() {
       const tr = tradeById(m.trade);
       const off = m.showing === false || (m.showing === undefined && !m.held && !stillValid({ status: 'open', shown_at: m.shown_at, created_at: m.created_at, when_day: m.when }));
       return h('div', { class: 'mine-item' },
-        h('p', null, h('b', null, tr.icon + ' ', m.trade === 'other' && m.other ? h('bdi', null, m.other) : tradeName(tr)), ', ' + workersText(m.count || 1) + ', ' + areaName(areaById(m.area)) + ' (' + ago(m.shown_at || m.created_at) + ')',
+        h('p', null, h('b', null, tr.icon + ' ', m.trade === 'other' && m.other ? h('bdi', null, m.other) : tradeName(tr)), ', ' + workersText(m.count || 1) + ', ' + placeLabel(m, showProv()) + ' (' + ago(m.shown_at || m.created_at) + ')',
           m.code ? h('span', { class: 'muted small' }, '  ' + t('jobCode', { n: num(m.code) })) : null),
         m.held ? h('p', { class: 'chips' }, h('span', { class: 'chip warn' }, svgIcon('clock'), t('myJobWaiting'))) : null,
         off ? h('p', { class: 'chips' }, h('span', { class: 'chip' }, svgIcon('clock'), t('notShowing'))) : null,
@@ -3089,6 +3339,7 @@ function myJobsPanel() {
           h('p', { class: 'label' }, t('showAgainQ')),
           h('button', { class: 'btn btn-primary', type: 'button', onclick: () => again(m) }, svgIcon('refresh'), t('showAgainBtn'))) : null,
         h('p', { class: 'label' }, t('myJobQ')),
+        Date.now() - new Date(m.created_at || 0).getTime() > 2 * 864e5 ? h('p', { class: 'fu-q' }, t('fuJobQ')) : null,
         h('div', { class: 'mine-actions' },
           h('button', { class: 'btn btn-primary', type: 'button', onclick: () => answer(m, 'found_here') }, t('outHere')),
           h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => answer(m, 'found_elsewhere') }, t('outElsewhere')),
@@ -3098,7 +3349,7 @@ function myJobsPanel() {
 }
 function viewHome() {
   ensureJobs(); ensureWorkers();
-  const valid = (state.jobs || []).filter(stillValid);
+  const valid = (state.jobs || []).filter(stillValid).filter(j => state.prov === 'all' || (j.province || 'kabul') === state.prov);
   const latest = valid.slice(0, 3);
   const ready = (state.workers || []).length;
   const areasN = AREAS.filter(a => a.id !== 'other').length;
@@ -3113,13 +3364,14 @@ function viewHome() {
     myJobsPanel(),
     myWorkerPanel(),
     h('section', { class: 'hero pro-hero' },
-      h('p', { class: 'eyebrow' }, h('i', { 'aria-hidden': 'true' }), t('eyebrowKabul')),
+      h('p', { class: 'eyebrow' }, h('i', { 'aria-hidden': 'true' }), t('eyebrowProv', { p: state.prov === 'all' ? t('allAfghanistanShort') : provName(provById(state.prov)) })),
       h('h1', { class: 'home-title' }, t('homeTitleA'), ' ', h('span', { class: 'hl' }, t('homeTitleB')), t('homeTitleC') ? ' ' + t('homeTitleC') : null),
       h('p', { class: 'home-sub' }, t('homeSub')),
       h('div', { class: 'kpis' },
         kpi(state.workers ? num(ready) : state.workersError ? '—' : '…', t('kpiWorkers')),
         kpi(state.jobs ? num(valid.length) : state.jobsError ? '—' : '…', t('kpiJobs')),
-        kpi(num(areasN), t('kpiAreas'))),
+        state.prov === 'all' ? kpi(num(PROVINCES.length), t('kpiProvinces')) : state.prov === 'kabul' ? kpi(num(areasN), t('kpiAreas'))
+          : kpi(num((provById(state.prov) || { districts: [] }).districts.length + 1), t('kpiDistricts'))),
       h('div', { class: 'doors' },
         door('door-work', '#jobs', 'briefcase', t('iWantWork'), t('iWantWorkSub'), valid.length ? t('jobsNew', { n: num(valid.length) }) : null, 'door_work'),
         door('door-hire', '#workers', 'people', t('iNeedWorkers'), t('iNeedWorkersSub'), ready ? t('workersReady', { n: num(ready) }) : null, 'door_hire')),
@@ -3134,7 +3386,7 @@ function viewHome() {
               h('div', { class: 'pc-thumb scene' }, sceneEl(tr.id)),
               h('div', { class: 'pc-main' },
                 h('b', { class: 'pc-name' }, job.trade === 'other' && job.other_work ? h('bdi', null, job.other_work) : tradeName(tr)),
-                h('span', { class: 'pc-sub' }, workersText(job.workers_needed || 1) + ' · ' + areaName(areaById(job.area)))),
+                h('span', { class: 'pc-sub' }, workersText(job.workers_needed || 1) + ' · ' + placeLabel(job, showProv()))),
               h('div', { class: 'job-pay' }, job.wage ? [h('b', null, num(job.wage)), h('small', null, t(unitStrKey(unit)))] : h('span', { class: 'chip' }, t('wageAgreed'))));
           }))),
     installPanel(),
@@ -3149,12 +3401,12 @@ function viewHome() {
 /* ---------- workers ready for work (two-sided) ---------- */
 let workersLoadedAt = 0;
 function ensureWorkers(force) {
-  const key = (state.wTrade || '') + '|' + (state.wArea || '');
+  const key = (state.wTrade || '') + '|' + (state.wArea || '') + '|' + (state.prov || '');
   if (state.loadingWorkers) return;
   if (!force && state.workers && state.workersKey === key && Date.now() - workersLoadedAt < 60000) return;
   if (!force && state.workersError && state.workersKey === key) return;
   state.loadingWorkers = true; state.workersError = false; state.workersKey = key;
-  store.listWorkersPublic(state.wTrade, state.wArea).then(list => {
+  store.listWorkersPublic(state.wTrade, state.wArea, state.prov === 'all' ? '' : state.prov).then(list => {
     state.workers = Array.isArray(list) ? list : []; workersLoadedAt = Date.now();
   }).catch(() => { state.workersError = true; })
     .then(() => { state.loadingWorkers = false; if (['workers', 'worker', 'home'].indexOf(route()) !== -1) refreshMain(); });
@@ -3175,7 +3427,7 @@ function workerCard(w, i) {
   const recent = Date.now() - new Date(w.last_active || w.joined).getTime() < 72 * 3600000;
   const isDriver = (w.trades || []).indexOf('driver') !== -1;
   const trust = [
-    w.kara_checked ? h('span', { class: 'chip checked' }, svgIcon('check'), t('karaChecked')) : null,
+    profileComplete(w) ? badgeComplete() : null,
     w.own_tools === true ? h('span', { class: 'chip' }, isDriver ? t('ownVehicle') : t('ownTools')) : null,
     recent ? h('span', { class: 'chip active' }, h('i', { class: 'dot', 'aria-hidden': 'true' }), t('activeNow')) : null].filter(Boolean);
   return h('article', { class: 'job pc worker' },
@@ -3185,7 +3437,7 @@ function workerCard(w, i) {
         h('h3', { class: 'job-title pc-name' }, h('bdi', null, w.name)),
         h('span', { class: 'pc-sub' }, h('i', { class: 'pc-dot', 'aria-hidden': 'true' }), h('bdi', null, workerTradeLine(w)))),
       posNo(i)),
-    statGrid([[t('stExp'), w.experience ? t('exp_' + w.experience) : '—'], [t('stArea'), areaName(areaById(w.area))], [t('stSeen'), workerSeen(w)]]),
+    statGrid([[t('stExp'), w.experience ? t('exp_' + w.experience) : '—'], [t('stArea'), placeLabel(w, showProv())], [t('stSeen'), workerSeen(w)]]),
     h('div', { class: 'pc-body' },
       trust.length ? h('div', { class: 'chips pc-trust' }, trust) : null,
       w.intro ? h('p', { class: 'w-intro' }, h('bdi', null, w.intro)) : h('p', { class: 'w-auto' }, workerAutoText(w)),
@@ -3196,9 +3448,17 @@ function viewWorkerProfile() {
   const m = (location.hash || '').match(/^#w-([0-9a-fA-F-]{8,40})$/), id = m ? m[1] : null;
   const back = h('a', { class: 'back-link', href: '#workers' }, svgIcon('chev', 'flip'), t('nav_workers'));
   const w = (state.workers || []).find(x => x.id === id);
-  if (!w && (state.wTrade || state.wArea) && !state.loadingWorkers) { state.wTrade = ''; state.wArea = ''; ensureWorkers(true); }
-  if (!state.workers || state.loadingWorkers) return frag(back, h('p', { class: 'muted' }, t('loading')));
-  if (!w) return frag(back, h('div', { class: 'empty' }, h('p', null, t('workerNotListed')), h('a', { class: 'btn btn-primary', href: '#workers' }, t('workersTitle'))));
+  const w2 = w || (state.allWorkers || []).find(x => x.id === id);
+  if (!w2 && state.workers && !state.loadingWorkers && !state.allWorkers && !state.allWorkersLoading) {
+    state.allWorkersLoading = true;
+    store.listWorkersPublic('', '', '').then(l => { state.allWorkers = Array.isArray(l) ? l : []; }).catch(() => { state.allWorkers = []; })
+      .then(() => { state.allWorkersLoading = false; if (route() === 'worker') refreshMain(); });
+  }
+  if (!state.workers || state.loadingWorkers || (!w2 && (state.allWorkersLoading || !state.allWorkers))) return frag(back, h('p', { class: 'muted' }, t('loading')));
+  if (!w2) return frag(back, h('div', { class: 'empty' }, h('p', null, t('workerNotListed')), h('a', { class: 'btn btn-primary', href: '#workers' }, t('workersTitle'))));
+  return workerProfileBody(w2, back);
+}
+function workerProfileBody(w, back) {
   const isDriver = (w.trades || []).indexOf('driver') !== -1;
   const cover = workerThumb(w, 'pf-cover');
   if (w.photo_id) cover.appendChild(h('span', { class: 'w-tag' }, t('workPhotoTag')));
@@ -3207,9 +3467,9 @@ function viewWorkerProfile() {
       cover,
       h('div', { class: 'pf-head' },
         h('div', { class: 'pf-namerow' }, h('h1', { class: 'pf-name' }, h('bdi', null, w.name)),
-          w.kara_checked ? h('span', { class: 'chip checked' }, svgIcon('check'), t('karaChecked')) : null),
+          profileComplete(w) ? badgeComplete(true) : null),
         h('span', { class: 'pc-sub' }, h('i', { class: 'pc-dot', 'aria-hidden': 'true' }), h('bdi', null, workerTradeLine(w)))),
-      statGrid([[t('stExp'), w.experience ? t('exp_' + w.experience) : '—'], [t('stArea'), areaName(areaById(w.area))],
+      statGrid([[t('stExp'), w.experience ? t('exp_' + w.experience) : '—'], [t('stArea'), placeLabel(w, showProv())],
         [isDriver ? t('stVehicle') : t('stTools'), w.own_tools === true ? t('toolsHas') : w.own_tools === false ? t('toolsNone') : '—'], [t('stSeen'), workerSeen(w)]], 2),
       w.intro ? h('p', { class: 'w-intro pf-text' }, h('bdi', null, w.intro)) : h('p', { class: 'w-auto pf-text' }, workerAutoText(w))),
     w.voice_id ? h('div', { class: 'job pc pf-voice' }, h('span', { class: 'pc-k' }, t('voiceWorker')), voicePlayBtn(w.voice_id)) : null,
@@ -3228,9 +3488,10 @@ function viewWorkers() {
       h('button', { type: 'button', class: 'tchip', 'aria-pressed': state.wTrade ? 'false' : 'true', onclick: () => { state.wTrade = ''; ensureWorkers(); refreshMain(); } }, t('allTrades')),
       TRADES.map(tr => h('button', { type: 'button', class: 'tchip', 'data-id': tr.id, 'aria-pressed': state.wTrade === tr.id ? 'true' : 'false',
         onclick: () => { state.wTrade = tr.id; ensureWorkers(); refreshMain(); } }, h('span', { class: 'tchip-ico', style: 'color:' + tradeColor(tr.id), 'aria-hidden': 'true' }, svgIcon(tr.id)), tradeName(tr)))),
-    h('div', { class: 'filters one' },
-      areaSelect('w-area', state.wArea, v => { state.wArea = v; ensureWorkers(); refreshMain('w-area'); }, 'allAreas')),
-    state.workers && !state.loadingWorkers ? h('div', { class: 'list-tools' }, h('span', null, t('workersCount', { n: num(list.length) })), h('span', null, t('newestFirst'))) : null,
+    showProv() ? null : h('div', { class: 'filters one' },
+      areaPicker('w-area', state.prov, state.wArea, v => { state.wArea = v; ensureWorkers(); refreshMain('w-area'); }, 'allAreas')),
+    state.workers && !state.loadingWorkers ? h('div', { class: 'list-tools' }, h('span', null, t('workersCount', { n: num(list.length) })), h('a', { href: '#province', class: 'prov-link', onclick: () => { state.provReturn = '#workers'; } }, svgIcon('pin'), provName(provById(state.prov)))) : null,
+    state.workers && !state.loadingWorkers ? provNote(list.length) : null,
     state.workersError ? h('p', { class: 'note' }, t('errNetwork')) : null,
     !state.workers || state.loadingWorkers ? h('p', { class: 'muted' }, t('loading'))
       : list.length ? h('div', null, list.map(workerCard)) : h('div', { class: 'empty' }, h('p', null, t('noWorkers'))),
@@ -3260,7 +3521,7 @@ function myStronger(mine, w) {
   };
   return h('div', { class: 'stronger my-stronger' },
     h('h3', { class: 'stronger-title' }, t('strongerTitle')),
-    w.kara_checked ? h('p', { class: 'chips' }, h('span', { class: 'chip checked' }, svgIcon('check'), t('karaChecked'))) : null,
+    profileComplete(w) ? h('p', { class: 'chips' }, badgeComplete(true)) : h('p', { class: 'hint badge-missing' }, t('myBadgeMissing')),
     field(t('expQ'), segChoice(EXP.map(k => [k, t('exp_' + k)]), () => w.experience || null, v => save({ experience: v || '' }), 'my-exp-label'), { group: true, id: 'my-exp' }),
     field(toolsLabelText(w.trades), segChoice([['yes', t('ynYes')], ['no', t('ynNo')]], () => (w.own_tools === true ? 'yes' : w.own_tools === false ? 'no' : null), v => save({ own_tools: v || '' }), 'my-tools-label'), { group: true, id: 'my-tools' }),
     field(t('introQ'), h('input', { id: 'my-intro', type: 'text', maxlength: 80, value: introVal, oninput: ev => { introVal = ev.target.value; state.myIntroDraft = introVal; } }),
@@ -3335,8 +3596,17 @@ function myWorkerPanel() {
     } catch (e) { state.myVoice.error = t('voiceFail'); }
     refreshMain();
   };
+  const fuDue = w.created_at && Date.now() - new Date(w.created_at).getTime() > 2 * 864e5 && Date.now() - (+ls.get('kara-wfu', 0) || 0) > 7 * 864e5;
+  const answerFu = async a => {
+    try { const r = await store.answerWorkerFollowup(mine.token, a); if (r) state.myWorker = r; ls.set('kara-wfu', Date.now()); toast(t('fuThanks')); }
+    catch (e) { toast(t('errNetwork')); }
+    refreshMain();
+  };
   return h('section', { class: 'mine my-worker' },
     h('h2', null, t('myProfileTitle')),
+    fuDue ? h('div', { class: 'fu-card' }, h('p', { class: 'fu-q' }, t('fuWorkerQ')), h('p', { class: 'hint' }, t('fuHint')),
+      h('div', { class: 'fu-actions' }, [['found_here', 'fuYesHere', 'btn-primary'], ['found_elsewhere', 'fuYesElse', 'btn-quiet'], ['still_looking', 'fuStill', 'btn-quiet']]
+        .map(([a, k, c]) => h('button', { class: 'btn ' + c, type: 'button', 'data-fu': a, onclick: () => answerFu(a) }, t(k))))) : null,
     hasOther ? h('div', { class: 'my-other' },
       field(t('myOtherWorkQ'), h('input', { id: 'my-other', type: 'text', maxlength: 30, value: otherVal, oninput: ev => { otherVal = ev.target.value; } }),
         { id: 'my-other', hint: t('otherWorkHint'), error: state.myOtherError ? t('errOtherWork') : null }),
@@ -3358,7 +3628,7 @@ function myWorkerPanel() {
 function viewJobs() {
   ensureJobs();
   if (!state.areaLoaded) { state.areaLoaded = true; if (!state.filterArea) state.filterArea = ls.get('kara-area', '') || ''; }
-  let list = (state.jobs || []).filter(stillValid)
+  let list = (state.jobs || []).filter(stillValid).filter(j => state.prov === 'all' || (j.province || 'kabul') === state.prov)
     .filter(j => (!state.filterTrade || j.trade === state.filterTrade) && (!state.filterArea || j.area === state.filterArea));
   if (state.sortBy === 'pay') {
     const v = j => { const d = dailyEquivalent(j.wage, j.pay_unit, j.hours); return d === null ? -1 : d; };
@@ -3366,15 +3636,16 @@ function viewJobs() {
   }
   return frag(
     h('div', { class: 'title-row' },
-      h('h1', { class: 'title' }, t('jobsTitle')),
+      h('h1', { class: 'title' }, t('jobsTitle', { p: !state.prov || state.prov === 'all' ? t('allAfghanistanShort') : provName(provById(state.prov)) })),
       h('button', { class: 'linkish', type: 'button', onclick: () => ensureJobs(true) }, svgIcon('refresh'), t('refresh'))),
     h('div', { class: 'trade-chips', role: 'group', 'aria-label': t('allTrades') },
       h('button', { type: 'button', class: 'tchip', 'aria-pressed': state.filterTrade ? 'false' : 'true', onclick: () => { state.filterTrade = ''; refreshMain(); } }, t('allTrades')),
       TRADES.map(tr => h('button', { type: 'button', class: 'tchip', 'data-id': tr.id, 'aria-pressed': state.filterTrade === tr.id ? 'true' : 'false',
         onclick: () => { state.filterTrade = tr.id; refreshMain(); } }, h('span', { class: 'tchip-ico', style: 'color:' + tradeColor(tr.id), 'aria-hidden': 'true' }, svgIcon(tr.id)), tradeName(tr)))),
-    h('div', { class: 'filters one' },
-      areaSelect('f-area', state.filterArea, v => { state.filterArea = v; ls.set('kara-area', v || ''); refreshMain('f-area'); }, 'allAreas')),
-    state.jobs ? h('div', { class: 'list-tools' }, h('span', null, t('jobsCount', { n: num(list.length) }))) : null,
+    showProv() ? null : h('div', { class: 'filters one' },
+      areaPicker('f-area', state.prov, state.filterArea, v => { state.filterArea = v; ls.set('kara-area', v || ''); refreshMain('f-area'); }, 'allAreas')),
+    state.jobs ? h('div', { class: 'list-tools' }, h('span', null, t('jobsCount', { n: num(list.length) })), h('a', { href: '#province', class: 'prov-link', onclick: () => { state.provReturn = '#jobs'; } }, svgIcon('pin'), provName(provById(state.prov)))) : null,
+    state.jobs ? provNote(list.length) : null,
     state.jobsOffline ? h('p', { class: 'note' }, t('offlineList')) : null,
     jobsBlock(list),
     h('div', { class: 'panel' }, h('p', null, t('registerCta')), h('a', { class: 'btn btn-primary', href: '#register' }, t('registerCtaBtn'))),
@@ -3383,6 +3654,7 @@ function viewJobs() {
 }
 function payHints(p) {
   const out = { guide: '', low: false };
+  if (p.province && p.province !== 'kabul') return out;   // 8.6: the pay guide is Kabul's only
   if (p.trade && p.unit !== 'job') {
     const typ = typicalDaily(p.trade);
     out.guide = t('payGuide', { n: num(typ.n) }) + ' ' + t(typ.src === 'app' ? 'payGuideApp' : 'payGuideNational');
@@ -3439,11 +3711,11 @@ function viewPost() {
     const hoursOpts = [];
     for (let n = 1; n <= 12; n++) hoursOpts.push(h('option', { value: String(n) }, t('hoursN', { n: num(n) })));
     body = [
-      field(t('qArea'), areaSelect('p-area', p.area, v => { p.area = v; }, 'chooseArea'), { id: 'p-area', error: e.area }),
-      field(t('landmarkQ'), frag(
+      placeFields('p', p, e),
+      p.province !== 'kabul' ? null : field(t('landmarkQ'), frag(
         h('input', { id: 'p-landmark', type: 'text', list: 'landmark-list', maxlength: 80, autocomplete: 'off', placeholder: t('landmarkPh'), value: p.landmark, oninput: ev => { p.landmark = ev.target.value; } }),
         h('datalist', { id: 'landmark-list' }, LANDMARKS.map(m => h('option', { value: landmarkName(m) })))), { id: 'p-landmark', optional: true, hint: t('landmarkHint') }),
-      field(t('mapMarkQ'), postMapField(p), { group: true, id: 'p-map', optional: true }),
+      p.province !== 'kabul' ? null : field(t('mapMarkQ'), postMapField(p), { group: true, id: 'p-map', optional: true }),
       field(t('qWhen'), seg([['today', t('today')], ['tomorrow', t('tomorrow')], ['week', t('thisWeek')]], () => p.when, v => { p.when = v; }, 'p-when-label'), { group: true, id: 'p-when' }),
       h('div', { class: 'two' },
         field(t('startQ'), h('select', { id: 'p-start', value: p.start, onchange: ev => { p.start = ev.target.value; } }, h('option', { value: '' }, t('anyTime')), hourOpts), { id: 'p-start', optional: true }),
@@ -3486,7 +3758,9 @@ async function submitPost(ev) {
   if (!p.trade) e.trade = t('errTrade');
   if (p.trade === 'other' && !otherOk(p.other)) e.other = t('errOtherWork');
   if (p.etype !== 'person' && !p.company.trim()) e.company = t('errCompany');
-  if (step >= 2 && !p.area) e.area = t('errArea');
+  if (step >= 2 && !p.province) e.province = t('errProvince');
+  if (step >= 2 && p.province && !p.area) e.area = t('errArea');
+  if (step >= 2 && p.area === 'other' && !areaOtherOk(p.area_other)) e.area_other = t('errOtherArea');
   let phone = null, wage = null;
   if (step === 3) {
     phone = normPhone(p.phone);
@@ -3498,7 +3772,7 @@ async function submitPost(ev) {
   }
   state.postErrors = e; state.postFormError = '';
   if (Object.keys(e).length) {
-    const back = (e.trade || e.other || e.company) ? 1 : e.area ? 2 : step;
+    const back = (e.trade || e.other || e.company) ? 1 : (e.area || e.province || e.area_other) ? 2 : step;
     if (back !== step) { p.step = back; }
     refreshMain(); focusFirstError(); return;
   }
@@ -3512,14 +3786,14 @@ async function submitPost(ev) {
     await store.addJob({
       voice_id: voiceId,
       id, owner_token: token,
-      trade: p.trade, other_work: p.trade === 'other' ? cleanOther(p.other) : null, workers_needed: p.count, area: p.area, when_day: p.when,
+      trade: p.trade, other_work: p.trade === 'other' ? cleanOther(p.other) : null, workers_needed: p.count, area: p.area, when_day: p.when, province: p.province || 'kabul', area_other: p.area === 'other' ? cleanOther(p.area_other).slice(0, 40) : null,
       wage, pay_unit: p.unit, start_time: p.start || null, hours: p.hours ? parseInt(p.hours, 10) : null,
-      landmark: p.landmark.trim().slice(0, 80) || null,
+      landmark: p.province === 'kabul' ? (p.landmark.trim().slice(0, 80) || null) : null,
       employer_type: p.etype, company_name: p.etype !== 'person' ? (p.company.trim().slice(0, 80) || null) : null,
       contact_pref: p.pref,
       employer_name: p.name.trim().slice(0, 60) || null, employer_phone: phone,
       details: p.details.trim().slice(0, 300) || null, lang,
-      approx_lat: inKabul(p.lat, p.lng) ? snapGrid(p.lat) : null, approx_lng: inKabul(p.lat, p.lng) ? snapGrid(p.lng) : null
+      approx_lat: p.province === 'kabul' && inKabul(p.lat, p.lng) ? snapGrid(p.lat) : null, approx_lng: p.province === 'kabul' && inKabul(p.lat, p.lng) ? snapGrid(p.lng) : null
     });
     let info = null;
     try { info = await store.myJob(id, token); } catch (err) { info = null; }
@@ -3527,7 +3801,7 @@ async function submitPost(ev) {
     state.postedCode = code; state.postedHeld = held;
     ls.set('kaaryab-employer', { name: p.name.trim(), phone: p.phone.trim(), etype: p.etype, company: p.company.trim(), pref: p.pref });
     const postedAt = new Date().toISOString();
-    saveMyJobs(myJobs().concat([{ id, token, code, held, trade: p.trade, other: p.trade === 'other' ? cleanOther(p.other) : null, area: p.area, count: p.count, when: p.when, created_at: postedAt, shown_at: postedAt, showing: true }]));
+    saveMyJobs(myJobs().concat([{ id, token, code, held, trade: p.trade, other: p.trade === 'other' ? cleanOther(p.other) : null, area: p.area, province: p.province || 'kabul', area_other: p.area === 'other' ? cleanOther(p.area_other) : null, count: p.count, when: p.when, created_at: postedAt, shown_at: postedAt, showing: true }]));
     state.postDone = true; jobsLoadedAt = 0; state.jobsError = false;
   } catch (err) {
     if (err && err.code === 'other') { state.postErrors = { other: t('errOtherWork') }; p.step = 1; }
@@ -3537,6 +3811,15 @@ async function submitPost(ev) {
   refreshMain();
   window.scrollTo(0, 0);
 }
+function badgeParts(r) { return [['badgeName', !!(r.name || '').trim()], ['badgeIntro', !!(r.intro || '').trim()], ['badgeVoice', !!(r.voice && r.voice.blob)]]; }
+function badgeProgress(r) {
+  const parts = badgeParts(r), done = parts.filter(x => x[1]).length;
+  return h('div', { class: 'badge-box' + (done === 3 ? ' done' : ''), id: 'badge-box', 'aria-live': 'polite' },
+    h('p', { class: 'badge-box-t' }, badgeComplete(true), h('span', null, done === 3 ? t('badgeDone') : t('badgeHow'))),
+    h('div', { class: 'badge-steps' }, parts.map(([k, ok]) => h('span', { class: 'badge-step' + (ok ? ' ok' : '') }, ok ? svgIcon('check') : h('i', { 'aria-hidden': 'true' }), t(k)))),
+    h('div', { class: 'badge-bar', 'aria-hidden': 'true' }, h('i', { style: 'width:' + Math.round(done / 3 * 100) + '%' })));
+}
+function updateBadgeBox() { const el = document.getElementById('badge-box'); if (el && state.reg) el.replaceWith(badgeProgress(state.reg)); }
 function viewRegister() {
   const r = state.reg, e = state.regErrors;
   if (state.regDone) {
@@ -3551,9 +3834,10 @@ function viewRegister() {
   return frag(
     h('h1', { class: 'title' }, t('regTitle')),
     h('p', { class: 'muted' }, t('regIntroBoth')),
-    h('form', { novalidate: true, onsubmit: submitRegister },
+    h('form', { novalidate: true, onsubmit: submitRegister, oninput: () => updateBadgeBox() },
       state.regFormError ? h('p', { class: 'form-error', role: 'alert' }, state.regFormError) : null,
       h('section', { class: 'form-card' }, h('p', { class: 'part-label' }, t('regPart1')),
+      placeFields('r', r, e),
       field(t('qTrades'), tradeTiles(() => r.trades, id => {
         const i = r.trades.indexOf(id); if (i === -1) r.trades.push(id); else r.trades.splice(i, 1);
         const f = document.getElementById('r-other-field'); if (f) f.hidden = r.trades.indexOf('other') === -1;
@@ -3565,7 +3849,6 @@ function viewRegister() {
         f.id = 'r-other-field'; if (r.trades.indexOf('other') === -1) f.hidden = true;
         return f;
       })(),
-      field(t('qWhere'), areaSelect('r-area', r.area, v => { r.area = v; }, 'chooseArea'), { id: 'r-area', error: e.area }),
       field(t('qPhone'), h('input', { id: 'r-phone', type: 'tel', dir: 'ltr', inputmode: 'tel', autocomplete: 'tel', maxlength: 16, placeholder: lang === 'en' ? '07XX XXX XXX' : '۰۷۰۰ ۱۲۳ ۴۵۶', value: r.phone, oninput: ev => { r.phone = ev.target.value; } }), { id: 'r-phone', hint: r.listed === 'public' ? t('privacyNotePublic') : t('privacyNote'), error: e.phone }),
       field(t('qName'), h('input', { id: 'r-name', type: 'text', autocomplete: 'name', maxlength: 60, value: r.name, oninput: ev => { r.name = ev.target.value; } }), { id: 'r-name', hint: t('nameHint'), error: e.name }),
       voiceBox(r.voice || (r.voice = {}))),
@@ -3579,6 +3862,7 @@ function viewRegister() {
       h('p', { class: 'hint listed-note', id: 'r-listed-note' }, t('listedPublicNote') + ' ' + (r.helper ? t('helperConsent') : t('canHideLater'))),
       h('div', { class: 'field' }, h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: r.helper, onchange: ev => { r.helper = ev.target.checked; } }), t('helperCheck'))),
       h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', oninput: ev => { r.hp = ev.target.value; } }))),
+      badgeProgress(r),
       h('div', { class: 'step-nav' }, h('button', { class: 'btn btn-primary', type: 'submit', disabled: state.regSending }, state.regSending ? t('sending') : t('regBtn')))),
     freeNotice(), privacyLine());
 }
@@ -3592,7 +3876,9 @@ async function submitRegister(ev) {
   if (!phone) e.phone = t('errPhone');
   if (!r.trades.length) e.trades = t('errTrades');
   if (r.trades.indexOf('other') !== -1 && !otherOk(r.other)) e.other = t('errOtherWork');
-  if (!r.area) e.area = t('errArea');
+  if (!r.province) e.province = t('errProvince');
+  if (r.province && !r.area) e.area = t('errArea');
+  if (r.area === 'other' && !areaOtherOk(r.area_other)) e.area_other = t('errOtherArea');
   if (cleanOther(r.intro) && !introOk(r.intro)) e.intro = t('errIntro');
   state.regErrors = e; state.regFormError = '';
   if (Object.keys(e).length) { refreshMain(); focusFirstError(); return; }
@@ -3605,7 +3891,7 @@ async function submitRegister(ev) {
     let photoId = null;
     try { photoId = await photoUpload(r.photo); }
     catch (pe) { state.regSending = false; state.regErrors = { photo: t('photoFail') }; refreshMain(); focusFirstError(); return; }
-    state.regNumber = await store.registerWorker({ voice_id: voiceId, name: r.name.trim().slice(0, 60), phone, trades: r.trades.slice(0, 16), area: r.area, source: r.helper ? 'helper' : 'self', lang, listed: r.listed === 'public', owner_token: token,
+    state.regNumber = await store.registerWorker({ voice_id: voiceId, name: r.name.trim().slice(0, 60), phone, trades: r.trades.slice(0, 16), area: r.area, province: r.province, area_other: r.area === 'other' ? cleanOther(r.area_other).slice(0, 40) : null, source: r.helper ? 'helper' : 'self', lang, listed: r.listed === 'public', owner_token: token,
       other_work: r.trades.indexOf('other') !== -1 ? cleanOther(r.other) : null,
       experience: EXP.indexOf(r.experience) !== -1 ? r.experience : null, intro: cleanOther(r.intro) || null,
       own_tools: r.tools === 'yes' ? true : r.tools === 'no' ? false : null, photo_id: photoId });
@@ -3663,7 +3949,7 @@ function viewSingleJob() {
   const code = routeCode();
   const job = (state.jobs || []).find(j => j.job_no === code && stillValid(j));
   return frag(
-    h('h1', { class: 'title' }, t('jobsTitle')),
+    h('h1', { class: 'title' }, t('jobsTitle', { p: !state.prov || state.prov === 'all' ? t('allAfghanistanShort') : provName(provById(state.prov)) })),
     !state.jobs ? jobsBlock([]) : job ? jobCard(job) : h('div', { class: 'empty' }, h('p', null, t('jobNotFound'))),
     h('a', { class: 'btn btn-quiet wide', href: '#jobs' }, t('seeAllJobs')),
     freeNotice());
@@ -4016,12 +4302,12 @@ function adminWorkers() {
         w.member_no ? h('span', { class: 'chip' }, 'No. ' + w.member_no) : null, ' ', h('b', null, w.name), ' ', h('bdi', { class: 'muted' }, displayPhone(w.phone, 'en')),
         h('div', { class: 'chips' },
           (w.trades || []).map(id => chip(tradeById(id).icon + ' ' + tradeById(id).en + (id === 'other' && w.other_work ? ': ' + w.other_work : ''))),
-          chip(areaById(w.area).en),
+          chip(placeLabel(w, true)),
           w.source === 'helper' ? chip('Registered by helper') : null,
           w.listed ? chip('Public: employers can see', 'ok') : chip('Team only'),
           (() => { const n = (admin.workerViews || []).filter(v => v.worker_id === w.id).length; return n ? chip('👁 ' + n + (n === 1 ? ' number view' : ' number views') + ' (14 days)', n >= 15 ? 'warn' : null) : null; })(),
           w.active ? null : chip('Paused', 'warn'),
-          w.kara_checked_at ? chip('✓ Kara has talked to them', 'ok') : null,
+          profileComplete(w) ? chip('✓ Complete profile badge (automatic)', 'ok') : chip('No badge yet: needs a short intro and a voice note'),
           w.experience ? chip(({ lt1: 'Under 1 year', y1_3: '1–3 years', y3_10: '3–10 years', y10p: 'Over 10 years' })[w.experience] || w.experience) : null,
           w.own_tools === true ? chip((w.trades || []).indexOf('driver') !== -1 ? 'Own vehicle' : 'Own tools') : w.own_tools === false ? chip('No own tools') : null),
         w.intro ? h('p', { class: 'small' }, '“', h('bdi', null, w.intro), '”') : null,
@@ -4033,10 +4319,6 @@ function adminWorkers() {
         actionBtn(w.active ? 'Pause' : 'Make active', () => {
           const patch = { active: !w.active }; Object.assign(w, patch); refreshMain();
           adminSave(() => store.admin.updateWorker(w.id, patch));
-        }),
-        actionBtn(w.kara_checked_at ? 'Undo “talked to Kara”' : '✓ Talked to Kara', () => {
-          const patch = { kara_checked_at: w.kara_checked_at ? null : new Date().toISOString() }; Object.assign(w, patch); refreshMain();
-          adminSave(() => store.admin.updateWorker(w.id, patch), patch.kara_checked_at ? w.name + ' now shows “Kara has talked to them”' : 'Badge removed');
         }),
         w.photo_id && !photoOk(w.photo_id) ? actionBtn('Approve photo', () => {
           const ph = (admin.photos = admin.photos || []).find(x => x.id === w.photo_id); if (ph) ph.approved = true; else admin.photos.push({ id: w.photo_id, approved: true }); refreshMain();
@@ -4165,9 +4447,11 @@ function route() {
   const r = (location.hash || '').replace(/^#/, '');
   if (/^j-\d{1,9}$/.test(r)) return 'job';
   if (/^w-[0-9a-fA-F-]{8,40}$/.test(r)) return 'worker';
-  return ['home', 'jobs', 'workers', 'post', 'register', 'help', 'admin'].indexOf(r) !== -1 ? r : 'home';
+  return ['home', 'jobs', 'workers', 'post', 'register', 'help', 'admin', 'province'].indexOf(r) !== -1 ? r : 'home';
 }
 function view(r) {
+  if (r === 'province') return viewProvinceGate();
+  if (!state.prov && ['admin', 'help'].indexOf(r) === -1) { state.provReturn = location.hash || '#home'; return viewProvinceGate(); }
   if (r === 'jobs') return viewJobs();
   if (r === 'workers') return viewWorkers();
   if (r === 'post') return viewPost();
@@ -4189,6 +4473,33 @@ function refreshMain(focusId) {
       if (el.setSelectionRange && el.type !== 'email') { try { const n = el.value.length; el.setSelectionRange(n, n); } catch (e) { /* not a text field */ } }
     }
   }
+}
+(function initProv() {
+  let q = null; try { q = new URLSearchParams(location.search).get('p'); } catch (e) { q = null; }
+  if (q && (q === 'all' || provById(q))) { state.prov = q; ls.set('kara-prov', q); if (q !== 'all') { if (state.post && !state.post.province) state.post.province = q; if (state.reg && !state.reg.province) state.reg.province = q; } }
+  else { const v = ls.get('kara-prov', null); state.prov = v && (v === 'all' || provById(v)) ? v : null; }
+})();
+function setProv(id) {
+  if (state.prov !== id) {
+    state.filterArea = ''; ls.set('kara-area', ''); state.wArea = ''; state.workers = null; workersLoadedAt = 0; state.allWorkers = null;
+    if (id !== 'all') { if (state.post && !state.post.province) state.post.province = id; if (state.reg && !state.reg.province) state.reg.province = id; }
+  }
+  state.prov = id; ls.set('kara-prov', id);
+  const back = state.provReturn || '#home'; state.provReturn = null;
+  if (location.hash === back) renderAll(true); else location.hash = back;
+}
+function viewProvinceGate() {
+  const btn = (id, label, sub, cls) => h('button', { type: 'button', class: 'prov-btn' + (cls ? ' ' + cls : ''), 'data-prov': id, 'aria-pressed': state.prov === id ? 'true' : 'false', onclick: () => setProv(id) },
+    h('b', null, label), sub ? h('span', null, sub) : null);
+  return h('section', { class: 'prov-gate' },
+    h('span', { class: 'prov-gate-ico', 'aria-hidden': 'true' }, svgIcon('pin')),
+    h('h1', { class: 'title' }, t('provGateTitle')),
+    h('p', { class: 'muted' }, t('provGateSub')),
+    btn('all', t('allAfghanistan'), t('allAfghanistanSub'), 'prov-all'),
+    h('h2', { class: 'prov-h' }, t('bigCities')),
+    h('div', { class: 'prov-grid big' }, BIG_CITIES.map(provById).map(x => btn(x.id, provName(x), x.id === 'kabul' ? null : provCapital(x)))),
+    h('h2', { class: 'prov-h' }, t('otherProvinces')),
+    h('div', { class: 'prov-grid' }, provSorted().map(x => btn(x.id, provName(x)))));
 }
 function renderAll(routeChanged) {
   const r = route();
