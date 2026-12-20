@@ -1909,3 +1909,187 @@ $$;
 revoke all on function public.update_my_worker(uuid, boolean, text, text, text, text, text, text) from public;
 grant execute on function public.update_my_worker(uuid, boolean, text, text, text, text, text, text) to anon, authenticated;
 
+
+
+-- =====================================================================
+-- Version 8.6 (20 Dec 2026): Kara for all of Afghanistan
+-- Every job and worker has a province (everything before 8.6 is Kabul). The area is a Kabul area,
+-- a district code from the app's list, the provincial capital ('<province>-city'), or 'other' with
+-- the person's own words in area_other. Workers can answer "did you find work?" from their phone.
+-- =====================================================================
+alter table public.jobs add column if not exists province text not null default 'kabul';
+alter table public.jobs add column if not exists area_other text;
+alter table public.workers add column if not exists province text not null default 'kabul';
+alter table public.workers add column if not exists area_other text;
+alter table public.jobs drop constraint if exists jobs_province_check;
+alter table public.jobs add constraint jobs_province_check check (province in ('kabul', 'herat', 'balkh', 'kandahar', 'nangarhar', 'kunduz', 'badakhshan', 'badghis', 'baghlan', 'bamyan', 'daykundi', 'farah', 'faryab', 'ghazni', 'ghor', 'helmand', 'jowzjan', 'kapisa', 'khost', 'kunar', 'laghman', 'logar', 'nimruz', 'nuristan', 'paktika', 'paktia', 'panjshir', 'parwan', 'samangan', 'sarepol', 'takhar', 'uruzgan', 'wardak', 'zabul'));
+alter table public.workers drop constraint if exists workers_province_check;
+alter table public.workers add constraint workers_province_check check (province in ('kabul', 'herat', 'balkh', 'kandahar', 'nangarhar', 'kunduz', 'badakhshan', 'badghis', 'baghlan', 'bamyan', 'daykundi', 'farah', 'faryab', 'ghazni', 'ghor', 'helmand', 'jowzjan', 'kapisa', 'khost', 'kunar', 'laghman', 'logar', 'nimruz', 'nuristan', 'paktika', 'paktia', 'panjshir', 'parwan', 'samangan', 'sarepol', 'takhar', 'uruzgan', 'wardak', 'zabul'));
+alter table public.jobs drop constraint if exists jobs_area_other_check;
+alter table public.jobs add constraint jobs_area_other_check
+  check (area_other is null or (char_length(area_other) between 2 and 40 and area_other !~ '[0-9۰-۹٠-٩@:/<>]'));
+alter table public.workers drop constraint if exists workers_area_other_check;
+alter table public.workers add constraint workers_area_other_check
+  check (area_other is null or (char_length(area_other) between 2 and 40 and area_other !~ '[0-9۰-۹٠-٩@:/<>]'));
+grant select (province, area_other) on public.jobs to anon;
+create index if not exists jobs_province_idx on public.jobs (province) where status = 'open';
+create index if not exists workers_province_idx on public.workers (province) where listed and active;
+
+drop function if exists public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text, uuid, text, text, boolean, uuid);
+create or replace function public.register_worker2(p_name text, p_phone text, p_trades text[], p_area text, p_source text,
+  p_lang text, p_device text, p_listed boolean, p_token uuid, p_other_work text default null, p_voice_id uuid default null,
+  p_experience text default null, p_intro text default null, p_own_tools boolean default null, p_photo_id uuid default null,
+  p_province text default 'kabul', p_area_other text default null)
+returns bigint
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v bigint;
+  v_other text := public.tidy_other_work(p_other_work);
+  v_intro text := public.tidy_other_work(p_intro);
+  v_place text := public.tidy_other_work(p_area_other);
+  v_prov text := coalesce(nullif(p_province, ''), 'kabul');
+begin
+  if v_prov not in ('kabul', 'herat', 'balkh', 'kandahar', 'nangarhar', 'kunduz', 'badakhshan', 'badghis', 'baghlan', 'bamyan', 'daykundi', 'farah', 'faryab', 'ghazni', 'ghor', 'helmand', 'jowzjan', 'kapisa', 'khost', 'kunar', 'laghman', 'logar', 'nimruz', 'nuristan', 'paktika', 'paktia', 'panjshir', 'parwan', 'samangan', 'sarepol', 'takhar', 'uruzgan', 'wardak', 'zabul') then
+    raise exception 'bad_province';
+  end if;
+  if p_area = 'other' and (v_place is null or char_length(v_place) not between 2 and 40 or v_place ~ '[0-9۰-۹٠-٩@:/<>]') then
+    raise exception 'bad_area_other';
+  end if;
+  if v_other is not null and (char_length(v_other) not between 2 and 30 or v_other ~ '[0-9۰-۹٠-٩@:/<>]') then
+    raise exception 'bad_other_work';
+  end if;
+  if p_voice_id is not null and not exists (select 1 from public.voice_notes where id = p_voice_id) then
+    raise exception 'bad_voice';
+  end if;
+  if p_experience is not null and p_experience not in ('lt1', 'y1_3', 'y3_10', 'y10p') then
+    raise exception 'bad_experience';
+  end if;
+  if v_intro is not null and (char_length(v_intro) not between 2 and 80 or v_intro ~ '[0-9۰-۹٠-٩@:/<>]') then
+    raise exception 'bad_intro';
+  end if;
+  if p_photo_id is not null and not private.photo_linkable(p_photo_id) then
+    raise exception 'bad_photo';
+  end if;
+  v := public.register_worker(p_name, p_phone, p_trades, p_area, p_source, p_lang, p_device);
+  update public.workers set listed = coalesce(p_listed, false), owner_token = p_token, last_active = now(),
+         other_work = v_other, voice_id = p_voice_id,
+         experience = p_experience, intro = v_intro, own_tools = p_own_tools, photo_id = p_photo_id,
+         province = v_prov, area_other = case when p_area = 'other' then v_place end
+   where member_no = v;
+  return v;
+end;
+$$;
+revoke all on function public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text, uuid, text, text, boolean, uuid, text, text) from public;
+grant execute on function public.register_worker2(text, text, text[], text, text, text, text, boolean, uuid, text, uuid, text, text, boolean, uuid, text, text) to anon, authenticated;
+
+drop function if exists public.list_workers(text, text);
+drop function if exists public.list_workers(text, text, text);
+create or replace function public.list_workers(p_trade text default null, p_area text default null, p_province text default null)
+returns table (id uuid, name text, trades text[], area text, joined timestamptz, last_active timestamptz, other_work text, voice_id uuid,
+               experience text, intro text, own_tools boolean, kara_checked boolean, photo_id uuid, province text, area_other text)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select w.id, w.name, w.trades, w.area, w.created_at, w.last_active, w.other_work, w.voice_id,
+         w.experience, w.intro, w.own_tools, w.kara_checked_at is not null,
+         case when exists (select 1 from public.work_photos p where p.id = w.photo_id and p.approved) then w.photo_id end,
+         w.province, w.area_other
+    from public.workers w
+   where w.listed and w.active and w.last_active > now() - interval '30 days'
+     and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
+     and (coalesce(p_area, '') = '' or w.area = p_area)
+     and (coalesce(p_province, '') = '' or w.province = p_province)
+   order by w.last_viewed_at asc nulls first, w.last_active desc
+   limit 200;
+$$;
+revoke all on function public.list_workers(text, text, text) from public;
+grant execute on function public.list_workers(text, text, text) to anon, authenticated;
+
+create or replace function public.my_worker(p_token uuid)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  w record;
+begin
+  select member_no, listed, active, last_active, created_at, trades, other_work, voice_id, experience, intro, own_tools, kara_checked_at, photo_id,
+         name, province, area, area_other
+    into w from public.workers where owner_token = p_token;
+  if not found then
+    return null;
+  end if;
+  return json_build_object('member_no', w.member_no, 'listed', w.listed, 'active', w.active, 'last_active', w.last_active,
+    'created_at', w.created_at, 'name', w.name, 'province', w.province, 'area', w.area, 'area_other', w.area_other,
+    'trades', w.trades, 'other_work', w.other_work, 'voice_id', w.voice_id,
+    'experience', w.experience, 'intro', w.intro, 'own_tools', w.own_tools, 'kara_checked', w.kara_checked_at is not null,
+    'photo_id', w.photo_id, 'photo_approved', coalesce((select p.approved from public.work_photos p where p.id = w.photo_id), false));
+end;
+$$;
+revoke all on function public.my_worker(uuid) from public;
+grant execute on function public.my_worker(uuid) to anon, authenticated;
+
+-- "Did you find work through Kara?" One tap from the worker's own phone (their token); kept for counting only.
+create table if not exists public.worker_answers (
+  id bigserial primary key,
+  worker_id uuid not null references public.workers (id) on delete cascade,
+  answer text not null check (answer in ('found_here', 'found_elsewhere', 'still_looking')),
+  created_at timestamptz not null default now()
+);
+alter table public.worker_answers enable row level security;
+revoke all on public.worker_answers from anon, authenticated;
+
+create or replace function public.answer_worker_followup(p_token uuid, p_answer text)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v uuid;
+begin
+  if p_answer not in ('found_here', 'found_elsewhere', 'still_looking') then
+    raise exception 'bad_answer';
+  end if;
+  select id into v from public.workers where owner_token = p_token;
+  if not found then
+    return null;
+  end if;
+  -- one answer a day is plenty; answering keeps the worker active on the list
+  if not exists (select 1 from public.worker_answers where worker_id = v and created_at > now() - interval '1 day') then
+    insert into public.worker_answers (worker_id, answer) values (v, p_answer);
+  end if;
+  update public.workers set last_active = now() where id = v;
+  return public.my_worker(p_token);
+end;
+$$;
+revoke all on function public.answer_worker_followup(uuid, text) from public;
+grant execute on function public.answer_worker_followup(uuid, text) to anon, authenticated;
+
+-- Counts for the team view (owners and team only): answers so far, and people by province.
+create or replace function public.team_followup_counts()
+returns json
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if not private.is_admin() then
+    raise exception 'not_team';
+  end if;
+  return json_build_object(
+    'workers', (select coalesce(json_object_agg(answer, n), '{}'::json) from (select answer, count(*) n from public.worker_answers group by answer) a),
+    'jobs', (select coalesce(json_object_agg(outcome, n), '{}'::json) from (select outcome, count(*) n from public.jobs where outcome is not null group by outcome) b),
+    'workers_by_province', (select coalesce(json_object_agg(province, n), '{}'::json) from (select province, count(*) n from public.workers group by province) c),
+    'jobs_by_province', (select coalesce(json_object_agg(province, n), '{}'::json) from (select province, count(*) n from public.jobs group by province) d));
+end;
+$$;
+revoke all on function public.team_followup_counts() from public;
+grant execute on function public.team_followup_counts() to authenticated;
