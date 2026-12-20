@@ -2093,3 +2093,153 @@ end;
 $$;
 revoke all on function public.team_followup_counts() from public;
 grant execute on function public.team_followup_counts() to authenticated;
+
+
+-- =====================================================================
+-- Version 8.7 (20 Dec 2026): capacity guard, so the free plan's 500 MB never fills up
+-- Voice notes and work photos are the only large data. A running meter counts their bytes;
+-- a guard on every new upload cleans up stale media first and, only if still needed, pauses
+-- new media (text never stops). This works even if the nightly scheduler is not running.
+-- =====================================================================
+create table if not exists private.media_meter (
+  id int primary key default 1 check (id = 1),
+  bytes bigint not null default 0,
+  updated_at timestamptz not null default now(),
+  last_cleanup timestamptz,
+  cleaned_bytes bigint not null default 0
+);
+insert into private.media_meter (id) values (1) on conflict (id) do nothing;
+update private.media_meter set bytes = (select coalesce(sum(octet_length(data)), 0) from public.voice_notes)
+                                     + (select coalesce(sum(octet_length(data)), 0) from public.work_photos), updated_at = now()
+ where id = 1;
+
+-- limits: media budget 300 MB of live data; whole database 460 MB on disk (the free plan stops writes at 500 MB)
+create or replace function private.media_limits()
+returns table (media_budget bigint, db_hard bigint)
+language sql immutable as $$ select 300::bigint * 1024 * 1024, 460::bigint * 1024 * 1024 $$;
+
+create or replace function private.media_cleanup()
+returns bigint
+language plpgsql
+security definer
+set search_path = public
+set lock_timeout = '5s'
+as $$
+declare
+  before bigint; after bigint;
+begin
+  select bytes into before from private.media_meter where id = 1;
+  -- media of workers inactive for 45 days (they left the public list after 30) and of jobs no longer showing
+  update public.workers set voice_id = null, photo_id = null
+   where (voice_id is not null or photo_id is not null) and greatest(created_at, last_active) < now() - interval '45 days';
+  update public.jobs set voice_id = null
+   where voice_id is not null and (status <> 'open' or coalesce(shown_at, created_at) < now() - interval '60 days');
+  -- media nobody uses any more (older than two hours, so uploads in progress are safe)
+  delete from public.voice_notes v
+   where v.created_at < now() - interval '2 hours'
+     and not exists (select 1 from public.jobs j where j.voice_id = v.id)
+     and not exists (select 1 from public.workers w where w.voice_id = v.id);
+  delete from public.work_photos ph
+   where ph.created_at < now() - interval '2 hours'
+     and not exists (select 1 from public.workers w where w.photo_id = ph.id);
+  select bytes into after from private.media_meter where id = 1;
+  update private.media_meter set last_cleanup = now(), cleaned_bytes = cleaned_bytes + greatest(0, before - after) where id = 1;
+  return greatest(0, before - after);
+end;
+$$;
+
+create or replace function private.media_meter_trg()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if tg_op = 'INSERT' then
+    update private.media_meter set bytes = bytes + octet_length(new.data), updated_at = now() where id = 1;
+    return new;
+  end if;
+  update private.media_meter set bytes = greatest(0, bytes - octet_length(old.data)), updated_at = now() where id = 1;
+  return old;
+end;
+$$;
+
+-- the guard: runs before every new voice note or photo is stored
+create or replace function private.media_guard_trg()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  m bigint; d bigint; lim record; last timestamptz;
+begin
+  select * into lim from private.media_limits();
+  select bytes, last_cleanup into m, last from private.media_meter where id = 1;
+  d := pg_database_size(current_database());
+  if m + octet_length(new.data) > lim.media_budget * 0.85 or d > lim.db_hard * 0.9 then
+    if last is null or last < now() - interval '30 minutes' then
+      perform private.media_cleanup();
+      select bytes into m from private.media_meter where id = 1;
+    end if;
+  end if;
+  if m + octet_length(new.data) > lim.media_budget or d > lim.db_hard then
+    raise exception 'media_paused';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists voice_guard on public.voice_notes;
+create trigger voice_guard before insert on public.voice_notes for each row execute function private.media_guard_trg();
+drop trigger if exists photo_guard on public.work_photos;
+create trigger photo_guard before insert on public.work_photos for each row execute function private.media_guard_trg();
+drop trigger if exists voice_meter on public.voice_notes;
+create trigger voice_meter after insert or delete on public.voice_notes for each row execute function private.media_meter_trg();
+drop trigger if exists photo_meter on public.work_photos;
+create trigger photo_meter after insert or delete on public.work_photos for each row execute function private.media_meter_trg();
+
+-- the nightly job also tidies media (when the scheduler runs)
+do $$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.unschedule(jobid) from cron.job where jobname = 'kara-media-cleanup';
+    perform cron.schedule('kara-media-cleanup', '30 23 * * *', 'select private.media_cleanup()');
+  end if;
+exception when others then null;
+end;
+$$;
+
+-- health for the team view (owners and team only)
+create or replace function public.team_health()
+returns json
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  lim record; mm record; last_night timestamptz; cron_on boolean := false;
+begin
+  if not private.is_admin() then
+    raise exception 'not_team';
+  end if;
+  select * into lim from private.media_limits();
+  select * into mm from private.media_meter where id = 1;
+  begin
+    select exists (select 1 from cron.job where jobname = 'kara-nightly-cleanup') into cron_on;
+    select max(start_time) into last_night from cron.job_run_details d join cron.job j on j.jobid = d.jobid where j.jobname = 'kara-nightly-cleanup' and d.status = 'succeeded';
+  exception when others then cron_on := false; last_night := null;
+  end;
+  return json_build_object(
+    'db_bytes', pg_database_size(current_database()), 'db_hard', lim.db_hard, 'db_plan', 500::bigint * 1024 * 1024,
+    'media_bytes', mm.bytes, 'media_budget', lim.media_budget,
+    'paused', mm.bytes >= lim.media_budget or pg_database_size(current_database()) > lim.db_hard,
+    'voice_count', (select count(*) from public.voice_notes), 'photo_count', (select count(*) from public.work_photos),
+    'workers', (select count(*) from public.workers), 'jobs_open', (select count(*) from public.jobs where status = 'open'),
+    'last_media_cleanup', mm.last_cleanup, 'cleaned_bytes', mm.cleaned_bytes,
+    'cron_on', cron_on, 'last_nightly', last_night);
+end;
+$$;
+revoke all on function public.team_health() from public;
+grant execute on function public.team_health() to authenticated;
