@@ -403,3 +403,9 @@ Place names (provinces, capitals, districts) are written the same in Farsi and P
 | fuYesHere / fuYesElse / fuStill / fuThanks / fuHint | بله، از کارا / بله، از جای دیگر / هنوز می‌گردم / ممنون! … / فقط یک لمس… | هو، له کارا / هو، له بل ځای / لا لټوم / مننه! … / یوازې یو ټک… |
 | privacy page | the new paragraph on yes/no answers and the province wording | please check the Pashto paragraph too |
 
+## Version 8.7 (20 Dec 2026): capacity guard; please check the Pashto
+| Key | Farsi | Pashto (please check) |
+|---|---|---|
+| mediaPaused | ضبط صدا و عکس برای چند وقت کوتاه متوقف است. ثبت شما بدون آن انجام می‌شود. | د غږ او انځور ثبت لږ وخت لپاره ودرول شوی. ستاسو ثبت پرته له هغه کېږي. |
+| privacy page | new sentence: voice note and work photo deleted after 45 days without activity | please check the Pashto sentence |
+

@@ -706,6 +706,20 @@ html[data-nav="back"]::view-transition-new(root){animation:kara-undim .22s ease 
 @keyframes kara-dim{from{opacity:1}to{opacity:.55}}
 @keyframes kara-undim{from{opacity:.55}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none !important}}
+/* ===== version 8.7: health panel ===== */
+.health{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px;background:var(--surface)}
+.health h2{margin:0 0 8px}
+.hstatus{margin:0 0 10px;padding:8px 12px;border-radius:10px;font-weight:700}
+.hstatus.ok{background:var(--ok-bg);color:var(--ok)}
+.hstatus.warn{background:#FFF5DA;color:#7A5000}
+.hstatus.bad{background:#FDE8E8;color:#9B1C1C}
+.hrow{display:grid;grid-template-columns:1fr;gap:4px;margin:0 0 10px}
+.hrow span{font-size:.9rem;color:var(--ink-soft)}
+.hbar{position:relative;height:14px;border-radius:999px;background:var(--chip-bg);overflow:hidden}
+.hbar i{display:block;height:100%;background:var(--ok)}
+.hbar.warn i{background:#E8A200}
+.hbar.bad i{background:#C81E1E}
+.hbar span{position:absolute;inset:0;font-size:.68rem;line-height:14px;text-align:center;font-weight:800;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -788,6 +802,7 @@ const STR = {
     voiceFail: 'صدا فرستاده نشد. دوباره کوشش کنید.',
     voiceGone: 'این صدا دیگر در دسترس نیست.',
     voiceMine: 'صدای شما',
+    mediaPaused: 'ضبط صدا و عکس برای چند وقت کوتاه متوقف است. ثبت شما بدون آن انجام می‌شود.',
     startPage: 'صفحهٔ اول',
     workersTitleP: 'کارگران آماده در {p}',
     provGateTitle: 'ولایت خود را انتخاب کنید',
@@ -1146,6 +1161,7 @@ const STR = {
     voiceFail: 'غږ ونه لېږل شو. بیا هڅه وکړئ.',
     voiceGone: 'دا غږ نور نشته.',
     voiceMine: 'ستاسو غږ',
+    mediaPaused: 'د غږ او انځور ثبت لږ وخت لپاره ودرول شوی. ستاسو ثبت پرته له هغه کېږي.',
     startPage: 'لومړی مخ',
     workersTitleP: 'په {p} کې چمتو کارګران',
     provGateTitle: 'خپل ولایت وټاکئ',
@@ -1504,6 +1520,7 @@ const STR = {
     voiceFail: 'The voice note didn’t send. Try again.',
     voiceGone: 'This voice note isn’t available any more.',
     voiceMine: 'Your voice note',
+    mediaPaused: 'Voice notes and photos are paused for a short while. You can still register without them.',
     startPage: 'Start',
     workersTitleP: 'Workers ready in {p}',
     provGateTitle: 'Choose your province',
@@ -2347,9 +2364,13 @@ const demo = {
 function demoStore() {
   const pub = j => { const c = Object.assign({}, j); delete c.employer_phone; delete c.owner_token; return c; };
   return {
-    async listOpenJobs() {
+    async jobByCode(code) {
+      await wait(120);
+      return demo.load().jobs.filter(j => j.status === 'open' && !j.held && j.job_no === code).map(pub);
+    },
+    async listOpenJobs(prov) {
       await wait(200);
-      return demo.load().jobs.filter(j => j.status === 'open' && !j.held).slice().sort((a, b) => (b.shown_at || b.created_at).localeCompare(a.shown_at || a.created_at)).map(pub);
+      return demo.load().jobs.filter(j => j.status === 'open' && !j.held && (!prov || (j.province || 'kabul') === prov)).slice().sort((a, b) => (b.shown_at || b.created_at).localeCompare(a.shown_at || a.created_at)).map(pub);
     },
     async jobContact(id) {
       await wait(150);
@@ -2432,12 +2453,14 @@ function demoStore() {
     },
     async addVoice(data, mime, seconds) {
       await wait(150);
+      if (ls.get('kara-media-paused', false)) throw { code: 'media' };   // test copy: imitate the 8.7 guard
       const d = demo.load(); d.voices = d.voices || {};
       const id = uuid(); d.voices[id] = { mime, seconds, data }; demo.save(); return id;
     },
     async getVoice(id) { await wait(80); const d = demo.load(); return (d.voices || {})[id] || null; },
     async addPhoto(data, mime) {
       await wait(150);
+      if (ls.get('kara-media-paused', false)) throw { code: 'media' };
       const d = demo.load(); d.photos = d.photos || {};
       const id = uuid(); d.photos[id] = { mime, data, approved: false, created_at: new Date().toISOString() }; demo.save(); return id;
     },
@@ -2498,6 +2521,14 @@ function demoStore() {
     admin: {
       async login() { await wait(200); return { access_token: 'demo' }; },
       async myRole() { return 'owner'; },
+      async health() {
+        await wait(120); const d = demo.load(); let mb = 0;
+        Object.values(d.voices || {}).forEach(v => { mb += Math.round(String(v.data || '').length * .75); });
+        Object.values(d.photos || {}).forEach(v => { mb += Math.round(String(v.data || '').length * .75); });
+        return { db_bytes: 24 * 1048576 + mb, db_hard: 460 * 1048576, db_plan: 500 * 1048576, media_bytes: mb, media_budget: 300 * 1048576, paused: false,
+          voice_count: Object.keys(d.voices || {}).length, photo_count: Object.keys(d.photos || {}).length, workers: d.workers.length, jobs_open: d.jobs.filter(j => j.status === 'open').length,
+          last_media_cleanup: null, cleaned_bytes: 0, cron_on: true, last_nightly: new Date(Date.now() - 6 * 3600000).toISOString() };
+      },
       async listJobs() { await wait(150); return demo.load().jobs.slice(); },
       async updateJob(id, patch) { const j = demo.load().jobs.find(x => x.id === id); if (j) Object.assign(j, patch); demo.save(); },
       async listWorkers() { await wait(100); return demo.load().workers.slice(); },
@@ -2552,6 +2583,7 @@ function liveStore() {
     if (text) { try { data = JSON.parse(text); } catch (e) { data = null; } }
     if (!res.ok) {
       const msg = String((data && (data.message || data.msg || data.error_description || data.error)) || '');
+      if (msg.indexOf('media_paused') !== -1) throw { code: 'media' };
       if (msg.indexOf('blocked_phone') !== -1) throw { code: 'blocked' };
       if (msg.indexOf('too_many_views') !== -1) throw { code: 'views' };
       if (msg.indexOf('job_closed') !== -1 || msg.indexOf('worker_gone') !== -1) throw { code: 'closed' };
@@ -2586,7 +2618,8 @@ function liveStore() {
   const enc = encodeURIComponent;
   const PUBLIC_COLS = 'id,job_no,province,area_other,created_at,shown_at,voice_id,trade,other_work,workers_needed,area,when_day,wage,pay_unit,start_time,hours,landmark,employer_type,company_name,company_verified,contact_pref,employer_name,details,status,verified,approx_lat,approx_lng';
   return {
-    listOpenJobs: () => call('/rest/v1/jobs?select=' + PUBLIC_COLS + '&status=eq.open&shown_at=gte.' + since(Math.max(8, (CONFIG.minShowDays || 0) + 1)) + '&order=shown_at.desc&limit=200'),   // the database decides exactly which jobs still show
+    listOpenJobs: prov => call('/rest/v1/jobs?select=' + PUBLIC_COLS + '&status=eq.open' + (prov ? '&province=eq.' + enc(prov) : '') + '&shown_at=gte.' + since(Math.max(8, (CONFIG.minShowDays || 0) + 1)) + '&order=shown_at.desc&limit=' + (prov ? 150 : 200)),
+    jobByCode: code => call('/rest/v1/jobs?select=' + PUBLIC_COLS + '&status=eq.open&job_no=eq.' + enc(code) + '&limit=1'),   // the database decides exactly which jobs still show
     jobContact: id => call('/rest/v1/rpc/job_contact', { method: 'POST', body: { p_job: id, p_device: deviceId() } }),
     payGuide: () => call('/rest/v1/rpc/pay_guide', { method: 'POST', body: {} }),
     addJob: job => call('/rest/v1/jobs', { method: 'POST', body: job, prefer: 'return=minimal' }),
@@ -2618,6 +2651,7 @@ function liveStore() {
       mfaChallenge: (tk, id) => call('/auth/v1/factors/' + enc(id) + '/challenge', { method: 'POST', body: {}, token: tk }),
       mfaVerify: (tk, id, challengeId, code) => call('/auth/v1/factors/' + enc(id) + '/verify', { method: 'POST', body: { challenge_id: challengeId, code }, token: tk }),
       myRole: () => withAdmin(tk => call('/rest/v1/rpc/my_role', { method: 'POST', body: {}, token: tk })),
+      health: () => withAdmin(tk => call('/rest/v1/rpc/team_health', { method: 'POST', body: {}, token: tk })),
       listJobs: () => withAdmin(tk => call('/rest/v1/jobs?select=*&shown_at=gte.' + since(Math.max(14, (CONFIG.minShowDays || 0) + 1)) + '&order=shown_at.desc&limit=1000', { token: tk })),
       updateJob: (id, patch) => withAdmin(tk => call('/rest/v1/jobs?id=eq.' + enc(id), { method: 'PATCH', body: patch, prefer: 'return=minimal', token: tk })),
       listWorkers: () => withAdmin(tk => call('/rest/v1/workers?select=*&order=created_at.desc&limit=5000', { token: tk })),
@@ -2707,9 +2741,11 @@ function refreshMyHeld(force) {
 
 function ensureJobs(force) {
   if (state.loadingJobs) return;
-  if (!force && (state.jobsError || (state.jobs && Date.now() - jobsLoadedAt < 60000))) return;
+  const jprov = state.prov && state.prov !== 'all' ? state.prov : '';
+  if (state.jobsProv !== jprov) { state.jobsProv = jprov; force = true; }   // 8.7: each province loads only its own jobs
+  if (!force && (state.jobsError || (state.jobs && Date.now() - jobsLoadedAt < 180000))) return;
   state.loadingJobs = true; state.jobsError = false;
-  store.listOpenJobs().then(list => {
+  store.listOpenJobs(jprov).then(list => {
     state.jobs = Array.isArray(list) ? list : [];
     refreshMyHeld();
     state.jobsOffline = false;
@@ -2958,7 +2994,9 @@ function blobToB64(blob) {
 async function voiceUpload(v) {
   if (!v || !v.blob) return null;
   if (v.id) return v.id;
-  const id = await store.addVoice(await blobToB64(v.blob), v.mime, v.seconds);
+  let id;
+  try { id = await store.addVoice(await blobToB64(v.blob), v.mime, v.seconds); }
+  catch (e) { if (e && e.code === 'media') { v.error = t('mediaPaused'); v.paused = true; state.mediaPaused = true; return null; } throw e; }   // 8.7: carry on without it
   v.id = id; return id;
 }
 /* ---------- 8.5: Kara Pro pieces ---------- */
@@ -3034,7 +3072,16 @@ function photoEl(id, cls, loader, fallback) {
     else img.remove();
   };
   if (typeof PHOTOS[key] === 'string') set(PHOTOS[key]);
-  else {
+  else if (!loader && typeof IntersectionObserver === 'function' && !img.dataset.seen) {
+    // 8.7: fetch the photo only when it is about to be seen (saves data for everyone)
+    img.dataset.seen = '1';
+    const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); fetchPhoto(); } }, { rootMargin: '300px' });
+    requestAnimationFrame(() => io.observe(img));
+    return img;
+  }
+  else fetchPhoto();
+  function fetchPhoto() {
+    if (typeof PHOTOS[key] === 'string') { set(PHOTOS[key]); return; }
     if (!PHOTOS[key]) PHOTOS[key] = (loader || store.getPhoto)(id).then(p => {
       if (!p || !p.data) return '';
       const bytes = Uint8Array.from(atob(String(p.data).replace(/\s+/g, '')), c => c.charCodeAt(0));
@@ -3054,7 +3101,7 @@ async function shrinkPhoto(file) {
     c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
     let q = 0.82, blob = null;
-    for (;;) { blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q)); if (!blob || blob.size <= 240000 || q < 0.45) break; q -= 0.1; }
+    for (;;) { blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q)); if (!blob || blob.size <= 140000 || q < 0.4) break; q -= 0.1; }   // 8.7: lighter photos
     if (!blob || blob.size < 1000 || blob.size > 250000) throw { code: 'type' };
     return { blob, mime: 'image/jpeg', url: URL.createObjectURL(blob) };
   } finally { URL.revokeObjectURL(src); }
@@ -3062,7 +3109,9 @@ async function shrinkPhoto(file) {
 async function photoUpload(p) {
   if (!p || !p.blob) return null;
   if (p.id) return p.id;
-  const id = await store.addPhoto(await blobToB64(p.blob), p.mime);
+  let id;
+  try { id = await store.addPhoto(await blobToB64(p.blob), p.mime); }
+  catch (e) { if (e && e.code === 'media') { p.error = t('mediaPaused'); p.paused = true; state.mediaPaused = true; return null; } throw e; }
   p.id = id; return id;
 }
 function photoPicker(p, id, onChange) {
@@ -3550,6 +3599,7 @@ function myStronger(mine, w) {
   const savePhoto = async () => {
     let id;
     try { id = await photoUpload(state.myPhoto); } catch (e) { state.myPhoto.error = t('photoFail'); refreshMain(); return; }
+    if (!id && state.myPhoto.paused) { refreshMain(); return; }
     if (await save({ photo: id })) { if (state.myPhoto.url) URL.revokeObjectURL(state.myPhoto.url); state.myPhoto = {}; refreshMain(); }
   };
   return h('div', { class: 'stronger my-stronger' },
@@ -3623,6 +3673,7 @@ function myWorkerPanel() {
   const saveVoice = async () => {
     try {
       const id = await voiceUpload(state.myVoice);
+      if (!id && state.myVoice.paused) { refreshMain(); return; }   // 8.7: paused: keep the voice note they already have
       const r = await store.updateMyWorker(mine.token, null, undefined, id || '');
       if (r) state.myWorker = r;
       state.myVoice = {}; workersLoadedAt = 0; toast(t('myProfileSaved'));
@@ -3720,12 +3771,13 @@ function viewPost() {
     p0.step = want;
   }
   if (state.postDone) {
-    return doneScreen(state.postedHeld ? t('heldTitle') : t('postedTitle'), state.postedHeld ? t('heldBody') : t('postedBody'), [
+    const pausedNote = state.mediaPaused ? h('p', { class: 'note media-note' }, t('mediaPaused')) : null;
+    return frag(doneScreen(state.postedHeld ? t('heldTitle') : t('postedTitle'), state.postedHeld ? t('heldBody') : t('postedBody'), [
       h('a', { class: 'btn btn-primary', href: '#home' }, t('backHome')),
       h('a', { class: 'btn btn-quiet', href: '#workers' }, t('workersTitle')),
       h('a', { class: 'btn btn-quiet', href: '#jobs' }, t('seeJobs')),
       h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; state.postedCode = null; state.postedHeld = false; setHashQuietly('#post'); refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
-    ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null);
+    ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null), pausedNote);
   }
   const p = state.post, e = state.postErrors, hints = payHints(p), step = p.step || 1;
   let body;
@@ -3872,9 +3924,9 @@ function viewRegister() {
     if (r.helper) actions.push(h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { state.reg = Object.assign(freshReg(), { helper: true, area: r.area, listed: r.listed }); state.regDone = false; state.regAlready = false; state.regNumber = null; refreshMain(); window.scrollTo(0, 0); } }, t('regAnother')));
     actions.push(h('a', { class: r.helper ? 'btn btn-quiet' : 'btn btn-primary', href: '#jobs' }, t('seeJobs')));
     actions.push(h('a', { class: 'btn btn-quiet', href: '#home' }, t('backHome')));
-    return doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), !state.regAlready && state.regListed ? t('regDoneBodyPublic') : t('regDoneBody'), actions, 'registered_done',
+    return frag(doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), !state.regAlready && state.regListed ? t('regDoneBodyPublic') : t('regDoneBody'), actions, 'registered_done',
       !state.regAlready && state.regNumber ? t('memberNo', { n: num(state.regNumber) }) : null,
-      !state.regAlready && state.regNumber ? t('memberKeep') : null);
+      !state.regAlready && state.regNumber ? t('memberKeep') : null), state.mediaPaused ? h('p', { class: 'note media-note' }, t('mediaPaused')) : null);
   }
   return frag(
     h('h1', { class: 'title' }, t('regTitle')), titleProv(),
@@ -3992,7 +4044,13 @@ function routeCode() { const m = (location.hash || '').match(/^#j-(\d{1,9})$/); 
 function viewSingleJob() {
   ensureJobs();
   const code = routeCode();
-  const job = (state.jobs || []).find(j => j.job_no === code && stillValid(j));
+  let job = (state.jobs || []).find(j => j.job_no === code && stillValid(j));
+  // 8.7: a shared link may point to a job in another province: fetch that one job directly
+  if (!job && state.jobs && state.oneJob && state.oneJob.job_no === code && stillValid(state.oneJob)) job = state.oneJob;
+  if (!job && state.jobs && state.oneJobCode !== code) {
+    state.oneJobCode = code; state.oneJob = null;
+    store.jobByCode(code).then(l => { state.oneJob = Array.isArray(l) && l[0] ? l[0] : null; }).catch(() => {}).then(() => { if (route() === 'job') refreshMain(); });
+  }
   return frag(
     h('h1', { class: 'title' }, t('jobsTitle', { p: !state.prov || state.prov === 'all' ? t('allAfghanistanShort') : provName(provById(state.prov)) })),
     !state.jobs ? jobsBlock([]) : job ? jobCard(job) : h('div', { class: 'empty' }, h('p', null, t('jobNotFound'))),
@@ -4410,6 +4468,28 @@ function downloadCsv(name, text) {
     setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
   } catch (e) { toast('Download isn’t available here.'); }
 }
+function adminHealth() {
+  if (!admin.health && !admin.healthLoading) {
+    admin.healthLoading = true;
+    store.admin.health().then(x => { admin.health = x || { error: true }; }).catch(() => { admin.health = { error: true }; }).then(() => { admin.healthLoading = false; refreshMain(); });
+  }
+  const x = admin.health;
+  if (!x) return h('section', { class: 'health' }, h('h2', null, 'Health'), h('p', { class: 'muted' }, 'Checking…'));
+  if (x.error) return h('section', { class: 'health' }, h('h2', null, 'Health'), h('p', { class: 'muted' }, 'Could not load the health report. Upload the 8.7 database file first.'));
+  const mb = v => (v / 1048576).toFixed(v < 10485760 ? 1 : 0) + ' MB';
+  const bar = (val, max, warn) => { const pc = Math.min(100, Math.round(val / max * 100)); return h('div', { class: 'hbar' + (pc >= 80 ? ' bad' : pc >= warn ? ' warn' : '') }, h('i', { style: 'width:' + pc + '%' }), h('span', null, pc + '%')); };
+  const dbPc = x.db_bytes / x.db_plan * 100, mPc = x.media_bytes / x.media_budget * 100;
+  const status = x.paused ? ['bad', 'New voice notes and photos are paused (text still works). Time to move to Supabase Pro or move media out.']
+    : dbPc >= 60 || mPc >= 60 ? ['warn', 'Getting fuller: plan the Supabase Pro upgrade within the next weeks.'] : ['ok', 'All good: plenty of room.'];
+  const ago = v => (v ? enAgo(v) : 'never');
+  return h('section', { class: 'health' },
+    h('h2', null, 'Health'),
+    h('p', { class: 'hstatus ' + status[0] }, status[1]),
+    h('div', { class: 'hrow' }, h('b', null, 'Database'), h('span', null, mb(x.db_bytes) + ' of ' + mb(x.db_plan) + ' (free plan)'), bar(x.db_bytes, x.db_plan, 60)),
+    h('div', { class: 'hrow' }, h('b', null, 'Voice notes & photos'), h('span', null, mb(x.media_bytes) + ' of ' + mb(x.media_budget) + ' · ' + x.voice_count + ' voice, ' + x.photo_count + ' photos'), bar(x.media_bytes, x.media_budget, 60)),
+    h('p', { class: 'small muted' }, 'Clean-up of old media: ' + ago(x.last_media_cleanup) + (x.cleaned_bytes ? ' (' + mb(x.cleaned_bytes) + ' freed so far)' : '') + ' · Nightly job: ' + (x.cron_on ? 'on, last ran ' + ago(x.last_nightly) : 'NOT switched on (the guard still protects uploads)')),
+    h('p', { class: 'small muted' }, 'Monthly data sent out (5 GB on the free plan) is shown in Supabase › Usage; check it once a week.'));
+}
 function adminNumbers() {
   const weekAgo = Date.now() - 7 * 864e5;
   const t0 = v => new Date(v).getTime();
@@ -4440,6 +4520,7 @@ function adminNumbers() {
   const stat = (n, label) => h('div', { class: 'stat' }, h('b', null, String(n)), h('span', null, label));
   const day = new Date().toISOString().slice(0, 10);
   return frag(
+    adminHealth(),
     h('div', { class: 'stats' },
       stat(admin.workers.length, 'Workers registered (total)'),
       stat(active, 'Active workers'),
