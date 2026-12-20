@@ -1,0 +1,57 @@
+# Weekly encrypted backup of Kara's database (version 8.7).
+# Runs every Sunday at 03:00 Kabul, or by hand: Actions tab > Weekly backup > Run workflow.
+# The backup is encrypted with the BACKUP_PASSWORD secret before it is stored: files attached to a
+# public repository's runs can be downloaded by other signed-in GitHub users, so it must be unreadable
+# without the password. Keep that password somewhere safe outside GitHub too.
+#
+# To restore (on a computer with OpenSSL and PostgreSQL 17 tools):
+#   openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in kara-backup-DATE.dump.enc -out kara.dump
+#   pg_restore --no-owner --no-privileges -d "<database connection string>" kara.dump
+name: Weekly backup
+
+on:
+  schedule:
+    - cron: '30 22 * * 6'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check the secrets are set
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then echo "::error::The SUPABASE_DB_URL secret is missing."; exit 1; fi
+          if [ -z "$BACKUP_PASSWORD" ]; then echo "::error::Add the BACKUP_PASSWORD secret first (a long password only you know)."; exit 1; fi
+
+      - name: Install the database tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+
+      - name: Copy, compress and encrypt
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSWORD: ${{ secrets.BACKUP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          STAMP=$(date -u +%Y-%m-%d)
+          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges --schema=public --schema=private --format=custom --file=kara.dump
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in kara.dump -out "kara-backup-$STAMP.dump.enc" -pass env:BACKUP_PASSWORD
+          rm -f kara.dump
+          ls -la kara-backup-*.dump.enc
+
+      - name: Keep the encrypted backup for 90 days
+        uses: actions/upload-artifact@v4
+        with:
+          name: kara-backup-${{ github.run_id }}
+          path: kara-backup-*.dump.enc
+          retention-days: 90
