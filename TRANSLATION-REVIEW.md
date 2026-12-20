@@ -430,3 +430,6 @@ Place names (provinces, capitals, districts) are written the same in Farsi and P
 | noMatchW / noMatchJ | فعلاً کارگر/کار «{t}» در {p} … | اوس مهال په {p} کې «{t}» … |
 | matchJobGone / matchNeedProfile | این کار در این گوشی پیدا نشد… / اول ثبت نام کنید… | دا کار په دې تلیفون کې ونه موندل شو… / لومړی نوم ثبت کړئ… |
 
+## Version 8.9 (20 Dec 2026): ad codes; please check the Pashto
+| privacy page | new sentence about the ad code kept with a registration or job | please check the Pashto sentence |
+

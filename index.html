@@ -742,6 +742,12 @@ html[data-nav="back"]::view-transition-new(root){animation:kara-undim .22s ease 
 .near-tag .ico{width:14px;height:14px}
 .see-all{display:grid;gap:8px;margin:14px 0}
 .match-card.nomatch{border-color:#E8A200;background:#FFFBEF}
+/* ===== version 8.9: ad table ===== */
+.ads-table{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px;background:var(--surface);overflow-x:auto}
+.ads-table h2{margin:0 0 6px}
+.ads-table table{width:100%;border-collapse:collapse;font-size:.92rem}
+.ads-table th,.ads-table td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start}
+.chip.bad{background:#FDE8E8;color:#9B1C1C}
 </style>
 </head>
 <body>
@@ -2437,6 +2443,11 @@ function demoSeed() {
     reports: [], blocked: [], verified: [{ phone: '+93700000002', name: 'نمونه: شرکت ساختمانی امید', created_at: iso(48 * hr) }], views: []
   };
 }
+// 8.9: the same words the database holds for checking (fees, deposits, commission, visas, work abroad)
+const MONEY_RE = /فیس ?(ی |ٔ )?(ثبت|نام ?نویسی|بدهید|بدهی|بپردازید|پرداخت ?کنید|لازم ?است|دارد|می‌گیریم|میگیریم)|هزینه\u200c? ?(ی |ٔ )?(ثبت|نام ?نویسی)|پول ?(ثبت|نام ?نویسی|بدهید|بپردازید|پرداخت ?کنید|بفرستید|واریز ?کنید)|ودیعه ?(بدهید|بگذارید|بپردازید|لازم ?است)|ثبت ?نام[^.،\n]{0,25}(بپردازید|بدهید|پرداخت ?کنید)|پیش ?\u200c?پرداخت ?(بدهید|بپردازید|کنید)|کمیشن ?(بدهید|بپردازید)|ویزه|ویزا|کار ?در ?خارج|خارج ?از ?کشور|بیرون ?از ?کشور|پیسې ?(راکړئ|ولېږئ|ورکړئ)|(registration|application|joining|processing|training) fees?|pay (a |the |an )?(fee|deposit)|send (us |me )?money|deposit first|you (must|have to|should) pay|pay (us|me)\b|pay before|\bvisas?\b|\babroad\b|western union|money ?gram/i;
+const SOFT_RE = /کمیشن|کمیسیون|کمېشن|پاسپورت|پیش ?\u200c?پرداخت|ودیعه|فیس|\bcommission|\bpassport|\badvance\b|\bdeposit|\bfees?\b/i;
+const moneyWords = t => MONEY_RE.test(String(t || ''));
+const softMoneyWords = t => SOFT_RE.test(String(t || ''));
 const demo = {
   data: null,
   load() {
@@ -2476,7 +2487,9 @@ function demoStore() {
       const nowIso = new Date().toISOString();
       d.jobs.unshift(Object.assign({ job_no: next, created_at: nowIso, shown_at: nowIso, times_shown: 1, status: 'open', verified: false, outcome: null,
         company_verified: d.verified.some(v => v.phone === job.employer_phone) }, job,
-        { held: !!ls.get('kara-demo-hold', false) && !(d.jobs.some(j => j.employer_phone === job.employer_phone && j.verified) || d.verified.some(v => v.phone === job.employer_phone)) }));
+        { held: moneyWords([job.details, job.other_work, job.company_name, job.employer_name, job.landmark].join(' ')) || (!!ls.get('kara-demo-hold', false) && !(d.jobs.some(j => j.employer_phone === job.employer_phone && j.verified) || d.verified.some(v => v.phone === job.employer_phone))),
+          hold_reason: moneyWords([job.details, job.other_work, job.company_name, job.employer_name, job.landmark].join(' ')) ? 'money_words' : null,
+          check_words: !moneyWords([job.details, job.other_work, job.company_name, job.employer_name, job.landmark].join(' ')) && softMoneyWords([job.details, job.other_work, job.company_name, job.employer_name, job.landmark].join(' ')) }));
       demo.save();
     },
     async jobNo(id) { const j = demo.load().jobs.find(x => x.id === id); return j ? j.job_no : null; },
@@ -2715,7 +2728,7 @@ function liveStore() {
     myJob: (id, token) => call('/rest/v1/rpc/my_job', { method: 'POST', body: { p_id: id, p_token: token } }),
     closeMyJob: (id, token, outcome) => call('/rest/v1/rpc/close_my_job', { method: 'POST', body: { p_id: id, p_token: token, p_outcome: outcome } }),
     showMyJobAgain: (id, token) => call('/rest/v1/rpc/show_my_job_again', { method: 'POST', body: { p_id: id, p_token: token } }),
-    registerWorker: w => call('/rest/v1/rpc/register_worker2', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_province: w.province || 'kabul', p_area_other: w.area === 'other' ? (w.area_other || null) : null, p_source: w.source, p_lang: w.lang, p_device: deviceId(), p_listed: !!w.listed, p_token: w.owner_token || null, p_other_work: w.other_work || null, p_voice_id: w.voice_id || null , p_experience: w.experience || null, p_intro: w.intro || null, p_own_tools: w.own_tools === undefined ? null : w.own_tools, p_photo_id: w.photo_id || null} }),
+    registerWorker: w => call('/rest/v1/rpc/register_worker2', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_province: w.province || 'kabul', p_area_other: w.area === 'other' ? (w.area_other || null) : null, p_ad: w.ad_code || null, p_source: w.source, p_lang: w.lang, p_device: deviceId(), p_listed: !!w.listed, p_token: w.owner_token || null, p_other_work: w.other_work || null, p_voice_id: w.voice_id || null , p_experience: w.experience || null, p_intro: w.intro || null, p_own_tools: w.own_tools === undefined ? null : w.own_tools, p_photo_id: w.photo_id || null} }),
     listWorkersPublic: (trade, area, prov) => call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null } }),
     answerWorkerFollowup: (token, answer) => call('/rest/v1/rpc/answer_worker_followup', { method: 'POST', body: { p_token: token, p_answer: answer } }),
     workerContact: id => call('/rest/v1/rpc/worker_contact', { method: 'POST', body: { p_worker: id, p_device: deviceId() } }),
@@ -4117,7 +4130,7 @@ async function submitPost(ev) {
     await store.addJob({
       voice_id: voiceId,
       id, owner_token: token,
-      trade: p.trade, other_work: p.trade === 'other' ? cleanOther(p.other) : null, workers_needed: p.count, area: p.area, when_day: p.when, province: p.province || 'kabul', area_other: p.area === 'other' ? cleanOther(p.area_other).slice(0, 40) : null,
+      trade: p.trade, other_work: p.trade === 'other' ? cleanOther(p.other) : null, workers_needed: p.count, area: p.area, when_day: p.when, ad_code: adCode(), province: p.province || 'kabul', area_other: p.area === 'other' ? cleanOther(p.area_other).slice(0, 40) : null,
       wage, pay_unit: p.unit, start_time: p.start || null, hours: p.hours ? parseInt(p.hours, 10) : null,
       landmark: p.province === 'kabul' ? (p.landmark.trim().slice(0, 80) || null) : null,
       employer_type: p.etype, company_name: p.etype !== 'person' ? (p.company.trim().slice(0, 80) || null) : null,
@@ -4223,7 +4236,7 @@ async function submitRegister(ev) {
     let photoId = null;
     try { photoId = await photoUpload(r.photo); }
     catch (pe) { state.regSending = false; state.regErrors = { photo: t('photoFail') }; refreshMain(); focusFirstError(); return; }
-    state.regNumber = await store.registerWorker({ voice_id: voiceId, name: r.name.trim().slice(0, 60), phone, trades: r.trades.slice(0, 16), area: r.area, province: r.province, area_other: r.area === 'other' ? cleanOther(r.area_other).slice(0, 40) : null, source: r.helper ? 'helper' : 'self', lang, listed: r.listed === 'public', owner_token: token,
+    state.regNumber = await store.registerWorker({ voice_id: voiceId, ad_code: adCode(), name: r.name.trim().slice(0, 60), phone, trades: r.trades.slice(0, 16), area: r.area, province: r.province, area_other: r.area === 'other' ? cleanOther(r.area_other).slice(0, 40) : null, source: r.helper ? 'helper' : 'self', lang, listed: r.listed === 'public', owner_token: token,
       other_work: r.trades.indexOf('other') !== -1 ? cleanOther(r.other) : null,
       experience: EXP.indexOf(r.experience) !== -1 ? r.experience : null, intro: cleanOther(r.intro) || null,
       own_tools: r.tools === 'yes' ? true : r.tools === 'no' ? false : null, photo_id: photoId });
@@ -4548,7 +4561,7 @@ function adminJobs() {
   const reps = reportCounts();
   const list = admin.jobs.filter(j =>
     admin.jobFilter === 'all' ? true :
-    admin.jobFilter === 'check' ? (j.status === 'open' && (j.held || !j.verified || reps[j.id])) || (reps[j.id] && (reps[j.id].unpaid || reps[j.id].unsafe)) :
+    admin.jobFilter === 'check' ? (j.status === 'open' && (j.held || j.check_words || !j.verified || reps[j.id])) || (reps[j.id] && (reps[j.id].unpaid || reps[j.id].unsafe)) :
     j.status === 'open');
   return frag(
     teamToday(),
@@ -4571,6 +4584,10 @@ function adminJobCard(j, rep) {
         h('h3', { class: 'job-title' }, (j.job_no ? '#' + j.job_no + '  ' : '') + tr.en, j.trade === 'other' && j.other_work ? h('span', null, ': ', h('bdi', null, j.other_work)) : null, ' × ' + (j.workers_needed || 1)),
         h('div', { class: 'chips' },
           Date.now() - new Date(j.created_at).getTime() < 864e5 ? chip('🟢 New today', 'ok') : null,
+          j.held && j.hold_reason === 'money_words' ? chip('⚠️ Held: mentions fees, deposits, visas or work abroad. Check before releasing', 'bad') : null,
+          j.held && j.hold_reason === 'reports' ? chip('⚠️ Held: reported as scam or unsafe by 3+ different people', 'bad') : null,
+          !j.held && j.check_words ? chip('👀 Live, but mentions commission, passport, advance, deposit or fees: take a quick look', 'warn') : null,
+          j.ad_code ? chip('📣 Ad: ' + j.ad_code) : null,
           !j.outcome && j.status === 'open' && Date.now() - new Date(j.created_at).getTime() > 2 * 864e5 ? chip('🟡 Asked in the app, no answer yet', 'warn') : null,
           chip(placeLabel(j, true) + (j.landmark ? ' · ' + j.landmark : '')), chip(WHEN_EN[j.when_day] || 'Today'),
           (j.times_shown || 1) > 1 ? chip('Shown again ×' + ((j.times_shown || 1) - 1)) : null,
@@ -4687,6 +4704,7 @@ function adminWorkers() {
           chip(placeLabel(w, true)),
           w.source === 'helper' ? chip('Registered by helper') : null,
           workerStatusChips(w),
+          w.ad_code ? chip('📣 Ad: ' + w.ad_code) : null,
           w.listed ? chip('Public: employers can see', 'ok') : chip('Team only'),
           (() => { const n = (admin.workerViews || []).filter(v => v.worker_id === w.id).length; return n ? chip('👁 ' + n + (n === 1 ? ' number view' : ' number views') + ' (14 days)', n >= 15 ? 'warn' : null) : null; })(),
           w.active ? null : chip('Paused', 'warn'),
@@ -4807,6 +4825,19 @@ function adminMatches() {
         m.length > 8 ? h('p', { class: 'small muted' }, '+ ' + (m.length - 8) + ' more in this province') : null);
     }) : h('p', { class: 'muted' }, 'No open jobs right now.'));
 }
+function adminAds() {
+  const since = Date.now() - 30 * 864e5, recent = x => new Date(x.created_at).getTime() > since;
+  const c = {};
+  admin.workers.filter(recent).forEach(w => { const k = w.ad_code || '(no code)'; (c[k] = c[k] || { w: 0, j: 0 }).w++; });
+  admin.jobs.filter(recent).forEach(j => { const k = j.ad_code || '(no code)'; (c[k] = c[k] || { w: 0, j: 0 }).j++; });
+  const keys = Object.keys(c).sort((a, b) => (c[b].w + c[b].j) - (c[a].w + c[a].j));
+  return h('section', { class: 'ads-table' },
+    h('h2', null, 'Where sign-ups came from (30 days)'),
+    h('p', { class: 'small muted' }, 'Put a code in each ad link, e.g. karajobs.org/?ad=nat1 or ?ad=cousin. Facebook clicks without a code show as “facebook”.'),
+    keys.length ? h('table', null, h('thead', null, h('tr', null, h('th', null, 'Ad code'), h('th', null, 'Workers'), h('th', null, 'Jobs'))),
+      h('tbody', null, keys.map(k => h('tr', { 'data-ad': k }, h('td', null, k), h('td', null, String(c[k].w)), h('td', null, String(c[k].j))))))
+      : h('p', { class: 'muted' }, 'No sign-ups in the last 30 days.'));
+}
 function adminNumbers() {
   const weekAgo = Date.now() - 7 * 864e5;
   const t0 = v => new Date(v).getTime();
@@ -4838,6 +4869,7 @@ function adminNumbers() {
   const day = new Date().toISOString().slice(0, 10);
   return frag(
     adminHealth(),
+    adminAds(),
     h('div', { class: 'stats' },
       stat(admin.workers.length, 'Workers registered (total)'),
       stat(active, 'Active workers'),
@@ -4927,6 +4959,13 @@ function refreshMain(focusId) {
   if (q && (q === 'all' || provById(q))) { state.prov = q; ls.set('kara-prov', q); if (q !== 'all') { if (state.post && !state.post.province) state.post.province = q; if (state.reg && !state.reg.province) state.reg.province = q; } }
   else { const v = ls.get('kara-prov', null); state.prov = v && (v === 'all' || provById(v)) ? v : null; }
 })();
+(function captureAd() {
+  let q = null; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  let code = String(q.get('ad') || q.get('utm_campaign') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
+  if (!code && q.get('fbclid')) code = 'facebook';
+  if (code) ls.set('kara-ad', { code, at: Date.now() });
+})();
+function adCode() { const a = ls.get('kara-ad', null); return a && a.code && Date.now() - (a.at || 0) < 30 * 864e5 ? a.code : null; }
 function setProv(id) {
   if (state.prov !== id) {
     state.filterArea = ''; ls.set('kara-area', ''); state.wArea = ''; state.workers = null; workersLoadedAt = 0; state.allWorkers = null;
