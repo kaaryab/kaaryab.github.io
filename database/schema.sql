@@ -1021,11 +1021,11 @@ begin
     exit when n < 1000 or clock_timestamp() > t_end;
   end loop;
 
-  -- 2. Worker profiles with no activity (their own, or an offer from the team) for 12 months
+  -- 2. Worker profiles with no activity (their own, or an offer from the team) for 60 days (8.7; was 12 months)
   loop
     delete from public.workers where id in (
       select id from public.workers
-      where greatest(created_at, last_active, last_offered_at) < now() - interval '12 months'
+      where greatest(created_at, last_active, last_offered_at) < now() - interval '60 days'   -- 8.7: was 12 months
       limit 1000
       for update skip locked);
     get diagnostics n = row_count; n_workers := n_workers + n;
@@ -2243,3 +2243,44 @@ end;
 $$;
 revoke all on function public.team_health() from public;
 grant execute on function public.team_health() to authenticated;
+
+
+-- =====================================================================
+-- Version 8.7, part 2 (20 Dec 2026): follow-ups that act by themselves
+-- Kara asks inside the app (a pop-up when people open it). A worker's answer is kept on their profile for
+-- the team view; «found work» hides their profile at once (they can show it again). Workers with no
+-- activity for 60 days are deleted by the nightly job (see nightly_cleanup above).
+-- =====================================================================
+alter table public.workers add column if not exists last_answer text;
+alter table public.workers add column if not exists last_answer_at timestamptz;
+alter table public.workers drop constraint if exists workers_last_answer_check;
+alter table public.workers add constraint workers_last_answer_check check (last_answer is null or last_answer in ('found_here', 'found_elsewhere', 'still_looking'));
+
+create or replace function public.answer_worker_followup(p_token uuid, p_answer text)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v uuid;
+begin
+  if p_answer not in ('found_here', 'found_elsewhere', 'still_looking') then
+    raise exception 'bad_answer';
+  end if;
+  select id into v from public.workers where owner_token = p_token;
+  if not found then
+    return null;
+  end if;
+  if not exists (select 1 from public.worker_answers where worker_id = v and created_at > now() - interval '1 day') then
+    insert into public.worker_answers (worker_id, answer) values (v, p_answer);
+  end if;
+  update public.workers
+     set last_active = now(), last_answer = p_answer, last_answer_at = now(),
+         listed = case when p_answer in ('found_here', 'found_elsewhere') then false else listed end
+   where id = v;
+  return public.my_worker(p_token);
+end;
+$$;
+revoke all on function public.answer_worker_followup(uuid, text) from public;
+grant execute on function public.answer_worker_followup(uuid, text) to anon, authenticated;
