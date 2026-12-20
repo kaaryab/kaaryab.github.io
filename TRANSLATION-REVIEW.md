@@ -418,3 +418,15 @@ Place names (provinces, capitals, districts) are written the same in Farsi and P
 | fuStillThanks | ممنون! پروفایل شما برای کارفرماها نشان داده می‌شود. | مننه! ستاسو پروفایل کارفرمایانو ته ښودل کېږي. |
 | privacy page | workers deleted after 60 days without activity (was 12 months) | please check the Pashto sentence |
 
+## Version 8.8 (20 Dec 2026): matching; please check the Pashto
+| Key | Farsi | Pashto (please check) |
+|---|---|---|
+| matchWorkersBtn / matchWorkersTitle | کارگرهای مناسب برای این کار / کارگرهای مناسب برای کار شما | د دې کار لپاره مناسب کارګران / ستاسو د کار لپاره مناسب کارګران |
+| matchJobsBtn / matchJobsTitle | کارهای مناسب برای شما | ستاسو لپاره مناسب کارونه |
+| seeAllProvW / seeAllAfgW | همه کارگرهای {p} / همه کارگرهای افغانستان | د {p} ټول کارګران / د افغانستان ټول کارګران |
+| seeAllProvJ / seeAllAfgJ | همه کارهای {p} / همه کارهای افغانستان | د {p} ټول کارونه / د افغانستان ټول کارونه |
+| nearJob / nearYou / matchFor | نزدیک کار شما / نزدیک شما / برای: | ستاسو کار ته نږدې / تاسو ته نږدې / لپاره: |
+| matchSameRule | فقط همین ولایت و همین نوع کار. نزدیک‌ترها اول. | یوازې همدا ولایت او همدا ډول کار. نږدې یې لومړی. |
+| noMatchW / noMatchJ | فعلاً کارگر/کار «{t}» در {p} … | اوس مهال په {p} کې «{t}» … |
+| matchJobGone / matchNeedProfile | این کار در این گوشی پیدا نشد… / اول ثبت نام کنید… | دا کار په دې تلیفون کې ونه موندل شو… / لومړی نوم ثبت کړئ… |
+

@@ -733,6 +733,15 @@ html[data-nav="back"]::view-transition-new(root){animation:kara-undim .22s ease 
 .today-strip b{display:block;font-size:1.3rem}
 .today-strip span{font-size:.75rem;color:var(--ink-3);font-weight:700}
 .today-strip p{grid-column:1/-1;margin:0}
+/* ===== version 8.8: matching ===== */
+.match-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:8px 0 4px}
+.match-btn .ico{width:20px;height:20px}
+.match-for{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0 0 4px;font-size:.95rem}
+.match-for .ico{width:16px;height:16px;color:var(--brand)}
+.near-tag{display:inline-flex;align-items:center;gap:4px;margin:6px 2px 4px;padding:2px 12px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:.8rem;font-weight:800}
+.near-tag .ico{width:14px;height:14px}
+.see-all{display:grid;gap:8px;margin:14px 0}
+.match-card.nomatch{border-color:#E8A200;background:#FFFBEF}
 </style>
 </head>
 <body>
@@ -815,6 +824,23 @@ const STR = {
     voiceFail: 'صدا فرستاده نشد. دوباره کوشش کنید.',
     voiceGone: 'این صدا دیگر در دسترس نیست.',
     voiceMine: 'صدای شما',
+    matchWorkersBtn: 'کارگرهای مناسب برای این کار',
+    matchWorkersTitle: 'کارگرهای مناسب برای کار شما',
+    matchJobsBtn: 'کارهای مناسب برای شما',
+    matchJobsTitle: 'کارهای مناسب برای شما',
+    matchCount: '({n})',
+    seeAllProvW: 'همه کارگرهای {p}',
+    seeAllAfgW: 'همه کارگرهای افغانستان',
+    seeAllProvJ: 'همه کارهای {p}',
+    seeAllAfgJ: 'همه کارهای افغانستان',
+    nearJob: 'نزدیک کار شما',
+    nearYou: 'نزدیک شما',
+    matchFor: 'برای:',
+    matchSameRule: 'فقط همین ولایت و همین نوع کار. نزدیک‌ترها اول.',
+    noMatchW: 'فعلاً کارگر «{t}» در {p} ثبت نام نکرده. همه کارگرهای این ولایت را ببینید، یا کمی بعد سر بزنید.',
+    noMatchJ: 'فعلاً کار «{t}» در {p} اعلان نشده. همه کارهای این ولایت را ببینید، یا کمی بعد سر بزنید.',
+    matchJobGone: 'این کار در این گوشی پیدا نشد (شاید بسته شده). کارهای خود را در صفحهٔ خانه ببینید.',
+    matchNeedProfile: 'اول ثبت نام کنید تا کارهای مناسب شما را نشان دهیم.',
     fuLater: 'بعداً',
     fuHidden: 'پروفایل شما پنهان شد. هر وقت خواستید، از «پروفایل کاری شما» دوباره نشان دهید.',
     fuYourJob: 'کار شما:',
@@ -1178,6 +1204,23 @@ const STR = {
     voiceFail: 'غږ ونه لېږل شو. بیا هڅه وکړئ.',
     voiceGone: 'دا غږ نور نشته.',
     voiceMine: 'ستاسو غږ',
+    matchWorkersBtn: 'د دې کار لپاره مناسب کارګران',
+    matchWorkersTitle: 'ستاسو د کار لپاره مناسب کارګران',
+    matchJobsBtn: 'ستاسو لپاره مناسب کارونه',
+    matchJobsTitle: 'ستاسو لپاره مناسب کارونه',
+    matchCount: '({n})',
+    seeAllProvW: 'د {p} ټول کارګران',
+    seeAllAfgW: 'د افغانستان ټول کارګران',
+    seeAllProvJ: 'د {p} ټول کارونه',
+    seeAllAfgJ: 'د افغانستان ټول کارونه',
+    nearJob: 'ستاسو کار ته نږدې',
+    nearYou: 'تاسو ته نږدې',
+    matchFor: 'لپاره:',
+    matchSameRule: 'یوازې همدا ولایت او همدا ډول کار. نږدې یې لومړی.',
+    noMatchW: 'اوس مهال په {p} کې «{t}» کارګر نوم نه دی ثبت کړی. د دې ولایت ټول کارګران وګورئ، یا لږ وروسته راشئ.',
+    noMatchJ: 'اوس مهال په {p} کې «{t}» کار نه دی اعلان شوی. د دې ولایت ټول کارونه وګورئ، یا لږ وروسته راشئ.',
+    matchJobGone: 'دا کار په دې تلیفون کې ونه موندل شو (کېدای شي تړل شوی وي). خپل کارونه په کور پاڼه کې وګورئ.',
+    matchNeedProfile: 'لومړی نوم ثبت کړئ چې ستاسو لپاره مناسب کارونه وښیو.',
     fuLater: 'وروسته',
     fuHidden: 'ستاسو پروفایل پټ شو. هر وخت چې وغواړئ، له «ستاسو کاري پروفایل» څخه یې بیا وښایاست.',
     fuYourJob: 'ستاسو کار:',
@@ -1541,6 +1584,23 @@ const STR = {
     voiceFail: 'The voice note didn’t send. Try again.',
     voiceGone: 'This voice note isn’t available any more.',
     voiceMine: 'Your voice note',
+    matchWorkersBtn: 'Matching workers for this job',
+    matchWorkersTitle: 'Workers who match your job',
+    matchJobsBtn: 'Jobs that match you',
+    matchJobsTitle: 'Jobs that match you',
+    matchCount: '({n})',
+    seeAllProvW: 'All workers in {p}',
+    seeAllAfgW: 'All workers in Afghanistan',
+    seeAllProvJ: 'All jobs in {p}',
+    seeAllAfgJ: 'All jobs in Afghanistan',
+    nearJob: 'Near your job',
+    nearYou: 'Near you',
+    matchFor: 'For:',
+    matchSameRule: 'Same province and same kind of work only. Nearest first.',
+    noMatchW: 'No “{t}” workers have registered in {p} yet. See all workers in this province, or check back soon.',
+    noMatchJ: 'No “{t}” jobs have been posted in {p} yet. See all jobs in this province, or check back soon.',
+    matchJobGone: 'This job isn’t on this phone (it may be closed). See your jobs on the home page.',
+    matchNeedProfile: 'Register first, so we can show the jobs that match you.',
     fuLater: 'Later',
     fuHidden: 'Your profile is now hidden. You can show it again any time from “Your work profile”.',
     fuYourJob: 'Your job:',
@@ -3069,6 +3129,95 @@ function showWorkerBtn(w) {
   return h('button', { class: 'btn btn-show', type: 'button', disabled: state.wRevealing === w.id, onclick: () => revealWorker(w) },
     svgIcon('phone'), state.wRevealing === w.id ? t('loading') : t('showNumber'));
 }
+/* ---------- 8.8: matching, strictly by province and kind of work (the server filters; nothing from another province can appear) ---------- */
+const MATCH = {};   // key -> { at, list, loading, error }
+function matchList(kind, trade, prov) {
+  const key = kind + '|' + trade + '|' + prov, m = MATCH[key];
+  if (m && (m.loading || Date.now() - m.at < 120000)) return m;
+  const e = MATCH[key] = { at: Date.now(), list: m ? m.list : null, loading: true, error: false };
+  (kind === 'w' ? store.listWorkersPublic(trade, '', prov) : store.listOpenJobs(prov)).then(l => { e.list = Array.isArray(l) ? l : []; })
+    .catch(() => { e.error = true; }).then(() => { e.loading = false; e.at = e.error ? 0 : Date.now(); refreshMain(); });
+  return e;
+}
+function matchProblem(kind, trade, prov) {   // a lost connection must never look like «no matches»
+  const m = MATCH[kind + '|' + trade + '|' + prov];
+  return m && m.error && !m.list ? h('div', { class: 'note' }, h('p', null, t('errNetwork')), h('button', { type: 'button', class: 'btn btn-quiet', onclick: () => { delete MATCH[kind + '|' + trade + '|' + prov]; refreshMain(); } }, svgIcon('refresh'), t('refresh'))) : null;
+}
+const sameArea = (a, b) => !!a && !!b && a.area === b.area && (a.area !== 'other' || (a.area_other || '').trim() === (b.area_other || '').trim());
+// workers who match a job: same province (server), same kind of work (server), active and public (server); nearest first
+function matchingWorkers(job) {
+  const prov = job.province || 'kabul', m = matchList('w', job.trade, prov);
+  if (!m.list) return null;
+  const list = m.list.filter(w => (w.province || 'kabul') === prov && (w.trades || []).indexOf(job.trade) !== -1);
+  return list.slice().sort((a, b) => (sameArea(b, job) - sameArea(a, job)) || (new Date(b.last_active || b.joined) - new Date(a.last_active || a.joined)));
+}
+// jobs that match a worker: same province, one of their kinds of work, still showing; nearest first, then newest
+function matchingJobs(w) {
+  const prov = w.province || 'kabul', m = matchList('j', '', prov);
+  if (!m.list) return null;
+  const trades = w.trades || [];
+  return m.list.filter(j => (j.province || 'kabul') === prov && trades.indexOf(j.trade) !== -1 && stillValid(j))
+    .sort((a, b) => (sameArea(b, w) - sameArea(a, w)) || (new Date(b.shown_at || b.created_at) - new Date(a.shown_at || a.created_at)));
+}
+function browseTo(prov, hash, trade) {   // the «see all» buttons: open the full list, in that province or the whole country
+  if (state.prov !== prov) { state.filterArea = ''; ls.set('kara-area', ''); state.wArea = ''; state.workers = null; workersLoadedAt = 0; }
+  state.prov = prov; ls.set('kara-prov', prov);
+  if (hash === '#workers') { state.wTrade = trade || ''; } else { state.filterTrade = trade || ''; }
+  location.hash = hash;
+}
+function matchHeader(titleKey, what, place, n) {
+  return frag(h('h1', { class: 'title' }, t(titleKey) + (typeof n === 'number' ? ' ' + t('matchCount', { n: num(n) }) : '')),
+    h('p', { class: 'match-for' }, h('span', { class: 'muted' }, t('matchFor') + ' '), h('b', null, what), ' · ', svgIcon('pin'), ' ' + place),
+    h('p', { class: 'hint' }, t('matchSameRule')));
+}
+function seeAllButtons(prov, hash, provKey, afgKey) {
+  return h('div', { class: 'see-all' },
+    h('button', { type: 'button', class: 'btn btn-quiet', 'data-see': 'prov', onclick: () => browseTo(prov, hash) }, t(provKey, { p: provName(provById(prov)) })),
+    h('button', { type: 'button', class: 'btn btn-quiet', 'data-see': 'all', onclick: () => browseTo('all', hash) }, t(afgKey)));
+}
+function viewMatchWorkers() {
+  const id = ((location.hash || '').match(/^#mw-([A-Za-z0-9-]{1,40})$/) || [])[1];
+  const job = myJobs().find(m => m.id === id);
+  if (!job) return h('div', { class: 'empty' }, h('p', null, t('matchJobGone')), h('a', { class: 'btn btn-primary', href: '#home' }, t('backHome')));
+  const prov = job.province || 'kabul', tr = tradeById(job.trade), what = job.trade === 'other' && job.other ? job.other : tradeName(tr);
+  const list = matchingWorkers(Object.assign({}, job, { area_other: job.area_other }));
+  return frag(
+    matchHeader('matchWorkersTitle', what, placeLabel(job, true), list ? list.length : undefined),
+    !list ? (matchProblem('w', job.trade, prov) || h('p', { class: 'muted' }, t('loading')))
+      : list.length ? h('div', { class: 'match-list' }, list.map((w, i) => frag(sameArea(w, job) ? h('p', { class: 'near-tag' }, svgIcon('pin'), t('nearJob')) : null, workerCard(w, i))))
+      : h('div', { class: 'empty' }, h('p', null, t('noMatchW', { t: what, p: provName(provById(prov)) }))),
+    seeAllButtons(prov, '#workers', 'seeAllProvW', 'seeAllAfgW'),
+    freeNotice());
+}
+function viewMatchJobs() {
+  const mine = ls.get('kaaryab-my-worker', null);
+  if (!mine || !mine.token) return h('div', { class: 'empty' }, h('p', null, t('matchNeedProfile')), h('a', { class: 'btn btn-primary', href: '#register' }, t('nav_register')));
+  if (!state.myWorkerLoaded && !state.myWorkerLoading) {
+    state.myWorkerLoading = true;
+    store.myWorker(mine.token).then(r => { state.myWorker = r; state.myWorkerLoaded = true; }).catch(() => { state.myWorkerLoaded = true; })
+      .then(() => { state.myWorkerLoading = false; refreshMain(); });
+  }
+  const w = state.myWorker;
+  if (!w) return h('p', { class: 'muted' }, state.myWorkerLoaded ? t('matchNeedProfile') : t('loading'));
+  const prov = w.province || 'kabul';
+  const what = (w.trades || []).map(id => (id === 'other' && w.other_work ? w.other_work : tradeName(tradeById(id)))).join(' · ');
+  const list = matchingJobs(w);
+  return frag(
+    matchHeader('matchJobsTitle', what, placeLabel(w, true), list ? list.length : undefined),
+    !list ? (matchProblem('j', '', prov) || h('p', { class: 'muted' }, t('loading')))
+      : list.length ? h('div', { class: 'match-list' }, list.map((j, i) => frag(sameArea(j, w) ? h('p', { class: 'near-tag' }, svgIcon('pin'), t('nearYou')) : null, jobCard(j, i))))
+      : h('div', { class: 'empty' }, h('p', null, t('noMatchJ', { t: what, p: provName(provById(prov)) }))),
+    seeAllButtons(prov, '#jobs', 'seeAllProvJ', 'seeAllAfgJ'),
+    freeNotice());
+}
+function matchWorkersLink(job) {
+  const list = matchingWorkers(job);
+  return h('a', { class: 'btn btn-primary match-btn', href: '#mw-' + job.id }, svgIcon('people'), t('matchWorkersBtn') + (list ? ' ' + t('matchCount', { n: num(list.length) }) : ''));
+}
+function matchJobsLink(w) {
+  const list = w ? matchingJobs(w) : null;
+  return h('a', { class: 'btn btn-primary match-btn', href: '#mj' }, svgIcon('briefcase'), t('matchJobsBtn') + (list ? ' ' + t('matchCount', { n: num(list.length) }) : ''));
+}
 /* ---------- 8.4: stronger worker profiles ---------- */
 const EXP = ['lt1', 'y1_3', 'y3_10', 'y10p'];
 function introOk(v) { const c = cleanOther(v); return c.length >= 2 && c.length <= 80 && !/[0-9۰-۹٠-٩@:\/<>]/.test(c); }
@@ -3218,7 +3367,7 @@ function bottomNav(r) {
   const items = [['home', 'home', 'nav_home'], ['jobs', 'list', 'nav_jobs'], ['workers', 'people', 'nav_workers'], ['post', 'megaphone', 'nav_post'], ['register', 'userplus', 'nav_register']];
   return h('nav', { class: 'bottom', 'aria-label': 'Menu' },
     h('div', { class: 'wrap' }, items.map(([id, icon, key]) =>
-      h('a', { href: '#' + id, 'aria-current': (r === id || (r === 'job' && id === 'jobs') || (r === 'worker' && id === 'workers')) ? 'page' : null },
+      h('a', { href: '#' + id, 'aria-current': (r === id || ((r === 'job' || r === 'mjobs') && id === 'jobs') || ((r === 'worker' || r === 'mworkers') && id === 'workers')) ? 'page' : null },
         h('span', { class: 'ni', 'aria-hidden': 'true' }, svgIcon(icon)), h('span', null, t(key))))));
 }
 function field(labelText, control, o) {
@@ -3498,6 +3647,7 @@ function myJobsPanel() {
         h('p', null, h('b', null, tr.icon + ' ', m.trade === 'other' && m.other ? h('bdi', null, m.other) : tradeName(tr)), ', ' + workersText(m.count || 1) + ', ' + placeLabel(m, showProv()) + ' (' + ago(m.shown_at || m.created_at) + ')',
           m.code ? h('span', { class: 'muted small' }, '  ' + t('jobCode', { n: num(m.code) })) : null),
         m.held ? h('p', { class: 'chips' }, h('span', { class: 'chip warn' }, svgIcon('clock'), t('myJobWaiting'))) : null,
+        !m.held ? matchWorkersLink(m) : null,
         off ? h('p', { class: 'chips' }, h('span', { class: 'chip' }, svgIcon('clock'), t('notShowing'))) : null,
         off && m.canAgain ? h('div', { class: 'mine-again' },
           h('p', { class: 'label' }, t('showAgainQ')),
@@ -3770,6 +3920,7 @@ function myWorkerPanel() {
   };
   return h('section', { class: 'mine my-worker' },
     h('h2', null, t('myProfileTitle')),
+    w.listed || w.active ? matchJobsLink(w) : null,
     fuDue ? h('div', { class: 'fu-card' }, h('p', { class: 'fu-q' }, t('fuWorkerQ')), h('p', { class: 'hint' }, t('fuHint')),
       h('div', { class: 'fu-actions' }, [['found_here', 'fuYesHere', 'btn-primary'], ['found_elsewhere', 'fuYesElse', 'btn-quiet'], ['still_looking', 'fuStill', 'btn-quiet']]
         .map(([a, k, c]) => h('button', { class: 'btn ' + c, type: 'button', 'data-fu': a, onclick: () => answerFu(a) }, t(k))))) : null,
@@ -3855,7 +4006,8 @@ function viewPost() {
   if (state.postDone) {
     const pausedNote = state.mediaPaused ? h('p', { class: 'note media-note' }, t('mediaPaused')) : null;
     return frag(doneScreen(state.postedHeld ? t('heldTitle') : t('postedTitle'), state.postedHeld ? t('heldBody') : t('postedBody'), [
-      h('a', { class: 'btn btn-primary', href: '#home' }, t('backHome')),
+      state.postedJobId && !state.postedHeld ? h('a', { class: 'btn btn-primary', href: '#mw-' + state.postedJobId }, svgIcon('people'), t('matchWorkersBtn')) : null,
+      h('a', { class: state.postedJobId && !state.postedHeld ? 'btn btn-quiet' : 'btn btn-primary', href: '#home' }, t('backHome')),
       h('a', { class: 'btn btn-quiet', href: '#workers' }, t('workersTitle')),
       h('a', { class: 'btn btn-quiet', href: '#jobs' }, t('seeJobs')),
       h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; state.postedCode = null; state.postedHeld = false; setHashQuietly('#post'); refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
@@ -3977,7 +4129,7 @@ async function submitPost(ev) {
     let info = null;
     try { info = await store.myJob(id, token); } catch (err) { info = null; }
     const code = info && info.job_no ? info.job_no : null, held = !!(info && info.held);
-    state.postedCode = code; state.postedHeld = held;
+    state.postedCode = code; state.postedHeld = held; state.postedJobId = id;
     ls.set('kaaryab-employer', { name: p.name.trim(), phone: p.phone.trim(), etype: p.etype, company: p.company.trim(), pref: p.pref });
     const postedAt = new Date().toISOString();
     saveMyJobs(myJobs().concat([{ id, token, code, held, trade: p.trade, other: p.trade === 'other' ? cleanOther(p.other) : null, area: p.area, province: p.province || 'kabul', area_other: p.area === 'other' ? cleanOther(p.area_other) : null, count: p.count, when: p.when, created_at: postedAt, shown_at: postedAt, showing: true }]));
@@ -4004,7 +4156,8 @@ function viewRegister() {
   if (state.regDone) {
     const actions = [];
     if (r.helper) actions.push(h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { state.reg = Object.assign(freshReg(), { helper: true, area: r.area, listed: r.listed }); state.regDone = false; state.regAlready = false; state.regNumber = null; refreshMain(); window.scrollTo(0, 0); } }, t('regAnother')));
-    actions.push(h('a', { class: r.helper ? 'btn btn-quiet' : 'btn btn-primary', href: '#jobs' }, t('seeJobs')));
+    if (!r.helper && !state.regAlready) actions.push(h('a', { class: 'btn btn-primary', href: '#mj', onclick: () => { state.myWorkerLoaded = false; state.myWorker = null; } }, svgIcon('briefcase'), t('matchJobsBtn')));
+    actions.push(h('a', { class: 'btn btn-quiet', href: '#jobs' }, t('seeJobs')));
     actions.push(h('a', { class: 'btn btn-quiet', href: '#home' }, t('backHome')));
     return frag(doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), !state.regAlready && state.regListed ? t('regDoneBodyPublic') : t('regDoneBody'), actions, 'registered_done',
       !state.regAlready && state.regNumber ? t('memberNo', { n: num(state.regNumber) }) : null,
@@ -4171,11 +4324,11 @@ function viewAdmin() {
         actionBtn('Reload', () => { admin.error = ''; adminLoad(); }),
         actionBtn('Sign out', adminLogout))),
     h('div', { class: 'tabs', role: 'group', 'aria-label': 'Sections' },
-      [['jobs', 'Jobs'], ['workers', 'Workers'], ['numbers', 'Numbers']].map(([id, label]) =>
+      [['jobs', 'Jobs'], ['workers', 'Workers'], ['matches', 'Matches'], ['numbers', 'Numbers']].map(([id, label]) =>
         h('button', { type: 'button', 'aria-pressed': admin.tab === id ? 'true' : 'false', onclick: () => { admin.tab = id; refreshMain(); } }, label))),
     admin.error ? h('p', { class: 'form-error', role: 'alert' }, admin.error) : null,
     admin.loading && !admin.loaded ? h('p', { class: 'muted' }, 'Loading…')
-      : admin.tab === 'jobs' ? adminJobs() : admin.tab === 'workers' ? adminWorkers() : adminNumbers(),
+      : admin.tab === 'jobs' ? adminJobs() : admin.tab === 'workers' ? adminWorkers() : admin.tab === 'matches' ? adminMatches() : adminNumbers(),
     h('p', { class: 'small muted' }, h('a', { href: '#home' }, 'Open the public app'))));
   return box;
 }
@@ -4625,6 +4778,35 @@ function adminHealth() {
     h('p', { class: 'small muted' }, 'Clean-up of old media: ' + ago(x.last_media_cleanup) + (x.cleaned_bytes ? ' (' + mb(x.cleaned_bytes) + ' freed so far)' : '') + ' · Nightly job: ' + (x.cron_on ? 'on, last ran ' + ago(x.last_nightly) : 'NOT switched on (the guard still protects uploads)')),
     h('p', { class: 'small muted' }, 'Monthly data sent out (5 GB on the free plan) is shown in Supabase › Usage; check it once a week.'));
 }
+function teamMatches(j) {
+  const prov = j.province || 'kabul', cutoff = Date.now() - 30 * 864e5;
+  return admin.workers.filter(w => w.listed && w.active && new Date(w.last_active || w.created_at).getTime() > cutoff &&
+      (w.province || 'kabul') === prov && (w.trades || []).indexOf(j.trade) !== -1)
+    .sort((a, b) => (sameArea(b, j) - sameArea(a, j)) || (new Date(b.last_active || b.created_at) - new Date(a.last_active || a.created_at)));
+}
+function adminMatches() {
+  const open = admin.jobs.filter(j => j.status === 'open' && !j.held && stillValid(j));
+  const rows = open.map(j => ({ j, m: teamMatches(j) })).sort((a, b) => (a.m.length === 0) - (b.m.length === 0) || new Date(b.j.created_at) - new Date(a.j.created_at));
+  const none = rows.filter(r => !r.m.length).length;
+  return frag(
+    h('p', { class: 'small muted' }, 'Matching rule: same province and same kind of work; only public, active workers (active in the last 30 days); same district first.'),
+    h('div', { class: 'today-strip' },
+      h('div', null, h('b', null, String(open.length)), h('span', null, 'open jobs')),
+      h('div', null, h('b', null, String(open.length - none)), h('span', null, 'with matching workers')),
+      h('div', null, h('b', null, String(none)), h('span', null, 'with none yet (advertise there)'))),
+    rows.length ? rows.map(({ j, m }) => {
+      const tr = tradeById(j.trade);
+      return h('div', { class: 'card match-card' + (m.length ? '' : ' nomatch'), 'data-job': j.job_no || '' },
+        h('div', null, h('b', null, (j.job_no ? '#' + j.job_no + '  ' : '') + tr.icon + ' ' + tr.en + (j.trade === 'other' && j.other_work ? ': ' + j.other_work : '') + ' × ' + (j.workers_needed || 1)),
+          ' ', h('span', { class: 'muted' }, placeLabel(j, true)),
+          h('div', { class: 'chips' }, m.length ? chip(m.length + (m.length === 1 ? ' matching worker' : ' matching workers'), 'ok') : chip('⚠️ No matching workers yet', 'warn'))),
+        m.slice(0, 8).map(w => h('div', { class: 'arow' },
+          h('div', null, h('b', null, w.name), ' ', h('bdi', { class: 'muted' }, displayPhone(w.phone, 'en')), ' ',
+            h('span', { class: 'small muted' }, placeLabel(w, true)), sameArea(w, j) ? chip('Same district', 'ok') : null),
+          h('div', { class: 'row-actions' }, callLink(w.phone, 'Call', 'btn-s')))),
+        m.length > 8 ? h('p', { class: 'small muted' }, '+ ' + (m.length - 8) + ' more in this province') : null);
+    }) : h('p', { class: 'muted' }, 'No open jobs right now.'));
+}
 function adminNumbers() {
   const weekAgo = Date.now() - 7 * 864e5;
   const t0 = v => new Date(v).getTime();
@@ -4709,10 +4891,14 @@ function route(hh) {
   if (/^j-\d{1,9}$/.test(r)) return 'job';
   if (/^w-[0-9a-fA-F-]{8,40}$/.test(r)) return 'worker';
   if (/^post-(2|3|done)$/.test(r)) return 'post';
+  if (/^mw-[A-Za-z0-9-]{1,40}$/.test(r)) return 'mworkers';
+  if (r === 'mj') return 'mjobs';
   return ['home', 'jobs', 'workers', 'post', 'register', 'help', 'admin', 'province'].indexOf(r) !== -1 ? r : 'home';
 }
 function view(r) {
   if (r === 'province') return viewProvinceGate();
+  if (r === 'mworkers' && state.prov) return viewMatchWorkers();
+  if (r === 'mjobs' && state.prov) return viewMatchJobs();
   if (!state.prov && ['admin', 'help'].indexOf(r) === -1) { state.provReturn = location.hash && location.hash !== '#province' ? location.hash : '#home'; setHashQuietly('#province'); navStack = ['#province']; return viewProvinceGate(); }
   if (r === 'jobs') return viewJobs();
   if (r === 'workers') return viewWorkers();
@@ -4821,6 +5007,7 @@ function parentHash(r) {
   if (r === 'home') return '#province';
   if (r === 'job') return '#jobs';
   if (r === 'worker') return '#workers';
+  if (r === 'mworkers' || r === 'mjobs') return '#home';
   if (r === 'post') { const m = (location.hash || '').match(/^#post-(2|3)$/); return m ? (m[1] === '2' ? '#post' : '#post-2') : '#home'; }
   return '#home';
 }
