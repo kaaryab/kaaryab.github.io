@@ -718,6 +718,14 @@ article.job .badge.ok .ico,article.job .badge.ok svg{color:#9BF5BE}
 .bother-input{width:100%;font-size:1.15rem;padding:12px;border:1.5px solid var(--line-2);border-radius:12px;direction:ltr;text-align:left;background:var(--surface);color:var(--ink)}
 .bother-btn{margin:6px 0}
 .fb-follow{display:inline-block;margin-top:16px;color:#1877F2;font-weight:700}
+
+/* 8.16: search box, grouped tiles, suggestions, busy jobs */
+.search-box{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line-2);border-radius:14px;padding:4px 12px;margin:10px 0 12px}
+.search-box input{flex:1;border:none;outline:none;background:transparent;font:inherit;font-size:1rem;padding:10px 0;color:var(--ink);min-width:0}
+.search-box .sb-clear{border:none;background:var(--line);color:var(--ink);border-radius:50%;width:28px;height:28px;font-size:1.1rem;line-height:1;cursor:pointer}
+.tiles-group{font-weight:800;font-size:.9rem;color:var(--ink-soft);margin:10px 0 6px}
+.suggest-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.suggest-btn{font-size:.9rem;padding:8px 12px}
+article.job .btn-full,article.job .btn-full:disabled{background:rgba(255,255,255,.14);color:#C9D4F2;border-color:transparent;font-weight:700;opacity:1;cursor:default}
 .list-end{min-height:24px;text-align:center}
 .todo-sec{margin:18px 0 8px}.todo-sec h2{font-size:1.05rem;margin:0 0 8px}
 .todo-post{white-space:pre-line;font-family:inherit;line-height:1.7;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;margin:0 0 8px}
@@ -824,6 +832,14 @@ const LIVE = !!(CONFIG.supabaseUrl && CONFIG.supabaseKey);
 /* STRINGS-START */
 const STR = {
   fa: {
+    groupManual: 'کارهای دستی',
+    groupPro: 'کارهای مسلکی و دفتری',
+    searchW: 'دنبال چه کسی هستید؟ مثلاً انجنیر، دریور، گچکار',
+    searchJ: 'دنبال چه کاری هستید؟ مثلاً دریوری، گچکاری، معلمی',
+    searchNone: 'برای «{q}» کسی پیدا نشد. کلمهٔ دیگری بنویسید یا از نوع کارها انتخاب کنید.',
+    searchClear: 'پاک کردن',
+    suggestPick: '{t} را هم انتخاب کنید ✓',
+    jobFullBtn: 'امروز به اندازهٔ کافی زنگ زده‌اند · فردا دوباره باز می‌شود',
     safeTitle: '🛡️ سه قانون کارا',
     safeMoney: '💸 کسی برای کار پول خواست؟ کار نیست، دام است.',
     safeBother: '📵 کسی اذیت کرد؟ یک لمس: گزارش. شماره‌اش بسته می‌شود.',
@@ -1235,6 +1251,14 @@ const STR = {
     errCompany: 'نام دکان یا شرکت را بنویسید.'
   },
   ps: {
+    groupManual: 'لاسي کارونه',
+    groupPro: 'مسلکي او دفتري کارونه',
+    searchW: 'څوک لټوئ؟ لکه انجنیر، ډرایور، ګچکار',
+    searchJ: 'کوم کار لټوئ؟ لکه ډرایوري، ګچکاري، ښوونه',
+    searchNone: 'د «{q}» لپاره څوک ونه موندل شو. بله کلمه ولیکئ یا د کار ډول وټاکئ.',
+    searchClear: 'پاکول',
+    suggestPick: '{t} هم وټاکئ ✓',
+    jobFullBtn: 'نن کافي خلکو زنګ وهلی · سبا بیا خلاصېږي',
     safeTitle: '🛡️ د کارا درې قاعدې',
     safeMoney: '💸 چا د کار لپاره پیسې وغوښتې؟ کار نه دی، دام دی.',
     safeBother: '📵 چا وځورولئ؟ یو ټچ: راپور. شمېره یې بندېږي.',
@@ -1646,6 +1670,14 @@ const STR = {
     errCompany: 'د دوکان یا شرکت نوم ولیکئ.'
   },
   en: {
+    groupManual: 'Hands-on work',
+    groupPro: 'Professional and office work',
+    searchW: 'Who are you looking for? e.g. engineer, driver, plasterer',
+    searchJ: 'What work are you looking for? e.g. driving, plastering, teaching',
+    searchNone: 'Nobody found for “{q}”. Try another word or pick a kind of work.',
+    searchClear: 'Clear',
+    suggestPick: 'Also choose {t} ✓',
+    jobFullBtn: 'Enough people called today · opens again tomorrow',
     safeTitle: '🛡️ Kara’s three rules',
     safeMoney: '💸 Someone asks for money for a job? It’s not a job, it’s a trap.',
     safeBother: '📵 Someone bothers you? One tap: report. Their number gets blocked.',
@@ -2075,6 +2107,12 @@ const TRADES = [
   { id: 'garden',    icon: '🌱', fa: 'باغبان',       ps: 'باغوان',        en: 'Gardener / farm' },
   { id: 'tailor',    icon: '🧵', fa: 'خیاط',         ps: 'خیاط',          en: 'Tailor' },
   { id: 'plaster',   icon: '🏠', fa: 'گچکار و راویزکار', ps: 'ګچکار',      en: 'Plasterer' },   // 8.13: typed most often under «کار دیگر»
+  { id: 'mechanic',  icon: '🔧', fa: 'میکانیک', ps: 'میخانیک', en: 'Mechanic' },   // 8.16
+  { id: 'sales',     icon: '🛒', fa: 'فروشنده و کمک دکان', ps: 'پلورونکی او د دوکان مرستیال', en: 'Shop & sales' },
+  { id: 'engineer',  icon: '📐', fa: 'انجنیر', ps: 'انجنیر', en: 'Engineer', g: 'pro' },
+  { id: 'teacher',   icon: '📚', fa: 'معلم و استاد', ps: 'ښوونکی', en: 'Teacher / tutor', g: 'pro' },
+  { id: 'office',    icon: '💻', fa: 'کار دفتری و کمپیوتر', ps: 'دفتري او کمپیوټري کار', en: 'Office & computer', g: 'pro' },
+  { id: 'health',    icon: '⚕️', fa: 'صحی (نرس، فارمسی، لابراتوار)', ps: 'روغتیا (نرس، درملتون، لابراتوار)', en: 'Health (nurse, pharmacy, lab)', g: 'pro' },
   { id: 'other',     icon: '➕', fa: 'کار دیگر',     ps: 'بل کار',        en: 'Other work' }
 ];
 
@@ -2214,7 +2252,7 @@ const LANDMARKS = [
 ].map(([fa, ps, en]) => ({ fa, ps, en }));
 
 // Pay guide: national averages from WFP market monitoring, autumn 2026 (afghani per day)
-const SKILLED = ['mason', 'painter', 'plumber', 'electric', 'carpenter', 'welder', 'tiler', 'driver', 'cook', 'tailor', 'plaster'];
+const SKILLED = ['mason', 'painter', 'plumber', 'electric', 'carpenter', 'welder', 'tiler', 'driver', 'cook', 'tailor', 'plaster', 'mechanic', 'engineer', 'teacher', 'office', 'health'];
 const PAY_BASE = { unskilled: 300, skilled: 650 };
 /* STRINGS-END */
 
@@ -2425,6 +2463,12 @@ const ICONS = {
   garden: '<path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/>',
   tailor: '<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 19M8.5 15.5L20 5"/>',
   plaster: '<rect x="3" y="4" width="18" height="8" rx="1.5"/><path d="M12 12v6M9 20h6"/><path d="M6 8c2-1.2 4 1.2 6 0s4 1.2 6 0"/>',
+  mechanic: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  sales: '<path d="M3 4h2l2.5 11h10L20 8H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/>',
+  engineer: '<path d="M4 20L20 4v16z"/><path d="M9 15h5v-5"/>',
+  teacher: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20l4-4 4 4M7 9h6M7 12h9"/>',
+  office: '<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/>',
+  health: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
   other: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
   people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 5a3 3 0 0 1 0 6M21 20c0-2.5-1.5-4.2-3.5-4.8"/>',
   pin: '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
@@ -2670,12 +2714,14 @@ function demoStore() {
       demo.save();
       return next;
     },
-    async countWorkers(trade, area, prov) { return (await this.listWorkersPublic(trade, area, prov, 0, 1e9)).length; },
-    async listWorkersPublic(trade, area, prov, offset, limit) {
+    async countWorkers(trade, area, prov, plan) { return (await this.listWorkersPublic(trade, area, prov, 0, 1e9, plan)).length; },
+    async fullJobs() { return demo.load().fullJobs || []; },
+    async listWorkersPublic(trade, area, prov, offset, limit, plan) {
       await wait(200);
       const d = demo.load(), cutoff = Date.now() - 30 * 864e5, from = offset || 0;
       return d.workers.filter(w => w.listed && w.active && new Date(w.last_active || w.created_at).getTime() > cutoff &&
-          (!trade || (w.trades || []).indexOf(trade) !== -1) && (!area || w.area === area) && (!prov || (w.province || 'kabul') === prov))
+          (!trade || (w.trades || []).indexOf(trade) !== -1) && (!area || w.area === area) && (!prov || (w.province || 'kabul') === prov) &&
+          matchesPlan(plan, w.trades, (w.other_work || '') + ' ' + (w.intro || '')))
         .sort((a, b) => (a.last_viewed_at ? 1 : 0) - (b.last_viewed_at ? 1 : 0) || (a.last_viewed_at || '').localeCompare(b.last_viewed_at || '') || (b.last_active || '').localeCompare(a.last_active || ''))
         .map(w => ({ id: w.id, name: w.name, trades: w.trades, area: w.area, joined: w.created_at, last_active: w.last_active || w.created_at, other_work: w.other_work || null, voice_id: w.voice_id || null,
           experience: w.experience || null, intro: w.intro || null, own_tools: w.own_tools === undefined ? null : w.own_tools, kara_checked: !!w.kara_checked_at,
@@ -2889,9 +2935,15 @@ function liveStore() {
     closeMyJob: (id, token, outcome) => call('/rest/v1/rpc/close_my_job', { method: 'POST', body: { p_id: id, p_token: token, p_outcome: outcome } }),
     showMyJobAgain: (id, token) => call('/rest/v1/rpc/show_my_job_again', { method: 'POST', body: { p_id: id, p_token: token } }),
     registerWorker: w => call('/rest/v1/rpc/register_worker2', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_province: w.province || 'kabul', p_area_other: w.area === 'other' ? (w.area_other || null) : null, p_ad: w.ad_code || null, p_source: w.source, p_lang: w.lang, p_device: deviceId(), p_listed: !!w.listed, p_token: w.owner_token || null, p_other_work: w.other_work || null, p_voice_id: w.voice_id || null , p_experience: w.experience || null, p_intro: w.intro || null, p_own_tools: w.own_tools === undefined ? null : w.own_tools, p_photo_id: w.photo_id || null} }),
-    listWorkersPublic: (trade, area, prov, offset, limit) => call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null, p_offset: offset || 0, p_limit: limit || 200 } })
+    listWorkersPublic: (trade, area, prov, offset, limit, plan) => (plan
+      ? call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null, p_offset: offset || 0, p_limit: limit || 200, p_trade_any: plan.ids.length ? plan.ids : null, p_terms: plan.terms } })
+        .catch(e => { if (!e || e.code !== 'server') throw e; return call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null, p_offset: 0, p_limit: 200 } }).then(l => (l || []).filter(w => matchesPlan(plan, w.trades, (w.other_work || '') + ' ' + (w.intro || '')))); })
+      : call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null, p_offset: offset || 0, p_limit: limit || 200 } }))
       .catch(e => { if (offset) throw e; return call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null } }); }),   // 8.14: works before and after the database update
-    countWorkers: (trade, area, prov) => call('/rest/v1/rpc/count_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null } }),
+    countWorkers: (trade, area, prov, plan) => plan
+      ? call('/rest/v1/rpc/count_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null, p_trade_any: plan.ids.length ? plan.ids : null, p_terms: plan.terms } })
+      : call('/rest/v1/rpc/count_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null } }),
+    fullJobs: () => call('/rest/v1/rpc/full_jobs', { method: 'POST', body: {} }),
     answerWorkerFollowup: (token, answer) => call('/rest/v1/rpc/answer_worker_followup', { method: 'POST', body: { p_token: token, p_answer: answer } }),
     workerContact: id => call('/rest/v1/rpc/worker_contact', { method: 'POST', body: { p_worker: id, p_device: deviceId(), p_job_token: activeJobToken() } })
       .catch(e => { if (!e || e.code !== 'server') throw e; return call('/rest/v1/rpc/worker_contact', { method: 'POST', body: { p_worker: id, p_device: deviceId() } }); }),   // 8.15: works before and after the database update
@@ -3016,6 +3068,7 @@ function ensureJobs(force) {
   if (state.jobsProv !== jprov) { state.jobsProv = jprov; force = true; }   // 8.7: each province loads only its own jobs
   if (!force && (state.jobsError || (state.jobs && Date.now() - jobsLoadedAt < 180000))) return;
   state.loadingJobs = true; state.jobsError = false;
+  store.fullJobs().then(ids => { state.fullSet = new Set(Array.isArray(ids) ? ids : []); }).catch(() => { state.fullSet = new Set(); });   // 8.16
   store.listOpenJobs(jprov).then(list => {
     state.jobs = Array.isArray(list) ? list : [];
     refreshMyHeld();
@@ -3198,7 +3251,11 @@ function sceneEl(id) {
 // Each kind of work has its own colour (worker avatars and trade chips)
 const TRADE_COLOR = { labour: '#2F7D32', mason: '#B5482A', painter: '#1D4ED8', plumber: '#0E7490', electric: '#6D28D9', carpenter: '#8B5A2B',
   welder: '#475569', tiler: '#0F766E', driver: '#B45309', porter: '#57534E', cleaner: '#0369A1', cook: '#C2410C', guard: '#1E3A8A',
-  garden: '#15803D', tailor: '#BE185D', plaster: '#7C6A55', other: '#4B5563' };
+  garden: '#15803D', tailor: '#BE185D', plaster: '#7C6A55', mechanic: '#57534E', sales: '#C2410C', engineer: '#0F766E', teacher: '#7C3AED', office: '#334155', health: '#DC2626', other: '#4B5563' };
+// 8.16: a simple scene for the new kinds (their icon, large, on their colour)
+[['mechanic', '#ECE7E2'], ['sales', '#FBE9DF'], ['engineer', '#DDF1EE'], ['teacher', '#ECE6FB'], ['office', '#E5E9F0'], ['health', '#FBE4E4']].forEach(([id, bg]) => {
+  if (!SCENES[id]) SCENES[id] = [bg, '<rect y="128" width="358" height="22" fill="' + TRADE_COLOR[id] + '" opacity=".25"/><circle cx="179" cy="72" r="50" fill="#fff"/><g transform="translate(149 42) scale(2.5)" fill="none" stroke="' + TRADE_COLOR[id] + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[id] + '</g>'];
+});
 function tradeColor(id) { return TRADE_COLOR[id] || TRADE_COLOR.other; }
 /* ---------- Voice notes (version 8.1): record instead of typing, or as well ---------- */
 const VOICE_MAX = 30;
@@ -3407,6 +3464,61 @@ function matchJobsLink(w) {
 /* ---------- 8.4: stronger worker profiles ---------- */
 const EXP = ['lt1', 'y1_3', 'y3_10', 'y10p'];
 const FB_PAGE = 'https://www.facebook.com/1560365570489656';
+/* 8.16: smart search. Afghan words, spellings, Pashto and English for each kind of work; letters and spaces don't matter */
+const SYN = {
+  labour: 'کارگر روزمزد مزدور مزدوری کارگری شاگرد بیلدار labour labor worker helper کارګر',
+  mason: 'مستری گلکار بنا بنایی معمار خشت دیوار ساختمان سمنت mason builder construction معمار',
+  painter: 'رنگمال رنگ نقاش رنګمال painter paint',
+  plumber: 'نلدوان نل لوله لوله‌کش لوله کش پلمبر plumber pipe',
+  electric: 'برقکار برق برقی الکتریک سولر بریښنا electrician electric solar wiring',
+  carpenter: 'نجار درودگر چوب کابینت ترکاڼ carpenter wood cabinet',
+  welder: 'ویلدینگ ولدینگ جوشکار جوش آهنگر گاز welder welding',
+  tiler: 'کاشی کاشیکار سرامیک سنگکار سنگ موزاییک موزائیک tile tiler ceramic',
+  driver: 'دریور دریوری راننده رانندگی موتروان موتر چالان ډرایور driver drive',
+  porter: 'باربر حمال انتقال porter mover',
+  cleaner: 'صفاکار صافکاری نظافت پاککاری صفایی cleaner cleaning',
+  cook: 'آشپز اشپز آشپزی اشپزی پخته‌پز پخلی cook chef',
+  guard: 'چوکیدار چوکی‌دار گارد نگهبان محافظ سرایدار ساتونکی guard security',
+  garden: 'باغبان باغداری زراعت دهقان بزگر کشاورز garden farm farmer',
+  tailor: 'خیاط خیاطی درزی دوخت دوزندگی tailor sewing',
+  plaster: 'گچکار گچ راویز کناف plaster',
+  mechanic: 'میکانیک میخانیک مستری موتر ترمیم موتر mechanic repair',
+  sales: 'فروشنده فروشات فروشندگی دکان دوکان کمک دکان شاگرد دکان ویزیتور بازاریاب sales seller shop',
+  engineer: 'انجنیر انجینیر انجینئر مهندس سیول ساختمانی معادن engineer',
+  teacher: 'معلم استاد مدرس آموزگار تدریس ښوونکی teacher tutor',
+  office: 'دفتر دفتری اداری کمپیوتر کامپیوتر کمپیوټر تایپ حسابدار حساب داری محاسب منشی مدیر مدیریت لوجستیک برنامه نویس گرافیک office admin computer accountant secretary',
+  health: 'صحی نرس نرسنگ پرستار فارمسی فارمسیست دواخانه لابرانت لابراتوار داکتر واکسیناتور قابله nurse pharmacy pharmacist lab doctor'
+};
+function normFa(v) {
+  return String(v || '').toLowerCase().replace(/[\s\u200c\u200d\u200e\u200f\u0640-]+/g, '')
+    .replace(/ي/g, 'ی').replace(/ى/g, 'ی').replace(/ئ/g, 'ی').replace(/ك/g, 'ک').replace(/[ۀة]/g, 'ه').replace(/[أإآ]/g, 'ا').replace(/ؤ/g, 'و')
+    .replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+}
+const SYN_N = {}; Object.keys(SYN).forEach(id => { SYN_N[id] = SYN[id].split(/\s+/).filter(Boolean).map(normFa).filter(w => w.length >= 2); });
+function searchPlan(q) {   // → kinds of work and words to look for; a word matches when either one contains the other
+  const words = String(q || '').split(/[\s،,]+/).map(normFa).filter(w => w.length >= 2);
+  if (!words.length) return null;
+  const ids = new Set(), terms = new Set(words);
+  words.forEach(w => Object.keys(SYN_N).forEach(id => {
+    const names = SYN_N[id].concat(['fa', 'ps', 'en'].map(l => normFa(tradeById(id)[l] || '')).filter(x => x.length >= 2));
+    if (names.some(n => n.indexOf(w) !== -1 || (w.length >= 3 && w.indexOf(n) !== -1))) { ids.add(id); SYN[id].split(/\s+/).forEach(x => { if (x.length >= 3) terms.add(x); }); }
+  }));
+  return { ids: Array.from(ids), terms: Array.from(terms).slice(0, 60), words };
+}
+function matchesPlan(plan, trades, text) {
+  if (!plan) return true;
+  if ((trades || []).some(id => plan.ids.indexOf(id) !== -1)) return true;
+  const tn = normFa(text);
+  return plan.terms.some(w => { const n = normFa(w); return n.length >= 2 && tn.indexOf(n) !== -1; });
+}
+function searchBox(id, value, placeholder, onSearch) {
+  let timer = null;
+  return h('div', { class: 'search-box' }, h('span', { class: 'sb-ico', 'aria-hidden': 'true' }, '🔍'),
+    h('input', { id, type: 'search', value: value || '', placeholder, autocomplete: 'off', 'aria-label': placeholder,
+      oninput: ev => { const v = ev.target.value; clearTimeout(timer); timer = setTimeout(() => onSearch(v), 350); } }),
+    value ? h('button', { class: 'sb-clear', type: 'button', 'aria-label': t('searchClear'), onclick: () => onSearch('') }, '×') : null);
+}
+
 function activeJobToken() { const m = myJobs().filter(x => x.token).slice(-1)[0]; return m ? m.token : null; }
 function normAfPhone(v) {   // like the database: Persian or Latin digits, 07…, 93…, +93… → +93XXXXXXXXX
   const d = String(v || '').replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[^0-9]/g, '');
@@ -3572,17 +3684,20 @@ function field(labelText, control, o) {
     opts.hint ? h('p', { class: 'hint' }, opts.hint) : null,
     opts.error ? h('p', { class: 'err', role: 'alert' }, opts.error) : null);
 }
-function tradeTiles(getSelected, onToggle, labelId) {
-  const grid = h('div', { class: 'tiles', role: 'group', 'aria-labelledby': labelId });
-  const sync = () => grid.querySelectorAll('.tile').forEach(x => x.setAttribute('aria-pressed', getSelected().indexOf(x.dataset.id) !== -1 ? 'true' : 'false'));
+function tradeTiles(getSelected, onToggle, labelId) {   // 8.16: hands-on work first, then professional and office work
+  const wrap = h('div', { class: 'tiles-wrap', role: 'group', 'aria-labelledby': labelId });
+  const g1 = h('div', { class: 'tiles' }), g2 = h('div', { class: 'tiles' });
+  wrap.append(h('p', { class: 'tiles-group' }, t('groupManual')), g1, h('p', { class: 'tiles-group' }, t('groupPro')), g2);
+  const sync = () => wrap.querySelectorAll('.tile').forEach(x => x.setAttribute('aria-pressed', getSelected().indexOf(x.dataset.id) !== -1 ? 'true' : 'false'));
   TRADES.forEach(tr => {
+    const grid = tr.g === 'pro' || tr.id === 'other' ? g2 : g1;
     grid.append(h('button', {
       type: 'button', class: 'tile', 'data-id': tr.id,
       'aria-pressed': getSelected().indexOf(tr.id) !== -1 ? 'true' : 'false',
       onclick: () => { onToggle(tr.id); sync(); }
     }, h('span', { class: 'ti', 'aria-hidden': 'true' }, svgIcon(tr.id)), h('span', null, tradeName(tr))));
   });
-  return grid;
+  return wrap;
 }
 function seg(options, get, set, labelId) {
   const wrap = h('div', { class: 'seg', role: 'group', 'aria-labelledby': labelId });
@@ -3651,6 +3766,7 @@ async function revealNumber(job) {
     const r = await store.jobContact(job.id);
     state.revealed[job.id] = { phone: r.phone, pref: r.pref || 'both' };
   } catch (e) {
+    if (e && e.code === 'full') (state.fullSet = state.fullSet || new Set()).add(job.id);
     toast(e && e.code === 'views' ? t('numberLimit') : e && e.code === 'closed' ? t('numberGone') : e && e.code === 'full' ? t('jobFull') : e && e.code === 'blockeddev' ? t('blockedDev') : t('errNetwork'));
     if (e && e.code === 'closed') jobsLoadedAt = 0;
   }
@@ -3658,6 +3774,9 @@ async function revealNumber(job) {
 }
 function contactActions(job) {
   const rev = state.revealed[job.id];
+  if (!rev && state.fullSet && state.fullSet.has(job.id)) {
+    return h('div', { class: 'job-actions' }, h('button', { class: 'btn btn-show btn-full', type: 'button', disabled: true }, t('jobFullBtn')));
+  }
   if (!rev) {
     return h('div', { class: 'job-actions' },
       h('button', { class: 'btn btn-show', type: 'button', disabled: state.revealing === job.id, onclick: () => revealNumber(job) },
@@ -3909,17 +4028,18 @@ function viewHome() {
 /* ---------- workers ready for work (two-sided) ---------- */
 let workersLoadedAt = 0;
 function ensureWorkers(force) {
-  const key = (state.wTrade || '') + '|' + (state.wArea || '') + '|' + (state.prov || '');
+  const key = (state.wTrade || '') + '|' + (state.wArea || '') + '|' + (state.prov || '') + '|' + (state.wQ || '');
   if (state.loadingWorkers) return;
   if (!force && state.workers && state.workersKey === key && Date.now() - workersLoadedAt < 60000) return;
   if (!force && state.workersError && state.workersKey === key) return;
   state.loadingWorkers = true; state.workersError = false; state.workersKey = key;
   const pv = state.prov === 'all' ? '' : state.prov;
-  store.countWorkers(state.wTrade, state.wArea, pv).then(n => { state.workersTotal = typeof n === 'number' ? n : null; }).catch(() => { state.workersTotal = null; });
+  const plan = searchPlan(state.wQ);
+  store.countWorkers(state.wTrade, state.wArea, pv, plan).then(n => { state.workersTotal = typeof n === 'number' ? n : null; }).catch(() => { state.workersTotal = null; });
   if (state.wTrade || state.wArea) store.countWorkers('', '', pv).then(n => { state.readyTotal = typeof n === 'number' ? n : null; state.readyKey = state.prov; }).catch(() => { state.readyTotal = null; });
   else state.readyKey = null;
   state.moreError = false;
-  store.listWorkersPublic(state.wTrade, state.wArea, pv, 0, WPAGE).then(list => {
+  store.listWorkersPublic(state.wTrade, state.wArea, pv, 0, WPAGE, plan).then(list => {
     state.workers = Array.isArray(list) ? list : []; workersLoadedAt = Date.now();
   }).catch(() => { state.workersError = true; })
     .then(() => { state.loadingWorkers = false; if (['workers', 'worker', 'home'].indexOf(route()) !== -1) refreshMain(); });
@@ -3929,7 +4049,7 @@ async function moreWorkers() {
   if (state.loadingMore || !state.workers) return;
   state.loadingMore = true; state.moreError = false; refreshMain();
   try {
-    const more = await store.listWorkersPublic(state.wTrade, state.wArea, state.prov === 'all' ? '' : state.prov, state.workers.length, WPAGE);
+    const more = await store.listWorkersPublic(state.wTrade, state.wArea, state.prov === 'all' ? '' : state.prov, state.workers.length, WPAGE, searchPlan(state.wQ));
     const seen = new Set(state.workers.map(w => w.id)), add = (Array.isArray(more) ? more : []).filter(w => !seen.has(w.id));
     state.workers = state.workers.concat(add);
     if (!add.length || more.length < WPAGE) state.workersTotal = state.workers.length;   // reached the end
@@ -4100,6 +4220,7 @@ function viewWorkers() {
       h('h1', { class: 'title' }, state.prov && state.prov !== 'all' ? t('workersTitleP', { p: provName(provById(state.prov)) }) : t('workersTitle')),
       h('button', { class: 'linkish', type: 'button', onclick: () => ensureWorkers(true) }, svgIcon('refresh'), t('refresh'))),
     h('p', { class: 'muted' }, t('workersIntro')),
+    searchBox('w-search', state.wQ, t('searchW'), v => { state.wQ = v.trim(); state.wTrade = ''; ensureWorkers(true); refreshMain('w-search'); }),   // 8.16
     h('div', { class: 'trade-chips', role: 'group', 'aria-label': t('allTrades') },
       h('button', { type: 'button', class: 'tchip', 'aria-pressed': state.wTrade ? 'false' : 'true', onclick: () => { state.wTrade = ''; ensureWorkers(); refreshMain(); } }, t('allTrades')),
       TRADES.map(tr => h('button', { type: 'button', class: 'tchip', 'data-id': tr.id, 'aria-pressed': state.wTrade === tr.id ? 'true' : 'false',
@@ -4110,7 +4231,7 @@ function viewWorkers() {
     state.workers && !state.loadingWorkers ? provNote(list.length) : null,
     state.workersError ? h('p', { class: 'note' }, t('errNetwork')) : null,
     !state.workers || state.loadingWorkers ? h('p', { class: 'muted' }, t('loading'))
-      : list.length ? h('div', null, list.map(workerCard)) : h('div', { class: 'empty' }, h('p', null, t('noWorkers'))),
+      : list.length ? h('div', null, list.map(workerCard)) : h('div', { class: 'empty' }, h('p', null, state.wQ ? t('searchNone', { q: state.wQ }) : t('noWorkers'))),
     state.workers && !state.loadingWorkers && list.length < workersTotalNow() ? (() => {
       const auto = 'IntersectionObserver' in window && !state.moreError;
       const end = h('div', { class: 'list-end' }, state.loadingMore ? h('p', { class: 'muted' }, t('loading'))
@@ -4257,7 +4378,8 @@ function viewJobs() {
   ensureJobs();
   if (!state.areaLoaded) { state.areaLoaded = true; if (!state.filterArea) state.filterArea = ls.get('kara-area', '') || ''; }
   let list = (state.jobs || []).filter(stillValid).filter(j => state.prov === 'all' || (j.province || 'kabul') === state.prov)
-    .filter(j => (!state.filterTrade || j.trade === state.filterTrade) && (!state.filterArea || j.area === state.filterArea));
+    .filter(j => (!state.filterTrade || j.trade === state.filterTrade) && (!state.filterArea || j.area === state.filterArea))
+    .filter(j => matchesPlan(searchPlan(state.jQ), [j.trade], (j.other_work || '') + ' ' + (j.details || '')));   // 8.16
   if (state.sortBy === 'pay') {
     const v = j => { const d = dailyEquivalent(j.wage, j.pay_unit, j.hours); return d === null ? -1 : d; };
     list = list.slice().sort((a, b) => v(b) - v(a));
@@ -4266,6 +4388,7 @@ function viewJobs() {
     h('div', { class: 'title-row' },
       h('h1', { class: 'title' }, t('jobsTitle', { p: !state.prov || state.prov === 'all' ? t('allAfghanistanShort') : provName(provById(state.prov)) })),
       h('button', { class: 'linkish', type: 'button', onclick: () => ensureJobs(true) }, svgIcon('refresh'), t('refresh'))),
+    searchBox('j-search', state.jQ, t('searchJ'), v => { state.jQ = v.trim(); state.filterTrade = ''; refreshMain('j-search'); }),   // 8.16
     h('div', { class: 'trade-chips', role: 'group', 'aria-label': t('allTrades') },
       h('button', { type: 'button', class: 'tchip', 'aria-pressed': state.filterTrade ? 'false' : 'true', onclick: () => { state.filterTrade = ''; refreshMain(); } }, t('allTrades')),
       TRADES.map(tr => h('button', { type: 'button', class: 'tchip', 'data-id': tr.id, 'aria-pressed': state.filterTrade === tr.id ? 'true' : 'false',
@@ -4487,8 +4610,15 @@ function viewRegister() {
         const tl = document.getElementById('r-tools-label'); if (tl && tl.firstChild) tl.firstChild.textContent = toolsLabelText(r.trades);
       }, 'r-trades-label'), { group: true, id: 'r-trades', error: e.trades }),
       (() => {
-        const f = field(t('otherWorkQ'), h('input', { id: 'r-other', type: 'text', maxlength: 30, value: r.other, oninput: ev => { r.other = ev.target.value; } }),
+        const sug = h('div', { class: 'suggest-row', id: 'r-suggest' });
+        const fill = () => {   // 8.16: «سیول انجنیر» → offer «انجنیر» with one tap; their own words stay
+          sug.replaceChildren(); const plan = searchPlan(r.other);
+          (plan ? plan.ids : []).filter(id => r.trades.indexOf(id) === -1 && SYN_N[id]).slice(0, 3).forEach(id => sug.append(h('button', { class: 'btn btn-quiet suggest-btn', type: 'button', 'data-suggest': id,
+            onclick: () => { r.trades.push(id); refreshMain('r-other'); } }, svgIcon(id), ' ', t('suggestPick', { t: tradeName(tradeById(id)) }))));
+        };
+        const f = field(t('otherWorkQ'), h('input', { id: 'r-other', type: 'text', maxlength: 30, value: r.other, oninput: ev => { r.other = ev.target.value; fill(); } }),
           { id: 'r-other', hint: t('otherWorkHint'), error: e.other });
+        f.append(sug); fill();
         f.id = 'r-other-field'; if (r.trades.indexOf('other') === -1) f.hidden = true;
         return f;
       })(),
