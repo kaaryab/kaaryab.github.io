@@ -3227,3 +3227,165 @@ begin
 end;
 $$;
 revoke all on function private.send_signup_alert(text) from public;
+
+-- =====================================================================
+-- Version 8.16 (22 Dec 2026): smart search and professional kinds of work.
+-- * Six new kinds: engineer, teacher, office & computer, health, shop & sales, mechanic. A worker who typed one of these
+--   under «other work» also gets the matching kind (their own words stay); a job typed that way gets that kind.
+-- * Search: the phone sends kinds of work and words (already widened with Afghan synonyms); the database matches them
+--   against kinds of work, typed work and the short line, ignoring spaces and Arabic/Persian letter variants.
+-- * Busy jobs: one tiny list of the jobs that reached today's limit, so their card can say so before anyone taps.
+-- =====================================================================
+create or replace function private.norm_txt(t text)
+returns text
+language sql
+immutable
+as $$
+  select lower(translate(regexp_replace(coalesce(t, ''), '[[:space:]‌‍‎‏ـ-]+', '', 'g'), 'يكۀةأإآىئؤ', 'یکههاااییو'));
+$$;
+
+create or replace function private.auto_trades(p_trades text[], p_other text)
+returns text[]
+language plpgsql
+immutable
+as $$
+declare
+  v text[] := coalesce(p_trades, '{}');
+begin
+  if p_other is not null and 'other' = any (v) and cardinality(v) < 16 then
+    if p_other ~* 'انجن|انجین|مهندس|engineer' and not ('engineer' = any (v)) then v := v || 'engineer'::text; end if;
+    if p_other ~* 'نرس|پرستار|فارمس|دواخانه|لابران|لابرات|داکتر|واکسین|قابله|صحی|nurse|pharmac|laborat|doctor' and not ('health' = any (v)) then v := v || 'health'::text; end if;
+    if p_other ~* 'معلم|مدرس|آموزگار|اموزگار|تدریس|ښوونک|teacher|tutor' and not ('teacher' = any (v)) then v := v || 'teacher'::text; end if;
+    if p_other ~* 'دفتر|اداری|کمپیوتر|کامپیوتر|کمپیوټر|تایپ|حساب ?دار|حسابدار|محاسب|منشی|مدیریت|برنامه ?نویس|دیتابیس|گرافیک|office|admin|account|computer|programm' and not ('office' = any (v)) then v := v || 'office'::text; end if;
+    if p_other ~* 'فروش|دکان|دوکان|ویزیتور|sales|shop' and not ('sales' = any (v)) then v := v || 'sales'::text; end if;
+    if p_other ~* 'میکانیک|میخانیک|مستری ?موتر|mechanic' and not ('mechanic' = any (v)) then v := v || 'mechanic'::text; end if;
+  end if;
+  return v;
+end;
+$$;
+
+create or replace function private.auto_job_trade(p_trade text, p_other text)
+returns text
+language sql
+immutable
+as $$
+  select case when p_trade = 'other' and p_other is not null then
+    case
+    when p_other ~* 'انجن|انجین|مهندس|engineer' then 'engineer'
+    when p_other ~* 'نرس|پرستار|فارمس|دواخانه|لابران|لابرات|داکتر|واکسین|قابله|صحی|nurse|pharmac|laborat|doctor' then 'health'
+    when p_other ~* 'معلم|مدرس|آموزگار|اموزگار|تدریس|ښوونک|teacher|tutor' then 'teacher'
+    when p_other ~* 'دفتر|اداری|کمپیوتر|کامپیوتر|کمپیوټر|تایپ|حساب ?دار|حسابدار|محاسب|منشی|مدیریت|برنامه ?نویس|دیتابیس|گرافیک|office|admin|account|computer|programm' then 'office'
+    when p_other ~* 'فروش|دکان|دوکان|ویزیتور|sales|shop' then 'sales'
+    when p_other ~* 'میکانیک|میخانیک|مستری ?موتر|mechanic' then 'mechanic'
+    else p_trade end
+  else p_trade end;
+$$;
+
+create or replace function private.workers_auto_trades()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  new.trades := private.auto_trades(new.trades, new.other_work);
+  return new;
+end;
+$$;
+drop trigger if exists workers_auto_trades on public.workers;
+drop trigger if exists zz_workers_auto_trades on public.workers;   -- zz: runs after the tidy-up triggers
+create trigger zz_workers_auto_trades before insert or update of trades, other_work on public.workers
+  for each row execute function private.workers_auto_trades();
+
+create or replace function private.jobs_auto_trade()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  new.trade := private.auto_job_trade(new.trade, new.other_work);
+  return new;
+end;
+$$;
+drop trigger if exists jobs_auto_trade on public.jobs;
+drop trigger if exists zz_jobs_auto_trade on public.jobs;
+create trigger zz_jobs_auto_trade before insert on public.jobs for each row execute function private.jobs_auto_trade();
+revoke execute on function private.workers_auto_trades(), private.jobs_auto_trade() from public, anon, authenticated;
+
+-- the profiles and open jobs that were already typed this way (safe to run again: only adds what is missing)
+update public.workers set trades = private.auto_trades(trades, other_work)
+ where 'other' = any (trades) and other_work is not null and private.auto_trades(trades, other_work) <> trades;
+update public.jobs set trade = private.auto_job_trade(trade, other_work)
+ where trade = 'other' and status = 'open' and private.auto_job_trade(trade, other_work) <> trade;
+
+-- search: any of the kinds of work, or any of the words in their typed work or short line
+create or replace function private.worker_matches(w public.workers, p_trade_any text[], p_terms text[])
+returns boolean
+language sql
+stable
+as $$
+  select (p_trade_any is null and p_terms is null)
+      or (p_trade_any is not null and w.trades && p_trade_any)
+      or (p_terms is not null and exists (
+            select 1 from unnest(p_terms) q
+             where char_length(private.norm_txt(q)) >= 2
+               and private.norm_txt(coalesce(w.other_work, '') || ' ' || coalesce(w.intro, '')) like '%' || private.norm_txt(q) || '%'));
+$$;
+
+create or replace function public.count_workers(p_trade text, p_area text, p_province text, p_trade_any text[], p_terms text[])
+returns integer
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select count(*)::int from public.workers w
+   where w.listed and w.active and w.last_active > now() - interval '30 days'
+     and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
+     and (coalesce(p_area, '') = '' or w.area = p_area)
+     and (coalesce(p_province, '') = '' or w.province = p_province)
+     and private.worker_matches(w, p_trade_any[1:30], p_terms[1:60]);
+$$;
+revoke all on function public.count_workers(text, text, text, text[], text[]) from public;
+grant execute on function public.count_workers(text, text, text, text[], text[]) to anon, authenticated;
+
+create or replace function public.list_workers(p_trade text, p_area text, p_province text, p_offset integer, p_limit integer, p_trade_any text[], p_terms text[])
+returns table (id uuid, name text, trades text[], area text, joined timestamptz, last_active timestamptz, other_work text, voice_id uuid,
+               experience text, intro text, own_tools boolean, kara_checked boolean, photo_id uuid, province text, area_other text)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select w.id, w.name, w.trades, w.area, w.created_at, w.last_active, w.other_work, w.voice_id,
+         w.experience, w.intro, w.own_tools, w.kara_checked_at is not null,
+         case when exists (select 1 from public.work_photos p where p.id = w.photo_id and p.approved) then w.photo_id end,
+         w.province, w.area_other
+    from public.workers w
+   where w.listed and w.active and w.last_active > now() - interval '30 days'
+     and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
+     and (coalesce(p_area, '') = '' or w.area = p_area)
+     and (coalesce(p_province, '') = '' or w.province = p_province)
+     and private.worker_matches(w, p_trade_any[1:30], p_terms[1:60])
+   order by w.last_viewed_at asc nulls first, w.last_active desc, w.id
+   limit least(greatest(coalesce(p_limit, 200), 1), 200) offset least(greatest(coalesce(p_offset, 0), 0), 10000);
+$$;
+revoke all on function public.list_workers(text, text, text, integer, integer, text[], text[]) from public;
+grant execute on function public.list_workers(text, text, text, integer, integer, text[], text[]) to anon, authenticated;
+
+-- busy jobs: the ids of open jobs whose number reached today's limit (15 phones per worker needed)
+create or replace function public.full_jobs()
+returns json
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce(json_agg(j.id), '[]'::json) from public.jobs j
+   where j.status = 'open' and not j.held
+     and (select count(distinct coalesce(c.device, c.ip_hash)) from public.contact_reveals c
+           where c.job_id = j.id and c.created_at > now() - interval '1 day') >= 15 * greatest(coalesce(j.workers_needed, 1), 1);
+$$;
+revoke all on function public.full_jobs() from public;
+grant execute on function public.full_jobs() to anon, authenticated;
