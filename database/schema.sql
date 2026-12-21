@@ -2824,3 +2824,406 @@ as $$
 $$;
 revoke all on function public.list_workers(text, text, text, integer, integer) from public;
 grant execute on function public.list_workers(text, text, text, integer, integer) to anon, authenticated;
+
+-- =====================================================================
+-- Version 8.15 (22 Dec 2026): safety without extra steps.
+-- * Worker numbers: 3 a day per phone; 20 a day for a phone that has an active job (it shows its job's secret token).
+--   Opening the same worker again the same day is free. The old 2-argument call follows the same rule.
+-- * Job numbers: free for workers, but one job opens to at most 15 different phones per worker needed per day.
+-- * One-tap reports, only from a phone that really opened that number; 2 different phones hide a job or a profile
+--   until the team checks it. Workers report a caller's number from their own profile; 2 different workers block it,
+--   and a phone that opened the numbers of 2 workers who both reported harassment can no longer open numbers.
+-- * Network-marketing and "work in Iran / Turkey / Dubai" wording sends a job to the team's "To check".
+-- Nothing earlier is removed; old app versions keep working.
+-- =====================================================================
+alter table public.reports add column if not exists device text check (char_length(device) <= 64);
+alter table public.reports drop constraint if exists reports_reason_check;
+alter table public.reports add constraint reports_reason_check check (reason in ('fake_or_scam', 'not_paid', 'unsafe', 'asked_money', 'bothered', 'lied'));
+alter table public.workers add column if not exists hidden_reason text check (hidden_reason is null or hidden_reason in ('reports'));
+
+create table if not exists public.safety_reports (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  kind text not null check (kind in ('worker', 'caller')),
+  worker_id uuid references public.workers (id) on delete cascade,
+  caller_phone text check (caller_phone is null or caller_phone ~ '^\+93[0-9]{9}$'),
+  reporter_worker uuid references public.workers (id) on delete cascade,
+  reason text not null check (reason in ('asked_money', 'bothered', 'lied')),
+  device text check (char_length(device) <= 64),
+  handled_at timestamptz
+);
+create index if not exists safety_reports_worker on public.safety_reports (worker_id);
+create index if not exists safety_reports_caller on public.safety_reports (caller_phone);
+alter table public.safety_reports enable row level security;
+drop policy if exists "team reads safety reports" on public.safety_reports;
+create policy "team reads safety reports" on public.safety_reports for select to authenticated using (private.is_admin());
+drop policy if exists "team updates safety reports" on public.safety_reports;
+create policy "team updates safety reports" on public.safety_reports for update to authenticated using (private.is_admin()) with check (private.is_admin());
+revoke all on public.safety_reports from anon, authenticated;
+grant select, update on public.safety_reports to authenticated;
+
+create table if not exists public.blocked_devices (
+  device text primary key check (char_length(device) <= 64),
+  created_at timestamptz not null default now(),
+  reason text check (char_length(reason) <= 200)
+);
+alter table public.blocked_devices enable row level security;
+drop policy if exists "team manages blocked devices" on public.blocked_devices;
+create policy "team manages blocked devices" on public.blocked_devices for all to authenticated using (private.is_admin()) with check (private.is_admin());
+revoke all on public.blocked_devices from anon, authenticated;
+grant select, insert, delete on public.blocked_devices to authenticated;
+create index if not exists worker_reveals_device_time on public.worker_reveals (device, created_at);
+alter table public.worker_reveals add column if not exists with_job boolean not null default false;   -- opened by a phone that showed an active job's token (an employer we can reach by phone)
+create index if not exists contact_reveals_job_time on public.contact_reveals (job_id, created_at);
+
+-- a phone number typed by a worker: Persian or Latin digits, 07…, 93…, +93… → +93XXXXXXXXX (or null)
+create or replace function private.norm_af_phone(p text)
+returns text
+language sql
+immutable
+as $$
+  select case when d ~ '^07[0-9]{8}$' then '+93' || substr(d, 2)
+              when d ~ '^7[0-9]{8}$' then '+93' || d
+              when d ~ '^937[0-9]{8}$' then '+' || d
+              when d ~ '^00937[0-9]{8}$' then '+' || substr(d, 3) end
+    from (select regexp_replace(translate(coalesce(p, ''), '۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩', '01234567890123456789'), '[^0-9]', '', 'g') as d) x;
+$$;
+
+-- worker numbers: the new rule (3 a day; 20 with an active job's token)
+create or replace function public.worker_contact(p_worker uuid, p_device text, p_job_token uuid)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  w record;
+  v_dev text := left(nullif(p_device, ''), 64);
+  v_ip text := public.client_ip_hash();
+  v_cap int := 3;
+begin
+  select id, phone into w from public.workers
+   where id = p_worker and listed and active and last_active > now() - interval '30 days';
+  if not found then
+    raise exception 'worker_gone';
+  end if;
+  if v_dev is not null and exists (select 1 from public.blocked_devices where device = v_dev) then
+    raise exception 'blocked_device';
+  end if;
+  if p_job_token is not null and exists (select 1 from public.jobs where owner_token = p_job_token and status = 'open'
+                                             and created_at > now() - interval '30 days') then
+    v_cap := 20;
+  end if;
+  if (select count(*) from public.worker_reveals where ip_hash = v_ip and created_at > now() - interval '1 hour') >= 1500
+     or (v_dev is not null and (select count(*) from public.worker_reveals where device = v_dev and created_at > now() - interval '1 hour') >= 20) then
+    raise exception 'too_many_views';
+  end if;
+  if v_dev is null or not exists (select 1 from public.worker_reveals where device = v_dev and worker_id = p_worker and created_at > now() - interval '1 day') then
+    if v_dev is null or (select count(distinct worker_id) from public.worker_reveals where device = v_dev and created_at > now() - interval '1 day') >= v_cap then
+      raise exception '%', case when v_cap = 3 then 'need_job' else 'too_many_views' end;
+    end if;
+  end if;
+  insert into public.worker_reveals (worker_id, device, ip_hash, with_job) values (p_worker, v_dev, v_ip, v_cap = 20);
+  update public.workers set last_viewed_at = now() where id = p_worker;
+  if random() < 0.02 then
+    delete from public.worker_reveals where created_at < now() - interval '60 days';
+  end if;
+  return json_build_object('phone', w.phone);
+end;
+$$;
+revoke all on function public.worker_contact(uuid, text, uuid) from public;
+grant execute on function public.worker_contact(uuid, text, uuid) to anon, authenticated;
+-- the old call (phones with the previous app, or anyone calling the API directly) follows the same rule, without a job
+create or replace function public.worker_contact(p_worker uuid, p_device text)
+returns json
+language sql
+security definer
+set search_path = public
+as $$ select public.worker_contact(p_worker, p_device, null::uuid); $$;
+revoke all on function public.worker_contact(uuid, text) from public;
+grant execute on function public.worker_contact(uuid, text) to anon, authenticated;
+
+-- job numbers: free for workers, but at most 15 different phones per worker needed per day
+create or replace function public.job_contact(p_job uuid, p_device text)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  j record;
+  v_dev text := left(nullif(p_device, ''), 64);
+  v_ip text := public.client_ip_hash();
+begin
+  select id, employer_phone, contact_pref, workers_needed into j from public.jobs
+   where id = p_job and status = 'open' and not held and public.job_showing_until(shown_at, when_day) > now();
+  if not found then
+    raise exception 'job_closed';
+  end if;
+  if v_dev is not null and exists (select 1 from public.blocked_devices where device = v_dev) then
+    raise exception 'blocked_device';
+  end if;
+  if (v_dev is not null and (select count(*) from public.contact_reveals
+        where device = v_dev and created_at > now() - interval '1 hour') >= 40)
+     or (select count(*) from public.contact_reveals
+        where ip_hash = v_ip and created_at > now() - interval '1 hour') >= 3000 then
+    raise exception 'too_many_views';
+  end if;
+  if (v_dev is null or not exists (select 1 from public.contact_reveals where job_id = p_job and device = v_dev and created_at > now() - interval '1 day'))
+     and (select count(distinct coalesce(device, ip_hash)) from public.contact_reveals
+           where job_id = p_job and created_at > now() - interval '1 day') >= 15 * greatest(coalesce(j.workers_needed, 1), 1) then
+    raise exception 'job_full';
+  end if;
+  insert into public.contact_reveals (job_id, device, ip_hash) values (p_job, v_dev, v_ip);
+  if random() < 0.02 then
+    delete from public.contact_reveals where created_at < now() - interval '30 days';
+  end if;
+  return json_build_object('phone', j.employer_phone, 'pref', j.contact_pref);
+end;
+$$;
+revoke all on function public.job_contact(uuid, text) from public;
+grant execute on function public.job_contact(uuid, text) to anon, authenticated;
+
+-- one-tap report on a job, only from a phone that opened its number; 2 different phones hide it for the team to check
+create or replace function public.report_job2(p_job uuid, p_reason text, p_device text)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_dev text := left(nullif(p_device, ''), 64);
+  v_hidden boolean := false;
+begin
+  if v_dev is null or p_reason not in ('asked_money', 'bothered', 'lied') then
+    raise exception 'bad_report';
+  end if;
+  if not exists (select 1 from public.contact_reveals where job_id = p_job and device = v_dev) then
+    raise exception 'not_contacted';
+  end if;
+  if exists (select 1 from public.reports where job_id = p_job and device = v_dev) then
+    return json_build_object('ok', true, 'hidden', false);
+  end if;
+  insert into public.reports (job_id, reason, device) values (p_job, p_reason, v_dev);
+  if (select count(distinct device) from public.reports where job_id = p_job and device is not null) >= 2 then
+    update public.jobs set held = true, hold_reason = 'reports' where id = p_job and status = 'open' and not held;
+    v_hidden := found;
+  end if;
+  return json_build_object('ok', true, 'hidden', v_hidden);
+end;
+$$;
+revoke all on function public.report_job2(uuid, text, text) from public;
+grant execute on function public.report_job2(uuid, text, text) to anon, authenticated;
+
+-- one-tap report on a worker profile, only from a phone that opened that worker's number; 2 different phones hide it
+create or replace function public.report_worker(p_worker uuid, p_reason text, p_device text)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_dev text := left(nullif(p_device, ''), 64);
+  v_hidden boolean := false;
+begin
+  if v_dev is null or p_reason not in ('asked_money', 'bothered', 'lied') then
+    raise exception 'bad_report';
+  end if;
+  if not exists (select 1 from public.worker_reveals where worker_id = p_worker and device = v_dev) then
+    raise exception 'not_contacted';
+  end if;
+  if exists (select 1 from public.safety_reports where kind = 'worker' and worker_id = p_worker and device = v_dev) then
+    return json_build_object('ok', true, 'hidden', false);
+  end if;
+  if (select count(*) from public.safety_reports where created_at > now() - interval '1 hour') >= 300 then
+    raise exception 'too_many_reports';
+  end if;
+  insert into public.safety_reports (kind, worker_id, reason, device) values ('worker', p_worker, p_reason, v_dev);
+  if (select count(distinct device) from public.safety_reports where kind = 'worker' and worker_id = p_worker and device is not null) >= 2 then
+    update public.workers set active = false, hidden_reason = 'reports' where id = p_worker and active;
+    v_hidden := found;
+  end if;
+  return json_build_object('ok', true, 'hidden', v_hidden);
+end;
+$$;
+revoke all on function public.report_worker(uuid, text, text) from public;
+grant execute on function public.report_worker(uuid, text, text) to anon, authenticated;
+
+-- «کسی اذیتتان کرد؟»: a worker reports a caller's number from their own phone (their token)
+create or replace function public.report_caller(p_token uuid, p_phone text, p_reason text, p_device text)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_me record;
+  v_phone text := private.norm_af_phone(p_phone);
+  v_dev text := left(nullif(p_device, ''), 64);
+  v_workers int;
+begin
+  select id, phone into v_me from public.workers where owner_token = p_token;
+  if not found then
+    raise exception 'not_worker';
+  end if;
+  if v_phone is null or v_phone = v_me.phone or coalesce(p_reason, '') not in ('asked_money', 'bothered', 'lied') then
+    raise exception 'bad_phone';
+  end if;
+  if exists (select 1 from public.safety_reports where kind = 'caller' and reporter_worker = v_me.id and caller_phone = v_phone) then
+    return json_build_object('ok', true, 'blocked', false);
+  end if;
+  if (select count(*) from public.safety_reports where kind = 'caller' and reporter_worker = v_me.id and created_at > now() - interval '1 day') >= 5 then
+    raise exception 'too_many_reports';
+  end if;
+  insert into public.safety_reports (kind, caller_phone, reporter_worker, reason, device) values ('caller', v_phone, v_me.id, p_reason, v_dev);
+  select count(distinct reporter_worker) into v_workers from public.safety_reports where kind = 'caller' and caller_phone = v_phone;
+  if v_workers >= 2 then
+    insert into public.blocked_phones (phone, reason) values (v_phone, 'reported by ' || v_workers || ' workers') on conflict (phone) do nothing;
+    update public.jobs set held = true, hold_reason = 'reports' where employer_phone = v_phone and status = 'open' and not held;
+  end if;
+  -- an anonymous phone (no job, so no number we know) that opened the numbers of 2 different workers who then reported
+  -- the SAME caller number (within 14 days): very likely that caller's own phone, so it can no longer open numbers
+  insert into public.blocked_devices (device, reason)
+    select r.device, 'opened the numbers of 2 workers who reported the same caller'
+      from public.worker_reveals r
+      join public.safety_reports s on s.kind = 'caller' and s.reporter_worker = r.worker_id
+                                  and r.created_at between s.created_at - interval '14 days' and s.created_at
+     where r.device is not null and not r.with_job
+     group by r.device, s.caller_phone
+    having count(distinct r.worker_id) >= 2
+    on conflict (device) do nothing;
+  return json_build_object('ok', true, 'blocked', v_workers >= 2);
+end;
+$$;
+revoke all on function public.report_caller(uuid, text, text, text) from public;
+grant execute on function public.report_caller(uuid, text, text, text) to anon, authenticated;
+
+-- for the safety card: how many numbers or phones were blocked this week (a number, nothing else)
+create or replace function public.safety_stats()
+returns json
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select json_build_object('blocked_week',
+    (select count(*) from public.blocked_phones where created_at > now() - interval '7 days')
+  + (select count(*) from public.blocked_devices where created_at > now() - interval '7 days'));
+$$;
+revoke all on function public.safety_stats() from public;
+grant execute on function public.safety_stats() to anon, authenticated;
+
+-- network marketing and work-abroad wording: to the team's "To check" (👀), like the soft money words
+create or replace function private.soft_money_words(t text)
+returns boolean
+language sql
+immutable
+as $$
+  select coalesce(t, '') ~* ('کمیشن|کمیسیون|کمېشن|پاسپورت|پیش ?‌?پرداخت|ودیعه|فیس|\mcommission|\mpassport|\madvance\M|\mdeposit|\mfees?\M'
+    || '|بازاریابی ?‌?(ی )?شبکه|نت ?‌?ورک ?‌?مارکت|نتورک|تیم ?پویا|کسب ?درآمد ?(بالا|نامحدود|عالی)|درآمد ?نامحدود|network ?marketing|\mmlm\M|direct ?selling'
+    || '|کار ?در ?(ایران|ترکیه|دبی|دوبی|امارات|پاکستان)|(ایران|ترکیه|دبی|دوبی|امارات)ی? ?(می‌?فرستیم|اعزام)');
+$$;
+
+-- Alert emails as in 8.13, plus new reports in the To do line
+create or replace function private.send_signup_alert(p_to text default 'karajobs.media@gmail.com')
+returns text
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  st record; v_key text; v_since timestamptz; v_now timestamptz := now();
+  nw int; nj int; v_subject text; v_html text; w record; j record; v_result text;
+  v_batch int; v_wait int; v_oldest timestamptz; v_held boolean;
+  v_photos int; v_check int; v_todo text; v_reports int;
+begin
+  select * into st from private.alert_state where id = 1 for update;
+  if st.day <> current_date then
+    update private.alert_state set day = current_date, sent_today = 0 where id = 1;
+    st.sent_today := 0;
+  end if;
+  if st.sent_today >= 90 then
+    update private.alert_state set last_result = 'daily cap reached' where id = 1;
+    return 'daily cap reached';
+  end if;
+  v_since := st.last_sent_at;
+  select count(*) into nw from public.workers where created_at > v_since and created_at <= v_now;
+  select count(*) into nj from public.jobs where created_at > v_since and created_at <= v_now;
+  if nw = 0 and nj = 0 then
+    return 'nothing new';
+  end if;
+  -- 8.12: wait until enough people have joined, unless a held job needs the team or someone has waited a day
+  v_batch := greatest(1, coalesce(nullif(private.setting('alert_batch'), '')::int, 10));
+  v_wait := greatest(1, coalesce(nullif(private.setting('alert_max_wait_hours'), '')::int, 24));
+  select least((select min(created_at) from public.workers where created_at > v_since and created_at <= v_now),
+               (select min(created_at) from public.jobs where created_at > v_since and created_at <= v_now)) into v_oldest;
+  v_held := exists (select 1 from public.jobs where created_at > v_since and created_at <= v_now and held and hold_reason is not null);
+  if nw + nj < v_batch and not v_held and v_oldest > v_now - make_interval(hours => v_wait) then
+    return 'waiting: ' || (nw + nj) || ' of ' || v_batch;
+  end if;
+  begin
+    select decrypted_secret into v_key from vault.decrypted_secrets where name = 'resend_api_key' limit 1;
+  exception when others then v_key := null;
+  end;
+  if v_key is null or v_key = '' then
+    update private.alert_state set last_result = 'no key in Vault (resend_api_key)' where id = 1;
+    return 'no key in Vault (resend_api_key)';
+  end if;
+  v_subject := 'Kara: ' || nw || ' new worker' || case when nw = 1 then '' else 's' end || ', ' || nj || ' new job' || case when nj = 1 then '' else 's' end;
+  v_html := '<div style="font-family:Arial,sans-serif;font-size:14px;color:#111">'
+    || '<p><b>' || private.html_text(v_subject) || '</b> since ' || to_char(v_since at time zone 'Asia/Kabul', 'DD Mon HH24:MI') || ' (Kabul time).</p>';
+  if nw > 0 then
+    v_html := v_html || '<p><b>Workers</b></p><ul>';
+    for w in select member_no, name, trades, other_work, province, area, area_other, listed from public.workers
+              where created_at > v_since and created_at <= v_now order by created_at limit 40 loop
+      v_html := v_html || '<li>No. ' || coalesce(w.member_no::text, '?') || ' · ' || private.html_text(w.name) || ' · '
+        || private.html_text(array_to_string(array_replace(w.trades, 'other', coalesce('other: ' || w.other_work, 'other')), ', ')) || ' · ' || private.html_text(coalesce(w.province, 'kabul')) || ' / '
+        || private.html_text(case when w.area = 'other' then coalesce(w.area_other, 'other') else w.area end)
+        || case when w.listed then '' else ' · team only' end || '</li>';
+    end loop;
+    if nw > 40 then v_html := v_html || '<li>… and ' || (nw - 40) || ' more</li>'; end if;
+    v_html := v_html || '</ul>';
+  end if;
+  if nj > 0 then
+    v_html := v_html || '<p><b>Jobs</b></p><ul>';
+    for j in select job_no, trade, other_work, province, area, area_other, workers_needed, held, hold_reason, check_words from public.jobs
+              where created_at > v_since and created_at <= v_now order by created_at limit 40 loop
+      v_html := v_html || '<li>#' || coalesce(j.job_no::text, '?') || ' · ' || private.html_text(case when j.trade = 'other' then coalesce(j.other_work, 'other') else j.trade end)
+        || ' × ' || coalesce(j.workers_needed, 1) || ' · ' || private.html_text(coalesce(j.province, 'kabul')) || ' / '
+        || private.html_text(case when j.area = 'other' then coalesce(j.area_other, 'other') else j.area end)
+        || case when j.held and j.hold_reason = 'money_words' then ' · <b style="color:#9B1C1C">HELD: mentions fees/visa, check it</b>'
+                when j.held then ' · <b>held for checking</b>'
+                when j.check_words then ' · 👀 take a quick look' else '' end || '</li>';
+    end loop;
+    if nj > 40 then v_html := v_html || '<li>… and ' || (nj - 40) || ' more</li>'; end if;
+    v_html := v_html || '</ul>';
+  end if;
+  -- 8.13: one line with what waits for the team (counts only)
+  select count(*) into v_photos from public.workers wk join public.work_photos ph on ph.id = wk.photo_id where not ph.approved;
+  select count(*) into v_check from public.jobs where status = 'open' and (held or coalesce(check_words, false) or not coalesce(verified, true));
+  select (select count(*) from public.reports where device is not null and created_at > v_since)
+       + (select count(*) from public.safety_reports where created_at > v_since) into v_reports;
+  v_todo := concat_ws(' · ',
+    case when v_reports > 0 then v_reports || ' new report' || case when v_reports = 1 then '' else 's' end end,
+    case when v_photos > 0 then v_photos || ' work photo' || case when v_photos = 1 then '' else 's' end || ' to check' end,
+    case when v_check > 0 then v_check || ' job' || case when v_check = 1 then '' else 's' end || ' to check' end);
+  if v_todo <> '' then
+    v_html := v_html || '<p><b>To do:</b> ' || private.html_text(v_todo) || ' (see the To do tab)</p>';
+  end if;
+  v_html := v_html || '<p><a href="https://karajobs.org/#admin">Open the team view</a> to see details and phone numbers.</p>'
+    || '<p style="color:#777;font-size:12px">Kara sends this when ' || v_batch || ' people have joined, at once when a job is held for checking, or after ' || v_wait || ' hours if fewer joined. No phone numbers are put in emails.</p></div>';
+  begin
+    perform net.http_post(
+      url := 'https://api.resend.com/emails',
+      body := jsonb_build_object('from', 'Kara alerts <alerts@karajobs.org>', 'to', jsonb_build_array(p_to), 'subject', v_subject, 'html', v_html),
+      headers := jsonb_build_object('Authorization', 'Bearer ' || v_key, 'Content-Type', 'application/json'));
+    v_result := 'sent: ' || v_subject;
+  exception when others then
+    update private.alert_state set last_result = 'could not send (is pg_net switched on?): ' || left(sqlerrm, 120) where id = 1;
+    return 'could not send (is pg_net switched on?)';
+  end;
+  update private.alert_state set last_sent_at = v_now, sent_today = sent_today + 1, last_result = v_result where id = 1;
+  return v_result;
+end;
+$$;
+revoke all on function private.send_signup_alert(text) from public;
