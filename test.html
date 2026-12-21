@@ -681,7 +681,45 @@ select[disabled]{opacity:.55}
 .badge-bar i{display:block;height:100%;background:var(--brand);border-radius:999px}
 .badge-missing{margin:0 0 10px}
 .fu-card{background:var(--lapis-tint);border:1.5px solid var(--brand);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
-.more-workers{display:block;width:100%;margin:8px 0 16px}.list-end{min-height:24px;text-align:center}
+.more-workers{display:block;width:100%;margin:8px 0 16px}
+/* 8.15: blue patterned cards for jobs and workers, a white number button, every kind of work as a chip, nothing cut off */
+article.job{background:#172F6E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='.07' stroke-width='1.5'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3C/g%3E%3C/svg%3E") center/96px repeat;border:none;color:#fff;box-shadow:0 12px 30px rgba(23,47,110,.22);border-radius:22px;overflow:hidden}
+article.job .job-title,article.job .pc-name,article.job h3{color:#fff}
+article.job .pc-sub,article.job .muted,article.job .small,article.job .hint{color:#C9D4F2}
+article.job .pc-stats{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
+article.job .pc-stat{border-color:rgba(255,255,255,.14);background:transparent}
+article.job .pc-k{color:#AFC0EA}
+article.job .pc-v{color:#fff;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45;overflow-wrap:anywhere}
+article.job .chip{background:rgba(255,255,255,.12);color:#fff;border-color:transparent}
+article.job .chip.active{background:rgba(52,199,89,.22);color:#A7F3C0}
+article.job p,article.job .w-intro,article.job .w-auto{color:#E6ECFA}
+article.job a:not(.btn),article.job .linkish,article.job .map-link{color:#DCE6FF}
+article.job .btn-show{background:#FFFFFF;color:#172F6E;border-color:#FFFFFF;font-weight:800}
+article.job .btn-show .ico,article.job .btn-show svg{color:#172F6E}
+article.job .btn-call{background:#FFFFFF;color:#172F6E;border-color:#FFFFFF}
+article.job .btn-quiet,article.job .btn-speak,article.job .btn-voice{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+article.job .reveal-num{color:#fff}
+article.job .pc-index{background:#F2C14E;color:#172F6E}
+article.job .badge.ok{background:rgba(52,199,89,.22);color:#9BF5BE;font-weight:800;font-size:.95rem;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(155,245,190,.6)}
+article.job .badge.ok .ico,article.job .badge.ok svg{color:#9BF5BE}
+.trade-row{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}
+.tchip-mini{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.55);color:#fff;font-weight:800;font-size:.85rem;border-radius:999px;padding:3px 11px;line-height:1.6}
+.tchip-mini .ti .ico,.tchip-mini .ti svg{width:15px;height:15px;color:#fff}
+.report-line{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin:10px 0 0;padding:9px 12px;border-radius:12px;background:#FDECEC;color:#7A1C1C;font:inherit;font-weight:700;border:none;cursor:pointer;text-align:start}
+.report-line b{background:#B42318;color:#fff;border-radius:999px;padding:5px 12px;font-size:.9rem;white-space:nowrap}
+.nudge-card{margin:10px 0 0;padding:12px;border-radius:14px;background:#FFFFFF;color:#172F6E}
+.nudge-card .nudge-q{color:#172F6E;font-weight:800;margin:0 0 8px}
+.nudge-card .btn-primary{background:#172F6E;color:#fff}
+.nudge-card .btn-quiet{background:#EEF2FB;color:#172F6E;border-color:#EEF2FB}
+.safety-card{background:var(--surface);border:1.5px solid var(--line-2);border-radius:16px;padding:14px;margin:10px 0;text-align:start}
+.safety-title{font-weight:800;font-size:1.1rem;margin:0 0 6px}
+.safe-row{border-radius:12px;padding:9px 12px;margin:6px 0;line-height:1.7}
+.safe-row.money{background:#FFF4E5;color:#5A3A00}.safe-row.bother{background:#FDECEC;color:#7A1C1C}.safe-row.never{background:#EAF2FF;color:#172F6E}
+.rep-choices{display:grid;gap:10px;margin:12px 0}.rep-choice{font-size:1.05rem;padding:14px}
+.bother-input{width:100%;font-size:1.15rem;padding:12px;border:1.5px solid var(--line-2);border-radius:12px;direction:ltr;text-align:left;background:var(--surface);color:var(--ink)}
+.bother-btn{margin:6px 0}
+.fb-follow{display:inline-block;margin-top:16px;color:#1877F2;font-weight:700}
+.list-end{min-height:24px;text-align:center}
 .todo-sec{margin:18px 0 8px}.todo-sec h2{font-size:1.05rem;margin:0 0 8px}
 .todo-post{white-space:pre-line;font-family:inherit;line-height:1.7;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;margin:0 0 8px}
 .todo-report{width:100%;font:12px/1.5 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line-2);border-radius:10px;margin-top:8px;white-space:pre}
@@ -787,6 +825,36 @@ const LIVE = !!(CONFIG.supabaseUrl && CONFIG.supabaseKey);
 /* STRINGS-START */
 const STR = {
   fa: {
+    safeTitle: '🛡️ سه قانون کارا',
+    safeMoney: '💸 کسی برای کار پول خواست؟ کار نیست، دام است.',
+    safeBother: '📵 کسی اذیت کرد؟ یک لمس: گزارش. شماره‌اش بسته می‌شود.',
+    safeNever: '☎️ کارا هیچ‌وقت زنگ نمی‌زند و پول نمی‌خواهد.',
+    safeBlocked: 'این هفته {n} شمارهٔ فریبکار بسته شد ✅',
+    safeOk: 'فهمیدم ✅',
+    repLine: 'پول خواست؟ اذیت کرد؟',
+    repBtn: '🚩 گزارش',
+    repQ: '🚩 چه شد؟',
+    repHint: 'یک لمس کافی است. به کسی گفته نمی‌شود که شما گزارش دادید.',
+    rep_asked_money: '💸 برای کار پول خواست',
+    rep_bothered: '📵 اذیت کرد / زنگ بی‌جا',
+    rep_lied: '🤥 دروغ گفت / جعلی بود',
+    repThanks: 'تشکر. تیم کارا بررسی می‌کند.',
+    repClose: 'بستن',
+    repNeedOpen: 'فقط کسی که این شماره را دیده می‌تواند گزارش دهد.',
+    botherBtn: '📵 کسی اذیتتان کرد؟',
+    botherHint: 'شماره‌اش را بنویسید. کارا آن را بررسی و بسته می‌کند. او نمی‌فهمد که شما گزارش دادید.',
+    botherSend: '🚫 این شماره را ببندید',
+    botherBad: 'شمارهٔ درست افغانستان بنویسید، مثلاً ۰۷۹۹ ۱۲۳ ۴۵۶',
+    nudgeQ: '👍 شماره را دیدید. می‌خواهید کارگرها خودشان به شما زنگ بزنند؟',
+    nudgePost: '📣 اعلان کار: {t}، {p} · ۲۰ ثانیه',
+    nudgeLater: 'بعداً',
+    limitQ: '👀 امروز ۳ شماره دیدید',
+    limitHint: 'برای دیدن ۲۰ شماره در روز، کار خود را در یک دقیقه اعلان کنید. کارگرهای مناسب هم خودشان به شما زنگ می‌زنند.',
+    limitPost: '📣 اعلان کار (یک دقیقه)',
+    limitTomorrow: 'فردا دوباره ۳ شمارهٔ رایگان',
+    jobFull: 'این کار به اندازهٔ کافی متقاضی دارد. کارهای دیگر را ببینید.',
+    blockedDev: 'این تلفن دیگر نمی‌تواند شماره‌ها را ببیند.',
+    fbFollow: '📘 کارا را در فیسبوک دنبال کنید',
     langName: 'فارسی',
     homeTitleA: 'کار',
     homeTitleB: 'نزدیک',
@@ -1168,6 +1236,36 @@ const STR = {
     errCompany: 'نام دکان یا شرکت را بنویسید.'
   },
   ps: {
+    safeTitle: '🛡️ د کارا درې قاعدې',
+    safeMoney: '💸 چا د کار لپاره پیسې وغوښتې؟ کار نه دی، دام دی.',
+    safeBother: '📵 چا وځورولئ؟ یو ټچ: راپور. شمېره یې بندېږي.',
+    safeNever: '☎️ کارا هېڅکله زنګ نه وهي او پیسې نه غواړي.',
+    safeBlocked: 'دې اونۍ {n} درغلې شمېرې بندې شوې ✅',
+    safeOk: 'پوه شوم ✅',
+    repLine: 'پیسې یې وغوښتې؟ وځورولې؟',
+    repBtn: '🚩 راپور',
+    repQ: '🚩 څه وشول؟',
+    repHint: 'یو ټچ بس دی. چاته نه ویل کېږي چې تاسو راپور ورکړی.',
+    rep_asked_money: '💸 د کار لپاره یې پیسې وغوښتې',
+    rep_bothered: '📵 وځورولم / بې ځایه زنګونه',
+    rep_lied: '🤥 دروغ یې وویل / جعلي و',
+    repThanks: 'مننه. د کارا ټیم یې ګوري.',
+    repClose: 'بندول',
+    repNeedOpen: 'یوازې هغه څوک چې دا شمېره یې لیدلې راپور ورکولی شي.',
+    botherBtn: '📵 چا وځورولئ؟',
+    botherHint: 'شمېره یې ولیکئ. کارا یې ګوري او بندوي یې. هغه نه پوهېږي چې تاسو راپور ورکړی.',
+    botherSend: '🚫 دا شمېره بنده کړئ',
+    botherBad: 'سمه افغانۍ شمېره ولیکئ، لکه ۰۷۹۹ ۱۲۳ ۴۵۶',
+    nudgeQ: '👍 شمېره مو ولیده. غواړئ کارګران پخپله تاسو ته زنګ ووهي؟',
+    nudgePost: '📣 د کار اعلان: {t}، {p} · ۲۰ ثانیې',
+    nudgeLater: 'وروسته',
+    limitQ: '👀 نن مو ۳ شمېرې ولیدې',
+    limitHint: 'په ورځ کې د ۲۰ شمېرو لیدو لپاره، خپل کار په یوه دقیقه کې اعلان کړئ. مناسب کارګران به پخپله هم تاسو ته زنګ ووهي.',
+    limitPost: '📣 د کار اعلان (یوه دقیقه)',
+    limitTomorrow: 'سبا بیا ۳ وړیا شمېرې',
+    jobFull: 'دې کار ته کافي غوښتونکي شته. نور کارونه وګورئ.',
+    blockedDev: 'دا تلیفون نور شمېرې نشي لیدلی.',
+    fbFollow: '📘 کارا په فېسبوک کې تعقیب کړئ',
     langName: 'پښتو',
     homeTitleA: 'ستاسو',
     homeTitleB: 'نږدې',
@@ -1549,6 +1647,36 @@ const STR = {
     errCompany: 'د دوکان یا شرکت نوم ولیکئ.'
   },
   en: {
+    safeTitle: '🛡️ Kara’s three rules',
+    safeMoney: '💸 Someone asks for money for a job? It’s not a job, it’s a trap.',
+    safeBother: '📵 Someone bothers you? One tap: report. Their number gets blocked.',
+    safeNever: '☎️ Kara never calls you and never asks for money.',
+    safeBlocked: '{n} scam numbers blocked this week ✅',
+    safeOk: 'Got it ✅',
+    repLine: 'Asked for money? Bothered you?',
+    repBtn: '🚩 Report',
+    repQ: '🚩 What happened?',
+    repHint: 'One tap is enough. Nobody is told that you reported.',
+    rep_asked_money: '💸 Asked for money for the job',
+    rep_bothered: '📵 Bothered me / unwanted calls',
+    rep_lied: '🤥 Lied / was fake',
+    repThanks: 'Thank you. Kara’s team will check it.',
+    repClose: 'Close',
+    repNeedOpen: 'Only someone who opened this number can report it.',
+    botherBtn: '📵 Did someone bother you?',
+    botherHint: 'Type their number. Kara checks it and blocks it. They won’t know it was you.',
+    botherSend: '🚫 Block this number',
+    botherBad: 'Type a valid Afghan number, e.g. 0799 123 456',
+    nudgeQ: '👍 You’ve seen a number. Want workers to call you themselves?',
+    nudgePost: '📣 Post a job: {t}, {p} · 20 seconds',
+    nudgeLater: 'Later',
+    limitQ: '👀 You’ve seen 3 numbers today',
+    limitHint: 'To see 20 numbers a day, post your job in a minute. Suitable workers will also call you themselves.',
+    limitPost: '📣 Post a job (one minute)',
+    limitTomorrow: '3 free numbers again tomorrow',
+    jobFull: 'This job has enough people already. Look at other jobs.',
+    blockedDev: 'This phone can no longer see numbers.',
+    fbFollow: '📘 Follow Kara on Facebook',
     langName: 'English',
     homeTitleA: 'Work,',
     homeTitleB: 'close',
@@ -2560,10 +2688,20 @@ function demoStore() {
       const d = demo.load(), cutoff = Date.now() - 30 * 864e5;
       const w = d.workers.find(x => x.id === id && x.listed && x.active && new Date(x.last_active || x.created_at).getTime() > cutoff);
       if (!w) throw { code: 'closed' };
-      (d.workerViews || (d.workerViews = [])).push({ worker_id: id, created_at: new Date().toISOString() });
+      const today = (d.workerViews || []).filter(v => v.device === 'me' && Date.now() - new Date(v.created_at).getTime() < 864e5);   // 8.15: imitate 3 a day (20 with a job)
+      if (!today.some(v => v.worker_id === id) && new Set(today.map(v => v.worker_id)).size >= (activeJobToken() ? 20 : 3)) throw { code: activeJobToken() ? 'views' : 'needjob' };
+      (d.workerViews || (d.workerViews = [])).push({ worker_id: id, device: 'me', created_at: new Date().toISOString() });
       w.last_viewed_at = new Date().toISOString(); demo.save();
       return { phone: w.phone };
     },
+    async reportJob2(id, reason) { await wait(100); const d = demo.load(); (d.reports = d.reports || []).push({ job_id: id, reason, device: 'me', created_at: new Date().toISOString() }); demo.save(); return { ok: true, hidden: false }; },
+    async reportWorker(id, reason) { await wait(100); const d = demo.load(); (d.safety = d.safety || []).push({ kind: 'worker', worker_id: id, reason, created_at: new Date().toISOString() }); demo.save(); return { ok: true, hidden: false }; },
+    async reportCaller(token, phone, reason) {
+      await wait(100); const d = demo.load(), me = d.workers.find(x => x.owner_token === token), p = normAfPhone(phone);
+      if (!me || !p || p === me.phone) throw { code: 'badphone' };
+      (d.safety = d.safety || []).push({ kind: 'caller', caller_phone: p, reporter_worker: me.id, reason, created_at: new Date().toISOString() }); demo.save(); return { ok: true, blocked: false };
+    },
+    async safetyStats() { return { blocked_week: demo.load().blocked_week || 0 }; },
     async addVoice(data, mime, seconds) {
       await wait(150);
       if (ls.get('kara-media-paused', false)) throw { code: 'media' };   // test copy: imitate the 8.7 guard
@@ -2654,6 +2792,9 @@ function demoStore() {
       async deleteWorker(id) { const d = demo.load(); d.workers = d.workers.filter(w => w.id !== id); demo.save(); },
       async listReports() { return demo.load().reports.slice(); },
       async listBlocked() { return demo.load().blocked.slice(); },
+      async listSafety() { return (demo.load().safety || []).slice(); },
+      async listBlockedDevices() { return (demo.load().blockedDevices || []).slice(); },
+      async unblockDevice(dev) { const d = demo.load(); d.blockedDevices = (d.blockedDevices || []).filter(x => x.device !== dev); demo.save(); },
       async listVerified() { return demo.load().verified.slice(); },
       async listViews() { return demo.load().views.slice(); },
       async listWorkerViews() { return (demo.load().workerViews || []).slice(); },
@@ -2701,6 +2842,12 @@ function liveStore() {
       if (msg.indexOf('media_paused') !== -1) throw { code: 'media' };
       if (msg.indexOf('blocked_phone') !== -1) throw { code: 'blocked' };
       if (msg.indexOf('too_many_views') !== -1) throw { code: 'views' };
+      if (msg.indexOf('need_job') !== -1) throw { code: 'needjob' };
+      if (msg.indexOf('job_full') !== -1) throw { code: 'full' };
+      if (msg.indexOf('blocked_device') !== -1) throw { code: 'blockeddev' };
+      if (msg.indexOf('not_contacted') !== -1) throw { code: 'notcontacted' };
+      if (msg.indexOf('bad_phone') !== -1 || msg.indexOf('not_worker') !== -1) throw { code: 'badphone' };
+      if (msg.indexOf('too_many_reports') !== -1 || msg.indexOf('bad_report') !== -1) throw { code: 'limit' };
       if (msg.indexOf('job_closed') !== -1 || msg.indexOf('worker_gone') !== -1) throw { code: 'closed' };
       if (msg.indexOf('too_many_signups') !== -1) throw { code: 'limit' };
       if (msg.indexOf('too_many_posts') !== -1) throw { code: 'limit' };
@@ -2747,7 +2894,12 @@ function liveStore() {
       .catch(e => { if (offset) throw e; return call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null } }); }),   // 8.14: works before and after the database update
     countWorkers: (trade, area, prov) => call('/rest/v1/rpc/count_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null } }),
     answerWorkerFollowup: (token, answer) => call('/rest/v1/rpc/answer_worker_followup', { method: 'POST', body: { p_token: token, p_answer: answer } }),
-    workerContact: id => call('/rest/v1/rpc/worker_contact', { method: 'POST', body: { p_worker: id, p_device: deviceId() } }),
+    workerContact: id => call('/rest/v1/rpc/worker_contact', { method: 'POST', body: { p_worker: id, p_device: deviceId(), p_job_token: activeJobToken() } })
+      .catch(e => { if (!e || e.code !== 'server') throw e; return call('/rest/v1/rpc/worker_contact', { method: 'POST', body: { p_worker: id, p_device: deviceId() } }); }),   // 8.15: works before and after the database update
+    reportJob2: (id, reason) => call('/rest/v1/rpc/report_job2', { method: 'POST', body: { p_job: id, p_reason: reason, p_device: deviceId() } }),
+    reportWorker: (id, reason) => call('/rest/v1/rpc/report_worker', { method: 'POST', body: { p_worker: id, p_reason: reason, p_device: deviceId() } }),
+    reportCaller: (token, phone, reason) => call('/rest/v1/rpc/report_caller', { method: 'POST', body: { p_token: token, p_phone: phone, p_reason: reason, p_device: deviceId() } }),
+    safetyStats: () => call('/rest/v1/rpc/safety_stats', { method: 'POST', body: {} }),
     myWorker: token => call('/rest/v1/rpc/my_worker', { method: 'POST', body: { p_token: token } }),
     updateMyWorker: (token, listed, other, voice, extra) => call('/rest/v1/rpc/update_my_worker', { method: 'POST', body: Object.assign({ p_token: token, p_listed: listed },
       other === undefined ? {} : { p_other_work: other }, voice === undefined ? {} : { p_voice: voice },
@@ -2779,6 +2931,9 @@ function liveStore() {
       deleteWorker: id => withAdmin(tk => call('/rest/v1/workers?id=eq.' + enc(id), { method: 'DELETE', prefer: 'return=minimal', token: tk })),
       listReports: () => withAdmin(tk => call('/rest/v1/reports?select=job_id,reason,created_at&created_at=gte.' + since(Math.max(14, (CONFIG.minShowDays || 0) + 1)), { token: tk })),
       listBlocked: () => withAdmin(tk => call('/rest/v1/blocked_phones?select=*&order=created_at.desc', { token: tk })),
+      listSafety: () => withAdmin(tk => call('/rest/v1/safety_reports?select=kind,worker_id,caller_phone,reason,created_at,handled_at&created_at=gte.' + since(30) + '&order=created_at.desc', { token: tk })),
+      listBlockedDevices: () => withAdmin(tk => call('/rest/v1/blocked_devices?select=*&order=created_at.desc', { token: tk })),
+      unblockDevice: dev => withAdmin(tk => call('/rest/v1/blocked_devices?device=eq.' + enc(dev), { method: 'DELETE', prefer: 'return=minimal', token: tk })),
       listVerified: () => withAdmin(tk => call('/rest/v1/verified_employers?select=*&order=created_at.desc', { token: tk })),
       listViews: () => withAdmin(tk => call('/rest/v1/contact_reveals?select=job_id,created_at&created_at=gte.' + since(30) + '&limit=20000', { token: tk })),   // number-view records are kept 30 days
       listWorkerViews: () => withAdmin(tk => call('/rest/v1/worker_reveals?select=worker_id,created_at&created_at=gte.' + since(14) + '&limit=20000', { token: tk })),
@@ -3152,7 +3307,9 @@ function workerReveal(w) {
         h('p', { class: 'reveal-num' }, h('bdi', { dir: 'ltr' }, displayPhone(phone))),
         h('div', { class: 'job-actions' },
           callLink(phone, t('call')),
-          h('a', { class: 'btn btn-wa', href: 'https://wa.me/' + phone.slice(1), target: '_blank', rel: 'noopener', onclick: demoIntercept(phone) }, svgIcon('chat'), t('whatsapp'))))
+          h('a', { class: 'btn btn-wa', href: 'https://wa.me/' + phone.slice(1), target: '_blank', rel: 'noopener', onclick: demoIntercept(phone) }, svgIcon('chat'), t('whatsapp'))),
+        reportLine('worker', w.id),
+        state.nudgeFor === w.id && !myJobs().length && !ss.get('kara-nudge-off', false) ? nudgeCard(w) : null)
     : null;
 }
 function showWorkerBtn(w) {
@@ -3250,6 +3407,12 @@ function matchJobsLink(w) {
 }
 /* ---------- 8.4: stronger worker profiles ---------- */
 const EXP = ['lt1', 'y1_3', 'y3_10', 'y10p'];
+const FB_PAGE = 'https://www.facebook.com/1560365570489656';
+function activeJobToken() { const m = myJobs().filter(x => x.token).slice(-1)[0]; return m ? m.token : null; }
+function normAfPhone(v) {   // like the database: Persian or Latin digits, 07…, 93…, +93… → +93XXXXXXXXX
+  const d = String(v || '').replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[^0-9]/g, '');
+  return /^07\d{8}$/.test(d) ? '+93' + d.slice(1) : /^7\d{8}$/.test(d) ? '+93' + d : /^937\d{8}$/.test(d) ? '+' + d : /^00937\d{8}$/.test(d) ? '+' + d.slice(2) : null;
+}
 function introOk(v) { const c = cleanOther(v); return c.length >= 2 && c.length <= 80 && !/[0-9۰-۹٠-٩@:\/<>]/.test(c); }
 function toolsLabelText(trades) { return (trades || []).indexOf('driver') !== -1 ? t('vehicleQ') : t('toolsQ'); }
 function workerSummary(w) {   // only what the worker entered, nothing guessed
@@ -3458,7 +3621,8 @@ function doneScreen(title, body, actions, audioKey, highlight, highlightNote) {
     highlightNote ? h('p', { class: 'hint' }, highlightNote) : null,
     h('p', null, body),
     audioKey ? speakBtn(() => [audioKey]) : null,
-    h('div', { class: 'stack' }, actions));
+    h('div', { class: 'stack' }, actions),
+    h('a', { class: 'fb-follow', href: FB_PAGE, target: '_blank', rel: 'noopener' }, t('fbFollow')));   // 8.15
 }
 function focusFirstError() {
   const err = document.querySelector('.field .err');
@@ -3488,7 +3652,7 @@ async function revealNumber(job) {
     const r = await store.jobContact(job.id);
     state.revealed[job.id] = { phone: r.phone, pref: r.pref || 'both' };
   } catch (e) {
-    toast(e && e.code === 'views' ? t('numberLimit') : e && e.code === 'closed' ? t('numberGone') : t('errNetwork'));
+    toast(e && e.code === 'views' ? t('numberLimit') : e && e.code === 'closed' ? t('numberGone') : e && e.code === 'full' ? t('jobFull') : e && e.code === 'blockeddev' ? t('blockedDev') : t('errNetwork'));
     if (e && e.code === 'closed') jobsLoadedAt = 0;
   }
   state.revealing = null; refreshMain();
@@ -3507,7 +3671,8 @@ function contactActions(job) {
     h('div', { class: 'job-actions' },
       rev.pref !== 'whatsapp' ? callLink(rev.phone, t('call')) : null,
       rev.pref !== 'call' ? wa : null,
-      speakBtn(() => jobAudioKeys(job))));
+      speakBtn(() => jobAudioKeys(job))),
+    reportLine('job', job.id));
 }
 function jobCard(job, i) {
   const tr = tradeById(job.trade);
@@ -3786,11 +3951,94 @@ async function revealWorker(w) {
   try {
     const r = await store.workerContact(w.id);
     state.wRevealed[w.id] = r.phone;
+    if (!state.nudgeShown && !myJobs().length && !ss.get('kara-nudge-off', false)) { state.nudgeFor = w.id; state.nudgeShown = true; }   // 8.15: once, after the first number
   } catch (e) {
-    toast(e && e.code === 'views' ? t('numberLimit') : e && e.code === 'closed' ? t('workerGone') : t('errNetwork'));
+    if (e && e.code === 'needjob') { state.sheet = { type: 'limit', w }; state.wRevealing = null; refreshMain(); return; }
+    toast(e && e.code === 'views' ? t('numberLimit') : e && e.code === 'closed' ? t('workerGone') : e && e.code === 'blockeddev' ? t('blockedDev') : t('errNetwork'));
     if (e && e.code === 'closed') workersLoadedAt = 0;
   }
   state.wRevealing = null; refreshMain();
+}
+/* ---------- 8.15: safety without extra steps ---------- */
+function reportLine(kind, id) {
+  return h('button', { class: 'report-line', type: 'button', 'data-report': kind, onclick: () => { state.sheet = { type: 'report', kind, id }; refreshMain(); } },
+    h('span', null, t('repLine')), h('b', null, t('repBtn')));
+}
+function postFromWorker(w) {   // the 20-second job: kind of work and place copied from the worker just viewed
+  const tr = (w && (w.trades || []).find(id => id !== 'other')) || (w && (w.trades || []).indexOf('other') !== -1 ? 'other' : '');
+  const p = Object.assign(freshPost(), { trade: tr, province: (w && w.province) || savedProv(), area: (w && w.area) || '', area_other: (w && w.area_other) || '' });
+  if (tr === 'other') p.other = (w && w.other_work) || '';
+  p.step = tr && p.area ? 3 : 1; p.maxStep = p.step;
+  state.post = p; state.postDone = false; state.sheet = null;
+  location.hash = p.step === 3 ? '#post-3' : '#post';
+}
+function nudgeCard(w) {
+  const tr = (w.trades || []).find(id => id !== 'other');
+  return h('div', { class: 'nudge-card' }, h('p', { class: 'nudge-q' }, t('nudgeQ')),
+    h('div', { class: 'fu-actions' },
+      h('button', { class: 'btn btn-primary', type: 'button', 'data-nudge': 'post', onclick: () => postFromWorker(w) },
+        t('nudgePost', { t: tr ? tradeName(tradeById(tr)) : (w.other_work || ''), p: provName(provById(w.province || 'kabul')) })),
+      h('button', { class: 'btn btn-quiet', type: 'button', 'data-nudge': 'later', onclick: () => { ss.set('kara-nudge-off', true); state.nudgeFor = null; refreshMain(); } }, t('nudgeLater'))));
+}
+function safetyCard(onOk) {
+  if (!state.safetyStats && !state.safetyStatsLoading) {
+    state.safetyStatsLoading = true;
+    store.safetyStats().then(r => { state.safetyStats = r || {}; }).catch(() => { state.safetyStats = {}; }).then(() => refreshMain());
+  }
+  const n = state.safetyStats && state.safetyStats.blocked_week;
+  return h('div', { class: 'safety-card', role: 'note' }, h('p', { class: 'safety-title' }, t('safeTitle')),
+    h('p', { class: 'safe-row money' }, t('safeMoney')), h('p', { class: 'safe-row bother' }, t('safeBother')), h('p', { class: 'safe-row never' }, t('safeNever')),
+    n ? h('p', { class: 'small muted safe-count' }, t('safeBlocked', { n: num(n) })) : null,
+    onOk ? h('button', { class: 'btn btn-primary', type: 'button', 'data-safety': 'ok', onclick: onOk }, t('safeOk')) : null);
+}
+function safetySheet() {
+  const s = state.sheet;
+  if (!s) return null;
+  const close = () => { state.sheet = null; refreshMain(); };
+  const wrap = (...kids) => h('div', { class: 'fu-sheet-wrap sheet-safety', role: 'dialog', 'aria-modal': 'true', onclick: ev => { if (ev.target === ev.currentTarget) close(); } },
+    h('div', { class: 'fu-sheet' }, ...kids));
+  const thanks = () => wrap(h('p', { class: 'fu-q' }, '✅ ' + t('repThanks')), h('div', { class: 'fu-actions' }, h('button', { class: 'btn btn-primary', type: 'button', 'data-sheet': 'ok', onclick: close }, t('safeOk'))));
+  if (s.type === 'report') {
+    if (s.done) return thanks();
+    const send = async reason => {
+      s.sending = true; refreshMain();
+      try { await (s.kind === 'job' ? store.reportJob2(s.id, reason) : store.reportWorker(s.id, reason)); s.done = true; }
+      catch (e) { toast(e && e.code === 'notcontacted' ? t('repNeedOpen') : t('errNetwork')); }
+      s.sending = false; refreshMain();
+    };
+    return wrap(h('p', { class: 'fu-q' }, t('repQ')), h('p', { class: 'fu-what' }, t('repHint')),
+      h('div', { class: 'rep-choices' }, ['asked_money', 'bothered', 'lied'].map(r => h('button', { class: 'btn btn-quiet rep-choice', type: 'button', 'data-reason': r, disabled: !!s.sending, onclick: () => send(r) }, t('rep_' + r)))),
+      h('div', { class: 'fu-actions' }, h('button', { class: 'btn btn-quiet', type: 'button', onclick: close }, t('repClose'))));
+  }
+  if (s.type === 'limit') {
+    return wrap(h('p', { class: 'fu-q' }, t('limitQ')), h('p', { class: 'fu-what' }, t('limitHint')),
+      h('div', { class: 'fu-actions' },
+        h('button', { class: 'btn btn-primary', type: 'button', 'data-limit': 'post', onclick: () => postFromWorker(s.w) }, t('limitPost')),
+        h('button', { class: 'btn btn-quiet', type: 'button', 'data-limit': 'later', onclick: close }, t('limitTomorrow'))));
+  }
+  if (s.type === 'bother') {
+    if (s.done) return thanks();
+    const mine = ls.get('kaaryab-my-worker', null);
+    const send = async () => {
+      const el = document.getElementById('bother-phone'); s.val = el ? el.value : (s.val || '');
+      if (!normAfPhone(s.val)) { s.err = t('botherBad'); refreshMain('bother-phone'); return; }
+      s.err = ''; s.sending = true; refreshMain();
+      try { await store.reportCaller(mine && mine.token, s.val, 'bothered'); s.done = true; }
+      catch (e) { if (e && e.code === 'badphone') s.err = t('botherBad'); else toast(t('errNetwork')); }
+      s.sending = false; refreshMain();
+    };
+    return wrap(h('p', { class: 'fu-q' }, t('botherBtn')), h('p', { class: 'fu-what' }, t('botherHint')),
+      h('input', { id: 'bother-phone', class: 'bother-input', type: 'tel', inputmode: 'tel', dir: 'ltr', autocomplete: 'off', placeholder: '07__ ___ ___', value: s.val || '', oninput: ev => { s.val = ev.target.value; } }),
+      s.err ? h('p', { class: 'form-error', role: 'alert' }, s.err) : null,
+      h('div', { class: 'fu-actions' },
+        h('button', { class: 'btn btn-primary', type: 'button', 'data-bother': 'send', disabled: !!s.sending, onclick: send }, t('botherSend')),
+        h('button', { class: 'btn btn-quiet', type: 'button', onclick: close }, t('repClose'))));
+  }
+  return null;
+}
+function tradeChipsRow(w) {   // 8.15: every kind of work the person chose, readable at a glance
+  return h('div', { class: 'trade-row' }, (w.trades || []).map(id => h('span', { class: 'tchip-mini' },
+    h('span', { class: 'ti', 'aria-hidden': 'true' }, svgIcon(id)), h('bdi', null, id === 'other' && w.other_work ? w.other_work : tradeName(tradeById(id))))));
 }
 function workerCard(w, i) {
   const recent = Date.now() - new Date(w.last_active || w.joined).getTime() < 72 * 3600000;
@@ -3803,9 +4051,9 @@ function workerCard(w, i) {
     h('a', { class: 'pc-head', href: '#w-' + w.id, title: t('openProfile') },
       workerThumb(w),
       h('div', { class: 'pc-main' },
-        h('h3', { class: 'job-title pc-name' }, h('bdi', null, w.name)),
-        h('span', { class: 'pc-sub' }, h('i', { class: 'pc-dot', 'aria-hidden': 'true' }), h('bdi', null, workerTradeLine(w)))),
+        h('h3', { class: 'job-title pc-name' }, h('bdi', null, w.name))),
       posNo(i)),
+    tradeChipsRow(w),
     statGrid([[t('stExp'), w.experience ? t('exp_' + w.experience) : '—'], [t('stArea'), placeLabel(w, showProv())], [t('stSeen'), workerSeen(w)]]),
     h('div', { class: 'pc-body' },
       trust.length ? h('div', { class: 'chips pc-trust' }, trust) : null,
@@ -3982,6 +4230,7 @@ function myWorkerPanel() {
   };
   return h('section', { class: 'mine my-worker' },
     h('h2', null, t('myProfileTitle')),
+    !ls.get('kara-safety-seen', 0) ? safetyCard(() => { ls.set('kara-safety-seen', Date.now()); refreshMain(); }) : null,   // 8.15: once, for workers who registered before
     w.listed || w.active ? matchJobsLink(w) : null,
     fuDue ? h('div', { class: 'fu-card' }, h('p', { class: 'fu-q' }, t('fuWorkerQ')), h('p', { class: 'hint' }, t('fuHint')),
       h('div', { class: 'fu-actions' }, [['found_here', 'fuYesHere', 'btn-primary'], ['found_elsewhere', 'fuYesElse', 'btn-quiet'], ['still_looking', 'fuStill', 'btn-quiet']]
@@ -3997,6 +4246,7 @@ function myWorkerPanel() {
       state.myVoice.url ? h('button', { class: 'btn btn-primary', type: 'button', onclick: saveVoice }, t('saveBtn')) : null),
     myStronger(mine, w),
     h('p', { class: 'chips' }, h('span', { class: 'chip' + (shown ? ' ok' : '') }, svgIcon('people'), shown ? t('myProfileShown') : t('myProfileHidden'))),
+    h('button', { class: 'btn btn-quiet bother-btn', type: 'button', onclick: () => { state.sheet = { type: 'bother' }; refreshMain(); } }, t('botherBtn')),
     w.listed && w.active ? h('p', { class: 'hint' }, expired ? t('myProfileExpired') : t('myProfileExpires', { d: num(days) })) : null,
     h('div', { class: 'mine-actions' },
       w.listed ? h('button', { class: 'btn btn-primary', type: 'button', onclick: () => act(() => store.updateMyWorker(mine.token, null), t('myProfileSaved')) }, t('stillLooking')) : null,
@@ -4223,7 +4473,7 @@ function viewRegister() {
     actions.push(h('a', { class: 'btn btn-quiet', href: '#home' }, t('backHome')));
     return frag(doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), !state.regAlready && state.regListed ? t('regDoneBodyPublic') : t('regDoneBody'), actions, 'registered_done',
       !state.regAlready && state.regNumber ? t('memberNo', { n: num(state.regNumber) }) : null,
-      !state.regAlready && state.regNumber ? t('memberKeep') : null), state.mediaPaused ? h('p', { class: 'note media-note' }, t('mediaPaused')) : null);
+      !state.regAlready && state.regNumber ? t('memberKeep') : null), state.mediaPaused ? h('p', { class: 'note media-note' }, t('mediaPaused')) : null, safetyCard(null));
   }
   return frag(
     h('h1', { class: 'title' }, t('regTitle')), titleProv(),
@@ -4290,7 +4540,7 @@ async function submitRegister(ev) {
       experience: EXP.indexOf(r.experience) !== -1 ? r.experience : null, intro: cleanOther(r.intro) || null,
       own_tools: r.tools === 'yes' ? true : r.tools === 'no' ? false : null, photo_id: photoId });
     state.regDone = true; state.regAlready = false; state.regListed = r.listed === 'public';
-    if (token) { ls.set('kaaryab-my-worker', { token, no: state.regNumber, at: new Date().toISOString() }); state.myWorker = null; state.myWorkerLoaded = false; }
+    if (token) { ls.set('kaaryab-my-worker', { token, no: state.regNumber, at: new Date().toISOString() }); state.myWorker = null; state.myWorkerLoaded = false; ls.set('kara-safety-seen', Date.now()); }
     workersLoadedAt = 0;
   } catch (err) {
     if (err && err.code === 'duplicate') { state.regDone = true; state.regAlready = true; }
@@ -4541,10 +4791,12 @@ async function adminLoad() {
   admin.loading = true; admin.error = ''; refreshMain();
   try {
     const res = await Promise.all([store.admin.myRole(), store.admin.listJobs(), store.admin.listWorkers(), store.admin.listReports(), store.admin.listBlocked(), store.admin.listVerified(), store.admin.listViews(),
-      store.admin.listWorkerViews().catch(() => []), store.admin.listPhotos().catch(() => [])]);
+      store.admin.listWorkerViews().catch(() => []), store.admin.listPhotos().catch(() => []),
+      store.admin.listSafety().catch(() => []), store.admin.listBlockedDevices().catch(() => [])]);
     admin.role = res[0] || null;
     admin.jobs = res[1] || []; admin.workers = res[2] || []; admin.reports = res[3] || []; admin.blocked = res[4] || [];
     admin.verified = res[5] || []; admin.views = res[6] || []; admin.workerViews = res[7] || []; admin.photos = res[8] || [];
+    admin.safety = res[9] || []; admin.blockedDevices = res[10] || [];
     admin.loaded = true;
   } catch (e) {
     if (e && (e.code === 'auth' || e.code === 'login')) { admin.session = null; ss.del('kaaryab-admin'); admin.loginError = 'Please sign in again.'; }
@@ -4628,7 +4880,7 @@ function todoLists() {
 }
 function todoBadge() {
   if (!admin.loaded) return '';
-  const L = todoLists(), n = L.photos.length + L.check.length;
+  const L = todoLists(), n = L.photos.length + L.check.length + reportItems().count;
   return n ? ' (' + n + ')' : ' ✓';
 }
 const mainTrades = w => (w.trades || []).filter(id => id !== 'other');
@@ -4696,6 +4948,43 @@ function dailyReport() {   // for Claude to suggest the day's posts: counts and 
     return out.join('\n').replace(/\+?93\d{9}|\b0?7\d{8}\b/g, '[number removed]');
   });
 }
+/* 8.15: what the reports did automatically, with one-tap undo */
+function reportItems() {
+  const jobs = admin.jobs.filter(j => j.held && j.hold_reason === 'reports' && j.status === 'open');
+  const workers = admin.workers.filter(w => !w.active && w.hidden_reason === 'reports');
+  const callers = {};
+  (admin.safety || []).filter(r => r.kind === 'caller').forEach(r => { const c = callers[r.caller_phone] = callers[r.caller_phone] || { phone: r.caller_phone, n: 0, last: r.created_at }; c.n++; });
+  const devices = admin.blockedDevices || [];
+  return { jobs, workers, callers: Object.values(callers), devices, count: jobs.length + workers.length + devices.length };
+}
+const REASON_EN = { asked_money: '💸 asked for money', bothered: '📵 bothered', lied: '🤥 lied / fake', fake_or_scam: 'fake or scam', not_paid: 'did not pay', unsafe: 'unsafe' };
+function reportsSection() {
+  const R = reportItems(), blockedSet = new Set((admin.blocked || []).map(b => b.phone));
+  const why = list => Object.entries(list.reduce((c, r) => { c[r.reason] = (c[r.reason] || 0) + 1; return c; }, {})).map(([k, v]) => chip((REASON_EN[k] || k) + ' × ' + v));
+  const rows = [].concat(
+    R.jobs.map(j => h('div', { class: 'card todo-card', 'data-todo': 'rep-job' },
+      h('p', null, h('b', null, '#' + (j.job_no || '?') + ' · ' + (j.trade === 'other' && j.other_work ? 'Other: ' + j.other_work : tradeById(j.trade).en) + ' · ' + placeLabel(j, true))),
+      h('p', { class: 'chips' }, chip('Hidden automatically', 'warn'), why((admin.reports || []).filter(r => r.job_id === j.id))),
+      h('div', { class: 'row-actions' },
+        actionBtn('Restore', () => { Object.assign(j, { held: false, hold_reason: null }); refreshMain(); adminSave(() => store.admin.updateJob(j.id, { held: false, hold_reason: null }), 'Job shown again'); }),
+        actionBtn('Block number', () => adminSave(() => store.admin.blockPhone(j.employer_phone, 'reported job #' + (j.job_no || '')), 'Number blocked and its open jobs removed'), 'danger')))),
+    R.workers.map(w => h('div', { class: 'card todo-card', 'data-todo': 'rep-worker' },
+      h('p', null, w.member_no ? 'No. ' + w.member_no + ' · ' : '', h('bdi', null, w.name || ''), ' · ' + placeLabel(w, true)),
+      h('p', { class: 'chips' }, chip('Profile hidden automatically', 'warn'), why((admin.safety || []).filter(r => r.kind === 'worker' && r.worker_id === w.id))),
+      h('div', { class: 'row-actions' }, actionBtn('Restore', () => { Object.assign(w, { active: true, hidden_reason: null }); refreshMain(); adminSave(() => store.admin.updateWorker(w.id, { active: true, hidden_reason: null }), 'Profile shown again'); })))),
+    R.callers.map(c => h('div', { class: 'card todo-card', 'data-todo': 'rep-caller' },
+      h('p', null, h('b', null, 'Caller ' + c.phone), ' · reported by ' + c.n + ' worker' + (c.n === 1 ? '' : 's')),
+      h('p', { class: 'chips' }, blockedSet.has(c.phone) ? chip('Blocked', 'warn') : chip('Watching: blocked at 2 workers')),
+      h('div', { class: 'row-actions' }, blockedSet.has(c.phone)
+        ? actionBtn('Unblock', () => { admin.blocked = admin.blocked.filter(b => b.phone !== c.phone); refreshMain(); adminSave(() => store.admin.unblockPhone(c.phone), 'Number unblocked'); })
+        : actionBtn('Block now', () => adminSave(() => store.admin.blockPhone(c.phone, 'reported by a worker'), 'Number blocked'), 'danger')))),
+    R.devices.map(d => h('div', { class: 'card todo-card', 'data-todo': 'rep-device' },
+      h('p', null, h('b', null, 'A phone (' + String(d.device).slice(0, 6) + '…) can no longer open numbers')),
+      h('p', { class: 'small muted' }, d.reason || ''),
+      h('div', { class: 'row-actions' }, actionBtn('Unblock', () => { admin.blockedDevices = admin.blockedDevices.filter(x => x.device !== d.device); refreshMain(); adminSave(() => store.admin.unblockDevice(d.device), 'Phone unblocked'); })))));
+  return h('section', { class: 'todo-sec' }, h('h2', null, '🚩 Reports (' + rows.length + ')'),
+    rows.length ? rows : h('p', { class: 'muted' }, 'Nothing reported. Jobs and profiles hide themselves after 2 reports from different phones; you can undo it here.'));
+}
 function adminTodo() {
   const L = todoLists(), dups = duplicateGroups(), typed = typedOtherWork(7);
   const sec = (title, n, body) => h('section', { class: 'todo-sec' }, h('h2', null, title + (n === null ? '' : ' (' + n + ')')), body);
@@ -4703,7 +4992,8 @@ function adminTodo() {
   return frag(
     teamToday(),
     h('p', { class: 'chips' }, chip('📷 ' + one(L.photos.length, 'photo', 'photos') + ' to check', L.photos.length ? 'warn' : 'ok'), chip('👀 ' + one(L.check.length, 'job', 'jobs') + ' to check', L.check.length ? 'warn' : 'ok')),
-    !L.photos.length && !L.check.length ? h('p', { class: 'note' }, 'All done ✓ Nothing waits for you right now.') : null,
+    !L.photos.length && !L.check.length && !reportItems().count ? h('p', { class: 'note' }, 'All done ✓ Nothing waits for you right now.') : null,
+    reportsSection(),
     sec('📷 Work photos to check', L.photos.length, L.photos.length ? L.photos.slice(0, 50).map(w => h('div', { class: 'card todo-card', 'data-todo': 'photo' },
       h('div', null, w.member_no ? h('span', { class: 'chip' }, 'No. ' + w.member_no) : null, ' ', h('b', null, h('bdi', null, w.name || '')), ' · ' + tradesEn(w) + ' · ' + placeLabel(w, true)),
       photoEl(w.photo_id, 'admin-photo', store.admin.getPhoto), h('p', { class: 'small muted' }, 'Check: no faces, no documents, only their work.'),
@@ -5170,6 +5460,7 @@ function refreshMain(focusId) {
   const w = document.querySelector('#main > .wrap');
   if (!w) return;
   w.replaceChildren(view(route()));
+  const gs = safetySheet(); if (gs) w.append(gs);   // 8.15: report, number-limit and «bothered» sheets, on any page
   if (focusId) {
     const el = document.getElementById(focusId);
     if (el) {
