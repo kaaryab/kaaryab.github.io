@@ -681,6 +681,9 @@ select[disabled]{opacity:.55}
 .badge-bar i{display:block;height:100%;background:var(--brand);border-radius:999px}
 .badge-missing{margin:0 0 10px}
 .fu-card{background:var(--lapis-tint);border:1.5px solid var(--brand);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.todo-sec{margin:18px 0 8px}.todo-sec h2{font-size:1.05rem;margin:0 0 8px}
+.todo-post{white-space:pre-line;font-family:inherit;line-height:1.7;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;margin:0 0 8px}
+.todo-report{width:100%;font:12px/1.5 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line-2);border-radius:10px;margin-top:8px;white-space:pre}
 .fu-q{margin:0 0 4px;font-weight:800;font-size:1.05rem;color:var(--brand)}
 .fu-actions{display:grid;gap:8px;margin-top:8px}
 .mine-item .fu-q{margin:6px 0 2px}
@@ -1940,6 +1943,7 @@ const TRADES = [
   { id: 'guard',     icon: '🛡️', fa: 'چوکیدار',      ps: 'چوکیدار',       en: 'Guard' },
   { id: 'garden',    icon: '🌱', fa: 'باغبان',       ps: 'باغوان',        en: 'Gardener / farm' },
   { id: 'tailor',    icon: '🧵', fa: 'خیاط',         ps: 'خیاط',          en: 'Tailor' },
+  { id: 'plaster',   icon: '🏠', fa: 'گچکار و راویزکار', ps: 'ګچکار',      en: 'Plasterer' },   // 8.13: typed most often under «کار دیگر»
   { id: 'other',     icon: '➕', fa: 'کار دیگر',     ps: 'بل کار',        en: 'Other work' }
 ];
 
@@ -2079,7 +2083,7 @@ const LANDMARKS = [
 ].map(([fa, ps, en]) => ({ fa, ps, en }));
 
 // Pay guide: national averages from WFP market monitoring, autumn 2026 (afghani per day)
-const SKILLED = ['mason', 'painter', 'plumber', 'electric', 'carpenter', 'welder', 'tiler', 'driver', 'cook', 'tailor'];
+const SKILLED = ['mason', 'painter', 'plumber', 'electric', 'carpenter', 'welder', 'tiler', 'driver', 'cook', 'tailor', 'plaster'];
 const PAY_BASE = { unskilled: 300, skilled: 650 };
 /* STRINGS-END */
 
@@ -2289,6 +2293,7 @@ const ICONS = {
   guard: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
   garden: '<path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/>',
   tailor: '<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 19M8.5 15.5L20 5"/>',
+  plaster: '<rect x="3" y="4" width="18" height="8" rx="1.5"/><path d="M12 12v6M9 20h6"/><path d="M6 8c2-1.2 4 1.2 6 0s4 1.2 6 0"/>',
   other: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
   people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 5a3 3 0 0 1 0 6M21 20c0-2.5-1.5-4.2-3.5-4.8"/>',
   pin: '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
@@ -3014,6 +3019,7 @@ const SCENES = {
   guard: ['#1E2A44', '<circle cx="300" cy="34" r="16" fill="#F5E6B8"/><circle cx="308" cy="30" r="14" fill="#1E2A44"/><g fill="#F5E6B8"><circle cx="60" cy="24" r="2"/><circle cx="120" cy="14" r="1.6"/><circle cx="200" cy="30" r="1.8"/><circle cx="250" cy="16" r="1.4"/></g><rect y="128" width="358" height="22" fill="#3B3F4A"/><rect x="40" y="56" width="230" height="72" fill="#8C7A64"/><path d="M110 128 V84 a45 45 0 0 1 90 0 V128z" fill="#5B3A1A"/><g stroke="#3A240F" stroke-width="3"><path d="M155 40 V128 M110 100 H200"/></g><g fill="#C9A24C"><circle cx="146" cy="108" r="3"/><circle cx="164" cy="108" r="3"/></g><path d="M300 128 V78" stroke="#4B5563" stroke-width="4"/><rect x="290" y="62" width="20" height="18" rx="4" fill="#F2A900"/><circle cx="300" cy="71" r="26" fill="#F2A900" opacity="0.18"/>'],
   garden: ['#EAF4E4', '<circle cx="182" cy="30" r="15" fill="#F6B73C"/>' + SCENE_HILLS + '<rect y="122" width="358" height="28" fill="#8C6B45"/><g stroke="#3F6E2A" stroke-width="3"><path d="M200 122 V96 M240 122 V96 M280 122 V96 M320 122 V96 M196 100 H330"/></g><g fill="#6B8E3A"><circle cx="210" cy="98" r="8"/><circle cx="250" cy="98" r="8"/><circle cx="290" cy="98" r="8"/></g><path d="M96 122 V82" stroke="#6B4320" stroke-width="8"/><circle cx="96" cy="64" r="34" fill="#2F7D32"/><g fill="#C62828"><circle cx="80" cy="56" r="6"/><circle cx="106" cy="50" r="6"/><circle cx="112" cy="74" r="6"/><circle cx="84" cy="78" r="6"/></g><path d="M140 122 h30 v-18 h-30z" fill="#1E5AA8"/><path d="M170 108 l16 -10" stroke="#1E5AA8" stroke-width="4"/>'],
   tailor: ['#F7EEF3', '<rect y="118" width="358" height="32" fill="#C9A77E"/><path d="M40 118 V86 h100 a20 20 0 0 1 20 20 v12z" fill="#1F2937"/><path d="M60 86 V54 h96 a14 14 0 0 1 14 14 v18 h-24 v-10 h-56 v10z" fill="#1F2937"/><path d="M156 86 v22" stroke="#9CA3AF" stroke-width="3"/><g fill="#C9A24C"><rect x="70" y="62" width="40" height="4" rx="2"/><circle cx="160" cy="70" r="4"/></g><path d="M44 118 h196" stroke="#BE185D" stroke-width="6"/><g><rect x="222" y="66" width="28" height="52" rx="4" fill="#BE185D"/><rect x="254" y="58" width="28" height="60" rx="4" fill="#1E5AA8"/><rect x="286" y="72" width="28" height="46" rx="4" fill="#15803D"/></g><g fill="none" stroke="#F2A900" stroke-width="2"><path d="M226 80 h20 M226 92 h20 M258 72 h20 M258 86 h20 M290 86 h20"/></g><path d="M200 118 c10 -14 30 -14 40 0" fill="none" stroke="#F2A900" stroke-width="3" stroke-dasharray="4 3"/>'],
+  plaster: ['#EFE9E0', '<rect y="128" width="358" height="22" fill="#C8B8A2"/><rect x="30" y="16" width="298" height="112" fill="#D9C6AE"/><g fill="#B5482A"><rect x="30" y="20" width="26" height="12" rx="1.5"/><rect x="60" y="20" width="26" height="12" rx="1.5"/><rect x="90" y="20" width="26" height="12" rx="1.5"/><rect x="120" y="20" width="26" height="12" rx="1.5"/><rect x="46" y="35" width="26" height="12" rx="1.5"/><rect x="76" y="35" width="26" height="12" rx="1.5"/><rect x="106" y="35" width="26" height="12" rx="1.5"/><rect x="136" y="35" width="26" height="12" rx="1.5"/><rect x="30" y="50" width="26" height="12" rx="1.5"/><rect x="60" y="50" width="26" height="12" rx="1.5"/><rect x="90" y="50" width="26" height="12" rx="1.5"/><rect x="120" y="50" width="26" height="12" rx="1.5"/><rect x="46" y="65" width="26" height="12" rx="1.5"/><rect x="76" y="65" width="26" height="12" rx="1.5"/><rect x="106" y="65" width="26" height="12" rx="1.5"/><rect x="136" y="65" width="26" height="12" rx="1.5"/><rect x="30" y="80" width="26" height="12" rx="1.5"/><rect x="60" y="80" width="26" height="12" rx="1.5"/><rect x="90" y="80" width="26" height="12" rx="1.5"/><rect x="120" y="80" width="26" height="12" rx="1.5"/><rect x="46" y="95" width="26" height="12" rx="1.5"/><rect x="76" y="95" width="26" height="12" rx="1.5"/><rect x="106" y="95" width="26" height="12" rx="1.5"/><rect x="136" y="95" width="26" height="12" rx="1.5"/><rect x="30" y="110" width="26" height="12" rx="1.5"/><rect x="60" y="110" width="26" height="12" rx="1.5"/><rect x="90" y="110" width="26" height="12" rx="1.5"/><rect x="120" y="110" width="26" height="12" rx="1.5"/><rect x="46" y="125" width="26" height="12" rx="1.5"/><rect x="76" y="125" width="26" height="12" rx="1.5"/><rect x="106" y="125" width="26" height="12" rx="1.5"/><rect x="136" y="125" width="26" height="12" rx="1.5"/></g><path d="M150 16 H328 V128 H160 C150 110 166 96 154 80 C146 64 162 50 150 34z" fill="#F7F3EC"/><g fill="none" stroke="#E3D8C8" stroke-width="3" stroke-linecap="round"><path d="M182 40 c30 -6 60 6 92 0 M178 70 c34 -6 64 6 100 0 M184 104 c30 -6 60 6 92 0"/></g><rect x="226" y="54" width="60" height="10" rx="2" fill="#8C8C8C"/><rect x="252" y="64" width="8" height="32" rx="3" fill="#5B3A1A"/><path d="M234 54 c6 -10 30 -10 44 0z" fill="#EDE6DA"/><rect x="150" y="92" width="52" height="14" rx="3" fill="#2B7F80"/><rect x="168" y="82" width="16" height="12" rx="3" fill="#5B3A1A"/><path d="M58 128 l6 -34 h44 l6 34z" fill="#1E5AA8"/><path d="M62 94 c10 -16 38 -16 48 0" fill="none" stroke="#374151" stroke-width="3"/><ellipse cx="86" cy="94" rx="22" ry="4" fill="#EDE6DA"/>'],
   other: ['#F1EFEA', '<circle cx="182" cy="30" r="15" fill="#F6B73C"/>' + SCENE_HILLS + '<rect y="128" width="358" height="22" fill="#CFAE7E"/><rect x="110" y="92" width="140" height="36" rx="6" fill="#B5482A"/><path d="M154 92 v-10 a6 6 0 0 1 6 -6 h40 a6 6 0 0 1 6 6 v10" fill="none" stroke="#7C2D17" stroke-width="5"/><rect x="110" y="104" width="140" height="6" fill="#8F3A22"/><path d="M262 128 l30 -50" stroke="#7C4A1E" stroke-width="6" stroke-linecap="round"/><rect x="284" y="66" width="22" height="16" rx="3" fill="#6B7280" transform="rotate(30 295 74)"/><path d="M70 128 l20 -40 6 3 -18 40z" fill="#9CA3AF"/>']
 };
 const SCENE_CACHE = {};
@@ -3031,7 +3037,7 @@ function sceneEl(id) {
 // Each kind of work has its own colour (worker avatars and trade chips)
 const TRADE_COLOR = { labour: '#2F7D32', mason: '#B5482A', painter: '#1D4ED8', plumber: '#0E7490', electric: '#6D28D9', carpenter: '#8B5A2B',
   welder: '#475569', tiler: '#0F766E', driver: '#B45309', porter: '#57534E', cleaner: '#0369A1', cook: '#C2410C', guard: '#1E3A8A',
-  garden: '#15803D', tailor: '#BE185D', other: '#4B5563' };
+  garden: '#15803D', tailor: '#BE185D', plaster: '#7C6A55', other: '#4B5563' };
 function tradeColor(id) { return TRADE_COLOR[id] || TRADE_COLOR.other; }
 /* ---------- Voice notes (version 8.1): record instead of typing, or as well ---------- */
 const VOICE_MAX = 30;
@@ -4341,11 +4347,11 @@ function viewAdmin() {
         actionBtn('Reload', () => { admin.error = ''; adminLoad(); }),
         actionBtn('Sign out', adminLogout))),
     h('div', { class: 'tabs', role: 'group', 'aria-label': 'Sections' },
-      [['jobs', 'Jobs'], ['workers', 'Workers'], ['matches', 'Matches'], ['numbers', 'Numbers']].map(([id, label]) =>
+      [['todo', 'To do' + todoBadge()], ['jobs', 'Jobs'], ['workers', 'Workers'], ['matches', 'Matches'], ['numbers', 'Numbers']].map(([id, label]) =>
         h('button', { type: 'button', 'aria-pressed': admin.tab === id ? 'true' : 'false', onclick: () => { admin.tab = id; refreshMain(); } }, label))),
     admin.error ? h('p', { class: 'form-error', role: 'alert' }, admin.error) : null,
     admin.loading && !admin.loaded ? h('p', { class: 'muted' }, 'Loading…')
-      : admin.tab === 'jobs' ? adminJobs() : admin.tab === 'workers' ? adminWorkers() : admin.tab === 'matches' ? adminMatches() : adminNumbers(),
+      : admin.tab === 'todo' ? adminTodo() : admin.tab === 'jobs' ? adminJobs() : admin.tab === 'workers' ? adminWorkers() : admin.tab === 'matches' ? adminMatches() : adminNumbers(),
     h('p', { class: 'small muted' }, h('a', { href: '#home' }, 'Open the public app'))));
   return box;
 }
@@ -4560,6 +4566,131 @@ function reportCounts() {
     if (r.reason === 'not_paid') x.unpaid++; else if (r.reason === 'unsafe') x.unsafe++; else x.fake++;
   });
   return c;
+}
+/* ---------- 8.13: the To do tab (team only). Workers see nothing new: posts are built from the data, anonymously:
+   no name, no number, no photo, no district, so nobody can be recognised, only the kind of work and the province. ---------- */
+const KABUL_DAY = () => new Date().toLocaleDateString('en-GB', { timeZone: 'Asia/Kabul', day: 'numeric', month: 'short', year: 'numeric' });
+function inFa(fn) { const was = lang; lang = 'fa'; try { return fn(); } finally { lang = was; } }
+function inEn(fn) { const was = lang; lang = 'en'; try { return fn(); } finally { lang = was; } }
+const adminPhotoOk = id => !!((admin.photos || []).find(p => p.id === id) || {}).approved;
+const EXP_FA = { lt1: 'کمتر از ۱ سال', y1_3: '۱ تا ۳ سال', y3_10: '۳ تا ۱۰ سال', y10p: 'بیشتر از ۱۰ سال' };
+const EXP_EN = { lt1: 'under 1 year', y1_3: '1–3 years', y3_10: '3–10 years', y10p: 'over 10 years' };
+function spotScore(w) { return (({ y10p: 4, y3_10: 3, y1_3: 2, lt1: 1 })[w.experience] || 0) + (w.own_tools ? 1 : 0); }
+function todoLists() {
+  const reps = reportCounts();
+  return {
+    photos: admin.workers.filter(w => w.photo_id && !adminPhotoOk(w.photo_id)),
+    check: admin.jobs.filter(j => (j.status === 'open' && (j.held || j.check_words || !j.verified || reps[j.id])) || (reps[j.id] && (reps[j.id].unpaid || reps[j.id].unsafe))),
+    wins: admin.workers.filter(w => w.last_answer === 'found_here' && !w.featured_at).sort((a, b) => (b.last_answer_at || '').localeCompare(a.last_answer_at || '')),
+    spot: admin.workers.filter(w => w.listed && w.active && !w.featured_at && (w.trades || []).some(id => id !== 'other'))
+      .sort((a, b) => spotScore(b) - spotScore(a) || (b.created_at || '').localeCompare(a.created_at || '')),
+    posted: admin.workers.filter(w => w.featured_at).length
+  };
+}
+function todoBadge() {
+  if (!admin.loaded) return '';
+  const L = todoLists(), n = L.photos.length + L.check.length;
+  return n ? ' (' + n + ')' : ' ✓';
+}
+const mainTrades = w => (w.trades || []).filter(id => id !== 'other');
+const tradesFa = w => inFa(() => mainTrades(w).map(id => tradeName(tradeById(id))).join(' و '));
+const tradesEn = w => inEn(() => (w.trades || []).map(id => (id === 'other' && w.other_work ? 'Other: ' + w.other_work : tradeById(id).en)).join(', '));
+const provFa = x => inFa(() => provName(provById(x.province || 'kabul')));
+const provEn = x => inEn(() => provName(provById(x.province || 'kabul')));
+function spotText(w) {   // «کارگر آماده»: kind of work, province, experience, tools. Never a name, number, photo or district.
+  const tools = w.own_tools === true ? ((w.trades || []).indexOf('driver') !== -1 ? 'موتر خودش را دارد.' : 'ابزار خودش را دارد.') : '';
+  return ['💪 کارگر آماده در ' + provFa(w), '', tradesFa(w) + (w.experience ? '، با ' + EXP_FA[w.experience] + ' تجربه.' : '.') + (tools ? ' ' + tools : ''),
+    'در کارا ثبت نام کرده و منتظر کار است.', '', 'کارگر لازم دارید؟ کارگرهای ' + provFa(w) + ' را در کارا ببینید و مستقیم زنگ بزنید 👇',
+    'https://karajobs.org/?p=' + (w.province || 'kabul') + '&ad=spot', '', 'رایگان و بدون واسطه.'].join('\n');
+}
+function winText(w) {   // «کارا کار داد»: one kind of work and the province only
+  const tr = mainTrades(w)[0];
+  return ['✅ یک ' + (tr ? inFa(() => tradeName(tradeById(tr))) : 'کارگر') + ' در ' + provFa(w) + ' از طریق کارا کار پیدا کرد!', '',
+    'شما هم کار یا کارگر می‌خواهید؟ 👇', 'https://karajobs.org/?p=' + (w.province || 'kabul') + '&ad=win', '', 'رایگان و بدون واسطه.'].join('\n');
+}
+function markPosted(w) {
+  const patch = { featured_at: new Date().toISOString() }; Object.assign(w, patch); refreshMain();
+  adminSave(() => store.admin.updateWorker(w.id, patch), 'Marked as posted: it won’t be suggested again');
+}
+const copyBtn = (label, text, okMsg) => actionBtn(label, async () => { toast((await copyText(text)) ? okMsg : 'Copy didn’t work: select the text and copy it by hand'); });
+const postBox = text => h('p', { class: 'todo-post', dir: 'rtl', lang: 'fa' }, text);
+function duplicateGroups() {   // same name, province and kinds of work under different numbers (someone registering twice)
+  const g = {};
+  admin.workers.forEach(w => {
+    const k = [cleanOther(w.name).toLowerCase(), w.province || 'kabul', (w.trades || []).slice().sort().join(',')].join('|');
+    if (cleanOther(w.name)) (g[k] = g[k] || []).push(w);
+  });
+  return Object.values(g).filter(x => x.length > 1);
+}
+function typedOtherWork(days) {
+  const since = Date.now() - days * 864e5, c = {};
+  admin.workers.concat(admin.jobs).filter(x => x.other_work && new Date(x.created_at).getTime() > since)
+    .forEach(x => { const k = cleanOther(x.other_work); c[k] = (c[k] || 0) + 1; });
+  return Object.keys(c).sort((a, b) => c[b] - c[a]).map(k => [k, c[k]]);
+}
+function countBy(list, keyFn) { const c = {}; list.forEach(x => { const k = keyFn(x); if (k) c[k] = (c[k] || 0) + 1; }); return c; }
+const joinCounts = c => Object.keys(c).sort((a, b) => c[b] - c[a]).map(k => k + ' ' + c[k]).join(' · ') || 'none';
+function dailyReport() {   // for Claude to suggest the day's posts: counts and kinds of work only, no names, no numbers
+  return inEn(() => {
+    const day = Date.now() - 864e5, week = Date.now() - 7 * 864e5;
+    const pub = admin.workers.filter(w => w.listed && w.active), open = admin.jobs.filter(j => j.status === 'open' && !j.held), L = todoLists();
+    const nw = admin.workers.filter(w => new Date(w.created_at).getTime() > day), nj = admin.jobs.filter(j => new Date(j.created_at).getTime() > day);
+    const wByProv = countBy(pub, provEn), jByProv = countBy(open, provEn), gaps = {};
+    Object.keys(wByProv).forEach(p => { if (!jByProv[p]) gaps[p] = wByProv[p]; });
+    const trades = {}; pub.forEach(w => (w.trades || []).forEach(id => { const n = id === 'other' ? 'Other work' : tradeById(id).en; trades[n] = (trades[n] || 0) + 1; }));
+    const unit = j => ({ day: 'a day', hour: 'an hour', job: 'whole job', month: 'a month' })[j.pay_unit] || j.pay_unit || '';
+    const out = ['Kara daily report · ' + KABUL_DAY() + ' (no names or phone numbers in this report)', '',
+      'Totals: ' + admin.workers.length + ' workers (' + pub.length + ' public) · ' + open.length + ' open jobs · found work through Kara: ' + admin.workers.filter(w => w.last_answer === 'found_here').length,
+      'Last 24 h: ' + nw.length + ' new workers, ' + nj.length + ' new jobs',
+      'New in 24 h by province: ' + joinCounts(countBy(nw.concat(nj), provEn)),
+      'Public workers by province: ' + joinCounts(wByProv),
+      'Open jobs by province: ' + joinCounts(jByProv),
+      'Provinces with workers but no open job: ' + joinCounts(gaps),
+      'Kinds of work (public workers): ' + joinCounts(trades), '', 'Open jobs:']
+      .concat(open.length ? open.slice(0, 30).map(j => '  #' + (j.job_no || '?') + ' ' + (j.trade === 'other' && j.other_work ? 'Other: ' + j.other_work : tradeById(j.trade).en) + ' ×' + (j.workers_needed || 1) +
+        ' · ' + provEn(j) + ' · ' + (j.wage ? j.wage + ' AFN ' + unit(j) : 'pay by phone') + ' · posted ' + enAgo(j.created_at)) : ['  none'])
+      .concat(['', 'Typed "other work" (7 days): ' + (typedOtherWork(7).map(([k, n]) => k + ' ×' + n).join(' · ') || 'none'),
+        'Sign-ups by ad code (7 days): ' + joinCounts(countBy(admin.workers.concat(admin.jobs).filter(x => new Date(x.created_at).getTime() > week), x => x.ad_code || 'no code')), '',
+        'Found work through Kara, not posted yet: ' + (L.wins.map(w => tradesEn(w) + ' in ' + provEn(w)).join(' · ') || 'none'),
+        'Ready workers to spotlight (anonymous, best first): ' + (L.spot.slice(0, 8).map(w => tradesEn(w) + ' · ' + provEn(w) + (w.experience ? ' · ' + EXP_EN[w.experience] : '') + (w.own_tools ? ' · own tools' : '')).join(' | ') || 'none'),
+        'Already posted: ' + L.posted]);
+    return out.join('\n').replace(/\+?93\d{9}|\b0?7\d{8}\b/g, '[number removed]');
+  });
+}
+function adminTodo() {
+  const L = todoLists(), dups = duplicateGroups(), typed = typedOtherWork(7);
+  const sec = (title, n, body) => h('section', { class: 'todo-sec' }, h('h2', null, title + (n === null ? '' : ' (' + n + ')')), body);
+  const one = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+  return frag(
+    teamToday(),
+    h('p', { class: 'chips' }, chip('📷 ' + one(L.photos.length, 'photo', 'photos') + ' to check', L.photos.length ? 'warn' : 'ok'), chip('👀 ' + one(L.check.length, 'job', 'jobs') + ' to check', L.check.length ? 'warn' : 'ok')),
+    !L.photos.length && !L.check.length ? h('p', { class: 'note' }, 'All done ✓ Nothing waits for you right now.') : null,
+    sec('📷 Work photos to check', L.photos.length, L.photos.length ? L.photos.slice(0, 50).map(w => h('div', { class: 'card todo-card', 'data-todo': 'photo' },
+      h('div', null, w.member_no ? h('span', { class: 'chip' }, 'No. ' + w.member_no) : null, ' ', h('b', null, h('bdi', null, w.name || '')), ' · ' + tradesEn(w) + ' · ' + placeLabel(w, true)),
+      photoEl(w.photo_id, 'admin-photo', store.admin.getPhoto), h('p', { class: 'small muted' }, 'Check: no faces, no documents, only their work.'),
+      h('div', { class: 'row-actions' },
+        actionBtn('Approve photo', () => {
+          const ph = (admin.photos = admin.photos || []).find(x => x.id === w.photo_id); if (ph) ph.approved = true; else admin.photos.push({ id: w.photo_id, approved: true }); refreshMain();
+          adminSave(() => store.admin.setPhotoApproved(w.photo_id, true), 'Photo approved: employers can see it');
+        }),
+        actionBtn('Remove photo', () => { w.photo_id = null; refreshMain(); adminSave(() => store.admin.updateWorker(w.id, { photo_id: null }), 'Photo removed'); }, 'danger')))) : h('p', { class: 'muted' }, 'None waiting.')),
+    sec('👀 Jobs to check', L.check.length, L.check.length ? h('div', null, h('p', { class: 'small muted' }, 'Held, 👀-marked, unverified or reported jobs.'),
+      actionBtn('Open them in Jobs › To check', () => { admin.tab = 'jobs'; admin.jobFilter = 'check'; refreshMain(); })) : h('p', { class: 'muted' }, 'None waiting.')),
+    sec('✅ Found work through Kara: ready-made posts (anonymous)', L.wins.length, L.wins.length ? L.wins.slice(0, 5).map(w => h('div', { class: 'card todo-card', 'data-todo': 'win' },
+      postBox(winText(w)), h('div', { class: 'row-actions' }, copyBtn('Copy post text', winText(w), 'Post text copied'), actionBtn('Mark posted', () => markPosted(w))))) : h('p', { class: 'muted' }, 'None yet.')),
+    sec('💪 Ready workers: ready-made posts (anonymous)', L.spot.length, L.spot.length ? L.spot.slice(0, 3).map(w => h('div', { class: 'card todo-card', 'data-todo': 'spot' },
+      postBox(spotText(w)), h('div', { class: 'row-actions' }, copyBtn('Copy post text', spotText(w), 'Post text copied'), actionBtn('Mark posted', () => markPosted(w))))) : h('p', { class: 'muted' }, 'None yet.')),
+    sec('🔁 Possible duplicates', dups.length, dups.length ? dups.map(g => h('div', { class: 'card todo-card', 'data-todo': 'dup' },
+      h('p', null, g.map(w => 'No. ' + w.member_no).join(' & ') + ' · ', h('bdi', null, g[0].name), ' · ' + placeLabel(g[0], true) + ' · ' + tradesEn(g[0])),
+      h('p', { class: 'small muted' }, 'Same name, province and kinds of work under different numbers. Check before deleting: it may be two people.'),
+      actionBtn('Show them in Workers', () => { admin.tab = 'workers'; admin.wf = 'all'; admin.q = g[0].name; refreshMain(); }))) : h('p', { class: 'muted' }, 'None found.')),
+    sec('➕ Typed “other work” (7 days)', null, typed.length ? h('p', { class: 'chips' }, typed.slice(0, 30).map(([k, n]) => chip(k + ' ×' + n))) : h('p', { class: 'muted' }, 'None.')),
+    sec('📝 Daily report for Claude', null, (() => {
+      const text = dailyReport();
+      return h('div', null, h('p', { class: 'small muted' }, 'Copy this once a day and paste it to Claude to get the day’s posts. No names, no phone numbers.'),
+        copyBtn('Copy today’s report', text, 'Report copied'),
+        h('textarea', { id: 'todo-report', class: 'todo-report', readonly: 'readonly', rows: '12', dir: 'auto' }, text));
+    })()));
 }
 function adminJobs() {
   const reps = reportCounts();

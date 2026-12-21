@@ -437,3 +437,7 @@ Place names (provinces, capitals, districts) are written the same in Farsi and P
 | team messages | the ready WhatsApp messages to employers and workers (in the code: msgForEmployer, msgForWorker) | please check the Pashto wording |
 | privacy page | new sentence about WhatsApp suggestions and replying «نه» | please check the Pashto sentence |
 
+
+## Version 8.13 (21 Dec 2026) — Pashto to check before any Pashto ad
+- Trade: ګچکار (Plasterer)
+- privacy.html (Pashto): «کله کله بې نومه بېلګې، لکه «په تخار کې یو ویلډینګ کار له ۳ تر ۱۰ کاله تجربې سره»، د کارا په ټولنیزو پاڼو کې خپروو؛ هېڅکله نوم، شمېره، انځور یا ولسوالي نه.»
