@@ -680,6 +680,7 @@ select[disabled]{opacity:.55}
 .badge-bar i{display:block;height:100%;background:var(--brand);border-radius:999px}
 .badge-missing{margin:0 0 10px}
 .fu-card{background:var(--lapis-tint);border:1.5px solid var(--brand);border-radius:14px;padding:12px 14px;margin:8px 0 12px}
+.more-workers{display:block;width:100%;margin:8px 0 16px}.list-end{min-height:24px;text-align:center}
 .todo-sec{margin:18px 0 8px}.todo-sec h2{font-size:1.05rem;margin:0 0 8px}
 .todo-post{white-space:pre-line;font-family:inherit;line-height:1.7;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;margin:0 0 8px}
 .todo-report{width:100%;font:12px/1.5 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line-2);border-radius:10px;margin-top:8px;white-space:pre}
@@ -1084,6 +1085,7 @@ const STR = {
     workersTitle: 'کارگران آماده کار',
     workersIntro: 'کسانی که ثبت نام کرده‌اند و می‌خواهند کارفرماها به آنها زنگ بزنند. مستقیم زنگ بزنید و کار و مزد را خودتان توافق کنید.',
     workersCount: '{n} کارگر',
+    moreWorkers: 'کارگرهای بیشتر ببینید ({n})',
     noWorkers: 'فعلاً کارگری با این انتخاب نیست. انتخاب دیگری را امتحان کنید یا کار اعلان کنید.',
     workerSeen: 'آخرین فعالیت: {t}',
     workerGone: 'این کارگر دیگر در لیست نیست.',
@@ -1464,6 +1466,7 @@ const STR = {
     workersTitle: 'د کار لپاره چمتو کارګران',
     workersIntro: 'هغه کسان چې نوم یې لیکلی او غواړي کارګمارونکي ورته زنګ ووهي. مستقیم زنګ ووهئ او په کار او مزدورۍ پخپله هوکړه وکړئ.',
     workersCount: '{n} کارګر',
+    moreWorkers: 'نور کارګران وګورئ ({n})',
     noWorkers: 'اوس مهال د دې انتخاب سره کارګر نشته. بل انتخاب وازمویئ یا کار اعلان کړئ.',
     workerSeen: 'وروستی فعالیت: {t}',
     workerGone: 'دا کارګر نور په لیست کې نشته.',
@@ -1844,6 +1847,7 @@ const STR = {
     workersTitle: 'Workers ready for work',
     workersIntro: 'People who registered and want employers to call them. Call directly and agree on the work and pay yourselves.',
     workersCount: '{n} workers',
+    moreWorkers: 'See more workers ({n})',
     noWorkers: 'No workers match this yet. Try another choice, or post a job.',
     workerSeen: 'Last active: {t}',
     workerGone: 'This worker is no longer listed.',
@@ -2538,16 +2542,17 @@ function demoStore() {
       demo.save();
       return next;
     },
-    async listWorkersPublic(trade, area, prov) {
+    async countWorkers(trade, area, prov) { return (await this.listWorkersPublic(trade, area, prov, 0, 1e9)).length; },
+    async listWorkersPublic(trade, area, prov, offset, limit) {
       await wait(200);
-      const d = demo.load(), cutoff = Date.now() - 30 * 864e5;
+      const d = demo.load(), cutoff = Date.now() - 30 * 864e5, from = offset || 0;
       return d.workers.filter(w => w.listed && w.active && new Date(w.last_active || w.created_at).getTime() > cutoff &&
           (!trade || (w.trades || []).indexOf(trade) !== -1) && (!area || w.area === area) && (!prov || (w.province || 'kabul') === prov))
         .sort((a, b) => (a.last_viewed_at ? 1 : 0) - (b.last_viewed_at ? 1 : 0) || (a.last_viewed_at || '').localeCompare(b.last_viewed_at || '') || (b.last_active || '').localeCompare(a.last_active || ''))
         .map(w => ({ id: w.id, name: w.name, trades: w.trades, area: w.area, joined: w.created_at, last_active: w.last_active || w.created_at, other_work: w.other_work || null, voice_id: w.voice_id || null,
           experience: w.experience || null, intro: w.intro || null, own_tools: w.own_tools === undefined ? null : w.own_tools, kara_checked: !!w.kara_checked_at,
           province: w.province || 'kabul', area_other: w.area_other || null,
-          photo_id: w.photo_id && d.photos && d.photos[w.photo_id] && d.photos[w.photo_id].approved ? w.photo_id : null }));
+          photo_id: w.photo_id && d.photos && d.photos[w.photo_id] && d.photos[w.photo_id].approved ? w.photo_id : null })).slice(from, from + (limit || 200));
     },
     async workerContact(id) {
       await wait(150);
@@ -2737,7 +2742,9 @@ function liveStore() {
     closeMyJob: (id, token, outcome) => call('/rest/v1/rpc/close_my_job', { method: 'POST', body: { p_id: id, p_token: token, p_outcome: outcome } }),
     showMyJobAgain: (id, token) => call('/rest/v1/rpc/show_my_job_again', { method: 'POST', body: { p_id: id, p_token: token } }),
     registerWorker: w => call('/rest/v1/rpc/register_worker2', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_province: w.province || 'kabul', p_area_other: w.area === 'other' ? (w.area_other || null) : null, p_ad: w.ad_code || null, p_source: w.source, p_lang: w.lang, p_device: deviceId(), p_listed: !!w.listed, p_token: w.owner_token || null, p_other_work: w.other_work || null, p_voice_id: w.voice_id || null , p_experience: w.experience || null, p_intro: w.intro || null, p_own_tools: w.own_tools === undefined ? null : w.own_tools, p_photo_id: w.photo_id || null} }),
-    listWorkersPublic: (trade, area, prov) => call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null } }),
+    listWorkersPublic: (trade, area, prov, offset, limit) => call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null, p_offset: offset || 0, p_limit: limit || 200 } })
+      .catch(e => { if (offset) throw e; return call('/rest/v1/rpc/list_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null } }); }),   // 8.14: works before and after the database update
+    countWorkers: (trade, area, prov) => call('/rest/v1/rpc/count_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null } }),
     answerWorkerFollowup: (token, answer) => call('/rest/v1/rpc/answer_worker_followup', { method: 'POST', body: { p_token: token, p_answer: answer } }),
     workerContact: id => call('/rest/v1/rpc/worker_contact', { method: 'POST', body: { p_worker: id, p_device: deviceId() } }),
     myWorker: token => call('/rest/v1/rpc/my_worker', { method: 'POST', body: { p_token: token } }),
@@ -3686,7 +3693,7 @@ function viewHome() {
   ensureJobs(); ensureWorkers();
   const valid = (state.jobs || []).filter(stillValid).filter(j => state.prov === 'all' || (j.province || 'kabul') === state.prov);
   const latest = valid.slice(0, 3);
-  const ready = (state.workers || []).length;
+  const ready = state.wTrade || state.wArea ? (state.readyKey === state.prov && typeof state.readyTotal === 'number' ? state.readyTotal : (state.workers || []).length) : workersTotalNow();   // 8.14: the true number, not just the first 200
   const areasN = AREAS.filter(a => a.id !== 'other').length;
   const kpi = (v, label) => h('div', { class: 'kpi' }, h('b', null, v), h('span', null, label));
   const door = (cls, href, icon, title, sub, count, speakKey) => h('div', { class: 'door-wrap' },
@@ -3742,11 +3749,36 @@ function ensureWorkers(force) {
   if (!force && state.workers && state.workersKey === key && Date.now() - workersLoadedAt < 60000) return;
   if (!force && state.workersError && state.workersKey === key) return;
   state.loadingWorkers = true; state.workersError = false; state.workersKey = key;
-  store.listWorkersPublic(state.wTrade, state.wArea, state.prov === 'all' ? '' : state.prov).then(list => {
+  const pv = state.prov === 'all' ? '' : state.prov;
+  store.countWorkers(state.wTrade, state.wArea, pv).then(n => { state.workersTotal = typeof n === 'number' ? n : null; }).catch(() => { state.workersTotal = null; });
+  if (state.wTrade || state.wArea) store.countWorkers('', '', pv).then(n => { state.readyTotal = typeof n === 'number' ? n : null; state.readyKey = state.prov; }).catch(() => { state.readyTotal = null; });
+  else state.readyKey = null;
+  state.moreError = false;
+  store.listWorkersPublic(state.wTrade, state.wArea, pv, 0, WPAGE).then(list => {
     state.workers = Array.isArray(list) ? list : []; workersLoadedAt = Date.now();
   }).catch(() => { state.workersError = true; })
     .then(() => { state.loadingWorkers = false; if (['workers', 'worker', 'home'].indexOf(route()) !== -1) refreshMain(); });
 }
+const WPAGE = 50;   // 8.14: workers come 50 at a time, the next 50 load on their own as people scroll
+async function moreWorkers() {
+  if (state.loadingMore || !state.workers) return;
+  state.loadingMore = true; state.moreError = false; refreshMain();
+  try {
+    const more = await store.listWorkersPublic(state.wTrade, state.wArea, state.prov === 'all' ? '' : state.prov, state.workers.length, WPAGE);
+    const seen = new Set(state.workers.map(w => w.id)), add = (Array.isArray(more) ? more : []).filter(w => !seen.has(w.id));
+    state.workers = state.workers.concat(add);
+    if (!add.length || more.length < WPAGE) state.workersTotal = state.workers.length;   // reached the end
+  } catch (e) { state.moreError = true; }
+  state.loadingMore = false; refreshMain();
+}
+let workersObserver = null;
+function watchListEnd(el) {   // load the next page shortly before the end of the list is reached
+  if (workersObserver) { workersObserver.disconnect(); workersObserver = null; }
+  if (!el || !('IntersectionObserver' in window)) return;
+  workersObserver = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !state.moreError) moreWorkers(); }, { rootMargin: '0px 0px 900px 0px' });
+  workersObserver.observe(el);
+}
+const workersTotalNow = () => (typeof state.workersTotal === 'number' ? Math.max(state.workersTotal, (state.workers || []).length) : (state.workers || []).length);
 async function revealWorker(w) {
   if (state.wRevealing) return;
   state.wRevealing = w.id; refreshMain();
@@ -3826,11 +3858,18 @@ function viewWorkers() {
         onclick: () => { state.wTrade = tr.id; ensureWorkers(); refreshMain(); } }, h('span', { class: 'tchip-ico', style: 'color:' + tradeColor(tr.id), 'aria-hidden': 'true' }, svgIcon(tr.id)), tradeName(tr)))),
     showProv() ? null : h('div', { class: 'filters one' },
       areaPicker('w-area', state.prov, state.wArea, v => { state.wArea = v; ensureWorkers(); refreshMain('w-area'); }, 'allAreas')),
-    state.workers && !state.loadingWorkers ? h('div', { class: 'list-tools' }, h('span', null, t('workersCount', { n: num(list.length) })), h('a', { href: '#province', class: 'prov-link', onclick: () => { state.provReturn = '#workers'; } }, svgIcon('pin'), provName(provById(state.prov)))) : null,
+    state.workers && !state.loadingWorkers ? h('div', { class: 'list-tools' }, h('span', null, t('workersCount', { n: num(workersTotalNow()) })), h('a', { href: '#province', class: 'prov-link', onclick: () => { state.provReturn = '#workers'; } }, svgIcon('pin'), provName(provById(state.prov)))) : null,
     state.workers && !state.loadingWorkers ? provNote(list.length) : null,
     state.workersError ? h('p', { class: 'note' }, t('errNetwork')) : null,
     !state.workers || state.loadingWorkers ? h('p', { class: 'muted' }, t('loading'))
       : list.length ? h('div', null, list.map(workerCard)) : h('div', { class: 'empty' }, h('p', null, t('noWorkers'))),
+    state.workers && !state.loadingWorkers && list.length < workersTotalNow() ? (() => {
+      const auto = 'IntersectionObserver' in window && !state.moreError;
+      const end = h('div', { class: 'list-end' }, state.loadingMore ? h('p', { class: 'muted' }, t('loading'))
+        : auto ? null : h('button', { class: 'btn btn-quiet more-workers', type: 'button', onclick: moreWorkers }, t('moreWorkers', { n: num(workersTotalNow() - list.length) })));
+      requestAnimationFrame(() => watchListEnd(document.body.contains(end) && auto ? end : null));
+      return end;
+    })() : (watchListEnd(null), null),
     h('div', { class: 'panel' }, h('p', null, t('workersPostCta')), h('a', { class: 'btn btn-primary', href: '#post' }, t('nav_post'))),
     freeNotice());
 }
