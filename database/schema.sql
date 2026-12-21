@@ -2781,3 +2781,46 @@ begin
 end;
 $$;
 revoke all on function private.send_signup_alert(text) from public;
+
+-- =====================================================================
+-- Version 8.14 (21 Dec 2026): the true number of ready workers (a tiny count), and the workers list in pages (50 at a time, up to 200).
+-- The old 3-argument list_workers stays, so phones with the previous app keep working.
+-- =====================================================================
+create or replace function public.count_workers(p_trade text default null, p_area text default null, p_province text default null)
+returns integer
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select count(*)::int from public.workers w
+   where w.listed and w.active and w.last_active > now() - interval '30 days'
+     and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
+     and (coalesce(p_area, '') = '' or w.area = p_area)
+     and (coalesce(p_province, '') = '' or w.province = p_province);
+$$;
+revoke all on function public.count_workers(text, text, text) from public;
+grant execute on function public.count_workers(text, text, text) to anon, authenticated;
+
+create or replace function public.list_workers(p_trade text, p_area text, p_province text, p_offset integer, p_limit integer)
+returns table (id uuid, name text, trades text[], area text, joined timestamptz, last_active timestamptz, other_work text, voice_id uuid,
+               experience text, intro text, own_tools boolean, kara_checked boolean, photo_id uuid, province text, area_other text)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select w.id, w.name, w.trades, w.area, w.created_at, w.last_active, w.other_work, w.voice_id,
+         w.experience, w.intro, w.own_tools, w.kara_checked_at is not null,
+         case when exists (select 1 from public.work_photos p where p.id = w.photo_id and p.approved) then w.photo_id end,
+         w.province, w.area_other
+    from public.workers w
+   where w.listed and w.active and w.last_active > now() - interval '30 days'
+     and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
+     and (coalesce(p_area, '') = '' or w.area = p_area)
+     and (coalesce(p_province, '') = '' or w.province = p_province)
+   order by w.last_viewed_at asc nulls first, w.last_active desc, w.id
+   limit least(greatest(coalesce(p_limit, 200), 1), 200) offset least(greatest(coalesce(p_offset, 0), 0), 10000);
+$$;
+revoke all on function public.list_workers(text, text, text, integer, integer) from public;
+grant execute on function public.list_workers(text, text, text, integer, integer) to anon, authenticated;
