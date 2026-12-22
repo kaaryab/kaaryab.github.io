@@ -719,6 +719,16 @@ article.job .badge.ok .ico,article.job .badge.ok svg{color:#9BF5BE}
 .bother-btn{margin:6px 0}
 .fb-follow{display:inline-block;margin-top:16px;color:#1877F2;font-weight:700}
 
+
+/* 8.17: manage links and pages */
+.manage-card{background:#EAF2FF;border:1.5px solid #BFD3F5;border-radius:16px;padding:14px;margin:14px 0;text-align:start}
+.manage-card .mc-title{font-weight:800;color:#172F6E;margin:0 0 4px}.manage-card .mc-hint{color:#33415C;margin:0 0 10px;line-height:1.7}
+.mine-manage{display:inline-block;margin:6px 0;font-weight:700;color:var(--accent)}
+.lost-link{display:inline-block;margin-top:12px;font-weight:700;color:#1F8A4C}
+.mj-card{background:var(--surface);border:1.5px solid var(--line-2);border-radius:16px;padding:14px;margin:10px 0}
+.mj-actions{display:grid;gap:10px;margin:12px 0}.mj-actions .big,.big{font-size:1.05rem;padding:14px}
+.danger-text{color:#B42318}.mj-edit{background:var(--surface);border:1.5px solid var(--line-2);border-radius:16px;padding:14px;margin:10px 0}
+.mj-edit textarea,.mj-edit input,.mj-edit select{width:100%}.mj-wage{display:flex;gap:8px}.mj-wage input{flex:1}.mj-wage select{flex:1}
 /* 8.16: search box, grouped tiles, suggestions, busy jobs */
 .search-box{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line-2);border-radius:14px;padding:4px 12px;margin:10px 0 12px}
 .search-box input{flex:1;border:none;outline:none;background:transparent;font:inherit;font-size:1rem;padding:10px 0;color:var(--ink);min-width:0}
@@ -832,6 +842,52 @@ const LIVE = !!(CONFIG.supabaseUrl && CONFIG.supabaseKey);
 /* STRINGS-START */
 const STR = {
   fa: {
+    mlTitleJob: 'لینک مدیریت اعلان شما',
+    mlTitleWorker: 'لینک مدیریت پروفایل شما',
+    mlHint: 'این لینک را به واتساپ خودتان بفرستید. هر وقت خواستید، با آن اعلان را متوقف، ویرایش یا حذف کنید؛ از هر تلفنی. آن را به کسی ندهید.',
+    mlSendWa: 'به واتساپ خودم بفرست',
+    mlCopy: 'کاپی لینک',
+    mlCopied: 'لینک کاپی شد.',
+    mlMsgJob: '🔑 لینک مدیریت اعلان کار من در کارا (توقف، ویرایش، حذف):\n{link}\nاین لینک را به کسی ندهید.',
+    mlMsgWorker: '🔑 لینک مدیریت پروفایل من در کارا (پنهان، ویرایش، حذف):\n{link}\nاین لینک را به کسی ندهید.',
+    mlLost: 'لینک مدیریت را گم کرده‌اید؟ از پشتیبانی بخواهید',
+    mlLostMsg: 'سلام کارا، لینک مدیریت اعلان یا پروفایلم را می‌خواهم. با همین شمارهٔ واتساپ ثبت شده‌ام.',
+    mlOpen: 'مدیریت: توقف، ویرایش، حذف',
+    mlOpenW: 'لینک مدیریت پروفایل',
+    mlTeamMsgJob: 'سلام، از تیم کارا. این لینک مدیریت اعلان کار شماست؛ با آن می‌توانید اعلان را متوقف، ویرایش یا حذف کنید:\n{link}',
+    mlTeamMsgWorker: 'سلام، از تیم کارا. این لینک مدیریت پروفایل شماست؛ با آن می‌توانید پروفایل را پنهان، ویرایش یا حذف کنید:\n{link}',
+    mjTitle: 'مدیریت اعلان شما',
+    mjNotFound: 'این لینک دیگر کار نمی‌کند یا اعلان پیدا نشد.',
+    mjStShowing: 'در حال نمایش',
+    mjStPaused: 'متوقف (زنگی نمی‌آید)',
+    mjStFilled: 'بسته شد: کارگر پیدا شد',
+    mjStRemoved: 'حذف شد',
+    mjPause: 'توقف موقت (زنگ‌ها قطع می‌شود)',
+    mjResume: 'دوباره نمایش بده',
+    mjPausedMsg: 'متوقف شد. دیگر کسی شمارهٔ شما را نمی‌بیند.',
+    mjResumed: 'دوباره نمایش داده می‌شود.',
+    mjFound: 'کارگر پیدا کردم (بستن)',
+    mjEdit: 'ویرایش',
+    mjDelete: 'حذف اعلان',
+    mjDeleteSure: 'مطمئن هستید؟ دوباره بزنید',
+    mjDeleted: 'اعلان حذف شد.',
+    mjSaved: 'ذخیره شد.',
+    mjHeld: 'این اعلان در حال بررسی تیم کاراست.',
+    mjClosed: 'این اعلان بسته است.',
+    mjBadEdit: 'لطفاً معلومات را درست وارد کنید.',
+    mjDetails: 'توضیحات',
+    mjCount: 'چند کارگر؟',
+    mjWage: 'مزد (افغانی)',
+    mjWageNone: 'توافقی',
+    mjUnit_day: 'روزانه', mjUnit_hour: 'ساعتی', mjUnit_job: 'برای کل کار',
+    mjContact: 'کارگرها چطور تماس بگیرند؟',
+    mjContact_both: 'زنگ و واتساپ', mjContact_call: 'فقط زنگ', mjContact_whatsapp: 'فقط واتساپ',
+    mjNewJob: 'اعلان کار جدید',
+    mjHome: 'صفحهٔ اول',
+    mwTitle: 'پروفایل کاری شما',
+    mwEdit: 'تغییر نوع کار و ساحه',
+    mwTrades: 'چه کارهایی بلدید؟',
+    mwArea: 'ساحه',
     groupManual: 'کارهای دستی',
     groupPro: 'کارهای مسلکی و دفتری',
     searchW: 'دنبال چه کسی هستید؟ مثلاً انجنیر، دریور، گچکار',
@@ -1251,6 +1307,52 @@ const STR = {
     errCompany: 'نام دکان یا شرکت را بنویسید.'
   },
   ps: {
+    mlTitleJob: 'ستاسو د اعلان د مدیریت لینک',
+    mlTitleWorker: 'ستاسو د پروفایل د مدیریت لینک',
+    mlHint: 'دا لینک خپل واټساپ ته ولېږئ. هر وخت مو چې وغوښتل، اعلان پرې ودروئ، سم یې کړئ یا یې ړنګ کړئ؛ له هر تلیفون څخه. چاته یې مه ورکوئ.',
+    mlSendWa: 'خپل واټساپ ته یې ولېږه',
+    mlCopy: 'لینک کاپي کړئ',
+    mlCopied: 'لینک کاپي شو.',
+    mlMsgJob: '🔑 په کارا کې زما د کار د اعلان د مدیریت لینک (درول، سمول، ړنګول):\n{link}\nدا لینک چاته مه ورکوئ.',
+    mlMsgWorker: '🔑 په کارا کې زما د پروفایل د مدیریت لینک (پټول، سمول، ړنګول):\n{link}\nدا لینک چاته مه ورکوئ.',
+    mlLost: 'د مدیریت لینک مو ورک کړی؟ له ملاتړ څخه یې وغواړئ',
+    mlLostMsg: 'سلام کارا، زما د اعلان یا پروفایل د مدیریت لینک غواړم. په همدې واټساپ شمېره ثبت یم.',
+    mlOpen: 'مدیریت: درول، سمول، ړنګول',
+    mlOpenW: 'د پروفایل د مدیریت لینک',
+    mlTeamMsgJob: 'سلام، د کارا له ټیم څخه. دا ستاسو د کار د اعلان د مدیریت لینک دی؛ پرې اعلان درولی، سمولی یا ړنګولی شئ:\n{link}',
+    mlTeamMsgWorker: 'سلام، د کارا له ټیم څخه. دا ستاسو د پروفایل د مدیریت لینک دی؛ پرې پروفایل پټولی، سمولی یا ړنګولی شئ:\n{link}',
+    mjTitle: 'ستاسو د اعلان مدیریت',
+    mjNotFound: 'دا لینک نور کار نه کوي یا اعلان ونه موندل شو.',
+    mjStShowing: 'ښودل کېږي',
+    mjStPaused: 'درول شوی (زنګ نه راځي)',
+    mjStFilled: 'وتړل شو: کارګر پیدا شو',
+    mjStRemoved: 'ړنګ شو',
+    mjPause: 'لنډمهاله درول (زنګونه ودرېږي)',
+    mjResume: 'بیا یې وښایه',
+    mjPausedMsg: 'ودرول شو. نور څوک ستاسو شمېره نه ویني.',
+    mjResumed: 'بیا ښودل کېږي.',
+    mjFound: 'کارګر مې پیدا کړ (تړل)',
+    mjEdit: 'سمول',
+    mjDelete: 'اعلان ړنګول',
+    mjDeleteSure: 'ډاډه یاست؟ بیا یې ووهئ',
+    mjDeleted: 'اعلان ړنګ شو.',
+    mjSaved: 'خوندي شو.',
+    mjHeld: 'دا اعلان د کارا ټیم تر کتنې لاندې دی.',
+    mjClosed: 'دا اعلان تړل شوی.',
+    mjBadEdit: 'مهرباني وکړئ معلومات سم ولیکئ.',
+    mjDetails: 'جزییات',
+    mjCount: 'څو کارګران؟',
+    mjWage: 'مزد (افغانۍ)',
+    mjWageNone: 'په موافقه',
+    mjUnit_day: 'ورځنی', mjUnit_hour: 'ساعتي', mjUnit_job: 'د ټول کار لپاره',
+    mjContact: 'کارګران څنګه اړیکه ونیسي؟',
+    mjContact_both: 'زنګ او واټساپ', mjContact_call: 'یوازې زنګ', mjContact_whatsapp: 'یوازې واټساپ',
+    mjNewJob: 'د نوي کار اعلان',
+    mjHome: 'لومړی مخ',
+    mwTitle: 'ستاسو کاري پروفایل',
+    mwEdit: 'د کار ډول او سیمه بدلول',
+    mwTrades: 'کوم کارونه زده یاست؟',
+    mwArea: 'سیمه',
     groupManual: 'لاسي کارونه',
     groupPro: 'مسلکي او دفتري کارونه',
     searchW: 'څوک لټوئ؟ لکه انجنیر، ډرایور، ګچکار',
@@ -1670,6 +1772,52 @@ const STR = {
     errCompany: 'د دوکان یا شرکت نوم ولیکئ.'
   },
   en: {
+    mlTitleJob: 'Your job’s manage link',
+    mlTitleWorker: 'Your profile’s manage link',
+    mlHint: 'Send this link to your own WhatsApp. Whenever you want, use it to pause, edit or delete, from any phone. Don’t share it.',
+    mlSendWa: 'Send to my WhatsApp',
+    mlCopy: 'Copy link',
+    mlCopied: 'Link copied.',
+    mlMsgJob: '🔑 Manage link for my job on Kara (pause, edit, delete):\n{link}\nDon’t share this link.',
+    mlMsgWorker: '🔑 Manage link for my profile on Kara (hide, edit, delete):\n{link}\nDon’t share this link.',
+    mlLost: 'Lost your manage link? Ask support',
+    mlLostMsg: 'Hello Kara, I need the manage link for my job or profile. I registered with this WhatsApp number.',
+    mlOpen: 'Manage: pause, edit, delete',
+    mlOpenW: 'Profile manage link',
+    mlTeamMsgJob: 'Hello, from the Kara team. This is the manage link for your job; you can pause, edit or delete it:\n{link}',
+    mlTeamMsgWorker: 'Hello, from the Kara team. This is the manage link for your profile; you can hide, edit or delete it:\n{link}',
+    mjTitle: 'Manage your job',
+    mjNotFound: 'This link no longer works or the job wasn’t found.',
+    mjStShowing: 'Showing',
+    mjStPaused: 'Paused (no calls)',
+    mjStFilled: 'Closed: worker found',
+    mjStRemoved: 'Deleted',
+    mjPause: 'Pause (calls stop)',
+    mjResume: 'Show it again',
+    mjPausedMsg: 'Paused. Nobody can see your number now.',
+    mjResumed: 'Showing again.',
+    mjFound: 'I found a worker (close)',
+    mjEdit: 'Edit',
+    mjDelete: 'Delete job',
+    mjDeleteSure: 'Are you sure? Tap again',
+    mjDeleted: 'Job deleted.',
+    mjSaved: 'Saved.',
+    mjHeld: 'Kara’s team is checking this job.',
+    mjClosed: 'This job is closed.',
+    mjBadEdit: 'Please enter the details correctly.',
+    mjDetails: 'Details',
+    mjCount: 'How many workers?',
+    mjWage: 'Pay (afghani)',
+    mjWageNone: 'Agreed by phone',
+    mjUnit_day: 'per day', mjUnit_hour: 'per hour', mjUnit_job: 'for the whole job',
+    mjContact: 'How should workers contact you?',
+    mjContact_both: 'Call and WhatsApp', mjContact_call: 'Call only', mjContact_whatsapp: 'WhatsApp only',
+    mjNewJob: 'Post a new job',
+    mjHome: 'Home',
+    mwTitle: 'Your work profile',
+    mwEdit: 'Change kind of work and area',
+    mwTrades: 'What work can you do?',
+    mwArea: 'Area',
     groupManual: 'Hands-on work',
     groupPro: 'Professional and office work',
     searchW: 'Who are you looking for? e.g. engineer, driver, plasterer',
@@ -2747,6 +2895,35 @@ function demoStore() {
       (d.safety = d.safety || []).push({ kind: 'caller', caller_phone: p, reporter_worker: me.id, reason, created_at: new Date().toISOString() }); demo.save(); return { ok: true, blocked: false };
     },
     async safetyStats() { return { blocked_week: demo.load().blocked_week || 0 }; },
+    async myJobByToken(token) {
+      const j = demo.load().jobs.find(x => x.owner_token && x.owner_token === token);
+      if (!j) return null;
+      const until = new Date(j.shown_at || j.created_at).getTime() + showWindowHours(j.when_day) * 3600000, paused = !!j.held && j.hold_reason === 'paused';
+      return { id: j.id, job_no: j.job_no, status: j.status, paused, held: !!j.held && !paused, trade: j.trade, other_work: j.other_work || null, area: j.area, area_other: j.area_other || null,
+        province: j.province || 'kabul', when_day: j.when_day, workers_needed: j.workers_needed || 1, wage: j.wage || null, pay_unit: j.pay_unit || 'day', details: j.details || null,
+        contact_pref: j.contact_pref || 'both', shown_at: j.shown_at || j.created_at, created_at: j.created_at, showing: j.status === 'open' && !j.held && until > Date.now(),
+        can_show_again: j.status === 'open' && !j.held && until <= Date.now() };
+    },
+    async pauseMyJob(token, pause) {
+      await wait(120); const d = demo.load(), j = d.jobs.find(x => x.owner_token === token);
+      if (!j || j.status !== 'open') throw { code: 'closed' };
+      if (pause) { if (j.held && j.hold_reason !== 'paused') throw { code: 'held' }; j.held = true; j.hold_reason = 'paused'; }
+      else if (j.held && j.hold_reason === 'paused') { j.held = false; j.hold_reason = null; }
+      demo.save(); return this.myJobByToken(token);
+    },
+    async editMyJob(token, f) {
+      await wait(120); const d = demo.load(), j = d.jobs.find(x => x.owner_token === token);
+      if (!j || j.status !== 'open') throw { code: 'closed' };
+      if ((f.workers_needed || 1) < 1 || (f.workers_needed || 1) > 50) throw { code: 'badedit' };
+      Object.assign(j, { details: f.details || null, wage: f.wage || null, pay_unit: f.pay_unit || 'day', workers_needed: f.workers_needed || 1, contact_pref: f.contact_pref || 'both', verified: false });
+      demo.save(); return this.myJobByToken(token);
+    },
+    async editMyWorkerBasics(token, trades, area, areaOther) {
+      await wait(120); const d = demo.load(), w = d.workers.find(x => x.owner_token === token);
+      if (!w) throw { code: 'badphone' };
+      if (!trades || !trades.length || !area) throw { code: 'badedit' };
+      Object.assign(w, { trades: trades.slice(), area, area_other: area === 'other' ? (areaOther || null) : null, other_work: trades.indexOf('other') !== -1 ? w.other_work : null }); demo.save(); return true;
+    },
     async addVoice(data, mime, seconds) {
       await wait(150);
       if (ls.get('kara-media-paused', false)) throw { code: 'media' };   // test copy: imitate the 8.7 guard
@@ -2888,6 +3065,8 @@ function liveStore() {
       if (msg.indexOf('blocked_phone') !== -1) throw { code: 'blocked' };
       if (msg.indexOf('too_many_views') !== -1) throw { code: 'views' };
       if (msg.indexOf('need_job') !== -1) throw { code: 'needjob' };
+      if (msg.indexOf('job_held') !== -1) throw { code: 'held' };
+      if (msg.indexOf('bad_edit') !== -1) throw { code: 'badedit' };
       if (msg.indexOf('job_full') !== -1) throw { code: 'full' };
       if (msg.indexOf('blocked_device') !== -1) throw { code: 'blockeddev' };
       if (msg.indexOf('not_contacted') !== -1) throw { code: 'notcontacted' };
@@ -2951,6 +3130,10 @@ function liveStore() {
     reportWorker: (id, reason) => call('/rest/v1/rpc/report_worker', { method: 'POST', body: { p_worker: id, p_reason: reason, p_device: deviceId() } }),
     reportCaller: (token, phone, reason) => call('/rest/v1/rpc/report_caller', { method: 'POST', body: { p_token: token, p_phone: phone, p_reason: reason, p_device: deviceId() } }),
     safetyStats: () => call('/rest/v1/rpc/safety_stats', { method: 'POST', body: {} }),
+    myJobByToken: token => call('/rest/v1/rpc/my_job_by_token', { method: 'POST', body: { p_token: token } }),
+    pauseMyJob: (token, pause) => call('/rest/v1/rpc/pause_my_job', { method: 'POST', body: { p_token: token, p_pause: !!pause } }),
+    editMyJob: (token, f) => call('/rest/v1/rpc/edit_my_job', { method: 'POST', body: { p_token: token, p_details: f.details || null, p_wage: f.wage || null, p_pay_unit: f.pay_unit || 'day', p_workers_needed: f.workers_needed || 1, p_contact_pref: f.contact_pref || 'both' } }),
+    editMyWorkerBasics: (token, trades, area, areaOther) => call('/rest/v1/rpc/edit_my_worker_basics', { method: 'POST', body: { p_token: token, p_trades: trades, p_area: area, p_area_other: areaOther || null } }),
     myWorker: token => call('/rest/v1/rpc/my_worker', { method: 'POST', body: { p_token: token } }),
     updateMyWorker: (token, listed, other, voice, extra) => call('/rest/v1/rpc/update_my_worker', { method: 'POST', body: Object.assign({ p_token: token, p_listed: listed },
       other === undefined ? {} : { p_other_work: other }, voice === undefined ? {} : { p_voice: voice },
@@ -3965,6 +4148,7 @@ function myJobsPanel() {
         off && m.canAgain ? h('div', { class: 'mine-again' },
           h('p', { class: 'label' }, t('showAgainQ')),
           h('button', { class: 'btn btn-primary', type: 'button', onclick: () => again(m) }, svgIcon('refresh'), t('showAgainBtn'))) : null,
+        m.token ? h('a', { class: 'mine-manage', href: '#my-job-' + m.token }, '🔑 ' + t('mlOpen')) : null,   // 8.17
         h('p', { class: 'label' }, t('myJobQ')),
         h('div', { class: 'mine-actions' },
           h('button', { class: 'btn btn-primary', type: 'button', onclick: () => answer(m, 'found_here') }, t('outHere')),
@@ -4079,6 +4263,97 @@ async function revealWorker(w) {
   state.wRevealing = null; refreshMain();
 }
 /* ---------- 8.15: safety without extra steps ---------- */
+/* ---------- 8.17: personal manage links (saved in the person's own WhatsApp), work on any phone ---------- */
+const SUPPORT_WA = '93793764168';   // Kara's WhatsApp, as on the Facebook Page
+function manageLink(kind, token) { return location.origin + '/#' + (kind === 'job' ? 'my-job-' : 'my-profile-') + token; }
+function manageCard(kind, token) {
+  if (!token) return null;
+  const link = manageLink(kind, token);
+  const msg = t(kind === 'job' ? 'mlMsgJob' : 'mlMsgWorker', { link });
+  return h('div', { class: 'manage-card', 'data-manage': kind },
+    h('p', { class: 'mc-title' }, '🔑 ' + t(kind === 'job' ? 'mlTitleJob' : 'mlTitleWorker')),
+    h('p', { class: 'mc-hint' }, t('mlHint')),
+    h('div', { class: 'fu-actions' },
+      h('a', { class: 'btn btn-wa', href: 'https://wa.me/?text=' + encodeURIComponent(msg), target: '_blank', rel: 'noopener', 'data-ml': 'wa' }, svgIcon('chat'), t('mlSendWa')),
+      h('button', { class: 'btn btn-quiet', type: 'button', 'data-ml': 'copy', onclick: async () => { toast((await copyText(link)) ? t('mlCopied') : t('errNetwork')); } }, t('mlCopy'))));
+}
+function lostLinkLine() {
+  return h('a', { class: 'lost-link', href: 'https://wa.me/' + SUPPORT_WA + '?text=' + encodeURIComponent(t('mlLostMsg')), target: '_blank', rel: 'noopener' }, '🔑 ' + t('mlLost'));
+}
+function rememberMyJob(j, token) {   // the link also connects this phone: the job then shows at the top of the home page
+  if (!j || !token) return;
+  const rest = myJobs().filter(x => x.id !== j.id);
+  saveMyJobs(rest.concat([{ id: j.id, token, code: j.job_no, held: !!j.held, trade: j.trade, other: j.other_work || null, area: j.area, province: j.province || 'kabul',
+    area_other: j.area_other || null, count: j.workers_needed || 1, when: j.when_day, created_at: j.created_at, shown_at: j.shown_at, showing: !!j.showing }]));
+}
+function viewManageJob() {
+  const token = location.hash.replace(/^#my-job-/, '');
+  const S = state.mj && state.mj.token === token ? state.mj : (state.mj = { token, loading: true });
+  if (S.loading && !S.started) {
+    S.started = true;
+    store.myJobByToken(token).then(j => { S.job = j; S.loading = false; if (j) { rememberMyJob(j, token); if (!state.prov && j.province) { state.prov = j.province; ls.set('kara-prov', j.province); } } })
+      .catch(() => { S.loading = false; S.error = true; }).then(() => refreshMain());
+  }
+  const head = h('h1', { class: 'title' }, '🔑 ' + t('mjTitle'));
+  if (S.loading) return frag(head, h('p', { class: 'muted' }, t('loading')));
+  if (S.error) return frag(head, h('p', { class: 'note' }, t('errNetwork')), h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.mj = null; refreshMain(); } }, t('retry')));
+  if (!S.job) return frag(head, h('p', { class: 'note' }, t('mjNotFound')), lostLinkLine());
+  const j = S.job, tr = tradeById(j.trade);
+  const act = async (fn, okMsg) => { S.busy = true; refreshMain(); try { const r = await fn(); if (r && typeof r === 'object' && r.id) { S.job = r; rememberMyJob(r, token); } if (okMsg) toast(okMsg); } catch (e) { toast(e && e.code === 'held' ? t('mjHeld') : e && e.code === 'closed' ? t('mjClosed') : e && e.code === 'badedit' ? t('mjBadEdit') : t('errNetwork')); } S.busy = false; jobsLoadedAt = 0; refreshMain(); };
+  const close = outcome => act(async () => { await store.closeMyJob(j.id, token, outcome); return Object.assign({}, j, { status: outcome === 'not_needed' ? 'removed' : 'filled', showing: false }); }, outcome === 'not_needed' ? t('mjDeleted') : t('myJobClosed'));
+  const open = j.status === 'open';
+  const status = !open ? (j.status === 'filled' ? t('mjStFilled') : t('mjStRemoved')) : j.held ? t('myJobWaiting') : j.paused ? t('mjStPaused') : j.showing ? t('mjStShowing') : t('notShowing');
+  const E = S.edit;
+  const editForm = E ? h('div', { class: 'mj-edit' },
+    field(t('mjDetails'), h('textarea', { id: 'mj-details', maxlength: 300, rows: 3, oninput: ev => { E.details = ev.target.value; } }, E.details || ''), { id: 'mj-details' }),
+    field(t('mjCount'), h('input', { id: 'mj-count', type: 'number', min: 1, max: 50, inputmode: 'numeric', value: E.workers_needed, oninput: ev => { E.workers_needed = parseInt(ev.target.value, 10) || 1; } }), { id: 'mj-count' }),
+    field(t('mjWage'), h('div', { class: 'mj-wage' },
+      h('input', { id: 'mj-wage', type: 'number', min: 1, inputmode: 'numeric', value: E.wage || '', placeholder: t('mjWageNone'), oninput: ev => { E.wage = parseInt(ev.target.value, 10) || null; } }),
+      h('select', { id: 'mj-unit', onchange: ev => { E.pay_unit = ev.target.value; } }, ['day', 'hour', 'job'].map(u => h('option', { value: u, selected: E.pay_unit === u ? 'selected' : null }, t('mjUnit_' + u))))), { id: 'mj-wage' }),
+    field(t('mjContact'), h('select', { id: 'mj-contact', onchange: ev => { E.contact_pref = ev.target.value; } }, ['both', 'call', 'whatsapp'].map(u => h('option', { value: u, selected: E.contact_pref === u ? 'selected' : null }, t('mjContact_' + u)))), { id: 'mj-contact' }),
+    h('div', { class: 'fu-actions' },
+      h('button', { class: 'btn btn-primary', type: 'button', 'data-mj': 'save', disabled: !!S.busy, onclick: () => act(async () => { const r = await store.editMyJob(token, E); S.edit = null; return r; }, t('mjSaved')) }, t('saveBtn')),
+      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { S.edit = null; refreshMain(); } }, t('repClose')))) : null;
+  return frag(head,
+    h('div', { class: 'mj-card' },
+      h('p', { class: 'mj-what' }, h('b', null, tr.icon + ' ', j.trade === 'other' && j.other_work ? h('bdi', null, j.other_work) : tradeName(tr)), ' · ' + workersText(j.workers_needed || 1) + ' · ' + placeLabel(j, true)),
+      h('p', { class: 'chips' }, h('span', { class: 'chip' + (j.showing ? ' ok' : '') }, status), j.job_no ? h('span', { class: 'chip' }, t('jobCode', { n: num(j.job_no) })) : null)),
+    open ? h('div', { class: 'mj-actions' },
+      j.held ? null : j.paused
+        ? h('button', { class: 'btn btn-primary big', type: 'button', 'data-mj': 'resume', disabled: !!S.busy, onclick: () => act(() => store.pauseMyJob(token, false), t('mjResumed')) }, '▶ ' + t('mjResume'))
+        : h('button', { class: 'btn btn-primary big', type: 'button', 'data-mj': 'pause', disabled: !!S.busy, onclick: () => act(() => store.pauseMyJob(token, true), t('mjPausedMsg')) }, '⏸ ' + t('mjPause')),
+      h('button', { class: 'btn btn-quiet big', type: 'button', 'data-mj': 'found', disabled: !!S.busy, onclick: () => close('found_here') }, '✅ ' + t('mjFound')),
+      h('button', { class: 'btn btn-quiet big', type: 'button', 'data-mj': 'edit', onclick: () => { S.edit = { details: j.details || '', wage: j.wage, pay_unit: j.pay_unit || 'day', workers_needed: j.workers_needed || 1, contact_pref: j.contact_pref || 'both' }; refreshMain(); } }, '✏️ ' + t('mjEdit')),
+      h('button', { class: 'btn btn-quiet big danger-text', type: 'button', 'data-mj': 'delete', disabled: !!S.busy, onclick: () => { if (!S.armed) { S.armed = true; refreshMain(); setTimeout(() => { S.armed = false; refreshMain(); }, 5000); return; } S.armed = false; close('not_needed'); } }, '🗑 ' + (S.armed ? t('mjDeleteSure') : t('mjDelete')))) : h('a', { class: 'btn btn-primary', href: '#post' }, svgIcon('megaphone'), t('mjNewJob')),
+    editForm,
+    open ? manageCard('job', token) : null,
+    h('a', { class: 'btn btn-quiet', href: '#home' }, t('mjHome')));
+}
+function viewManageWorker() {
+  const token = location.hash.replace(/^#my-profile-/, '');
+  const cur = ls.get('kaaryab-my-worker', null);
+  if (!cur || cur.token !== token) { ls.set('kaaryab-my-worker', { token, at: new Date().toISOString() }); state.myWorker = null; state.myWorkerLoaded = false; state.myWorkerLoading = false; }
+  const w = state.myWorker;
+  if (w && w.province && state.prov !== w.province) { state.prov = w.province; ls.set('kara-prov', w.province); }
+  const S = state.mw || (state.mw = {});
+  const editBox = w && S.edit ? h('div', { class: 'mj-edit' },
+    h('p', { class: 'label', id: 'mw-trades-l' }, t('mwTrades')),
+    tradeTiles(() => S.edit.trades, id => { const i = S.edit.trades.indexOf(id); if (i === -1) S.edit.trades.push(id); else S.edit.trades.splice(i, 1); }, 'mw-trades-l'),
+    field(t('mwArea'), areaSelect('mw-area', S.edit.area, v => { S.edit.area = v; }, 'chooseArea'), { id: 'mw-area' }),
+    h('div', { class: 'fu-actions' },
+      h('button', { class: 'btn btn-primary', type: 'button', 'data-mw': 'save', onclick: async () => {
+        if (!S.edit.trades.length || !S.edit.area) { toast(t('mjBadEdit')); return; }
+        try { await store.editMyWorkerBasics(token, S.edit.trades, S.edit.area, null); S.edit = null; state.myWorker = null; state.myWorkerLoaded = false; workersLoadedAt = 0; toast(t('mjSaved')); }
+        catch (e) { toast(e && e.code === 'badedit' ? t('mjBadEdit') : t('errNetwork')); }
+        refreshMain(); } }, t('saveBtn')),
+      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { S.edit = null; refreshMain(); } }, t('repClose')))) : null;
+  return frag(h('h1', { class: 'title' }, '🔑 ' + t('mwTitle')),
+    myWorkerPanel() || h('p', { class: 'muted' }, t('loading')),
+    w && !S.edit ? h('button', { class: 'btn btn-quiet big', type: 'button', 'data-mw': 'edit', onclick: () => { S.edit = { trades: (w.trades || []).slice(), area: w.area || '' }; refreshMain(); } }, '✏️ ' + t('mwEdit')) : null,
+    editBox,
+    manageCard('worker', token),
+    h('a', { class: 'btn btn-quiet', href: '#home' }, t('mjHome')));
+}
 function reportLine(kind, id) {
   return h('button', { class: 'report-line', type: 'button', 'data-report': kind, onclick: () => { state.sheet = { type: 'report', kind, id }; refreshMain(); } },
     h('span', null, t('repLine')), h('b', null, t('repBtn')));
@@ -4367,6 +4642,7 @@ function myWorkerPanel() {
     myStronger(mine, w),
     h('p', { class: 'chips' }, h('span', { class: 'chip' + (shown ? ' ok' : '') }, svgIcon('people'), shown ? t('myProfileShown') : t('myProfileHidden'))),
     h('button', { class: 'btn btn-quiet bother-btn', type: 'button', onclick: () => { state.sheet = { type: 'bother' }; refreshMain(); } }, t('botherBtn')),
+    route() !== 'manageworker' && mine.token ? h('a', { class: 'mine-manage', href: '#my-profile-' + mine.token }, '🔑 ' + t('mlOpenW')) : null,   // 8.17
     w.listed && w.active ? h('p', { class: 'hint' }, expired ? t('myProfileExpired') : t('myProfileExpires', { d: num(days) })) : null,
     h('div', { class: 'mine-actions' },
       w.listed ? h('button', { class: 'btn btn-primary', type: 'button', onclick: () => act(() => store.updateMyWorker(mine.token, null), t('myProfileSaved')) }, t('stillLooking')) : null,
@@ -4445,7 +4721,7 @@ function viewPost() {
       h('a', { class: 'btn btn-quiet', href: '#workers' }, t('workersTitle')),
       h('a', { class: 'btn btn-quiet', href: '#jobs' }, t('seeJobs')),
       h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; state.postedCode = null; state.postedHeld = false; setHashQuietly('#post'); refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
-    ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null), pausedNote);
+    ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null), manageCard('job', state.postedToken), pausedNote);   // 8.17
   }
   const p = state.post, e = state.postErrors, hints = payHints(p), step = p.step || 1;
   let body;
@@ -4563,7 +4839,7 @@ async function submitPost(ev) {
     let info = null;
     try { info = await store.myJob(id, token); } catch (err) { info = null; }
     const code = info && info.job_no ? info.job_no : null, held = !!(info && info.held);
-    state.postedCode = code; state.postedHeld = held; state.postedJobId = id;
+    state.postedCode = code; state.postedHeld = held; state.postedJobId = id; state.postedToken = token;
     ls.set('kaaryab-employer', { name: p.name.trim(), phone: p.phone.trim(), etype: p.etype, company: p.company.trim(), pref: p.pref });
     const postedAt = new Date().toISOString();
     saveMyJobs(myJobs().concat([{ id, token, code, held, trade: p.trade, other: p.trade === 'other' ? cleanOther(p.other) : null, area: p.area, province: p.province || 'kabul', area_other: p.area === 'other' ? cleanOther(p.area_other) : null, count: p.count, when: p.when, created_at: postedAt, shown_at: postedAt, showing: true }]));
@@ -4595,7 +4871,9 @@ function viewRegister() {
     actions.push(h('a', { class: 'btn btn-quiet', href: '#home' }, t('backHome')));
     return frag(doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), !state.regAlready && state.regListed ? t('regDoneBodyPublic') : t('regDoneBody'), actions, 'registered_done',
       !state.regAlready && state.regNumber ? t('memberNo', { n: num(state.regNumber) }) : null,
-      !state.regAlready && state.regNumber ? t('memberKeep') : null), state.mediaPaused ? h('p', { class: 'note media-note' }, t('mediaPaused')) : null, safetyCard(null));
+      !state.regAlready && state.regNumber ? t('memberKeep') : null), state.mediaPaused ? h('p', { class: 'note media-note' }, t('mediaPaused')) : null, safetyCard(null),
+      !r.helper && (ls.get('kaaryab-my-worker', null) || {}).token ? manageCard('worker', ls.get('kaaryab-my-worker', null).token) : null,   // 8.17
+      state.regAlready ? lostLinkLine() : null);
   }
   return frag(
     h('h1', { class: 'title' }, t('regTitle')), titleProv(),
@@ -5000,7 +5278,7 @@ function todoLists() {
   const reps = reportCounts();
   return {
     photos: admin.workers.filter(w => w.photo_id && !adminPhotoOk(w.photo_id)),
-    check: admin.jobs.filter(j => (j.status === 'open' && (j.held || j.check_words || !j.verified || reps[j.id])) || (reps[j.id] && (reps[j.id].unpaid || reps[j.id].unsafe))),
+    check: admin.jobs.filter(j => j.hold_reason !== 'paused' && ((j.status === 'open' && (j.held || j.check_words || !j.verified || reps[j.id])) || (j.status !== 'removed' && reps[j.id] && (reps[j.id].unpaid || reps[j.id].unsafe)))),
     wins: admin.workers.filter(w => w.last_answer === 'found_here' && !w.featured_at).sort((a, b) => (b.last_answer_at || '').localeCompare(a.last_answer_at || '')),
     spot: admin.workers.filter(w => w.listed && w.active && !w.featured_at && (w.trades || []).some(id => id !== 'other'))
       .sort((a, b) => spotScore(b) - spotScore(a) || (b.created_at || '').localeCompare(a.created_at || '')),
@@ -5084,7 +5362,9 @@ function reportItems() {
   const callers = {};
   (admin.safety || []).filter(r => r.kind === 'caller').forEach(r => { const c = callers[r.caller_phone] = callers[r.caller_phone] || { phone: r.caller_phone, n: 0, last: r.created_at }; c.n++; });
   const devices = admin.blockedDevices || [];
-  return { jobs, workers, callers: Object.values(callers), devices, count: jobs.length + workers.length + devices.length };
+  const reps = reportCounts(), weekAgo = Date.now() - 7 * 864e5;   // 8.17: every reported job (old «گزارش» link too) that is still up
+  const reported = admin.jobs.filter(j => reps[j.id] && j.status !== 'removed' && !(j.held && j.hold_reason === 'reports') && j.hold_reason !== 'paused' && new Date(j.shown_at || j.created_at).getTime() > weekAgo);
+  return { jobs, workers, callers: Object.values(callers), devices, reported, count: jobs.length + workers.length + devices.length + reported.length };
 }
 const REASON_EN = { asked_money: '💸 asked for money', bothered: '📵 bothered', lied: '🤥 lied / fake', fake_or_scam: 'fake or scam', not_paid: 'did not pay', unsafe: 'unsafe' };
 function reportsSection() {
@@ -5107,6 +5387,14 @@ function reportsSection() {
       h('div', { class: 'row-actions' }, blockedSet.has(c.phone)
         ? actionBtn('Unblock', () => { admin.blocked = admin.blocked.filter(b => b.phone !== c.phone); refreshMain(); adminSave(() => store.admin.unblockPhone(c.phone), 'Number unblocked'); })
         : actionBtn('Block now', () => adminSave(() => store.admin.blockPhone(c.phone, 'reported by a worker'), 'Number blocked'), 'danger')))),
+    R.reported.map(j => { const c = reportCounts()[j.id] || {}; return h('div', { class: 'card todo-card', 'data-todo': 'rep-reported' },
+      h('p', null, h('b', null, '#' + (j.job_no || '?') + ' · ' + (j.trade === 'other' && j.other_work ? 'Other: ' + j.other_work : tradeById(j.trade).en) + ' · ' + placeLabel(j, true))),
+      h('p', { class: 'chips' }, chip('Reported, still ' + j.status, 'warn'), c.fake ? chip(c.fake + ' scam') : null, c.unpaid ? chip(c.unpaid + ' unpaid') : null, c.unsafe ? chip(c.unsafe + ' unsafe') : null),
+      j.details ? h('p', { class: 'small' }, h('bdi', null, j.details)) : null,
+      h('div', { class: 'row-actions' },
+        j.status === 'open' ? actionBtn('Remove', () => { j.status = 'removed'; refreshMain(); adminSave(() => store.admin.updateJob(j.id, { status: 'removed' }), 'Job removed'); }) : null,
+        actionBtn('Block number', () => adminSave(() => store.admin.blockPhone(j.employer_phone, 'reported job #' + (j.job_no || '')), 'Number blocked and its open jobs removed'), 'danger'),
+        actionBtn('Keep (looks fine)', () => { admin.reports = admin.reports.filter(r => r.job_id !== j.id); refreshMain(); }))); }),
     R.devices.map(d => h('div', { class: 'card todo-card', 'data-todo': 'rep-device' },
       h('p', null, h('b', null, 'A phone (' + String(d.device).slice(0, 6) + '…) can no longer open numbers')),
       h('p', { class: 'small muted' }, d.reason || ''),
@@ -5154,7 +5442,7 @@ function adminJobs() {
   const reps = reportCounts();
   const list = admin.jobs.filter(j =>
     admin.jobFilter === 'all' ? true :
-    admin.jobFilter === 'check' ? (j.status === 'open' && (j.held || j.check_words || !j.verified || reps[j.id])) || (reps[j.id] && (reps[j.id].unpaid || reps[j.id].unsafe)) :
+    admin.jobFilter === 'check' ? j.hold_reason !== 'paused' && ((j.status === 'open' && (j.held || j.check_words || !j.verified || reps[j.id])) || (j.status !== 'removed' && reps[j.id] && (reps[j.id].unpaid || reps[j.id].unsafe))) :
     j.status === 'open');
   return frag(
     teamToday(),
@@ -5218,6 +5506,8 @@ function adminJobCard(j, rep) {
         adminSave(() => store.admin.verifyCompany(j.employer_phone, j.company_name), 'Company verified: its future jobs show the badge');
       }) : null,
       j.status === 'open' ? actionBtn('Copy for WhatsApp', async () => { toast((await copyText(channelText(j))) ? 'Copied. Paste it in your WhatsApp channel.' : 'Couldn’t copy on this device.'); }) : null,
+      j.owner_token && j.employer_phone && j.status !== 'removed' ? h('a', { class: 'btn btn-quiet', 'data-send-ml': 'job', target: '_blank', rel: 'noopener',   // 8.17: only the number on the job receives it
+        href: 'https://wa.me/' + j.employer_phone.replace(/^\+/, '') + '?text=' + encodeURIComponent(inFa(() => t('mlTeamMsgJob', { link: manageLink('job', j.owner_token) }))) }, 'Send manage link') : null,
       j.status === 'open' ? actionBtn(admin.matchFor === j.id ? 'Hide workers' : 'Find workers', () => { admin.matchFor = admin.matchFor === j.id ? null : j.id; refreshMain(); }) : null,
       j.status === 'open' ? actionBtn('Mark filled', () => adminUpdateJob(j, { status: 'filled', outcome: 'team_filled', filled_at: new Date().toISOString() }, 'Marked as filled')) : null,
       j.status === 'open'
@@ -5340,6 +5630,8 @@ function adminWorkers() {
           const patch = { other_work: null }; Object.assign(w, patch); refreshMain();
           adminSave(() => store.admin.updateWorker(w.id, patch), 'Typed work cleared');
         }) : null,
+        w.owner_token && w.phone ? h('a', { class: 'btn btn-quiet', 'data-send-ml': 'worker', target: '_blank', rel: 'noopener',   // 8.17
+          href: 'https://wa.me/' + w.phone.replace(/^\+/, '') + '?text=' + encodeURIComponent(inFa(() => t('mlTeamMsgWorker', { link: manageLink('worker', w.owner_token) }))) }, 'Send manage link') : null,
         w.listed ? actionBtn('Hide from public', () => {
           const patch = { listed: false }; Object.assign(w, patch); refreshMain();
           adminSave(() => store.admin.updateWorker(w.id, patch), w.name + ' is now hidden from employers');
@@ -5567,6 +5859,8 @@ function route(hh) {
   if (/^w-[0-9a-fA-F-]{8,40}$/.test(r)) return 'worker';
   if (/^post-(2|3|done)$/.test(r)) return 'post';
   if (/^mw-[A-Za-z0-9-]{1,40}$/.test(r)) return 'mworkers';
+  if (/^my-job-[0-9a-f-]{36}$/.test(r)) return 'managejob';        // 8.17: personal manage links
+  if (/^my-profile-[0-9a-f-]{36}$/.test(r)) return 'manageworker';
   if (r === 'mj') return 'mjobs';
   return ['home', 'jobs', 'workers', 'post', 'register', 'help', 'admin', 'province'].indexOf(r) !== -1 ? r : 'home';
 }
@@ -5574,6 +5868,8 @@ function view(r) {
   if (r === 'province') return viewProvinceGate();
   if (r === 'mworkers' && state.prov) return viewMatchWorkers();
   if (r === 'mjobs' && state.prov) return viewMatchJobs();
+  if (r === 'managejob') return viewManageJob();
+  if (r === 'manageworker') return viewManageWorker();
   if (!state.prov && ['admin', 'help'].indexOf(r) === -1) { state.provReturn = location.hash && location.hash !== '#province' ? location.hash : '#home'; setHashQuietly('#province'); navStack = ['#province']; return viewProvinceGate(); }
   if (r === 'jobs') return viewJobs();
   if (r === 'workers') return viewWorkers();
