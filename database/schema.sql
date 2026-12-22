@@ -3389,3 +3389,236 @@ as $$
 $$;
 revoke all on function public.full_jobs() from public;
 grant execute on function public.full_jobs() to anon, authenticated;
+
+-- =====================================================================
+-- Version 8.17 (22 Dec 2026): people manage their own jobs and profiles from a personal link, on any phone.
+-- * A job's or profile's secret owner token in a link (karajobs.org/#my-job-… or #my-profile-…) is enough to manage it.
+-- * Employers: pause (stop calls) and resume, edit, close or delete. An edit is checked again like a new job.
+-- * Workers: change their kinds of work and area (hide, show and delete already exist).
+-- =====================================================================
+alter table public.jobs drop constraint if exists jobs_hold_reason_check;
+alter table public.jobs add constraint jobs_hold_reason_check check (hold_reason is null or hold_reason in ('money_words', 'reports', 'paused'));
+
+-- the job behind a manage link (token only), with what the manage page needs
+create or replace function public.my_job_by_token(p_token uuid)
+returns json
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  j record;
+begin
+  select id, job_no, status, held, hold_reason, trade, other_work, area, area_other, province, when_day, workers_needed, wage, pay_unit,
+         details, contact_pref, shown_at, created_at, times_shown
+    into j from public.jobs where owner_token = p_token and p_token is not null;
+  if not found then
+    return null;
+  end if;
+  return json_build_object('id', j.id, 'job_no', j.job_no, 'status', j.status, 'paused', j.held and j.hold_reason = 'paused',
+    'held', j.held and coalesce(j.hold_reason, '') <> 'paused', 'trade', j.trade, 'other_work', j.other_work, 'area', j.area,
+    'area_other', j.area_other, 'province', j.province, 'when_day', j.when_day, 'workers_needed', j.workers_needed, 'wage', j.wage,
+    'pay_unit', j.pay_unit, 'details', j.details, 'contact_pref', j.contact_pref, 'shown_at', j.shown_at, 'created_at', j.created_at,
+    'showing', j.status = 'open' and not j.held and public.job_showing_until(j.shown_at, j.when_day) > now(),
+    'can_show_again', j.status = 'open' and not j.held and public.job_showing_until(j.shown_at, j.when_day) <= now()
+                      and j.times_shown < 10 and j.created_at > now() - interval '30 days');
+end;
+$$;
+revoke all on function public.my_job_by_token(uuid) from public;
+grant execute on function public.my_job_by_token(uuid) to anon, authenticated;
+
+-- pause = hidden and no new calls (uses the same «held» switch as the team, with its own reason); resume = shown again
+create or replace function public.pause_my_job(p_token uuid, p_pause boolean)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  j record;
+begin
+  select id, status, held, hold_reason into j from public.jobs where owner_token = p_token and p_token is not null for update;
+  if not found or j.status <> 'open' then
+    raise exception 'job_closed';
+  end if;
+  if p_pause then
+    if j.held and coalesce(j.hold_reason, '') <> 'paused' then
+      raise exception 'job_held';            -- held by the team: the owner can't change it
+    end if;
+    update public.jobs set held = true, hold_reason = 'paused' where id = j.id;
+  else
+    if j.held and j.hold_reason = 'paused' then
+      update public.jobs set held = false, hold_reason = null where id = j.id;
+    end if;
+  end if;
+  return public.my_job_by_token(p_token);
+end;
+$$;
+revoke all on function public.pause_my_job(uuid, boolean) from public;
+grant execute on function public.pause_my_job(uuid, boolean) to anon, authenticated;
+
+-- edit: details, pay, number of workers, how to contact. Checked again like a new job.
+create or replace function public.edit_my_job(p_token uuid, p_details text, p_wage int, p_pay_unit text, p_workers_needed int, p_contact_pref text)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  j record;
+  v_details text := nullif(btrim(regexp_replace(coalesce(p_details, ''), '\s+', ' ', 'g')), '');
+begin
+  select id, status into j from public.jobs where owner_token = p_token and p_token is not null for update;
+  if not found or j.status <> 'open' then
+    raise exception 'job_closed';
+  end if;
+  if (v_details is not null and char_length(v_details) > 300) or (p_wage is not null and p_wage not between 1 and 1000000)
+     or coalesce(p_pay_unit, 'day') not in ('day', 'hour', 'job') or coalesce(p_workers_needed, 1) not between 1 and 50
+     or coalesce(p_contact_pref, 'both') not in ('both', 'call', 'whatsapp') then
+    raise exception 'bad_edit';
+  end if;
+  update public.jobs set details = v_details, wage = p_wage, pay_unit = coalesce(p_pay_unit, 'day'),
+         workers_needed = coalesce(p_workers_needed, 1), contact_pref = coalesce(p_contact_pref, 'both'), verified = false,
+         check_words = private.soft_money_words(coalesce(other_work, '') || ' ' || coalesce(v_details, ''))
+   where id = j.id;
+  if private.money_words(coalesce(v_details, '')) then
+    update public.jobs set held = true, hold_reason = 'money_words' where id = j.id;
+  end if;
+  return public.my_job_by_token(p_token);
+end;
+$$;
+revoke all on function public.edit_my_job(uuid, text, int, text, int, text) from public;
+grant execute on function public.edit_my_job(uuid, text, int, text, int, text) to anon, authenticated;
+
+-- workers: change kinds of work and area (same rules as registering)
+create or replace function public.edit_my_worker_basics(p_token uuid, p_trades text[], p_area text, p_area_other text default null)
+returns json
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  w record;
+begin
+  select id, trades into w from public.workers where owner_token = p_token and p_token is not null for update;
+  if not found then
+    raise exception 'not_worker';
+  end if;
+  if p_trades is null or cardinality(p_trades) not between 1 and 16 or coalesce(btrim(p_area), '') = '' or char_length(p_area) > 40
+     or exists (select 1 from unnest(p_trades) t where t !~ '^[a-z]{2,20}$') then
+    raise exception 'bad_edit';
+  end if;
+  update public.workers set trades = p_trades, area = p_area,
+         area_other = case when p_area = 'other' then nullif(btrim(left(coalesce(p_area_other, ''), 40)), '') else null end,
+         other_work = case when 'other' = any (p_trades) then other_work else null end
+   where id = w.id;
+  return public.my_worker(p_token);
+end;
+$$;
+revoke all on function public.edit_my_worker_basics(uuid, text[], text, text) from public;
+grant execute on function public.edit_my_worker_basics(uuid, text[], text, text) to anon, authenticated;
+
+-- Alert emails as in 8.15; a job its owner paused is not «to check»
+create or replace function private.send_signup_alert(p_to text default 'karajobs.media@gmail.com')
+returns text
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  st record; v_key text; v_since timestamptz; v_now timestamptz := now();
+  nw int; nj int; v_subject text; v_html text; w record; j record; v_result text;
+  v_batch int; v_wait int; v_oldest timestamptz; v_held boolean;
+  v_photos int; v_check int; v_todo text; v_reports int;
+begin
+  select * into st from private.alert_state where id = 1 for update;
+  if st.day <> current_date then
+    update private.alert_state set day = current_date, sent_today = 0 where id = 1;
+    st.sent_today := 0;
+  end if;
+  if st.sent_today >= 90 then
+    update private.alert_state set last_result = 'daily cap reached' where id = 1;
+    return 'daily cap reached';
+  end if;
+  v_since := st.last_sent_at;
+  select count(*) into nw from public.workers where created_at > v_since and created_at <= v_now;
+  select count(*) into nj from public.jobs where created_at > v_since and created_at <= v_now;
+  if nw = 0 and nj = 0 then
+    return 'nothing new';
+  end if;
+  -- 8.12: wait until enough people have joined, unless a held job needs the team or someone has waited a day
+  v_batch := greatest(1, coalesce(nullif(private.setting('alert_batch'), '')::int, 10));
+  v_wait := greatest(1, coalesce(nullif(private.setting('alert_max_wait_hours'), '')::int, 24));
+  select least((select min(created_at) from public.workers where created_at > v_since and created_at <= v_now),
+               (select min(created_at) from public.jobs where created_at > v_since and created_at <= v_now)) into v_oldest;
+  v_held := exists (select 1 from public.jobs where created_at > v_since and created_at <= v_now and held and hold_reason is not null);
+  if nw + nj < v_batch and not v_held and v_oldest > v_now - make_interval(hours => v_wait) then
+    return 'waiting: ' || (nw + nj) || ' of ' || v_batch;
+  end if;
+  begin
+    select decrypted_secret into v_key from vault.decrypted_secrets where name = 'resend_api_key' limit 1;
+  exception when others then v_key := null;
+  end;
+  if v_key is null or v_key = '' then
+    update private.alert_state set last_result = 'no key in Vault (resend_api_key)' where id = 1;
+    return 'no key in Vault (resend_api_key)';
+  end if;
+  v_subject := 'Kara: ' || nw || ' new worker' || case when nw = 1 then '' else 's' end || ', ' || nj || ' new job' || case when nj = 1 then '' else 's' end;
+  v_html := '<div style="font-family:Arial,sans-serif;font-size:14px;color:#111">'
+    || '<p><b>' || private.html_text(v_subject) || '</b> since ' || to_char(v_since at time zone 'Asia/Kabul', 'DD Mon HH24:MI') || ' (Kabul time).</p>';
+  if nw > 0 then
+    v_html := v_html || '<p><b>Workers</b></p><ul>';
+    for w in select member_no, name, trades, other_work, province, area, area_other, listed from public.workers
+              where created_at > v_since and created_at <= v_now order by created_at limit 40 loop
+      v_html := v_html || '<li>No. ' || coalesce(w.member_no::text, '?') || ' · ' || private.html_text(w.name) || ' · '
+        || private.html_text(array_to_string(array_replace(w.trades, 'other', coalesce('other: ' || w.other_work, 'other')), ', ')) || ' · ' || private.html_text(coalesce(w.province, 'kabul')) || ' / '
+        || private.html_text(case when w.area = 'other' then coalesce(w.area_other, 'other') else w.area end)
+        || case when w.listed then '' else ' · team only' end || '</li>';
+    end loop;
+    if nw > 40 then v_html := v_html || '<li>… and ' || (nw - 40) || ' more</li>'; end if;
+    v_html := v_html || '</ul>';
+  end if;
+  if nj > 0 then
+    v_html := v_html || '<p><b>Jobs</b></p><ul>';
+    for j in select job_no, trade, other_work, province, area, area_other, workers_needed, held, hold_reason, check_words from public.jobs
+              where created_at > v_since and created_at <= v_now order by created_at limit 40 loop
+      v_html := v_html || '<li>#' || coalesce(j.job_no::text, '?') || ' · ' || private.html_text(case when j.trade = 'other' then coalesce(j.other_work, 'other') else j.trade end)
+        || ' × ' || coalesce(j.workers_needed, 1) || ' · ' || private.html_text(coalesce(j.province, 'kabul')) || ' / '
+        || private.html_text(case when j.area = 'other' then coalesce(j.area_other, 'other') else j.area end)
+        || case when j.held and j.hold_reason = 'money_words' then ' · <b style="color:#9B1C1C">HELD: mentions fees/visa, check it</b>'
+                when j.held then ' · <b>held for checking</b>'
+                when j.check_words then ' · 👀 take a quick look' else '' end || '</li>';
+    end loop;
+    if nj > 40 then v_html := v_html || '<li>… and ' || (nj - 40) || ' more</li>'; end if;
+    v_html := v_html || '</ul>';
+  end if;
+  -- 8.13: one line with what waits for the team (counts only)
+  select count(*) into v_photos from public.workers wk join public.work_photos ph on ph.id = wk.photo_id where not ph.approved;
+  select count(*) into v_check from public.jobs where coalesce(hold_reason, '') <> 'paused' and status = 'open' and (held or coalesce(check_words, false) or not coalesce(verified, true));
+  select (select count(*) from public.reports where device is not null and created_at > v_since)
+       + (select count(*) from public.safety_reports where created_at > v_since) into v_reports;
+  v_todo := concat_ws(' · ',
+    case when v_reports > 0 then v_reports || ' new report' || case when v_reports = 1 then '' else 's' end end,
+    case when v_photos > 0 then v_photos || ' work photo' || case when v_photos = 1 then '' else 's' end || ' to check' end,
+    case when v_check > 0 then v_check || ' job' || case when v_check = 1 then '' else 's' end || ' to check' end);
+  if v_todo <> '' then
+    v_html := v_html || '<p><b>To do:</b> ' || private.html_text(v_todo) || ' (see the To do tab)</p>';
+  end if;
+  v_html := v_html || '<p><a href="https://karajobs.org/#admin">Open the team view</a> to see details and phone numbers.</p>'
+    || '<p style="color:#777;font-size:12px">Kara sends this when ' || v_batch || ' people have joined, at once when a job is held for checking, or after ' || v_wait || ' hours if fewer joined. No phone numbers are put in emails.</p></div>';
+  begin
+    perform net.http_post(
+      url := 'https://api.resend.com/emails',
+      body := jsonb_build_object('from', 'Kara alerts <alerts@karajobs.org>', 'to', jsonb_build_array(p_to), 'subject', v_subject, 'html', v_html),
+      headers := jsonb_build_object('Authorization', 'Bearer ' || v_key, 'Content-Type', 'application/json'));
+    v_result := 'sent: ' || v_subject;
+  exception when others then
+    update private.alert_state set last_result = 'could not send (is pg_net switched on?): ' || left(sqlerrm, 120) where id = 1;
+    return 'could not send (is pg_net switched on?)';
+  end;
+  update private.alert_state set last_sent_at = v_now, sent_today = sent_today + 1, last_result = v_result where id = 1;
+  return v_result;
+end;
+$$;
+revoke all on function private.send_signup_alert(text) from public;
