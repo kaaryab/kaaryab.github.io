@@ -80,7 +80,7 @@ create table if not exists public.reports (
   reason text not null default 'fake_or_scam'
 );
 alter table public.reports drop constraint if exists reports_reason_check;
-alter table public.reports add constraint reports_reason_check check (reason in ('fake_or_scam', 'not_paid', 'unsafe'));
+alter table public.reports add constraint reports_reason_check check (reason in ('fake_or_scam', 'not_paid', 'unsafe', 'asked_money', 'bothered', 'lied'));   -- 8.17.1: the full list (reasons added in 8.15), so re-running never fails on newer rows
 
 -- Numbers that may not post jobs any more
 create table if not exists public.blocked_phones (
@@ -2291,7 +2291,7 @@ grant execute on function public.answer_worker_followup(uuid, text) to anon, aut
 -- =====================================================================
 alter table public.jobs add column if not exists hold_reason text;
 alter table public.jobs drop constraint if exists jobs_hold_reason_check;
-alter table public.jobs add constraint jobs_hold_reason_check check (hold_reason is null or hold_reason in ('money_words', 'reports'));
+alter table public.jobs add constraint jobs_hold_reason_check check (hold_reason is null or hold_reason in ('money_words', 'reports', 'paused'));   -- 8.17.1: the full list (paused added in 8.17)
 alter table public.reports add column if not exists ip_hash text;
 alter table public.jobs add column if not exists ad_code text;
 alter table public.workers add column if not exists ad_code text;
