@@ -18,11 +18,11 @@ export function words(m) {
     en: { jobs: one ? [`🔔 New job: ${T}`, `In ${P}. See it and call directly.`] : [`🔔 ${N} new jobs for you`, `${T} and more in ${P}.`], workers: [`👷 ${N} new in ${P}: ${T}`, 'See the profiles and call directly.'], still: ['Did you find someone?', `If yes, close your “${T}” job so people stop calling.`], ask: ['A question about your job post', `Answer it so “${T}” can go live.`], ready: [one ? '✋ One person is ready' : `✋ ${N} people are ready`, `For your “${T}” job. See the profiles and choose.`], callme: ['👍 The employer says: call me', `${T} in ${P}. The number is open for you.`] } }[l][m.kind];
   return { t: w[0], b: w[1], u: m.url, g: 'kara-' + m.kind, l, q: m.quiet ? 1 : 0 };
 }
-// Started by hand (kara-test.sh): a test message, only to profiles named exactly «تست کارا»
+// Started by hand (kara-test.sh): a test message, only to profiles whose name starts with «تست» or «test», however it was typed
 if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') {
-  const T = JSON.parse(sql("select coalesce(json_agg(json_build_object('endpoint', p.endpoint, 'p256dh', p.p256dh, 'auth', p.auth)), '[]') from public.push_subs p join public.workers w on w.id = p.worker_id where w.name = 'تست کارا'") || '[]'); let y = 0, codes = [];
+  const T = JSON.parse(sql("select coalesce(json_agg(json_build_object('endpoint', p.endpoint, 'p256dh', p.p256dh, 'auth', p.auth)), '[]') from public.push_subs p join public.workers w on w.id = p.worker_id where regexp_replace(translate(lower(w.name), 'كيىـ', 'کیی'), '[[:space:]\u200c\u200e\u200f]', '', 'g') ~ '^(تست|test|tist)'") || '[]'); let y = 0, codes = []; const all = sql('select count(*) from public.push_subs');
   for (const m of T.slice(0, 10)) { try { await webpush.sendNotification({ endpoint: m.endpoint, keys: { p256dh: m.p256dh, auth: m.auth } }, JSON.stringify({ t: '✅ خبرهای کارا کار می‌کند', b: 'این یک پیام آزمایشی است.', u: '#home', g: 'kara-test', l: 'fa' }), { TTL: 3600, urgency: 'high', timeout: 15000 }); y++; } catch (e) { codes.push(e && e.statusCode ? e.statusCode : 'no connection'); } }
-  console.log(`TEST: phones ${T.length} · sent ${y}` + (codes.length ? ' · problem ' + codes.join(', ') : ''));
+  console.log(`TEST: phones ${T.length} · sent ${y}` + (codes.length ? ' · problem ' + codes.join(', ') : '') + ` · phones with the bell on: ${all}`);
 }
 const list = JSON.parse(sql('select private.push_due()') || '[]'), gone = []; let ok = 0, bad = 0, i = 0;
 await Promise.all(Array.from({ length: 20 }, async () => {
