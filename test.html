@@ -225,7 +225,7 @@ article.job .job-pay small{color:#FFE3A1 !important;font-weight:700}.job-row .jo
 nav.bottom a{position:relative}.nav-n{position:absolute;top:4px;inset-inline-start:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#C81E33;color:#fff;font-style:normal;font-weight:800;font-size:.75rem;line-height:20px;text-align:center}
 /* 8.25.1: the header always fits, on any phone, in any language and text size; and nothing too wide can push the bottom menu away */
 html,body{overflow-x:clip}.top-inner{min-width:0;gap:8px}.top-inner .brand{flex:0 0 auto}.top-tools{flex:1 1 0;min-width:0;justify-content:flex-end}.top-tools>*{flex:0 0 auto}.top-tools .prov-pill{flex:0 1 auto;min-width:0;overflow:hidden}.prov-pill .ico{flex:none}.prov-pill span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(max-width:430px){header.top.long .brand-word{display:none}}@media(max-width:345px){.brand-word{display:none}.top-tools{gap:6px}.lang-select{padding:0 4px 0 6px}}@media(max-width:300px){.top-tools .help{display:none}}
+header.top.tight .brand-word{display:none}@media(max-width:368px){.top-tools{gap:6px}.top-tools .prov-pill,.prov-pill span{max-width:none !important}.prov-pill{padding-inline:8px !important;font-size:.86rem}.prov-pill .ico{width:14px;height:14px}}@media(max-width:345px){.top-tools{gap:6px}.lang-select{padding:0 4px 0 6px}}@media(max-width:300px){.top-tools .help{display:none}}
 nav.bottom a{min-width:0}nav.bottom a span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 input[type=search]::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
 .btn-red{background:#B3202F !important;color:#fff !important;border-color:#B3202F !important}.mine .mine-manage,.mine-manage{display:flex !important;align-items:center;justify-content:center;min-height:46px;margin:10px 0;border:1.5px solid #172F6E;border-radius:12px;background:#fff !important;color:#172F6E !important;font-weight:800;text-decoration:none}.fb-follow{color:#0B57B0 !important;min-height:44px;display:inline-flex !important;align-items:center}.prov-link,.title-prov,.sec-head a{min-height:42px;display:inline-flex !important;align-items:center;gap:6px;padding-inline:8px}.brand{min-height:44px}
@@ -920,7 +920,8 @@ a.wa-team:hover{background:#D5F0E0}
       if (done) return; done = true;
       var el = document.getElementById('intro'), pairs = [['.in-mark', '.brand .brand-icon'], ['.in-word', '.brand .brand-word']].map(function (p) {
         var a = el.querySelector(p[0]), b = document.querySelector('#app ' + p[1]); return b && b.getBoundingClientRect().height ? [a, a.getBoundingClientRect(), b.getBoundingClientRect()] : null; });
-      if (pairs[0] && pairs[1]) {   // the big logo flies to the header's own logo
+      if (pairs[0]) {   // the big logo flies to the header's own logo
+        if (!pairs[1]) { pairs.pop(); el.querySelector('.in-word').style.cssText = 'animation:none;transition:opacity .2s;opacity:0'; }
         pairs.forEach(function (p) { p[0].style.animation = 'none'; p[0].style.transform = 'translate(0px,0px) scale(1)'; }); el.getBoundingClientRect();   // start the flight from where they stand
         el.classList.add('out', 'fly');
         pairs.forEach(function (p) { var k = p[2].height / p[1].height; p[0].style.transform = 'translate(' + (p[2].left + (p[2].width - p[1].width * k) / 2 - p[1].left) + 'px,' + (p[2].top - p[1].top) + 'px) scale(' + k + ')'; });
@@ -2714,7 +2715,7 @@ function bellNudge() {   // people who registered before: one friendly question 
   push.nudged = true;
   setTimeout(() => { if (state.sheet || route() !== 'home' || document.querySelector('.fu-sheet-wrap') || typingIn(document.getElementById('main'))) { push.nudged = false; return; } ls.set('kara-bell-ask', Date.now()); ls.set('kara-bell-n', ls.get('kara-bell-n', 0) + 1); state.sheet = { type: 'bell', w, j }; refreshMain(); }, 1500);
 }
-const MY_VERSION = 'app-v52'; let hiddenAt = 0;
+const MY_VERSION = 'app-v53'; let hiddenAt = 0;
 async function freshVersion() { try { const r = await fetch('sw.js?v=' + Date.now(), { cache: 'no-store' }); const m = r.ok ? (await r.text()).match(/app-v(\d+)/) : null; return !!m && +m[1] > +MY_VERSION.replace(/\D/g, ''); } catch (e) { return false; } }
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden) { hiddenAt = Date.now(); return; }
@@ -4213,6 +4214,10 @@ function coinSign(k) { const c = k === 'work' ? '#14713C' : '#172F6E', d = new D
 /* 8.22.3: which side someone chose on this phone counts for one day, then the two pictures come again: phones are shared and people tap quickly */
 const roleFresh = k => { const v = ls.get('kara-role-' + k, 0); return typeof v === 'number' && Date.now() - v < 864e5; };
 const roleSet = k => { ls.set('kara-role-' + k, Date.now()); ls.del('kara-role-' + (k === 'work' ? 'hire' : 'work')); };
+document.addEventListener('click', ev => {   // 8.26.1: the menu and the link under the photos ask too, every time, instead of jumping straight to the form
+  const a = ev.target.closest && ev.target.closest('nav.bottom a, .hero a:not(.door)'), to = a && a.getAttribute('href'), k = to === '#post' ? 'hire' : to === '#register' ? 'work' : null;
+  if (!k || state.sheet || (location.hash || '').indexOf(to) === 0) return; ev.preventDefault(); askSide2(k, () => { roleSet(k); if (k === 'hire') state.post.roleOk = true; location.hash = to; });
+});
 function askSide2(k, fn) { state.sheet = { type: 'side', k, fn }; refreshMain(); }   // 8.23: nothing plays by itself; the person listens if they want, then says yes
 function roleCards(onPick) {
   const card = (k, a, b) => h('div', { class: 'role role-' + k }, h('button', { class: 'role-main', type: 'button', 'data-role': k, onclick: () => askSide2(k, () => onPick(k)) }, roleArt(k), h('span', { class: 'role-t' }, h('b', null, t(a)), h('span', { class: 'tap-here' }, t('tapHere')))),
@@ -4563,7 +4568,7 @@ function viewHome() {
   const areasN = AREAS.filter(a => a.id !== 'other').length;
   const kpi = (v, label) => h('div', { class: 'kpi' }, h('b', null, v), h('span', null, label));
   const door = (cls, href, icon, title, sub, count, speakKey) => h('div', { class: 'door-wrap' },
-    h('a', { class: 'door ' + cls, href, onclick: ev => { const k = cls === 'door-work' ? 'work' : 'hire'; if (roleFresh(k)) return; ev.preventDefault(); askSide2(k, () => { roleSet(k); location.hash = href; }); } },
+    h('a', { class: 'door ' + cls, href, onclick: ev => { const k = cls === 'door-work' ? 'work' : 'hire'; ev.preventDefault(); askSide2(k, () => { roleSet(k); location.hash = href; }); } },
       h('span', { class: 'door-icon door-art', 'aria-hidden': 'true' }, roleArt(cls === 'door-work' ? 'work' : 'hire', true)),
       h('span', { class: 'door-text' }, h('b', null, title), h('span', { class: 'tap-here' }, t('tapHere')), count ? h('span', { class: 'door-count' }, count) : null),
       h('span', { class: 'door-chev', 'aria-hidden': 'true' }, svgIcon('chev'))),
@@ -6378,7 +6383,12 @@ function swapKeeping(oldBox, newBox, keep) {   // 8.21
   }
   return true;
 }
-const formOn = () => { document.body.classList.toggle('form-on', !!document.querySelector('#main form .step-nav')); const n = document.querySelector('nav.bottom'); if (n) { const me = (myWorkerToken() || myJobs().length ? 1 : 0) + '-' + meCount(); if (n.dataset.me !== undefined && n.dataset.me !== me) { const x = bottomNav(route()); x.dataset.me = me; n.replaceWith(x); } else n.dataset.me = me; } };
+function fitHeader(force) {   // 8.26.1: shown first, measured, and hidden only if something would be cut off
+  const hd = document.querySelector('header.top'), box = hd && hd.querySelector('.top-inner'); if (!box) return; const key = innerWidth + '|' + lang + '|' + state.prov; if (!force && hd.dataset.fit === key) return; hd.dataset.fit = key; hd.classList.remove('tight');
+  const pill = hd.querySelector('.prov-pill span'), tools = hd.querySelector('.top-tools'); if (box.scrollWidth > box.clientWidth + 1 || (tools && tools.scrollWidth > tools.clientWidth + 1) || (pill && pill.scrollWidth > pill.clientWidth + 1)) hd.classList.add('tight');
+}
+addEventListener('resize', () => fitHeader()); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitHeader(true));
+const formOn = () => { fitHeader(); document.body.classList.toggle('form-on', !!document.querySelector('#main form .step-nav')); const n = document.querySelector('nav.bottom'); if (n) { const me = (myWorkerToken() || myJobs().length ? 1 : 0) + '-' + meCount(); if (n.dataset.me !== undefined && n.dataset.me !== me) { const x = bottomNav(route()); x.dataset.me = me; n.replaceWith(x); } else n.dataset.me = me; } };
 function refreshMain(focusId) { refreshMain2(focusId); formOn(); }
 function refreshMain2(focusId) {
   const w = document.querySelector('#main > .wrap');
