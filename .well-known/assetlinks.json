@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.karajobs.app",
+      "sha256_cert_fingerprints": [
+        "67:CA:AA:4B:E7:7B:7B:4E:EA:28:A4:3B:C9:45:61:0D:37:C4:66:AE:FA:44:0E:99:51:DB:17:92:32:2D:B3:B1"
+      ]
+    }
+  }
+]
