@@ -1,0 +1,34 @@
+# Sends Kara's notifications: every 10 minutes from 7:00 to 21:00 Kabul time. Free on a public repository.
+# Needs two secrets: SUPABASE_DB_URL (already used by «Update database») and VAPID_PRIVATE_KEY (made by kara-update.sh).
+name: Notifications
+on:
+  schedule:
+    - cron: '7,17,27,37,47,57 2-16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: notifications
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            push
+            push-key.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund --ignore-scripts web-push@3.6.7
+        working-directory: push
+      - run: command -v psql >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client)
+      - run: node send.mjs
+        working-directory: push
