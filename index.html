@@ -200,6 +200,10 @@ h2{font-size:1.15rem;margin:26px 0 10px}
 .badge.ok{color:var(--ok);font-weight:700}
 .job-actions{display:flex;gap:8px;margin-top:12px;align-items:center}
 .job-more{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+.job-more{flex-wrap:wrap}.w-more{justify-content:flex-end}.hidden-note{text-align:center;color:var(--ink-soft);font-size:.9rem;margin:6px 0}
+.terms-line{text-align:center;font-size:.92rem;color:var(--ink-soft);margin:14px 0 10px}.terms-line a{font-weight:700}
+.seek-line{background:#FFF6DC;border:1.5px solid #F2C14E;border-radius:12px;padding:10px 14px;margin:8px 0 12px}.seek-line a{font-weight:800}
+.role-card{text-align:center;padding:26px 18px}.role-card .btn{margin-top:12px}.own-job .btn{margin-top:8px}
 .report-row{display:grid;gap:8px;margin-top:10px;padding:12px;border-radius:var(--r-s);background:var(--danger-bg)}
 .report-row p{margin:0;font-weight:700}
 
@@ -434,6 +438,7 @@ html[lang="ps"] .home-sub{margin-top:26px !important}
 .how .step{background:var(--brand);color:var(--on-brand)}
 .how .step .ico{width:22px;height:22px}
 nav.bottom .ni .ico{width:24px;height:24px}
+nav.bottom a{font-size:clamp(.62rem,3vw,.78rem);white-space:nowrap;letter-spacing:-.01em}   /* 8.19: longer names stay on one line */
 nav.bottom a[aria-current="page"]{color:var(--ink)}
 nav.bottom a[aria-current="page"] .ni{transform:translateY(-1px)}
 .contact-icon .ico{width:20px;height:20px}
@@ -1183,8 +1188,9 @@ const STR = {
     seeAllJobs: 'دیدن همه کارها',
     nav_home: 'خانه',
     nav_jobs: 'کارها',
-    nav_post: 'اعلان کار',
-    nav_register: 'ثبت نام',
+    nav_post: 'کارگر می‌خواهم',
+    nav_register: 'کار می‌خواهم',
+    seekLine: 'دنبال کار هستید؟', seekLink: 'اینجا ثبت نام کنید', roleTitle: 'کارگر لازم دارید یا خودتان کار می‌خواهید؟', roleBody: 'شما در این تلفن به حیث کارگر ثبت نام کرده‌اید. این صفحه برای کسانی است که کارگر لازم دارند.', roleHire: 'کارگر لازم دارم، اعلان می‌کنم', roleWork: 'خودم کار می‌خواهم، کارها را ببینم', ownJobNote: 'شما همین امروز یک اعلان «کارگر می‌خواهم» هم گذاشته‌اید. اگر خودتان دنبال کار هستید، آن اعلان را حذف کنید تا کسی به اشتباه به شما زنگ نزند.', ownJobDel: 'حذف آن اعلان', ownJobKeep: 'نه، کارگر هم لازم دارم', blockJob: '🚫 دیگر نشان نده', blockWorker: '🚫 دیگر نشان نده', blockedToast: 'پنهان شد. دیگر در این تلفن نشان داده نمی‌شود.', blockedN: '{n} مورد را پنهان کرده‌اید', blockedShow: 'دوباره نشان بده', termsAgree: 'با ادامه،', termsLink: 'قوانین کارا', termsAgree2: 'را می‌پذیرید.', unitMonth: 'ماهانه', wageUnitMonth: 'افغانی ماهانه', mjUnit_month: 'ماهانه', payHigh: 'این مزد برای یک روز زیاد است. اگر معاش ماهانه است، بالا «ماهانه» را انتخاب کنید. اگر درست است، دکمهٔ پایین را یک بار دیگر بزنید.', wantedWorkMsg: 'سلام، از تیم کارا. فکر می‌کنیم شما دنبال کار هستید، اما اعلان شما در بخش کارفرماها ثبت شده بود، برای همین آن را برداشتیم. از اینجا رایگان ثبت نام کنید تا کارفرماها به شما زنگ بزنند:\nhttps://karajobs.org/#register\nاگر واقعاً کارگر لازم دارید، همین‌جا به ما بنویسید. 🙏',
     jobsTitle: 'کارها در {p}',
     refresh: 'تازه کردن',
     allTrades: 'همه نوع کار',
@@ -1648,8 +1654,9 @@ const STR = {
     seeAllJobs: 'ټول کارونه وګورئ',
     nav_home: 'کور',
     nav_jobs: 'کارونه',
-    nav_post: 'د کار اعلان',
-    nav_register: 'نوم لیکنه',
+    nav_post: 'کارګر غواړم',
+    nav_register: 'کار غواړم',
+    seekLine: 'کار لټوئ؟', seekLink: 'دلته نوم ولیکئ', roleTitle: 'کارګر ته اړتیا لرئ که پخپله کار غواړئ؟', roleBody: 'تاسو په دې تلیفون کې د کارګر په توګه نوم لیکلی دی. دا پاڼه د هغو خلکو لپاره ده چې کارګر ته اړتیا لري.', roleHire: 'کارګر ته اړتیا لرم', roleWork: 'پخپله کار غواړم، کارونه ووینم', ownJobNote: 'تاسو نن د «کارګر غواړم» یو اعلان هم کړی دی. که پخپله کار لټوئ، هغه اعلان ړنګ کړئ، چې څوک په غلطۍ زنګ ونه وهي.', ownJobDel: 'هغه اعلان ړنګ کړئ', ownJobKeep: 'نه، کارګر ته هم اړتیا لرم', blockJob: '🚫 نور یې مه ښیئ', blockWorker: '🚫 نور یې مه ښیئ', blockedToast: 'پټ شو. نور په دې تلیفون کې نه ښودل کېږي.', blockedN: '{n} مو پټ کړي دي', blockedShow: 'بیا یې وښیئ', termsAgree: 'په دوام سره تاسو', termsLink: 'د کارا قوانین', termsAgree2: 'منئ.', unitMonth: 'میاشتنۍ', wageUnitMonth: 'افغانۍ میاشتنۍ', mjUnit_month: 'میاشتنی', payHigh: 'دا مزد د یوې ورځې لپاره ډېر دی. که میاشتنی معاش وي، پورته «میاشتنۍ» وټاکئ. که سم وي، لاندې تڼۍ یو ځل بیا ووهئ.', wantedWorkMsg: 'سلام، د کارا له ټیم څخه. فکر کوو تاسو کار لټوئ، خو اعلان مو د کارفرمایانو په برخه کې ثبت شوی و، نو لرې مو کړ. له دې ځایه وړیا نوم ولیکئ:\nhttps://karajobs.org/#register',
     jobsTitle: 'په {p} کې کارونه',
     refresh: 'تازه کول',
     allTrades: 'هر ډول کار',
@@ -2113,8 +2120,9 @@ const STR = {
     seeAllJobs: 'See all jobs',
     nav_home: 'Home',
     nav_jobs: 'Jobs',
-    nav_post: 'Post a job',
-    nav_register: 'Register',
+    nav_post: 'I need workers',
+    nav_register: 'I want work',
+    seekLine: 'Looking for work?', seekLink: 'Register here', roleTitle: 'Do you need a worker, or are you looking for work?', roleBody: 'You registered as a worker on this phone. This page is for people who need a worker.', roleHire: 'I need a worker', roleWork: 'I want work, show me jobs', ownJobNote: 'You also posted an “I need workers” job today. If you are looking for work yourself, delete that post so nobody calls you by mistake.', ownJobDel: 'Delete that post', ownJobKeep: 'No, I need a worker too', blockJob: '🚫 Don’t show again', blockWorker: '🚫 Don’t show again', blockedToast: 'Hidden. It won’t be shown on this phone again.', blockedN: 'You have hidden {n}', blockedShow: 'Show again', termsAgree: 'By continuing, you accept', termsLink: 'Kara’s rules', termsAgree2: '.', unitMonth: 'Per month', wageUnitMonth: 'Afghani a month', mjUnit_month: 'per month', payHigh: 'This is very high for one day. If it is a monthly salary, choose “Per month” above. If it is right, tap the button below once more.', wantedWorkMsg: 'Hello, from the Kara team. We think you are looking for work, but your post was in the employers’ section, so we took it down. Register free here so employers can call you:\nhttps://karajobs.org/#register',
     jobsTitle: 'Jobs in {p}',
     refresh: 'Refresh',
     allTrades: 'All kinds of work',
@@ -2595,6 +2603,17 @@ function enAgo(iso) {
 function showHours(when) { return when === 'today' ? 20 : when === 'tomorrow' ? 44 : 168; }
 function showWindowHours(when) { return Math.max(showHours(when), (CONFIG.minShowDays || 0) * 24); }   // the database uses the same rule
 function jobAgeHours(job) { return (Date.now() - new Date(job.shown_at || job.created_at).getTime()) / 3600000; }
+/* 8.19: «🚫 دیگر نشان نده» – a person can block a job or a worker for themselves; kept only on this phone */
+const HIDE_KEY = { j: 'kara-hide-jobs', w: 'kara-hide-workers' };
+const hiddenIds = k => ls.get(HIDE_KEY[k], []) || [];
+const isHidden = (k, id) => hiddenIds(k).indexOf(id) !== -1;
+function hideIt(k, id) { ls.set(HIDE_KEY[k], hiddenIds(k).filter(x => x !== id).concat([id]).slice(-500)); toast(t('blockedToast')); if ((location.hash || '').indexOf('#w-') === 0) location.hash = '#workers'; else refreshMain(); }
+function hideBtn(k, id) { return h('button', { class: 'linkish hide-btn', type: 'button', 'data-hide': k, onclick: () => hideIt(k, id) }, t(k === 'j' ? 'blockJob' : 'blockWorker')); }
+function hiddenNote(k) {
+  const n = hiddenIds(k).length;
+  return n ? h('p', { class: 'hidden-note' }, t('blockedN', { n: num(n) }), ' · ', h('button', { class: 'linkish', type: 'button', onclick: () => { ls.set(HIDE_KEY[k], []); refreshMain(); } }, t('blockedShow'))) : null;
+}
+function termsLine() { return h('p', { class: 'terms-line' }, t('termsAgree'), ' ', h('a', { href: 'terms.html', target: '_blank', rel: 'noopener' }, t('termsLink')), t('termsAgree2') === '.' ? '.' : ' ' + t('termsAgree2')); }
 function stillValid(job) { return job.status === 'open' && jobAgeHours(job) <= showWindowHours(job.when_day); }
 function dayPassed(job) { return jobAgeHours(job) > showHours(job.when_day); }
 // "Other work" in the person's own words: 2 to 30 letters, no digits or link characters (no phone numbers in public text)
@@ -2615,7 +2634,7 @@ function timeLabel(st, l) {
   if (L === 'ps') return hr < 12 ? n(hr) + ' سهار' : hr === 12 ? n(12) + ' غرمه' : n(hr - 12) + ' ماسپښین';
   return hr < 12 ? n(hr) + ' صبح' : hr === 12 ? n(12) + ' ظهر' : n(hr - 12) + ' بعد از ظهر';
 }
-const unitStrKey = u => (u === 'hour' ? 'wageUnitHour' : u === 'job' ? 'wageUnitJob' : 'wageUnit');
+const unitStrKey = u => (u === 'hour' ? 'wageUnitHour' : u === 'job' ? 'wageUnitJob' : u === 'month' ? 'wageUnitMonth' : 'wageUnit');
 const landmarkName = m => m[lang] || m.fa;
 // Fair-pay guide: the app's own 30-day middle wage once there are 10+ jobs, otherwise the WFP national average
 let payGuideData = {};
@@ -2636,6 +2655,7 @@ function dailyEquivalent(wage, unit, hours) {
   if (!wage) return null;
   if (unit === 'day' || !unit) return wage;
   if (unit === 'hour') return wage * (hours || 8);
+  if (unit === 'month') return Math.round(wage / 26);   // 8.19
   return null;
 }
 function isFairPay(job) {
@@ -3364,7 +3384,7 @@ function waLink(phone, label, extraClass) {
   return h('a', { class: 'btn btn-wa' + (extraClass ? ' ' + extraClass : ''), href: 'https://wa.me/' + phone.slice(1), target: '_blank', rel: 'noopener', onclick: demoIntercept(phone) }, label);
 }
 function privacyLine() {
-  return h('p', { class: 'small muted privacy-line' }, t('privacyAgree'), ' ', h('a', { href: 'privacy.html' }, t('privacyFull')));
+  return h('p', { class: 'small muted privacy-line' }, t('privacyAgree'), ' ', h('a', { href: 'privacy.html' }, t('privacyFull')), ' · ', h('a', { href: 'terms.html' }, t('termsLink')));
 }
 function freeNotice() {
   return h('div', { class: 'notice' },
@@ -3458,18 +3478,8 @@ function postMapField(p) {
     m.on('dragend', setMark);
     m.on('click', e => { m.setView(e.latlng, Math.max(m.getZoom(), 15)); setTimeout(setMark, 300); });
   }), 0);
-  const myLoc = () => {
-    if (!navigator.geolocation) { status.textContent = t('mapLocFail'); return; }
-    status.textContent = t('loading');
-    navigator.geolocation.getCurrentPosition(pos => {
-      const la = pos.coords.latitude, ln = pos.coords.longitude;
-      if (!mapRef || !inKabul(la, ln)) { status.textContent = t('mapLocFail'); return; }
-      mapRef.setView([la, ln], 15); setTimeout(setMark, 300); status.textContent = t('mapMarkHint');
-    }, () => { status.textContent = t('mapLocFail'); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
-  };
   return frag(box, status,
     h('div', { class: 'map-actions' },
-      h('button', { class: 'btn btn-quiet', type: 'button', onclick: myLoc }, svgIcon('pin'), t('mapMyLoc')),
       h('button', { class: 'btn btn-primary', type: 'button', onclick: () => { setMark(); p.mapOpen = false; refreshMain(); } }, svgIcon('check'), t('mapDone')),
       inKabul(p.lat, p.lng) ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { p.lat = null; p.lng = null; p.mapOpen = false; refreshMain(); } }, t('mapClear')) : null));
 }
@@ -4095,7 +4105,7 @@ function jobCard(job, i) {
       job.job_no ? h('span', { class: 'linkish code' }, t('jobCode', { n: num(job.job_no) })) : null,
       isReported
         ? h('span', { class: 'linkish' }, t('reported'))
-        : h('button', { class: 'linkish', type: 'button', 'aria-expanded': open ? 'true' : 'false', onclick: () => { state.reportOpen = open ? null : job.id; refreshMain(); } }, svgIcon('flag'), t('report'))),
+        : h('button', { class: 'linkish', type: 'button', 'aria-expanded': open ? 'true' : 'false', onclick: () => { state.reportOpen = open ? null : job.id; refreshMain(); } }, svgIcon('flag'), t('report')), hideBtn('j', job.id)),
     open ? h('div', { class: 'report-row' },
       h('p', null, t('reportWhat')),
       h('button', { class: 'btn btn-danger', type: 'button', onclick: () => sendReport(job, 'fake_or_scam') }, t('reportFake')),
@@ -4392,7 +4402,7 @@ function viewManageJob() {
     field(t('mjCount'), h('input', { id: 'mj-count', type: 'number', min: 1, max: 50, inputmode: 'numeric', value: E.workers_needed, oninput: ev => { E.workers_needed = parseInt(ev.target.value, 10) || 1; } }), { id: 'mj-count' }),
     field(t('mjWage'), h('div', { class: 'mj-wage' },
       h('input', { id: 'mj-wage', type: 'number', min: 1, inputmode: 'numeric', value: E.wage || '', placeholder: t('mjWageNone'), oninput: ev => { E.wage = parseInt(ev.target.value, 10) || null; } }),
-      h('select', { id: 'mj-unit', onchange: ev => { E.pay_unit = ev.target.value; } }, ['day', 'hour', 'job'].map(u => h('option', { value: u, selected: E.pay_unit === u ? 'selected' : null }, t('mjUnit_' + u))))), { id: 'mj-wage' }),
+      h('select', { id: 'mj-unit', onchange: ev => { E.pay_unit = ev.target.value; } }, ['day', 'hour', 'month', 'job'].map(u => h('option', { value: u, selected: E.pay_unit === u ? 'selected' : null }, t('mjUnit_' + u))))), { id: 'mj-wage' }),
     field(t('mjContact'), h('select', { id: 'mj-contact', onchange: ev => { E.contact_pref = ev.target.value; } }, ['both', 'call', 'whatsapp'].map(u => h('option', { value: u, selected: E.contact_pref === u ? 'selected' : null }, t('mjContact_' + u)))), { id: 'mj-contact' }),
     h('div', { class: 'fu-actions' },
       h('button', { class: 'btn btn-primary', type: 'button', 'data-mj': 'save', disabled: !!S.busy, onclick: () => act(async () => { const r = await store.editMyJob(token, E); S.edit = null; return r; }, t('mjSaved')) }, t('saveBtn')),
@@ -4535,7 +4545,8 @@ function workerCard(w, i) {
     h('div', { class: 'pc-body' },
       trust.length ? h('div', { class: 'chips pc-trust' }, trust) : null,
       w.intro ? h('p', { class: 'w-intro' }, h('bdi', null, w.intro)) : h('p', { class: 'w-auto' }, workerAutoText(w)),
-      workerReveal(w) || h('div', { class: 'job-actions' }, voicePlayBtn(w.voice_id), showWorkerBtn(w))));
+      workerReveal(w) || h('div', { class: 'job-actions' }, voicePlayBtn(w.voice_id), showWorkerBtn(w)),
+      h('div', { class: 'job-more w-more' }, hideBtn('w', w.id))));
 }
 function viewWorkerProfile() {
   ensureWorkers();
@@ -4568,11 +4579,11 @@ function workerProfileBody(w, back) {
       w.intro ? h('p', { class: 'w-intro pf-text' }, h('bdi', null, w.intro)) : h('p', { class: 'w-auto pf-text' }, workerAutoText(w))),
     w.voice_id ? h('div', { class: 'job pc pf-voice' }, h('span', { class: 'pc-k' }, t('voiceWorker')), voicePlayBtn(w.voice_id)) : null,
     h('p', { class: 'hint pf-safe' }, t('profileSafe')),
-    h('div', { class: 'pf-actions' }, workerReveal(w) || showWorkerBtn(w)));
+    h('div', { class: 'pf-actions' }, workerReveal(w) || showWorkerBtn(w)), h('div', { class: 'job-more w-more' }, hideBtn('w', w.id)));
 }
 function viewWorkers() {
   ensureWorkers();
-  const list = state.workers || [];
+  const list = (state.workers || []).filter(w => !isHidden('w', w.id));
   return frag(
     h('div', { class: 'title-row' },
       h('h1', { class: 'title' }, state.prov && state.prov !== 'all' ? t('workersTitleP', { p: provName(provById(state.prov)) }) : t('workersTitle')),
@@ -4597,6 +4608,7 @@ function viewWorkers() {
       requestAnimationFrame(() => watchListEnd(document.body.contains(end) && auto ? end : null));
       return end;
     })() : (watchListEnd(null), null),
+    hiddenNote('w'),
     h('div', { class: 'panel' }, h('p', null, t('workersPostCta')), h('a', { class: 'btn btn-primary', href: '#post' }, t('nav_post'))),
     freeNotice());
 }
@@ -4736,7 +4748,7 @@ function myWorkerPanel() {
 function viewJobs() {
   ensureJobs();
   if (!state.areaLoaded) { state.areaLoaded = true; if (!state.filterArea) state.filterArea = ls.get('kara-area', '') || ''; }
-  let list = (state.jobs || []).filter(stillValid).filter(j => state.prov === 'all' || (j.province || 'kabul') === state.prov)
+  let list = (state.jobs || []).filter(stillValid).filter(j => !isHidden('j', j.id)).filter(j => state.prov === 'all' || (j.province || 'kabul') === state.prov)
     .filter(j => (!state.filterTrade || j.trade === state.filterTrade) && (!state.filterArea || j.area === state.filterArea))
     .filter(j => matchesPlan(searchPlan(state.jQ), [j.trade], (j.other_work || '') + ' ' + (j.details || '')));   // 8.16
   if (state.sortBy === 'pay') {
@@ -4757,7 +4769,7 @@ function viewJobs() {
     state.jobs ? h('div', { class: 'list-tools' }, h('span', null, t('jobsCount', { n: num(list.length) })), h('a', { href: '#province', class: 'prov-link', onclick: () => { state.provReturn = '#jobs'; } }, svgIcon('pin'), provName(provById(state.prov)))) : null,
     state.jobs ? provNote(list.length) : null,
     state.jobsOffline ? h('p', { class: 'note' }, t('offlineList')) : null,
-    jobsBlock(list),
+    jobsBlock(list), hiddenNote('j'),
     h('div', { class: 'panel' }, h('p', null, t('registerCta')), h('a', { class: 'btn btn-primary', href: '#register' }, t('registerCtaBtn'))),
     waPanel(),
     freeNotice());
@@ -4807,6 +4819,11 @@ function viewPost() {
     ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null), state.postedToken), pausedNote);   // 8.17.3: manage link right under «done»
   }
   const p = state.post, e = state.postErrors, hints = payHints(p), step = p.step || 1;
+  if (step === 1 && !p.roleOk && (ls.get('kaaryab-my-worker', null) || {}).token && !myJobs().length) {   // 8.19: one friendly question, only on a phone that registered as a worker
+    return frag(h('section', { class: 'form-card role-card' }, h('h1', { class: 'title' }, t('roleTitle')), h('p', { class: 'muted' }, t('roleBody')),
+      h('button', { class: 'btn btn-primary wide', type: 'button', 'data-role': 'work', onclick: () => { location.hash = '#mj'; } }, svgIcon('briefcase'), t('roleWork')),
+      h('button', { class: 'btn btn-quiet wide', type: 'button', 'data-role': 'hire', onclick: () => { p.roleOk = true; refreshMain(); } }, svgIcon('people'), t('roleHire'))));
+  }
   let body;
   if (step === 1) {
     const companyField = field(t('companyNameQ'), h('input', { id: 'p-company', type: 'text', maxlength: 80, value: p.company, oninput: ev => { p.company = ev.target.value; } }), { id: 'p-company', error: e.company });
@@ -4846,7 +4863,7 @@ function viewPost() {
     ];
   } else {
     body = [
-      field(t('payUnitQ'), seg([['day', t('unitDay')], ['hour', t('unitHour')], ['job', t('unitJob')]], () => p.unit, v => { p.unit = v; updatePayHints(); }, 'p-unit-label'), { group: true, id: 'p-unit' }),
+      field(t('payUnitQ'), seg([['day', t('unitDay')], ['hour', t('unitHour')], ['month', t('unitMonth')], ['job', t('unitJob')]], () => p.unit, v => { p.unit = v; updatePayHints(); }, 'p-unit-label'), { group: true, id: 'p-unit' }),
       field(t('qWage'), frag(
         h('input', { id: 'p-wage', type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: 9, value: p.wage, oninput: ev => { p.wage = ev.target.value; updatePayHints(); } }),
         h('p', { class: 'guide', id: 'p-guide', hidden: !hints.guide }, hints.guide),
@@ -4865,9 +4882,12 @@ function viewPost() {
     h('ol', { class: 'pstepper', 'aria-hidden': 'true' }, [1, 2, 3].map(n => h('li', { class: n < step ? 'done' : n === step ? 'on' : null }, h('span', { class: 'ps-n' }, num(n)), h('span', { class: 'ps-l' }, t('step' + n + 'Short'))))),
     h('p', { class: 'step-label' }, t('stepOf', { n: num(step) }), ': ', h('b', null, t('step' + step))),
     step === 1 ? h('p', { class: 'muted' }, t('postIntro')) : null,
+    step === 1 && !p.roleOk ? h('p', { class: 'seek-line' }, t('seekLine'), ' ', h('a', { href: '#register', onclick: () => {   // 8.19: what was already chosen goes along
+      const r = state.reg; if (p.trade && r.trades.indexOf(p.trade) === -1) r.trades.push(p.trade); if (p.trade === 'other' && p.other) r.other = p.other; if (p.province && !r.area) { r.province = p.province; r.area = p.area; r.area_other = p.area_other; } } }, t('seekLink'), ' ←')) : null,
     h('form', { novalidate: true, onsubmit: submitPost },
       state.postFormError ? h('p', { class: 'form-error', role: 'alert' }, state.postFormError) : null,
       h('section', { class: 'form-card' }, body),
+      step === 3 ? termsLine() : null,
       h('div', { class: 'step-nav' },
         step > 1 ? h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => goStep(step - 1) }, svgIcon('chev', 'flip'), t('back')) : null,
         h('button', { class: 'btn btn-primary', type: 'submit', disabled: state.postSending },
@@ -4891,7 +4911,9 @@ async function submitPost(ev) {
     if (!phone) e.phone = t('errPhone');
     if (String(p.wage).trim()) {
       const n = parseInt(toLatin(p.wage).replace(/\D/g, ''), 10);
-      if (!n || n > (p.unit === 'job' ? 1000000 : 50000)) e.wage = t('errWage'); else wage = n;
+      if (!n || n > (p.unit === 'job' || p.unit === 'month' ? 1000000 : 50000)) e.wage = t('errWage');
+      else if (p.unit === 'day' && n > 3000 && p.highOk !== n) { e.wage = t('payHigh'); p.highOk = n; }   // 8.19: a monthly salary typed as daily pay; the second tap accepts it
+      else wage = n;
     }
   }
   state.postErrors = e; state.postFormError = '';
@@ -4952,7 +4974,11 @@ function viewRegister() {
     if (!r.helper && !state.regAlready) actions.push(h('a', { class: 'btn btn-primary', href: '#mj', onclick: () => { state.myWorkerLoaded = false; state.myWorker = null; } }, svgIcon('briefcase'), t('matchJobsBtn')));
     actions.push(h('a', { class: 'btn btn-quiet', href: '#jobs' }, t('seeJobs')));
     actions.push(h('a', { class: 'btn btn-quiet', href: '#home' }, t('backHome')));
-    return frag(withManage(doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), !state.regAlready && state.regListed ? t('regDoneBodyPublic') : t('regDoneBody'), actions, 'registered_done',
+    const mis = !r.helper && !state.ownJobKeep ? myJobs().find(m => m.token && Date.now() - new Date(m.created_at).getTime() < 864e5 && (state.regAlready || r.trades.indexOf(m.trade) !== -1)) : null;   // 8.19
+    const misBox = mis ? h('div', { class: 'note own-job' }, h('p', null, t('ownJobNote')),
+      h('button', { class: 'btn btn-primary', type: 'button', 'data-ownjob': 'del', onclick: () => answerMyJob(mis, 'not_needed') }, t('ownJobDel')),
+      h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.ownJobKeep = true; refreshMain(); } }, t('ownJobKeep'))) : null;
+    return frag(misBox, withManage(doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), !state.regAlready && state.regListed ? t('regDoneBodyPublic') : t('regDoneBody'), actions, 'registered_done',
       !state.regAlready && state.regNumber ? t('memberNo', { n: num(state.regNumber) }) : null,
       !state.regAlready && state.regNumber ? t('memberKeep') : null), !r.helper && (ls.get('kaaryab-my-worker', null) || {}).token ? ls.get('kaaryab-my-worker', null).token : null, 'worker'), state.mediaPaused ? h('p', { class: 'note media-note' }, t('mediaPaused')) : null, safetyCard(null),
       state.regAlready ? lostLinkLine() : null);
@@ -4995,7 +5021,7 @@ function viewRegister() {
       h('p', { class: 'hint listed-note', id: 'r-listed-note' }, t('listedPublicNote') + ' ' + (r.helper ? t('helperConsent') : t('canHideLater'))),
       h('div', { class: 'field' }, h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: r.helper, onchange: ev => { r.helper = ev.target.checked; } }), t('helperCheck'))),
       h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', oninput: ev => { r.hp = ev.target.value; } }))),
-      badgeProgress(r),
+      badgeProgress(r), termsLine(),
       h('div', { class: 'step-nav' }, h('button', { class: 'btn btn-primary', type: 'submit', disabled: state.regSending }, state.regSending ? t('sending') : t('regBtn')))),
     freeNotice(), privacyLine());
 }
@@ -5073,7 +5099,7 @@ function viewHelp() {
     h('div', { class: 'panel' }, h('p', null, t('helpReport')), h('p', { class: 'muted small' }, t('helpNumber'))),
     h('p', { class: 'disclaimer' }, t('disclaimer')),
     freeNotice(),
-    h('details', { class: 'privacy' }, h('summary', null, t('privacyTitle')), h('p', null, t('privacyBody'))),
+    h('details', { class: 'privacy' }, h('summary', null, t('privacyTitle')), h('p', null, t('privacyBody'))), privacyLine(),
     h('footer', { class: 'foot' }, h('p', null, t('footerAbout'))), howSection());
 }
 function routeCode() { const m = (location.hash || '').match(/^#j-(\d{1,9})$/); return m ? parseInt(m[1], 10) : null; }
@@ -5593,7 +5619,9 @@ function adminJobCard(j, rep) {
       j.status === 'open' ? actionBtn(admin.matchFor === j.id ? 'Hide workers' : 'Find workers', () => { admin.matchFor = admin.matchFor === j.id ? null : j.id; refreshMain(); }) : null,
       j.status === 'open' ? actionBtn('Mark filled', () => adminUpdateJob(j, { status: 'filled', outcome: 'team_filled', filled_at: new Date().toISOString() }, 'Marked as filled')) : null,
       j.status === 'open'
-        ? actionBtn('Remove', () => adminUpdateJob(j, { status: 'removed' }, 'Job removed'), 'danger')
+        ? frag(j.employer_phone ? h('a', { class: 'btn btn-quiet', 'data-wanted-work': '1', target: '_blank', rel: 'noopener', title: 'They are looking for work: removes the job and opens a friendly WhatsApp message with the sign-up link',
+            href: 'https://wa.me/' + j.employer_phone.replace(/^\+/, '') + '?text=' + encodeURIComponent(inFa(() => t('wantedWorkMsg'))), onclick: () => { setTimeout(() => adminUpdateJob(j, { status: 'removed' }, 'Job removed, message opened'), 300); } }, 'Wanted work') : null,
+          actionBtn('Remove', () => adminUpdateJob(j, { status: 'removed' }, 'Job removed'), 'danger'))
         : actionBtn('Reopen', () => adminUpdateJob(j, { status: 'open', outcome: null, filled_at: null }, 'Job reopened')),
       !isBlocked ? confirmBtn('block-' + j.id, 'Block number', 'Tap again to block', () => blockEmployer(j)) : null),
     admin.matchFor === j.id ? matchPanel(j) : null);
@@ -6044,7 +6072,7 @@ function withTransition(fn) {
   let reduce = false;
   try { reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduce = false; }
   if (reduce || typeof document.startViewTransition !== 'function') { fn(); return; }
-  try { document.startViewTransition(fn); } catch (e) { fn(); }
+  try { const vt = document.startViewTransition(fn); ['ready', 'finished'].forEach(k => vt[k] && vt[k].catch(() => {})); } catch (e) { fn(); }
 }
 /* 8.6.1: back / home bar and in-app page transitions */
 const TABS = ['home', 'jobs', 'workers', 'post', 'register'];
