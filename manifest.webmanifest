@@ -29,13 +29,13 @@
       "purpose": "any"
     },
     {
-      "src": "icons/icon-maskable-192.png",
+      "src": "icons/icon-white-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icons/icon-maskable-512.png",
+      "src": "icons/icon-white-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -57,11 +57,25 @@
       "label": "جستجوی کارگر با یک کلمه"
     },
     {
+      "src": "store/screen-3.jpg",
+      "sizes": "540x960",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "کارهای تازهٔ ولایت شما"
+    },
+    {
       "src": "store/screen-4.jpg",
       "sizes": "540x960",
       "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "تماس مستقیم، بدون واسطه"
+    },
+    {
+      "src": "store/screen-5.jpg",
+      "sizes": "540x960",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "اعلان کار در یک دقیقه"
     }
   ]
 }
