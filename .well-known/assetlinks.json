@@ -7,7 +7,8 @@
       "namespace": "android_app",
       "package_name": "org.karajobs.app",
       "sha256_cert_fingerprints": [
-        "67:CA:AA:4B:E7:7B:7B:4E:EA:28:A4:3B:C9:45:61:0D:37:C4:66:AE:FA:44:0E:99:51:DB:17:92:32:2D:B3:B1"
+        "67:CA:AA:4B:E7:7B:7B:4E:EA:28:A4:3B:C9:45:61:0D:37:C4:66:AE:FA:44:0E:99:51:DB:17:92:32:2D:B3:B1",
+        "E3:FF:39:21:21:2E:C0:5F:4D:7F:EB:C6:DE:CD:F9:67:78:69:91:A1:3D:1F:39:68:7D:3D:3C:1F:E3:BE:0C:BA"
       ]
     }
   }
