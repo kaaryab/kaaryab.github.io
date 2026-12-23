@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#FFFFFF">
 <title>TEST · کارا | Kara</title>
@@ -214,6 +214,10 @@ h2{font-size:1.15rem;margin:26px 0 10px}
 .btn-go{background:#14713C !important;color:#fff !important;border-color:#14713C !important;font-size:1.25rem;min-height:58px !important;flex:1}.reg-step{margin:0;color:var(--ink-soft);font-weight:700;font-size:.95rem}.reg-h{margin:0 0 12px !important}.reg-note{color:var(--ink-soft);font-size:.92rem;line-height:1.8;margin:14px 0 0}.reg-helper{margin-top:12px;font-size:.95rem;color:var(--ink-soft)}
 body.form-on nav.bottom{display:none}body.form-on .step-nav{bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 article.job .job-pay small{color:#FFE3A1 !important;font-weight:700}.job-row .job-pay small{color:#3C475C !important;font-weight:700}.tile[aria-pressed="true"]{color:var(--brand) !important}.tile[aria-pressed="true"] span:last-child{font-weight:800}.side-sheet h2,.side-sheet p{text-align:center !important}
+/* 8.25.1: the header always fits, on any phone, in any language and text size; and nothing too wide can push the bottom menu away */
+html,body{overflow-x:clip}.top-inner{min-width:0;gap:8px}.top-inner .brand{flex:0 0 auto}.top-tools{flex:1 1 0;min-width:0;justify-content:flex-end}.top-tools>*{flex:0 0 auto}.top-tools .prov-pill{flex:0 1 auto;min-width:0;overflow:hidden}.prov-pill .ico{flex:none}.prov-pill span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:430px){header.top.long .brand-word{display:none}}@media(max-width:345px){.brand-word{display:none}.top-tools{gap:6px}.lang-select{padding:0 4px 0 6px}}@media(max-width:300px){.top-tools .help{display:none}}
+nav.bottom a{min-width:0}nav.bottom a span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 input[type=search]::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
 .btn-red{background:#B3202F !important;color:#fff !important;border-color:#B3202F !important}.mine .mine-manage,.mine-manage{display:flex !important;align-items:center;justify-content:center;min-height:46px;margin:10px 0;border:1.5px solid #172F6E;border-radius:12px;background:#fff !important;color:#172F6E !important;font-weight:800;text-decoration:none}.fb-follow{color:#0B57B0 !important;min-height:44px;display:inline-flex !important;align-items:center}.prov-link,.title-prov,.sec-head a{min-height:42px;display:inline-flex !important;align-items:center;gap:6px;padding-inline:8px}.brand{min-height:44px}
 .toast-btn{margin-inline-start:14px;background:none;border:0;color:#F2C14E;font:inherit;font-weight:800;text-decoration:underline;padding:6px;cursor:pointer}.bell{background:var(--surface);border:1.5px solid #F2C14E;border-radius:16px;padding:14px;margin:12px 0;text-align:center}.bell b{font-size:1.05rem}.bell p{margin:6px 0 10px;color:var(--ink-soft);line-height:1.8}.bell.on{display:flex;align-items:center;justify-content:space-between;gap:10px;border-color:#1F8A4C;background:#EAF7EF;padding:6px 14px;text-align:start}.bell.on b{font-size:.95rem;color:#14713C}
@@ -4097,7 +4101,7 @@ function waPanel() {
 }
 const brandSvg = () => markSvg('brand-icon');
 function header() {
-  return h('header', { class: 'top' },
+  return h('header', { class: 'top' + (state.prov && (state.prov === 'all' || provName(provById(state.prov)).length > 7) ? ' long' : '') },
     h('div', { class: 'wrap top-inner' },
       h('a', { class: 'brand', href: '#home' },
         brandSvg(),
@@ -4106,7 +4110,7 @@ function header() {
           h('span', { class: 'brand-mark' }, CONFIG.appName.fa),
           h('span', { class: 'brand-latin', lang: 'en' }, ' ' + CONFIG.appName.en))),
       h('div', { class: 'top-tools' },
-        state.prov ? h('a', { class: 'prov-pill', href: '#province', onclick: () => { state.provReturn = location.hash && location.hash !== '#province' ? location.hash : '#home'; } }, svgIcon('pin'), h('span', null, provName(provById(state.prov)))) : null,
+        state.prov ? h('a', { class: 'prov-pill', href: '#province', onclick: () => { state.provReturn = location.hash && location.hash !== '#province' ? location.hash : '#home'; } }, svgIcon('pin'), h('span', null, state.prov === 'all' ? (lang === 'en' ? 'Afghanistan' : 'افغانستان') : provName(provById(state.prov)))) : null,
         h('a', { class: 'help', href: '#help', 'aria-label': t('helpBtn') }, svgIcon('chat'), h('span', { class: 'help-lbl' }, t('helpBtn'))),
         h('div', { class: 'langs', role: 'group', 'aria-label': 'Language / زبان / ژبه' },
           ['fa', 'ps', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': l === lang ? 'true' : 'false', onclick: () => setLang(l) }, STR[l].langName))),
