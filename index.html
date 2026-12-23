@@ -3345,6 +3345,8 @@ function liveStore() {
   const since = days => encodeURIComponent(new Date(Date.now() - days * 864e5).toISOString());
   const enc = encodeURIComponent;
   const PUBLIC_COLS = 'id,job_no,province,area_other,created_at,shown_at,voice_id,trade,other_work,workers_needed,area,when_day,wage,pay_unit,start_time,hours,landmark,employer_type,company_name,company_verified,contact_pref,contact_mode,employer_name,details,status,verified,approx_lat,approx_lng';
+  // 8.24.1: the server never hands out more than 1,000 rows at once, so the team view asks page by page until it has them all
+  const allRows = async (path, tk, max) => { const out = []; for (let off = 0; off < max; off += 1000) { const r = await call(path + '&limit=' + Math.min(1000, max - off) + '&offset=' + off, { token: tk }); if (!Array.isArray(r)) return off ? out : r; out.push(...r); if (r.length < 1000) break; } return out; };
   return {
     listOpenJobs: prov => call('/rest/v1/jobs?select=' + PUBLIC_COLS + '&status=eq.open' + (prov ? '&province=eq.' + enc(prov) : '') + '&shown_at=gte.' + since(Math.max(8, (CONFIG.minShowDays || 0) + 1)) + '&order=shown_at.desc&limit=' + (prov ? 150 : 200)),
     jobByCode: code => call('/rest/v1/jobs?select=' + PUBLIC_COLS + '&status=eq.open&job_no=eq.' + enc(code) + '&limit=1'),   // the database decides exactly which jobs still show
@@ -3403,22 +3405,22 @@ function liveStore() {
       mfaVerify: (tk, id, challengeId, code) => call('/auth/v1/factors/' + enc(id) + '/verify', { method: 'POST', body: { challenge_id: challengeId, code }, token: tk }),
       myRole: () => withAdmin(tk => call('/rest/v1/rpc/my_role', { method: 'POST', body: {}, token: tk })),
       health: () => withAdmin(tk => Promise.all([call('/rest/v1/rpc/team_health', { method: 'POST', body: {}, token: tk }), call('/rest/v1/rpc/team_push_count', { method: 'POST', body: {}, token: tk }).catch(() => null)]).then(([h, p]) => (h ? Object.assign(h, { push: p }) : h))),
-      listJobs: () => withAdmin(tk => call('/rest/v1/jobs?select=*&shown_at=gte.' + since(Math.max(14, (CONFIG.minShowDays || 0) + 1)) + '&order=shown_at.desc&limit=1000', { token: tk })),
+      listJobs: () => withAdmin(tk => allRows('/rest/v1/jobs?select=*&shown_at=gte.' + since(Math.max(14, (CONFIG.minShowDays || 0) + 1)) + '&order=shown_at.desc,id.desc', tk, 5000)),
       updateJob: (id, patch) => withAdmin(tk => call('/rest/v1/jobs?id=eq.' + enc(id), { method: 'PATCH', body: patch, prefer: 'return=minimal', token: tk })),
-      listWorkers: () => withAdmin(tk => call('/rest/v1/workers?select=*&order=created_at.desc&limit=5000', { token: tk })),
+      listWorkers: () => withAdmin(async tk => { const l = await allRows('/rest/v1/workers?select=*&order=created_at.desc,id.desc', tk, 50000); return Array.isArray(l) ? Array.from(new Map(l.map(w => [w.id, w])).values()) : l; }),   // someone may register between two pages: nobody is counted twice
       updateWorker: (id, patch) => withAdmin(tk => call('/rest/v1/workers?id=eq.' + enc(id), { method: 'PATCH', body: patch, prefer: 'return=minimal', token: tk })),
-      listPhotos: () => withAdmin(tk => call('/rest/v1/work_photos?select=id,approved,created_at&order=created_at.desc&limit=2000', { token: tk })),
+      listPhotos: () => withAdmin(tk => allRows('/rest/v1/work_photos?select=id,approved,created_at&order=created_at.desc,id.desc', tk, 20000)),
       setPhotoApproved: (id, approved) => withAdmin(tk => call('/rest/v1/work_photos?id=eq.' + enc(id), { method: 'PATCH', body: { approved }, prefer: 'return=minimal', token: tk })),
       getPhoto: id => withAdmin(tk => call('/rest/v1/rpc/get_work_photo', { method: 'POST', body: { p_id: id }, token: tk })),
       deleteWorker: id => withAdmin(tk => call('/rest/v1/workers?id=eq.' + enc(id), { method: 'DELETE', prefer: 'return=minimal', token: tk })),
-      listReports: () => withAdmin(tk => call('/rest/v1/reports?select=job_id,reason,created_at&created_at=gte.' + since(Math.max(14, (CONFIG.minShowDays || 0) + 1)), { token: tk })),
-      listBlocked: () => withAdmin(tk => call('/rest/v1/blocked_phones?select=*&order=created_at.desc', { token: tk })),
+      listReports: () => withAdmin(tk => allRows('/rest/v1/reports?select=job_id,reason,created_at&created_at=gte.' + since(Math.max(14, (CONFIG.minShowDays || 0) + 1)) + '&order=created_at.desc', tk, 10000)),
+      listBlocked: () => withAdmin(tk => allRows('/rest/v1/blocked_phones?select=*&order=created_at.desc,phone', tk, 20000)),
       listSafety: () => withAdmin(tk => call('/rest/v1/safety_reports?select=kind,worker_id,caller_phone,reason,created_at,handled_at&created_at=gte.' + since(30) + '&order=created_at.desc', { token: tk })),
       listBlockedDevices: () => withAdmin(tk => call('/rest/v1/blocked_devices?select=*&order=created_at.desc', { token: tk })),
       unblockDevice: dev => withAdmin(tk => call('/rest/v1/blocked_devices?device=eq.' + enc(dev), { method: 'DELETE', prefer: 'return=minimal', token: tk })),
       listVerified: () => withAdmin(tk => call('/rest/v1/verified_employers?select=*&order=created_at.desc', { token: tk })),
-      listViews: () => withAdmin(tk => call('/rest/v1/contact_reveals?select=job_id,created_at&created_at=gte.' + since(30) + '&limit=20000', { token: tk })),   // number-view records are kept 30 days
-      listWorkerViews: () => withAdmin(tk => call('/rest/v1/worker_reveals?select=worker_id,created_at&created_at=gte.' + since(14) + '&limit=20000', { token: tk })),
+      listViews: () => withAdmin(tk => allRows('/rest/v1/contact_reveals?select=job_id,created_at&created_at=gte.' + since(30) + '&order=id.desc', tk, 20000)),   // number-view records are kept 30 days
+      listWorkerViews: () => withAdmin(tk => allRows('/rest/v1/worker_reveals?select=worker_id,created_at&created_at=gte.' + since(14) + '&order=id.desc', tk, 20000)),
       blockPhone: (phone, reason) => withAdmin(async tk => {
         await call('/rest/v1/blocked_phones?on_conflict=phone', { method: 'POST', body: { phone, reason }, prefer: 'resolution=ignore-duplicates,return=minimal', token: tk });
         await call('/rest/v1/jobs?employer_phone=eq.' + enc(phone) + '&status=eq.open', { method: 'PATCH', body: { status: 'removed' }, prefer: 'return=minimal', token: tk });
