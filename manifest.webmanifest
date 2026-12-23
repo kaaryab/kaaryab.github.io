@@ -1,26 +1,67 @@
 {
+  "id": "/",
   "name": "کارا | Kara",
   "short_name": "کارا",
-  "description": "Free daily work near you in Kabul",
+  "description": "کار و کارگر نزدیک شما، رایگان و بدون واسطه، در هر ۳۴ ولایت افغانستان.",
   "start_url": "./#home",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FFFFFF",
+  "orientation": "portrait",
+  "background_color": "#172F6E",
   "theme_color": "#FFFFFF",
   "lang": "fa",
   "dir": "rtl",
+  "categories": [
+    "business",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "store/screen-1.jpg",
+      "sizes": "540x960",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "کارا: کار و کارگر نزدیک شما"
+    },
+    {
+      "src": "store/screen-2.jpg",
+      "sizes": "540x960",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "جستجوی کارگر با یک کلمه"
+    },
+    {
+      "src": "store/screen-4.jpg",
+      "sizes": "540x960",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "تماس مستقیم، بدون واسطه"
     }
   ]
 }

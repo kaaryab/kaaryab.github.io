@@ -6,7 +6,13 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#FFFFFF">
 <title>کارا | Kara</title>
-<meta name="description" content="کار پیدا، کارگر پیدا. کار نزدیک شما در کابل، رایگان و بدون واسطه. Free daily work near you in Kabul.">
+<meta name="description" content="کار و کارگر نزدیک شما، رایگان و بدون واسطه، در هر ۳۴ ولایت افغانستان. Find work or workers near you in Afghanistan, free and direct.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="کارا">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:title" content="کارا | Kara">
 <meta property="og:description" content="کار نزدیک شما. رایگان و بدون واسطه. ستاسو نږدې کار. وړیا او بې واسطې.">
 <meta property="og:type" content="website">
@@ -18,6 +24,35 @@
 <style id="fontfaces">
 @font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn-800.woff2") format("woff2");font-weight:700 900;font-display:swap}
+
+/* 8.18: opening of the installed app. Two hands meet, the arrow shoots up, the name opens, and the blue becomes the home card */
+#intro{display:none}
+.kara-intro #intro{display:flex;position:fixed;inset:0;z-index:9999;background:#172F6E;align-items:center;justify-content:center;flex-direction:column;direction:ltr;overflow:hidden;will-change:clip-path,opacity}
+.kara-intro,.kara-intro body{overflow:hidden}
+#intro svg{display:block;overflow:visible}
+#intro .in-mark{width:min(38vw,180px);height:auto}
+#intro .in-word{width:min(56vw,264px);height:auto;margin-top:30px}
+#intro path{fill:#fff}
+#intro .in-l{animation:in-l .4s cubic-bezier(.2,.9,.25,1.12) both}
+#intro .in-r{animation:in-r .4s cubic-bezier(.2,.9,.25,1.12) both}
+#intro .in-spark{fill:none;stroke:#F2C14E;stroke-width:12;transform-box:fill-box;transform-origin:center;animation:in-spark .5s .34s ease-out both}
+#intro .in-run{fill:none;stroke:#fff;stroke-width:150;stroke-linecap:butt;stroke-dasharray:1;animation:in-run .46s .44s cubic-bezier(.5,0,.15,1) both}
+#intro .in-arrow{animation:in-gold .75s .56s ease-out both}
+#intro .in-bar{transform-box:fill-box;transform-origin:center;animation:in-bar .22s .84s ease-out both}
+#intro .in-fa{animation:in-fa .42s .94s cubic-bezier(.16,1,.3,1) both}
+#intro .in-en{animation:in-en .42s .94s cubic-bezier(.16,1,.3,1) both}
+#intro.out{animation:in-fade .32s ease-in both}
+#intro.out .in-mark,#intro.out .in-word{animation:in-fade .16s ease-out both}
+#intro.out.card{animation:none;transition:clip-path .44s cubic-bezier(.65,0,.2,1),opacity .16s .4s linear;opacity:0}
+@keyframes in-l{from{transform:translateX(-130px);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
+@keyframes in-r{from{transform:translateX(130px);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
+@keyframes in-spark{from{transform:scale(.25);opacity:1}to{transform:scale(2.3);opacity:0}}
+@keyframes in-run{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes in-gold{0%,45%{fill:#F2C14E}to{fill:#fff}}
+@keyframes in-bar{from{transform:scaleY(0)}to{transform:none}}
+@keyframes in-fa{from{transform:translateX(-285px)}to{transform:none}}
+@keyframes in-en{from{transform:translateX(530px)}to{transform:none}}
+@keyframes in-fade{to{opacity:0}}
 </style>
 <style>
 :root{
@@ -708,8 +743,8 @@ article.job .badge.ok .ico,article.job .badge.ok svg{color:#9BF5BE}
 .report-line b{background:#B42318;color:#fff;border-radius:999px;padding:5px 12px;font-size:.9rem;white-space:nowrap}
 .nudge-card{margin:10px 0 0;padding:12px;border-radius:14px;background:#FFFFFF;color:#172F6E}
 .nudge-card .nudge-q{color:#172F6E;font-weight:800;margin:0 0 8px}
-.nudge-card .btn-primary{background:#172F6E;color:#fff}
-.nudge-card .btn-quiet{background:#EEF2FB;color:#172F6E;border-color:#EEF2FB}
+article.job .nudge-card .btn-primary,.nudge-card .btn-primary{background:#172F6E;color:#fff;border-color:#172F6E}
+article.job .nudge-card .btn-quiet,.nudge-card .btn-quiet{background:#EEF2FB;color:#172F6E;border-color:#EEF2FB}
 .safety-card{background:var(--surface);border:1.5px solid var(--line-2);border-radius:16px;padding:14px;margin:10px 0;text-align:start}
 .safety-title{font-weight:800;font-size:1.1rem;margin:0 0 6px}
 .safe-row{border-radius:12px;padding:9px 12px;margin:6px 0;line-height:1.7}
@@ -728,7 +763,7 @@ article.job .badge.ok .ico,article.job .badge.ok svg{color:#9BF5BE}
 .mj-card{background:var(--surface);border:1.5px solid var(--line-2);border-radius:16px;padding:14px;margin:10px 0}
 .mj-actions{display:grid;gap:10px;margin:12px 0}.mj-actions .big,.big{font-size:1.05rem;padding:14px}
 .danger-text{color:#B42318}.mj-edit{background:var(--surface);border:1.5px solid var(--line-2);border-radius:16px;padding:14px;margin:10px 0}
-.mj-edit textarea,.mj-edit input,.mj-edit select{width:100%}.mj-wage{display:flex;gap:8px}.mj-wage input{flex:1}.mj-wage select{flex:1}
+.mj-edit textarea,.mj-edit input,.mj-edit select{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:12px;min-height:50px;border:1.5px solid var(--line-2);border-radius:12px;background:var(--surface);color:var(--ink)}.mj-wage{display:flex;gap:8px}.mj-wage input{flex:1}.mj-wage select{flex:1}
 /* 8.16: search box, grouped tiles, suggestions, busy jobs */
 .search-box{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line-2);border-radius:14px;padding:4px 12px;margin:10px 0 12px}
 .search-box input{flex:1;border:none;outline:none;background:transparent;font:inherit;font-size:1rem;padding:10px 0;color:var(--ink);min-width:0}
@@ -814,6 +849,45 @@ a.wa-team:hover{background:#D5F0E0}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+<svg class="in-mark" viewBox="106 15 639 751"><defs><mask id="in-m" maskUnits="userSpaceOnUse" x="250" y="-20" width="560" height="560"><path class="in-run" pathLength="1" d="M318,470L372,428L440,446L500,418L532,372L512,318L452,274L430,262L436,232L500,190L610,130L690,76L760,2"/></mask>
+<clipPath id="in-cf"><path d="M531.5,840H820V1050H531.5Z"/></clipPath><clipPath id="in-ce"><path d="M0,840H531.5V1050H0Z"/></clipPath></defs>
+<g class="in-r"><path d="M373,551L373,552L397,576L397,577L404,584L404,585L408,589L408,590L418,601L418,602L422,606L422,607L425,610L425,611L428,614L428,615L432,619L432,620L437,626L437,627L444,635L446,639L449,642L449,643L454,649L456,653L459,656L461,660L465,664L465,665L468,668L468,669L472,673L472,674L476,678L476,679L481,684L481,685L487,691L487,692L513,718L514,718L518,722L519,722L525,727L526,727L534,733L537,734L539,736L553,743L555,743L558,745L560,745L563,747L568,748L571,750L573,750L577,752L580,752L584,754L588,754L589,755L592,755L593,756L598,756L599,757L604,757L605,758L612,758L613,759L640,759L641,760L680,760L681,759L695,759L696,760L702,760L703,759L723,759L724,760L734,760L734,759L732,759L722,754L720,752L718,752L716,750L709,747L707,745L706,745L704,743L703,743L701,741L694,737L690,733L689,733L685,729L684,729L680,725L679,725L669,715L668,715L641,688L641,687L629,674L629,673L620,663L620,662L612,653L612,652L609,649L609,648L605,644L605,643L599,636L597,632L594,629L594,628L591,625L591,624L587,620L585,616L582,613L582,612L579,609L579,608L576,605L576,604L572,600L570,596L567,593L567,592L564,589L564,588L561,585L561,584L558,581L558,580L555,577L555,576L551,572L551,571L547,567L547,566L544,563L544,562L540,558L540,557L536,553L536,552L532,548L532,547L528,543L528,542L523,537L523,536L517,530L517,529L511,523L511,522L480,491L479,491L474,486L473,486L466,480L463,479L448,487L448,496L447,497L446,501L440,508L439,508L435,511L431,512L431,514L428,520L424,524L423,524L419,527L417,527L416,528L412,528L410,532L405,537L399,540L397,540L396,541L390,541L390,542L385,547L381,549Z"/><path d="M349,515L347,515L346,514L343,515L341,517L340,517L333,525L331,529L331,534L334,538L336,539L341,539L343,538L347,534L349,530L352,527L353,523L354,522L353,521L352,517L351,517ZM337,499L333,498L327,501L315,515L313,519L313,523L317,528L319,529L324,529L326,528L338,513L338,512L341,508L341,504ZM320,487L317,487L316,486L315,487L311,488L298,502L298,503L296,505L296,512L300,516L302,517L306,517L308,516L320,503L324,495L323,490ZM298,479L293,479L291,480L282,489L281,491L281,497L284,501L286,501L287,502L291,502L293,501L297,497L297,496L302,490L303,485L302,483Z"/></g>
+<g mask="url(#in-m)"><path class="in-arrow" d="M739,21L736,21L732,23L725,24L721,26L718,26L717,27L714,27L710,29L707,29L706,30L703,30L702,31L695,32L694,33L688,34L684,36L681,36L680,37L677,37L676,38L673,38L672,39L669,39L668,40L661,41L657,43L654,43L653,44L646,45L642,47L639,47L638,48L631,49L627,51L624,51L623,52L615,54L617,56L651,73L652,75L647,80L646,80L640,86L639,86L623,100L619,102L608,111L607,111L596,119L593,120L582,128L579,129L572,134L567,136L565,138L556,142L554,144L545,148L543,150L523,160L521,160L498,172L496,172L494,174L470,186L468,188L463,190L461,192L458,193L453,197L447,200L444,203L443,203L440,206L439,206L434,211L433,211L428,216L428,217L423,222L423,223L419,228L418,231L416,233L414,237L414,239L412,242L412,244L410,247L410,250L408,254L408,257L407,258L407,261L406,262L406,265L405,266L405,270L404,271L404,275L403,276L403,280L402,281L402,286L401,288L436,322L437,322L437,319L438,318L438,312L439,311L441,311L443,313L446,314L448,316L456,320L458,322L459,322L461,324L468,328L471,331L472,331L477,336L478,336L483,341L484,341L496,353L496,354L499,357L499,358L503,363L504,366L506,368L507,374L496,385L495,385L492,388L491,388L480,396L464,404L462,404L457,407L455,407L452,409L450,409L447,411L445,411L444,412L442,412L441,413L439,413L435,415L427,416L426,417L419,417L418,416L414,416L413,415L410,415L406,413L403,413L402,412L400,412L399,411L397,411L396,410L394,410L393,409L391,409L390,408L388,408L384,406L381,406L380,405L374,405L373,406L365,408L362,410L360,410L357,412L355,412L352,414L350,414L340,419L337,422L337,423L333,428L331,433L328,436L328,437L323,444L323,445L326,448L328,448L329,449L336,449L346,444L355,434L357,434L358,433L365,433L366,432L374,432L378,435L379,435L383,439L387,441L391,445L392,445L395,448L396,448L400,452L401,452L405,456L406,456L409,459L410,459L413,462L414,462L418,466L419,466L426,472L430,474L433,477L436,478L452,470L454,470L470,462L472,460L477,458L479,456L482,455L484,453L488,451L491,448L492,448L496,444L497,444L509,432L509,431L515,424L523,408L524,403L526,400L526,397L527,396L527,393L528,392L528,387L529,386L529,381L530,380L530,350L529,349L528,340L527,339L525,331L519,319L517,317L513,310L497,293L496,293L490,287L489,287L480,279L479,279L465,269L460,267L455,263L439,255L438,253L446,247L451,245L453,243L458,241L460,239L484,227L486,227L497,221L499,221L512,214L514,214L528,207L530,207L541,201L543,201L591,177L593,175L598,173L600,171L612,165L620,159L623,158L625,156L626,156L628,154L629,154L631,152L632,152L634,150L641,146L644,143L645,143L648,140L649,140L652,137L653,137L657,133L658,133L661,130L662,130L667,125L668,125L685,108L687,109L688,112L690,114L700,134L702,136L706,145L707,145L708,139L709,138L710,132L711,131L711,128L712,127L712,124L714,120L714,117L715,116L715,113L716,112L716,109L717,108L717,105L718,104L718,101L719,100L719,97L720,96L720,93L721,92L722,85L724,81L724,78L725,77L726,70L728,66L729,58L731,54L731,51L732,50L732,47L733,46L733,43L734,42L734,39L735,38L735,35L736,34L736,31L738,27Z"/></g>
+<g class="in-l"><path fill-rule="evenodd" d="M112,152L112,760L124,760L125,759L128,759L129,760L251,760L252,759L252,729L251,728L251,661L252,660L252,643L251,642L251,630L252,629L252,518L251,517L251,503L252,502L252,472L253,471L255,471L271,479L273,479L278,482L280,482L287,475L288,475L290,473L293,473L294,472L302,474L307,479L308,482L310,482L313,480L321,480L325,482L329,486L330,488L330,491L331,492L338,492L340,493L346,499L347,501L347,505L348,506L348,508L352,509L358,515L360,519L360,524L357,530L357,532L361,535L363,535L366,537L369,537L370,538L373,538L379,535L381,530L376,525L375,525L372,522L371,522L361,514L361,512L363,510L370,514L381,523L382,523L387,527L389,527L390,528L394,528L398,526L401,520L400,517L396,513L389,509L386,506L385,506L375,498L374,498L372,496L372,493L373,492L376,492L383,498L384,498L390,503L391,503L399,510L400,510L407,515L413,515L415,514L417,512L419,508L419,505L416,501L415,501L411,497L410,497L407,494L403,492L396,486L392,484L384,477L384,475L386,473L392,476L399,482L403,484L411,491L412,491L418,496L419,496L423,499L428,499L430,498L434,494L434,487L428,481L427,481L424,478L423,478L419,474L418,474L415,471L411,469L403,462L402,462L399,459L398,459L395,456L394,456L391,453L390,453L387,450L386,450L383,447L382,447L372,439L368,439L367,440L359,440L351,449L350,449L347,452L343,454L341,454L340,455L337,455L336,456L330,456L329,455L325,455L321,453L317,449L315,445L316,442L320,437L321,434L326,428L327,425L329,423L330,420L333,417L333,416L338,412L344,409L346,409L347,408L341,408L340,407L339,408L333,408L332,409L329,409L328,410L326,410L325,411L323,411L322,412L320,412L319,413L317,413L316,414L314,414L310,416L297,418L296,417L292,417L286,414L281,413L267,406L265,406L260,403L258,403L251,399L251,377L252,376L252,369L251,368L251,185L252,184L252,152Z"/></g>
+<circle class="in-spark" cx="385" cy="480" r="72"/></svg>
+<svg class="in-word" viewBox="14 859 785 176"><path class="in-bar" d="M529,865L529,1009L534,1009L534,865Z"/>
+<g clip-path="url(#in-cf)"><path class="in-fa" fill-rule="evenodd" d="M654,929L641,947L641,949L645,954L646,957L648,959L653,969L653,971L655,975L655,982L654,983L654,985L652,987L650,991L639,1002L638,1002L635,1005L625,1010L622,1010L621,1011L617,1011L616,1012L606,1012L603,1017L603,1019L608,1022L610,1022L615,1025L617,1025L620,1027L622,1027L623,1028L627,1028L628,1029L635,1029L646,1024L649,1021L650,1021L655,1016L657,1012L660,1009L665,999L665,997L667,994L667,991L668,990L668,986L669,985L669,964L668,963L668,958L667,957L666,951L664,948L664,946L658,934ZM610,868L606,870L601,875L600,875L592,882L591,882L591,887L592,888L592,899L593,900L593,913L594,914L594,934L595,935L595,954L596,955L596,992L597,993L601,993L603,992L606,988L608,984L608,982L610,979L611,971L612,970L612,962L613,961L613,903L612,902L612,882L611,881L611,870ZM793,866L791,866L788,868L786,868L781,871L779,871L776,873L774,873L771,875L769,875L753,883L751,883L746,886L744,886L732,892L730,894L729,894L727,897L726,903L725,904L725,907L724,908L724,912L723,913L723,918L722,919L722,922L724,924L727,925L729,927L733,929L737,933L741,934L745,938L746,938L750,942L751,942L759,950L759,951L762,954L764,958L764,959L760,963L756,965L748,966L747,967L737,967L736,968L722,968L721,967L715,967L711,965L708,962L706,958L706,950L705,949L705,887L704,886L704,870L703,868L700,869L697,872L696,872L693,875L692,875L689,878L688,878L685,881L684,881L684,885L685,886L685,895L686,896L686,907L687,908L687,924L688,925L688,957L689,958L689,968L690,969L690,973L691,974L691,976L693,980L701,988L705,990L707,990L708,991L712,991L713,992L742,992L743,991L749,991L750,990L756,989L764,985L771,979L776,969L776,966L777,965L777,958L778,957L777,947L775,944L775,942L770,935L770,934L766,930L766,929L759,922L758,922L748,913L742,910L741,908L749,904L751,904L758,900L760,900L767,896L769,896L772,894L774,894L777,892L779,892L782,890L786,889L788,887L788,885L789,884L789,881L790,880L790,877L791,876L791,873L792,872Z"/></g>
+<g clip-path="url(#in-ce)"><path class="in-en" fill-rule="evenodd" d="M404,879L402,883L402,885L400,888L400,890L398,893L398,895L396,898L396,900L394,903L394,905L392,908L392,910L390,913L390,915L387,920L387,922L385,925L385,927L382,932L382,934L380,937L380,939L376,947L375,952L372,957L372,959L366,971L366,973L361,983L361,985L359,988L358,992L383,992L384,988L386,985L386,983L388,980L388,978L390,975L390,973L393,969L440,969L443,975L444,980L446,983L446,985L447,986L447,988L449,992L474,992L474,989L472,986L472,984L470,981L470,979L468,976L468,974L465,969L465,967L463,964L463,962L461,959L461,957L458,952L458,950L456,947L456,945L454,942L454,940L451,935L451,933L449,930L449,928L446,922L446,920L443,915L443,913L440,908L440,906L437,901L437,899L431,887L431,885L429,882L429,880L428,879ZM416,909L418,910L419,915L421,918L421,920L423,923L423,925L425,928L425,930L427,933L427,935L431,943L431,945L432,946L431,948L402,948L401,947L401,944L405,936L406,931L408,928L408,926L410,923L410,921L412,918L412,916L414,913L414,911ZM257,879L256,880L256,992L280,992L280,955L281,954L299,954L301,958L307,966L308,969L310,971L311,974L313,976L317,984L323,992L349,992L348,988L346,986L344,982L341,979L340,976L338,974L338,973L334,968L333,965L331,963L331,962L324,952L324,950L325,949L333,945L341,937L346,926L346,921L347,920L347,912L346,911L346,905L341,895L333,887L332,887L330,885L326,883L321,882L320,881L317,881L316,880L309,880L308,879ZM280,901L281,900L309,900L310,901L312,901L316,903L321,908L322,912L323,913L323,920L322,921L321,925L315,931L311,933L304,933L303,934L282,934L280,932ZM170,880L169,884L167,887L167,889L165,892L165,894L158,908L158,910L155,916L155,918L152,923L152,925L149,931L149,933L146,938L146,940L144,943L144,945L141,950L140,955L137,960L137,962L134,967L134,969L132,972L132,974L130,977L130,979L127,984L127,986L124,992L149,992L151,988L152,983L159,969L206,969L212,981L212,983L214,986L214,988L216,992L241,992L241,990L237,982L236,977L234,974L234,972L232,969L232,967L230,964L230,962L227,957L227,955L224,950L224,948L222,945L222,943L219,938L219,936L213,924L213,922L211,919L211,917L209,914L209,912L207,909L207,907L205,904L205,902L202,897L202,895L199,890L199,888L197,885L197,883L195,879L173,879L172,880ZM182,909L184,910L186,914L187,919L189,922L189,924L191,927L191,929L193,932L193,934L195,937L195,939L199,947L198,949L191,949L190,948L168,948L167,947L169,943L169,941L171,938L171,936L173,933L173,931L176,926L176,924L177,923L177,921L178,920L180,912ZM20,879L20,992L44,992L44,959L56,946L58,946L59,947L59,948L62,951L62,952L67,958L69,962L75,969L77,973L81,977L81,978L86,984L86,985L91,991L91,992L120,992L120,991L114,984L112,980L106,973L104,969L88,949L86,945L83,942L83,941L78,935L78,934L75,930L75,927L82,920L82,919L89,912L89,911L98,902L98,901L108,891L108,890L116,882L117,879L90,879L88,880L87,882L78,891L78,892L63,908L63,909L55,917L55,918L46,927L44,926L44,880L43,879L42,880L39,880L38,879Z"/></g></svg>
+</div>
+<script>
+/* 8.18: the opening plays only in the installed app (Play Store, home screen), once per launch, never on the website or from an ad.
+   karajobs.org/?intro=1 plays it in a browser. A tap skips it. */
+(function () {
+  try {
+    var root = document.documentElement, h = location.hash.replace(/^#/, ''), ask = /[?&]intro=1/.test(location.search);
+    var app = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || document.referrer.indexOf('android-app://') === 0;
+    if (!(ask || app) || (h && h !== 'home' && h !== 'province') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!ask && sessionStorage.getItem('kara-intro')) return;
+    sessionStorage.setItem('kara-intro', '1');
+    root.classList.add('kara-intro');
+    var tc = document.querySelector('meta[name="theme-color"]'), done = false; if (tc) tc.content = '#172F6E';
+    var finish = function () {
+      if (done) return; done = true;
+      var el = document.getElementById('intro'), hero = document.querySelector('#app .hero'), r = hero && hero.getBoundingClientRect();
+      if (tc) tc.content = '#FFFFFF';
+      if (r && r.width && r.top < innerHeight && window.CSS && CSS.supports('clip-path', 'inset(0 round 1px)')) {
+        el.style.clipPath = 'inset(0px 0px 0px 0px round 0px)'; el.getBoundingClientRect(); el.classList.add('out', 'card');
+        el.style.clipPath = 'inset(' + Math.max(0, r.top) + 'px ' + (innerWidth - r.right) + 'px ' + Math.max(0, innerHeight - r.bottom) + 'px ' + r.left + 'px round 28px)';
+      } else el.classList.add('out');
+      setTimeout(function () { root.classList.remove('kara-intro'); el.remove(); }, 600);
+    };
+    window.karaIntroEnd = finish;
+    setTimeout(finish, 1700);
+    addEventListener('DOMContentLoaded', function () { document.getElementById('intro').addEventListener('click', finish); });
+  } catch (e) { document.documentElement.classList.remove('kara-intro'); }
+})();
+</script>
 <div id="app"></div>
 <script>
 (function () {
@@ -4277,6 +4351,12 @@ function manageCard(kind, token) {
       h('a', { class: 'btn btn-wa', href: 'https://wa.me/?text=' + encodeURIComponent(msg), target: '_blank', rel: 'noopener', 'data-ml': 'wa' }, svgIcon('chat'), t('mlSendWa')),
       h('button', { class: 'btn btn-quiet', type: 'button', 'data-ml': 'copy', onclick: async () => { toast((await copyText(link)) ? t('mlCopied') : t('errNetwork')); } }, t('mlCopy'))));
 }
+function withManage(done, token, kind) {   // puts the manage-link card right under the «done» message, above the other buttons
+  const card = manageCard(kind || 'job', token);
+  if (!card || !done || !done.querySelector) return done;
+  const st = done.querySelector('.stack'); if (st) st.before(card); else done.append(card);
+  return done;
+}
 function lostLinkLine() {
   return h('a', { class: 'lost-link', href: 'https://wa.me/' + SUPPORT_WA + '?text=' + encodeURIComponent(t('mlLostMsg')), target: '_blank', rel: 'noopener' }, '🔑 ' + t('mlLost'));
 }
@@ -4715,13 +4795,13 @@ function viewPost() {
   }
   if (state.postDone) {
     const pausedNote = state.mediaPaused ? h('p', { class: 'note media-note' }, t('mediaPaused')) : null;
-    return frag(doneScreen(state.postedHeld ? t('heldTitle') : t('postedTitle'), state.postedHeld ? t('heldBody') : t('postedBody'), [
+    return frag(withManage(doneScreen(state.postedHeld ? t('heldTitle') : t('postedTitle'), state.postedHeld ? t('heldBody') : t('postedBody'), [
       state.postedJobId && !state.postedHeld ? h('a', { class: 'btn btn-primary', href: '#mw-' + state.postedJobId }, svgIcon('people'), t('matchWorkersBtn')) : null,
       h('a', { class: state.postedJobId && !state.postedHeld ? 'btn btn-quiet' : 'btn btn-primary', href: '#home' }, t('backHome')),
       h('a', { class: 'btn btn-quiet', href: '#workers' }, t('workersTitle')),
       h('a', { class: 'btn btn-quiet', href: '#jobs' }, t('seeJobs')),
       h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; state.postedCode = null; state.postedHeld = false; setHashQuietly('#post'); refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
-    ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null), manageCard('job', state.postedToken), pausedNote);   // 8.17
+    ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null), state.postedToken), pausedNote);   // 8.17.3: manage link right under «done»
   }
   const p = state.post, e = state.postErrors, hints = payHints(p), step = p.step || 1;
   let body;
@@ -4869,10 +4949,9 @@ function viewRegister() {
     if (!r.helper && !state.regAlready) actions.push(h('a', { class: 'btn btn-primary', href: '#mj', onclick: () => { state.myWorkerLoaded = false; state.myWorker = null; } }, svgIcon('briefcase'), t('matchJobsBtn')));
     actions.push(h('a', { class: 'btn btn-quiet', href: '#jobs' }, t('seeJobs')));
     actions.push(h('a', { class: 'btn btn-quiet', href: '#home' }, t('backHome')));
-    return frag(doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), !state.regAlready && state.regListed ? t('regDoneBodyPublic') : t('regDoneBody'), actions, 'registered_done',
+    return frag(withManage(doneScreen(state.regAlready ? t('alreadyTitle') : t('regDoneTitle'), !state.regAlready && state.regListed ? t('regDoneBodyPublic') : t('regDoneBody'), actions, 'registered_done',
       !state.regAlready && state.regNumber ? t('memberNo', { n: num(state.regNumber) }) : null,
-      !state.regAlready && state.regNumber ? t('memberKeep') : null), state.mediaPaused ? h('p', { class: 'note media-note' }, t('mediaPaused')) : null, safetyCard(null),
-      !r.helper && (ls.get('kaaryab-my-worker', null) || {}).token ? manageCard('worker', ls.get('kaaryab-my-worker', null).token) : null,   // 8.17
+      !state.regAlready && state.regNumber ? t('memberKeep') : null), !r.helper && (ls.get('kaaryab-my-worker', null) || {}).token ? ls.get('kaaryab-my-worker', null).token : null, 'worker'), state.mediaPaused ? h('p', { class: 'note media-note' }, t('mediaPaused')) : null, safetyCard(null),
       state.regAlready ? lostLinkLine() : null);
   }
   return frag(
@@ -6034,8 +6113,6 @@ loadPayGuide();
 
 // Installable app + offline shell, only on the real (live) site.
 if (LIVE) {
-  const man = document.createElement('link'); man.rel = 'manifest'; man.href = 'manifest.webmanifest'; document.head.append(man);
-  const ic = document.createElement('link'); ic.rel = 'apple-touch-icon'; ic.href = 'icons/icon-192.png'; document.head.append(ic);
   if ('serviceWorker' in navigator) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
 })();
