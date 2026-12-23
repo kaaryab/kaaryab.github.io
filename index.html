@@ -25,30 +25,32 @@
 @font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Vazirmatn";src:url("fonts/vazirmatn-800.woff2") format("woff2");font-weight:700 900;font-display:swap}
 
-/* 8.18: opening of the installed app. Two hands meet, the arrow shoots up, the name opens, and the blue becomes the home card */
+/* 8.18.1: opening of the installed app, white like the logo. Two hands meet, the arrow shoots up, the name opens, and the logo flies into the header */
 #intro{display:none}
-.kara-intro #intro{display:flex;position:fixed;inset:0;z-index:9999;background:#172F6E;align-items:center;justify-content:center;flex-direction:column;direction:ltr;overflow:hidden;will-change:clip-path,opacity}
+.kara-intro #intro{--w:min(56vw,264px);display:flex;position:fixed;inset:0;z-index:9999;background:#fff;color:#0E1726;align-items:center;justify-content:center;flex-direction:column;direction:ltr;overflow:hidden}
 .kara-intro,.kara-intro body{overflow:hidden}
-#intro svg{display:block;overflow:visible}
-#intro .in-mark{width:min(38vw,180px);height:auto}
-#intro .in-word{width:min(56vw,264px);height:auto;margin-top:30px}
-#intro path{fill:#fff}
+.kara-intro #app .brand{visibility:hidden}   /* the flying logo becomes the header's logo */
+#intro svg{display:block;overflow:visible;transform-origin:0 0;will-change:transform}
+#intro .in-mark{width:min(38vw,180px);height:auto;animation:in-up .5s .8s cubic-bezier(.3,.9,.2,1) both}
+#intro .in-word{width:var(--w);height:auto;margin-top:30px}
+#intro path{fill:currentColor}
 #intro .in-l{animation:in-l .4s cubic-bezier(.2,.9,.25,1.12) both}
 #intro .in-r{animation:in-r .4s cubic-bezier(.2,.9,.25,1.12) both}
-#intro .in-spark{fill:none;stroke:#F2C14E;stroke-width:12;transform-box:fill-box;transform-origin:center;animation:in-spark .5s .34s ease-out both}
+#intro .in-spark{fill:none;stroke:#E8AE2E;stroke-width:12;transform-box:fill-box;transform-origin:center;animation:in-spark .5s .34s ease-out both}
 #intro .in-run{fill:none;stroke:#fff;stroke-width:150;stroke-linecap:butt;stroke-dasharray:1;animation:in-run .46s .44s cubic-bezier(.5,0,.15,1) both}
 #intro .in-arrow{animation:in-gold .75s .56s ease-out both}
 #intro .in-bar{transform-box:fill-box;transform-origin:center;animation:in-bar .22s .84s ease-out both}
 #intro .in-fa{animation:in-fa .42s .94s cubic-bezier(.16,1,.3,1) both}
 #intro .in-en{animation:in-en .42s .94s cubic-bezier(.16,1,.3,1) both}
 #intro.out{animation:in-fade .32s ease-in both}
-#intro.out .in-mark,#intro.out .in-word{animation:in-fade .16s ease-out both}
-#intro.out.card{animation:none;transition:clip-path .44s cubic-bezier(.65,0,.2,1),opacity .16s .4s linear;opacity:0}
+#intro.out.fly{animation:none;background:rgba(255,255,255,0);transition:background-color .34s .16s ease-out}
+#intro.out.fly .in-mark,#intro.out.fly .in-word{animation:none;transition:transform .5s cubic-bezier(.6,0,.15,1)}
+@keyframes in-up{from{transform:translateY(calc((var(--w)*.2242 + 30px)/2))}to{transform:none}}
 @keyframes in-l{from{transform:translateX(-130px);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
 @keyframes in-r{from{transform:translateX(130px);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
 @keyframes in-spark{from{transform:scale(.25);opacity:1}to{transform:scale(2.3);opacity:0}}
 @keyframes in-run{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes in-gold{0%,45%{fill:#F2C14E}to{fill:#fff}}
+@keyframes in-gold{0%,45%{fill:#E8AE2E}to{fill:#0E1726}}
 @keyframes in-bar{from{transform:scaleY(0)}to{transform:none}}
 @keyframes in-fa{from{transform:translateX(-285px)}to{transform:none}}
 @keyframes in-en{from{transform:translateX(530px)}to{transform:none}}
@@ -871,14 +873,15 @@ a.wa-team:hover{background:#D5F0E0}
     if (!ask && sessionStorage.getItem('kara-intro')) return;
     sessionStorage.setItem('kara-intro', '1');
     root.classList.add('kara-intro');
-    var tc = document.querySelector('meta[name="theme-color"]'), done = false; if (tc) tc.content = '#172F6E';
+    var done = false;
     var finish = function () {
       if (done) return; done = true;
-      var el = document.getElementById('intro'), hero = document.querySelector('#app .hero'), r = hero && hero.getBoundingClientRect();
-      if (tc) tc.content = '#FFFFFF';
-      if (r && r.width && r.top < innerHeight && window.CSS && CSS.supports('clip-path', 'inset(0 round 1px)')) {
-        el.style.clipPath = 'inset(0px 0px 0px 0px round 0px)'; el.getBoundingClientRect(); el.classList.add('out', 'card');
-        el.style.clipPath = 'inset(' + Math.max(0, r.top) + 'px ' + (innerWidth - r.right) + 'px ' + Math.max(0, innerHeight - r.bottom) + 'px ' + r.left + 'px round 28px)';
+      var el = document.getElementById('intro'), pairs = [['.in-mark', '.brand .brand-icon'], ['.in-word', '.brand .brand-word']].map(function (p) {
+        var a = el.querySelector(p[0]), b = document.querySelector('#app ' + p[1]); return b && b.getBoundingClientRect().height ? [a, a.getBoundingClientRect(), b.getBoundingClientRect()] : null; });
+      if (pairs[0] && pairs[1]) {   // the big logo flies to the header's own logo
+        pairs.forEach(function (p) { p[0].style.animation = 'none'; p[0].style.transform = 'translate(0px,0px) scale(1)'; }); el.getBoundingClientRect();   // start the flight from where they stand
+        el.classList.add('out', 'fly');
+        pairs.forEach(function (p) { var k = p[2].height / p[1].height; p[0].style.transform = 'translate(' + (p[2].left + (p[2].width - p[1].width * k) / 2 - p[1].left) + 'px,' + (p[2].top - p[1].top) + 'px) scale(' + k + ')'; });
       } else el.classList.add('out');
       setTimeout(function () { root.classList.remove('kara-intro'); el.remove(); }, 600);
     };
