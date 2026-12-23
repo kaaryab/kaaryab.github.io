@@ -1,6 +1,6 @@
 // Keeps the app shell available on weak or lost connections.
 // Job data always comes fresh from the network; the app keeps its own saved copy.
-const CACHE = 'app-v42';
+const CACHE = 'app-v45';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './fonts/vazirmatn-400.woff2', './fonts/vazirmatn-800.woff2', './icons/favicon-32.png'];
 
 self.addEventListener('install', e => {
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
 // 8.21: notifications
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = {}; }
-  e.waitUntil(self.registration.showNotification(d.t || 'کارا', { body: d.b || '', icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', tag: d.g || 'kara', lang: d.l || 'fa', dir: d.l === 'en' ? 'ltr' : 'rtl', data: { u: /^#[A-Za-z0-9-]{1,80}$/.test(d.u || '') ? d.u : '#home' } }));
+  e.waitUntil(self.registration.showNotification(d.t || 'کارا', { body: d.b || '', icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', tag: d.g || 'kara', silent: !!d.q, lang: d.l || 'fa', dir: d.l === 'en' ? 'ltr' : 'rtl', data: { u: /^#[A-Za-z0-9-]{1,80}$/.test(d.u || '') ? d.u : '#home' } }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close(); const u = new URL('./?n=1' + e.notification.data.u, self.registration.scope).href;
