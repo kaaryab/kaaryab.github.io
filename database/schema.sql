@@ -80,7 +80,7 @@ create table if not exists public.reports (
   reason text not null default 'fake_or_scam'
 );
 alter table public.reports drop constraint if exists reports_reason_check;
-alter table public.reports add constraint reports_reason_check check (reason in ('fake_or_scam', 'not_paid', 'unsafe', 'asked_money', 'bothered', 'lied'));   -- 8.17.1: the full list (reasons added in 8.15), so re-running never fails on newer rows
+alter table public.reports add constraint reports_reason_check check (reason in ('fake_or_scam', 'not_paid', 'unsafe', 'asked_money', 'bothered', 'lied', 'seeker'));   -- 8.17.1: the full list (reasons added in 8.15), so re-running never fails on newer rows
 
 -- Numbers that may not post jobs any more
 create table if not exists public.blocked_phones (
@@ -1244,13 +1244,13 @@ declare
   j record;
   v_until timestamptz;
 begin
-  select job_no, status, held, when_day, shown_at, times_shown, created_at into j
+  select job_no, status, held, hold_reason, when_day, shown_at, times_shown, created_at into j
     from public.jobs where id = p_id and owner_token = p_token;
   if not found then
     return null;
   end if;
   v_until := public.job_showing_until(j.shown_at, j.when_day);
-  return json_build_object('job_no', j.job_no, 'status', j.status, 'held', j.held,
+  return json_build_object('job_no', j.job_no, 'status', j.status, 'held', j.held, 'ask_side', j.held and coalesce(j.hold_reason, '') = 'maybe_worker',
     'when_day', j.when_day, 'shown_at', j.shown_at, 'showing_until', v_until,
     'showing', j.status = 'open' and v_until > now(),
     'can_show_again', j.status = 'open' and v_until <= now() and j.times_shown < 10
@@ -2290,8 +2290,11 @@ grant execute on function public.answer_worker_followup(uuid, text) to anon, aut
 -- Version 8.9 (20 Dec 2026): scam filter, automatic hold after reports, ad codes
 -- =====================================================================
 alter table public.jobs add column if not exists hold_reason text;
+alter table public.jobs add column if not exists role_ok boolean not null default false;   -- 8.20: the team or the poster confirmed this really is an employer
+alter table public.jobs add column if not exists side_asked_at timestamptz;
+alter table public.jobs add column if not exists auto_removed text;
 alter table public.jobs drop constraint if exists jobs_hold_reason_check;
-alter table public.jobs add constraint jobs_hold_reason_check check (hold_reason is null or hold_reason in ('money_words', 'reports', 'paused'));   -- 8.17.1: the full list (paused added in 8.17)
+alter table public.jobs add constraint jobs_hold_reason_check check (hold_reason is null or hold_reason in ('money_words', 'reports', 'paused', 'maybe_worker', 'both_sides', 'odd_pay', 'repeat'));   -- 8.17.1: the full list (paused added in 8.17)
 alter table public.reports add column if not exists ip_hash text;
 alter table public.jobs add column if not exists ad_code text;
 alter table public.workers add column if not exists ad_code text;
@@ -2616,7 +2619,7 @@ begin
   v_wait := greatest(1, coalesce(nullif(private.setting('alert_max_wait_hours'), '')::int, 24));
   select least((select min(created_at) from public.workers where created_at > v_since and created_at <= v_now),
                (select min(created_at) from public.jobs where created_at > v_since and created_at <= v_now)) into v_oldest;
-  v_held := exists (select 1 from public.jobs where created_at > v_since and created_at <= v_now and held and hold_reason is not null);
+  v_held := exists (select 1 from public.jobs where created_at > v_since and created_at <= v_now and held and hold_reason is not null and hold_reason not in ('paused', 'maybe_worker'));
   if nw + nj < v_batch and not v_held and v_oldest > v_now - make_interval(hours => v_wait) then
     return 'waiting: ' || (nw + nj) || ' of ' || v_batch;
   end if;
@@ -2714,7 +2717,7 @@ begin
   v_wait := greatest(1, coalesce(nullif(private.setting('alert_max_wait_hours'), '')::int, 24));
   select least((select min(created_at) from public.workers where created_at > v_since and created_at <= v_now),
                (select min(created_at) from public.jobs where created_at > v_since and created_at <= v_now)) into v_oldest;
-  v_held := exists (select 1 from public.jobs where created_at > v_since and created_at <= v_now and held and hold_reason is not null);
+  v_held := exists (select 1 from public.jobs where created_at > v_since and created_at <= v_now and held and hold_reason is not null and hold_reason not in ('paused', 'maybe_worker'));
   if nw + nj < v_batch and not v_held and v_oldest > v_now - make_interval(hours => v_wait) then
     return 'waiting: ' || (nw + nj) || ' of ' || v_batch;
   end if;
@@ -2838,7 +2841,7 @@ grant execute on function public.list_workers(text, text, text, integer, integer
 -- =====================================================================
 alter table public.reports add column if not exists device text check (char_length(device) <= 64);
 alter table public.reports drop constraint if exists reports_reason_check;
-alter table public.reports add constraint reports_reason_check check (reason in ('fake_or_scam', 'not_paid', 'unsafe', 'asked_money', 'bothered', 'lied'));
+alter table public.reports add constraint reports_reason_check check (reason in ('fake_or_scam', 'not_paid', 'unsafe', 'asked_money', 'bothered', 'lied', 'seeker'));
 alter table public.workers add column if not exists hidden_reason text check (hidden_reason is null or hidden_reason in ('reports'));
 
 create table if not exists public.safety_reports (
@@ -2943,7 +2946,10 @@ as $$ select public.worker_contact(p_worker, p_device, null::uuid); $$;
 revoke all on function public.worker_contact(uuid, text) from public;
 grant execute on function public.worker_contact(uuid, text) to anon, authenticated;
 
--- job numbers: free for workers, but at most 15 different phones per worker needed per day
+create or replace function private.job_daily_opens()
+returns int language sql stable security definer set search_path = public as $f$ select greatest(1, least(50, coalesce(nullif(regexp_replace(coalesce(private.setting('job_daily_opens'), ''), '[^0-9]', '', 'g'), '')::int, 5))); $f$;
+revoke execute on function private.job_daily_opens() from public, anon, authenticated;
+-- job numbers: free for workers, but at most 5 different phones per worker needed per day
 create or replace function public.job_contact(p_job uuid, p_device text)
 returns json
 language plpgsql
@@ -2971,7 +2977,7 @@ begin
   end if;
   if (v_dev is null or not exists (select 1 from public.contact_reveals where job_id = p_job and device = v_dev and created_at > now() - interval '1 day'))
      and (select count(distinct coalesce(device, ip_hash)) from public.contact_reveals
-           where job_id = p_job and created_at > now() - interval '1 day') >= 15 * greatest(coalesce(j.workers_needed, 1), 1) then
+           where job_id = p_job and created_at > now() - interval '1 day') >= private.job_daily_opens() * greatest(coalesce(j.workers_needed, 1), 1) then
     raise exception 'job_full';
   end if;
   insert into public.contact_reveals (job_id, device, ip_hash) values (p_job, v_dev, v_ip);
@@ -2995,7 +3001,7 @@ declare
   v_dev text := left(nullif(p_device, ''), 64);
   v_hidden boolean := false;
 begin
-  if v_dev is null or p_reason not in ('asked_money', 'bothered', 'lied') then
+  if v_dev is null or p_reason not in ('asked_money', 'bothered', 'lied', 'seeker') then
     raise exception 'bad_report';
   end if;
   if not exists (select 1 from public.contact_reveals where job_id = p_job and device = v_dev) then
@@ -3005,7 +3011,14 @@ begin
     return json_build_object('ok', true, 'hidden', false);
   end if;
   insert into public.reports (job_id, reason, device) values (p_job, p_reason, v_dev);
-  if (select count(distinct device) from public.reports where job_id = p_job and device is not null) >= 2 then
+  if p_reason = 'seeker' then   -- 8.20: «this person is looking for work too»: two different callers hide the job and the poster is asked
+    if (select count(distinct device) from public.reports where job_id = p_job and reason = 'seeker' and device is not null) >= 2 then
+      update public.jobs set held = true, hold_reason = case when role_ok then 'both_sides' else 'maybe_worker' end, side_asked_at = now() where id = p_job and status = 'open' and not held;
+      v_hidden := found;
+    end if;
+    return json_build_object('ok', true, 'hidden', v_hidden);
+  end if;
+  if (select count(distinct device) from public.reports where job_id = p_job and reason <> 'seeker' and device is not null) >= 2 then
     update public.jobs set held = true, hold_reason = 'reports' where id = p_job and status = 'open' and not held;
     v_hidden := found;
   end if;
@@ -3157,7 +3170,7 @@ begin
   v_wait := greatest(1, coalesce(nullif(private.setting('alert_max_wait_hours'), '')::int, 24));
   select least((select min(created_at) from public.workers where created_at > v_since and created_at <= v_now),
                (select min(created_at) from public.jobs where created_at > v_since and created_at <= v_now)) into v_oldest;
-  v_held := exists (select 1 from public.jobs where created_at > v_since and created_at <= v_now and held and hold_reason is not null);
+  v_held := exists (select 1 from public.jobs where created_at > v_since and created_at <= v_now and held and hold_reason is not null and hold_reason not in ('paused', 'maybe_worker'));
   if nw + nj < v_batch and not v_held and v_oldest > v_now - make_interval(hours => v_wait) then
     return 'waiting: ' || (nw + nj) || ' of ' || v_batch;
   end if;
@@ -3253,6 +3266,25 @@ declare
   v text[] := coalesce(p_trades, '{}');
 begin
   if p_other is not null and 'other' = any (v) and cardinality(v) < 16 then
+    if cardinality(v) < 16 and p_other ~* 'شب ?مزد|شب ?کار' and not ('night' = any (v)) then v := v || 'night'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'گارسون|گرسون|\mwaiter' and not ('waiter' = any (v)) then v := v || 'waiter'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'خیاط ?(ی ?)?زنانه|زنانه ?دوز' and not ('ltailor' = any (v)) then v := v || 'ltailor'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'نانوا|نان ?وا|خباز|\mbaker' and not ('baker' = any (v)) then v := v || 'baker'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'قصاب|\mbutcher' and not ('butcher' = any (v)) then v := v || 'butcher'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'سلمان|دلاک|آرایشگر|\mbarber' and not ('barber' = any (v)) then v := v || 'barber'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'سنگ ?کار|سنگ ?نما' and not ('stone' = any (v)) then v := v || 'stone'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'المونیم|آلومینیوم|المینیوم|alumin' and not ('aluminium' = any (v)) then v := v || 'aluminium'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'سولر|سولار|\msolar' and not ('solar' = any (v)) then v := v || 'solar'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'دلیوری|دیلیوری|\mdelivery' and not ('delivery' = any (v)) then v := v || 'delivery'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'بیل ?(مکانیکی|میکانیکی)|اسکواتور|اکسکواتور|لودر|کرین|بلدوزر|excavator|loader|crane' and not ('operator' = any (v)) then v := v || 'operator'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'موبایل ?ساز|ترمیم ?موبایل|موبایل ?کار' and not ('mobile' = any (v)) then v := v || 'mobile'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'قالین|فرش ?باف' and not ('carpet' = any (v)) then v := v || 'carpet'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'دهقان|بزگر|کشاورز|زراعت|زمیندار|\mfarm' and not ('farmer' = any (v)) then v := v || 'farmer'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'چوپان|مالدار|پرورش ?(گاو|گوسفند|حیوان)|shepherd' and not ('shepherd' = any (v)) then v := v || 'shepherd'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'حساب ?دار|محاسب|account' and not ('accountant' = any (v)) then v := v || 'accountant'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'ترجمان|مترجم|translat|interpret' and not ('translator' = any (v)) then v := v || 'translator'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'گرافیک|دیزاین|دزاین|graphic|design' and not ('graphic' = any (v)) then v := v || 'graphic'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'چپراسی|پیاده ?دفتر|\mpeon' and not ('peon' = any (v)) then v := v || 'peon'::text; end if;
     if p_other ~* 'انجن|انجین|مهندس|engineer' and not ('engineer' = any (v)) then v := v || 'engineer'::text; end if;
     if p_other ~* 'نرس|پرستار|فارمس|دواخانه|لابران|لابرات|داکتر|واکسین|قابله|صحی|nurse|pharmac|laborat|doctor' and not ('health' = any (v)) then v := v || 'health'::text; end if;
     if p_other ~* 'معلم|مدرس|آموزگار|اموزگار|تدریس|ښوونک|teacher|tutor' and not ('teacher' = any (v)) then v := v || 'teacher'::text; end if;
@@ -3400,7 +3432,7 @@ as $$
   select coalesce(json_agg(j.id), '[]'::json) from public.jobs j
    where j.status = 'open' and not j.held
      and (select count(distinct coalesce(c.device, c.ip_hash)) from public.contact_reveals c
-           where c.job_id = j.id and c.created_at > now() - interval '1 day') >= 15 * greatest(coalesce(j.workers_needed, 1), 1);
+           where c.job_id = j.id and c.created_at > now() - interval '1 day') >= private.job_daily_opens() * greatest(coalesce(j.workers_needed, 1), 1);
 $$;
 revoke all on function public.full_jobs() from public;
 grant execute on function public.full_jobs() to anon, authenticated;
@@ -3412,7 +3444,7 @@ grant execute on function public.full_jobs() to anon, authenticated;
 -- * Workers: change their kinds of work and area (hide, show and delete already exist).
 -- =====================================================================
 alter table public.jobs drop constraint if exists jobs_hold_reason_check;
-alter table public.jobs add constraint jobs_hold_reason_check check (hold_reason is null or hold_reason in ('money_words', 'reports', 'paused'));
+alter table public.jobs add constraint jobs_hold_reason_check check (hold_reason is null or hold_reason in ('money_words', 'reports', 'paused', 'maybe_worker', 'both_sides', 'odd_pay', 'repeat'));
 
 -- the job behind a manage link (token only), with what the manage page needs
 create or replace function public.my_job_by_token(p_token uuid)
@@ -3432,7 +3464,7 @@ begin
     return null;
   end if;
   return json_build_object('id', j.id, 'job_no', j.job_no, 'status', j.status, 'paused', j.held and j.hold_reason = 'paused',
-    'held', j.held and coalesce(j.hold_reason, '') <> 'paused', 'trade', j.trade, 'other_work', j.other_work, 'area', j.area,
+    'held', j.held and coalesce(j.hold_reason, '') <> 'paused', 'ask_side', j.held and coalesce(j.hold_reason, '') = 'maybe_worker', 'trade', j.trade, 'other_work', j.other_work, 'area', j.area,
     'area_other', j.area_other, 'province', j.province, 'when_day', j.when_day, 'workers_needed', j.workers_needed, 'wage', j.wage,
     'pay_unit', j.pay_unit, 'details', j.details, 'contact_pref', j.contact_pref, 'shown_at', j.shown_at, 'created_at', j.created_at,
     'showing', j.status = 'open' and not j.held and public.job_showing_until(j.shown_at, j.when_day) > now(),
@@ -3567,7 +3599,7 @@ begin
   v_wait := greatest(1, coalesce(nullif(private.setting('alert_max_wait_hours'), '')::int, 24));
   select least((select min(created_at) from public.workers where created_at > v_since and created_at <= v_now),
                (select min(created_at) from public.jobs where created_at > v_since and created_at <= v_now)) into v_oldest;
-  v_held := exists (select 1 from public.jobs where created_at > v_since and created_at <= v_now and held and hold_reason is not null);
+  v_held := exists (select 1 from public.jobs where created_at > v_since and created_at <= v_now and held and hold_reason is not null and hold_reason not in ('paused', 'maybe_worker'));
   if nw + nj < v_batch and not v_held and v_oldest > v_now - make_interval(hours => v_wait) then
     return 'waiting: ' || (nw + nj) || ' of ' || v_batch;
   end if;
@@ -3610,7 +3642,7 @@ begin
   end if;
   -- 8.13: one line with what waits for the team (counts only)
   select count(*) into v_photos from public.workers wk join public.work_photos ph on ph.id = wk.photo_id where not ph.approved;
-  select count(*) into v_check from public.jobs where coalesce(hold_reason, '') <> 'paused' and status = 'open' and (held or coalesce(check_words, false) or not coalesce(verified, true));
+  select count(*) into v_check from public.jobs where coalesce(hold_reason, '') not in ('paused', 'maybe_worker') and status = 'open' and (held or coalesce(check_words, false) or not coalesce(verified, true));
   select (select count(*) from public.reports where device is not null and created_at > v_since)
        + (select count(*) from public.safety_reports where created_at > v_since) into v_reports;
   v_todo := concat_ws(' · ',
@@ -3679,3 +3711,217 @@ revoke execute on function private.name_without_number(text), private.clean_work
 -- names already saved with a number inside
 update public.workers set name = coalesce(private.name_without_number(name), 'کارگر') where name is distinct from coalesce(private.name_without_number(name), 'کارگر') and name ~ '[0-9۰-۹٠-٩]([ .()-]?[0-9۰-۹٠-٩]){6,}';
 update public.jobs set employer_name = private.name_without_number(employer_name) where employer_name ~ '[0-9۰-۹٠-٩]([ .()-]?[0-9۰-۹٠-٩]){6,}';
+
+-- ===== 8.20: people who post on the wrong side, and people who disturb: found, asked, and tidied up automatically =====
+create or replace function private.seek_words(t text)   -- «I am looking for work» written in a job
+returns boolean language sql immutable as $$
+  select replace(coalesce(t, ''), '‌', ' ') ~* ('دنبال ?(ی ?)?(کار|وظیفه)(?! ?گر)|(کار|وظیفه) ?(می|مې) ?خواه[مي]|کار ?غواړم|بی ?کار ?(هستم|استم|می ?باشم|یم)|(کار|وظیفه) ?پیدا ?(کنم|شود)|به ?(کار|وظیفه)(?! ?گر) ?(نیاز|ضرورت|احتیاج)|(نیاز|ضرورت|احتیاج) ?به ?(کار|وظیفه)(?! ?گر)|استخدام ?شوم|هر ?(نوع )?کاری? ?باش[ده]'
+    || '|i (need|want|am looking for|look for) (a |any )?(job|work)|looking for (a |any )?(job|work)|jobless');
+$$;
+create or replace function private.capital_words(t text)   -- asks the worker to bring money or become a partner: not a job
+returns boolean language sql immutable as $$
+  select replace(coalesce(t, ''), '‌', ' ') ~* '(دالر|دلار|افغانی|هزار|لک|پول)[^.،\n]{0,25}سرمایه|سرمایه ?(داشته|لازم|بیاور|بگذار)|شراکت|شریک ?(می ?خواه|شود|شوید|لازم|ضرورت)|invest(or|ment)|business partner';
+$$;
+create or replace function private.odd_pay(p_wage int, p_unit text)
+returns boolean language sql immutable as $$
+  select coalesce(p_wage, 0) > case coalesce(p_unit, 'day') when 'day' then 6000 when 'hour' then 1500 when 'month' then 200000 else 1000000 end;
+$$;
+create or replace function private.job_side_reason(p_id uuid, p_phone text, p_trade text, p_text text, p_wage int, p_unit text, p_company_ok boolean)
+returns text language plpgsql stable security definer set search_path = public as $$
+declare v_trades text[];
+begin
+  if private.capital_words(p_text) then return 'money_words'; end if;
+  if (select count(*) from public.jobs where employer_phone = p_phone and id <> p_id and status = 'removed' and hold_reason in ('reports', 'money_words') and created_at > now() - interval '60 days') >= 1 then return 'repeat'; end if;
+  if private.odd_pay(p_wage, p_unit) then return 'odd_pay'; end if;
+  if coalesce(p_company_ok, false) or exists (select 1 from public.jobs where employer_phone = p_phone and role_ok) then return null; end if;
+  if private.seek_words(p_text) then return 'maybe_worker'; end if;
+  select trades into v_trades from public.workers where phone = p_phone and active order by created_at desc limit 1;
+  if v_trades is not null and p_trade = any (v_trades) then return 'maybe_worker'; end if;
+  return null;
+end; $$;
+
+create or replace function private.jobs_side_check()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare v text;
+begin
+  if not new.held then
+    v := private.job_side_reason(new.id, new.employer_phone, new.trade, concat_ws(' ', new.details, new.other_work, new.employer_name, new.landmark), new.wage, new.pay_unit, new.company_verified);
+    if v is not null then new.held := true; new.hold_reason := v; new.side_asked_at := now(); end if;
+  end if;
+  -- the same person posting the same job again: the older copy steps aside
+  update public.jobs set status = 'removed', auto_removed = 'posted again' where employer_phone = new.employer_phone and id <> new.id and status = 'open' and trade = new.trade
+     and coalesce(other_work, '') = coalesce(new.other_work, '') and coalesce(province, 'kabul') = coalesce(new.province, 'kabul') and area = new.area and created_at > now() - interval '7 days';
+  return new;
+end; $$;
+drop trigger if exists zzz_jobs_side_check on public.jobs;
+create trigger zzz_jobs_side_check before insert on public.jobs for each row execute function private.jobs_side_check();
+
+-- the other order: the job came first, then the same number registered as a worker of the same kind
+create or replace function private.workers_side_check()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  update public.jobs set held = true, hold_reason = 'maybe_worker', side_asked_at = now()
+   where employer_phone = new.phone and status = 'open' and not held and not role_ok and not coalesce(company_verified, false) and trade = any (new.trades) and created_at > now() - interval '7 days';
+  return null;
+end; $$;
+drop trigger if exists zzz_workers_side_check on public.workers;
+create trigger zzz_workers_side_check after insert on public.workers for each row execute function private.workers_side_check();
+
+-- once the team (or the poster) says «this is a real employer», that number is never asked again
+create or replace function private.jobs_clear_hold_reason()
+returns trigger language plpgsql as $$
+begin
+  if old.held and not new.held then
+    if old.hold_reason in ('maybe_worker', 'both_sides', 'odd_pay', 'repeat') then new.role_ok := true; end if;
+    new.hold_reason := null;
+  end if;
+  return new;
+end; $$;
+
+-- the poster answers with one tap (manage key only)
+create or replace function public.answer_job_side(p_token uuid, p_side text)
+returns json language plpgsql security definer set search_path = public as $$
+declare j record; v_worker boolean;
+begin
+  select id, employer_phone, trade, hold_reason, status into j from public.jobs where owner_token = p_token and p_token is not null for update;
+  if not found or j.status <> 'open' then raise exception 'job_closed'; end if;
+  if p_side = 'work' then
+    update public.jobs set status = 'removed', outcome = 'not_needed', auto_removed = 'wanted work' where id = j.id;
+    return json_build_object('result', 'removed');
+  elsif p_side = 'hire' then
+    if j.hold_reason is distinct from 'maybe_worker' then return json_build_object('result', 'same'); end if;
+    v_worker := exists (select 1 from public.workers where phone = j.employer_phone and active and j.trade = any (trades)) or exists (select 1 from public.reports where job_id = j.id and reason = 'seeker');
+    if v_worker then
+      update public.jobs set hold_reason = 'both_sides' where id = j.id;   -- same number, same work on both sides: the team looks first
+      return json_build_object('result', 'team');
+    end if;
+    update public.jobs set held = false where id = j.id;
+    return json_build_object('result', 'live');
+  end if;
+  raise exception 'bad_side';
+end; $$;
+revoke all on function public.answer_job_side(uuid, text) from public;
+grant execute on function public.answer_job_side(uuid, text) to anon, authenticated;
+
+-- every night: what nobody answered is taken down, and a number the team removed twice for money or scam reports is blocked
+create or replace function private.side_cleanup()
+returns json language plpgsql security definer set search_path = public as $$
+declare n1 int; n2 int; n3 int;
+begin
+  update public.jobs set status = 'removed', auto_removed = 'no answer: wrong side' where status = 'open' and held and hold_reason = 'maybe_worker' and coalesce(side_asked_at, created_at) < now() - interval '2 days';
+  get diagnostics n1 = row_count;
+  update public.jobs set status = 'removed', auto_removed = 'not confirmed in 7 days' where status = 'open' and held and hold_reason in ('both_sides', 'odd_pay', 'repeat') and coalesce(side_asked_at, created_at) < now() - interval '7 days';
+  get diagnostics n2 = row_count;
+  insert into public.blocked_phones (phone, reason)
+    select employer_phone, 'automatic: removed ' || count(*) || ' times for money or scam reports' from public.jobs
+     where status = 'removed' and auto_removed is null and hold_reason in ('reports', 'money_words') and employer_phone is not null and created_at > now() - interval '60 days' group by employer_phone having count(*) >= 2
+    on conflict (phone) do nothing;
+  get diagnostics n3 = row_count;
+  return json_build_object('wrong_side', n1, 'unconfirmed', n2, 'blocked', n3);
+end; $$;
+do $$ begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.schedule('kara-side-cleanup', '15 22 * * *', 'select private.side_cleanup()');
+  end if;
+exception when others then raise notice 'side cleanup not scheduled: %', sqlerrm;
+end $$;
+revoke execute on function private.seek_words(text), private.capital_words(text), private.odd_pay(int, text), private.job_side_reason(uuid, text, text, text, int, text, boolean), private.jobs_side_check(), private.workers_side_check(), private.side_cleanup() from public, anon, authenticated;
+
+-- 23 Dec 2026: the form used to choose «daily» by itself. Employers confirmed that 10,000-20,000 was meant per month: those jobs become monthly and stay visible
+update public.jobs set pay_unit = 'month' where status = 'open' and pay_unit = 'day' and wage between 5000 and 200000 and created_at < timestamptz '2026-12-24 12:00+00';
+update public.jobs set held = false where status = 'open' and held and hold_reason = 'odd_pay' and not private.odd_pay(wage, pay_unit);
+-- once over the jobs that are open now (a job the team releases is never picked up again)
+update public.jobs j set held = true, side_asked_at = now(), hold_reason = private.job_side_reason(j.id, j.employer_phone, j.trade, concat_ws(' ', j.details, j.other_work, j.employer_name, j.landmark), j.wage, j.pay_unit, j.company_verified)
+ where j.status = 'open' and not j.held and not j.role_ok
+   and private.job_side_reason(j.id, j.employer_phone, j.trade, concat_ws(' ', j.details, j.other_work, j.employer_name, j.landmark), j.wage, j.pay_unit, j.company_verified) is not null;
+-- and once over work that people typed by hand
+update public.workers set trades = private.auto_trades(trades, other_work) where 'other' = any (trades) and other_work is not null and private.auto_trades(trades, other_work) <> trades;
+
+-- ===== 8.21: notifications. A phone that said yes gets: new jobs in the worker's province and kinds of work; for employers, new matching workers and questions about their job =====
+create table if not exists public.push_subs (
+  id bigint generated always as identity primary key,
+  endpoint text not null unique check (char_length(endpoint) between 20 and 1000 and endpoint ~ '^https://'),
+  p256dh text not null check (char_length(p256dh) between 40 and 200),
+  auth text not null check (char_length(auth) between 10 and 100),
+  worker_id uuid references public.workers(id) on delete cascade,
+  employer_phone text,
+  lang text not null default 'fa' check (lang in ('fa', 'ps', 'en')),
+  created_at timestamptz not null default now(),
+  jobs_seen_at timestamptz not null default now(),
+  workers_seen_at timestamptz not null default now(),
+  last_sent_at timestamptz,
+  sent_day date,
+  sent_today int not null default 0
+);
+alter table public.push_subs enable row level security;
+revoke all on public.push_subs from public, anon, authenticated;
+create index if not exists push_subs_worker on public.push_subs (worker_id);
+create table if not exists private.push_once (sub_id bigint not null references public.push_subs(id) on delete cascade, kind text not null, ref text not null, at timestamptz not null default now(), primary key (sub_id, kind, ref));
+
+create or replace function public.save_push(p_endpoint text, p_p256dh text, p_auth text, p_lang text default 'fa', p_worker_token uuid default null, p_job_token uuid default null)
+returns json language plpgsql security definer set search_path = public as $$
+declare w uuid; e text;
+begin
+  if p_worker_token is not null then select id into w from public.workers where owner_token = p_worker_token; end if;
+  if p_job_token is not null then select employer_phone into e from public.jobs where owner_token = p_job_token; end if;
+  if w is null and e is null then raise exception 'not_registered'; end if;   -- only for people who registered or posted
+  if (select count(*) from public.push_subs) >= 50000 then raise exception 'busy'; end if;
+  insert into public.push_subs (endpoint, p256dh, auth, lang, worker_id, employer_phone) values (p_endpoint, p_p256dh, p_auth, coalesce(p_lang, 'fa'), w, e)
+    on conflict (endpoint) do update set p256dh = excluded.p256dh, auth = excluded.auth, lang = excluded.lang, worker_id = coalesce(excluded.worker_id, push_subs.worker_id), employer_phone = coalesce(excluded.employer_phone, push_subs.employer_phone);
+  return json_build_object('on', true, 'worker', w is not null, 'employer', e is not null);
+end; $$;
+create or replace function public.drop_push(p_endpoint text)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin delete from public.push_subs where endpoint = p_endpoint; return found; end; $$;
+revoke all on function public.save_push(text, text, text, text, uuid, uuid), public.drop_push(text) from public;
+grant execute on function public.save_push(text, text, text, text, uuid, uuid), public.drop_push(text) to anon, authenticated;
+
+-- What should be sent now. Each answer is marked as sent here, so nothing is ever sent twice. 7:00-21:00 Kabul time only; at most 2 a day per phone, 4 hours apart (a question about someone's own job may come once at any time of day)
+create or replace function private.push_due(p_now timestamptz default now(), p_max int default 500)
+returns json language plpgsql security definer set search_path = public as $$
+declare s record; j record; o jsonb := '[]'::jsonb; v_hour int := extract(hour from p_now at time zone 'Asia/Kabul'); v_day date := (p_now at time zone 'Asia/Kabul')::date; n int := 0; m jsonb; v_calm boolean;
+begin
+  if v_hour < 7 or v_hour >= 21 then return '[]'::json; end if;
+  for s in select p.*, w.trades, w.province as wprov, w.phone as wphone, (w.active and coalesce(w.listed, true)) as wok, w.owner_token as wtoken from public.push_subs p left join public.workers w on w.id = p.worker_id order by p.last_sent_at nulls first, p.id loop
+    exit when n >= p_max; m := null;
+    v_calm := (s.last_sent_at is null or s.last_sent_at < p_now - interval '4 hours') and (s.sent_day is distinct from v_day or s.sent_today < 2);
+    -- 1. a question about their own job
+    if s.employer_phone is not null then
+      select id, job_no, trade, province, owner_token into j from public.jobs where employer_phone = s.employer_phone and status = 'open' and held and hold_reason = 'maybe_worker' and coalesce(side_asked_at, created_at) between p_now - interval '40 hours' and p_now - interval '10 minutes'
+         and not exists (select 1 from private.push_once where sub_id = s.id and kind = 'ask' and ref = jobs.id::text) order by created_at desc limit 1;
+      if found then insert into private.push_once (sub_id, kind, ref) values (s.id, 'ask', j.id::text); m := jsonb_build_object('kind', 'ask', 'trade', j.trade, 'province', j.province, 'url', '#my-job-' || j.owner_token); end if;
+    end if;
+    -- 2. a worker: new jobs of their kind in their province
+    if m is null and v_calm and s.worker_id is not null and s.wok then
+      select count(*) as c, (array_agg(x.trade order by x.created_at desc))[1] as trade, (array_agg(x.job_no order by x.created_at desc))[1] as job_no, max(x.created_at) as latest into j from public.jobs x
+       where x.status = 'open' and not x.held and x.created_at > greatest(s.jobs_seen_at, p_now - interval '2 days') and x.created_at < p_now - interval '3 minutes' and coalesce(x.province, 'kabul') = coalesce(s.wprov, 'kabul')
+         and x.trade <> 'other' and x.trade = any (s.trades) and x.employer_phone is distinct from s.wphone;
+      if j.c > 0 then update public.push_subs set jobs_seen_at = j.latest where id = s.id; m := jsonb_build_object('kind', 'jobs', 'n', j.c, 'trade', j.trade, 'province', coalesce(s.wprov, 'kabul'), 'url', case when j.c = 1 and j.job_no is not null then '#j-' || j.job_no else '#mj' end); end if;
+    end if;
+    -- 3. an employer: new workers of the kind they need (once a day)
+    if m is null and v_calm and s.employer_phone is not null and s.workers_seen_at < p_now - interval '20 hours' then
+      select x.id, x.trade, x.province, (select count(*) from public.workers w where w.active and coalesce(w.listed, true) and x.trade = any (w.trades) and coalesce(w.province, 'kabul') = coalesce(x.province, 'kabul') and w.created_at > greatest(s.workers_seen_at, x.created_at) and w.phone <> s.employer_phone) as c into j
+        from public.jobs x where x.employer_phone = s.employer_phone and x.status = 'open' and not x.held and x.trade <> 'other' order by x.created_at desc limit 1;
+      if found and j.c > 0 then update public.push_subs set workers_seen_at = p_now where id = s.id; m := jsonb_build_object('kind', 'workers', 'n', j.c, 'trade', j.trade, 'province', coalesce(j.province, 'kabul'), 'url', '#mw-' || j.id); end if;
+    end if;
+    -- 4. an employer: still looking? (once per job, after three days)
+    if m is null and v_calm and s.employer_phone is not null then
+      select id, trade, province, owner_token into j from public.jobs where employer_phone = s.employer_phone and status = 'open' and not held and created_at between p_now - interval '10 days' and p_now - interval '3 days'
+         and not exists (select 1 from private.push_once where sub_id = s.id and kind = 'still' and ref = jobs.id::text) order by created_at desc limit 1;
+      if found then insert into private.push_once (sub_id, kind, ref) values (s.id, 'still', j.id::text); m := jsonb_build_object('kind', 'still', 'trade', j.trade, 'province', coalesce(j.province, 'kabul'), 'url', '#my-job-' || j.owner_token); end if;
+    end if;
+    if m is not null then
+      update public.push_subs set last_sent_at = p_now, sent_today = case when sent_day = v_day then sent_today + 1 else 1 end, sent_day = v_day where id = s.id;
+      o := o || jsonb_build_array(m || jsonb_build_object('id', s.id, 'endpoint', s.endpoint, 'p256dh', s.p256dh, 'auth', s.auth, 'lang', s.lang)); n := n + 1;
+    end if;
+  end loop;
+  return o::json;
+end; $$;
+create or replace function private.push_gone(p_ids bigint[])   -- the phone removed Kara or switched notifications off
+returns int language sql security definer set search_path = public as $$ with d as (delete from public.push_subs where id = any (p_ids) returning 1) select count(*)::int from d; $$;
+revoke execute on function private.push_due(timestamptz, int), private.push_gone(bigint[]) from public, anon, authenticated;
+create or replace function public.team_push_count()
+returns json language sql stable security definer set search_path = public as $$
+  select case when private.is_admin() then (select json_build_object('phones', count(*), 'workers', count(worker_id), 'employers', count(employer_phone), 'today', coalesce(sum(sent_today) filter (where sent_day = (now() at time zone 'Asia/Kabul')::date), 0)) from public.push_subs) end;
+$$;
+revoke all on function public.team_push_count() from public; grant execute on function public.team_push_count() to authenticated;
