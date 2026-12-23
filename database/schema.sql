@@ -277,7 +277,7 @@ create unique index if not exists jobs_job_no on public.jobs (job_no);
 alter table public.jobs drop constraint if exists jobs_wage_check;
 alter table public.jobs add constraint jobs_wage_check check (wage is null or wage between 1 and 1000000);
 alter table public.jobs drop constraint if exists jobs_pay_unit_check;
-alter table public.jobs add constraint jobs_pay_unit_check check (pay_unit in ('day', 'hour', 'job'));
+alter table public.jobs add constraint jobs_pay_unit_check check (pay_unit in ('day', 'hour', 'job', 'month'));
 alter table public.jobs drop constraint if exists jobs_start_time_check;
 alter table public.jobs add constraint jobs_start_time_check check (start_time is null or start_time ~ '^([01][0-9]|2[0-3]):00$');
 alter table public.jobs drop constraint if exists jobs_hours_check;
@@ -3259,6 +3259,21 @@ begin
     if p_other ~* 'دفتر|اداری|کمپیوتر|کامپیوتر|کمپیوټر|تایپ|حساب ?دار|حسابدار|محاسب|منشی|مدیریت|برنامه ?نویس|دیتابیس|گرافیک|office|admin|account|computer|programm' and not ('office' = any (v)) then v := v || 'office'::text; end if;
     if p_other ~* 'فروش|دکان|دوکان|ویزیتور|sales|shop' and not ('sales' = any (v)) then v := v || 'sales'::text; end if;
     if p_other ~* 'میکانیک|میخانیک|مستری ?موتر|mechanic' and not ('mechanic' = any (v)) then v := v || 'mechanic'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'چوکیدار|چوکی ?دار|نگهبان|نگاهبان|محافظ|گارد|\mguard' and not ('guard' = any (v)) then v := v || 'guard'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'دریور|درایور|ډرېور|راننده|\mdriver' and not ('driver' = any (v)) then v := v || 'driver'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'خیاط|\mtailor' and not ('tailor' = any (v)) then v := v || 'tailor'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'آشپز|اشپز|کباب|\mcook|\mchef' and not ('cook' = any (v)) then v := v || 'cook'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'صفا ?کار|پاک ?کار|\mcleaner' and not ('cleaner' = any (v)) then v := v || 'cleaner'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'گل ?کار|بنایی|خشت ?کار|\mmason' and not ('mason' = any (v)) then v := v || 'mason'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'گچ ?کار|ګچ ?کار|پلستر|راویز' and not ('plaster' = any (v)) then v := v || 'plaster'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'رنگ ?مال|رنګ ?مال' and not ('painter' = any (v)) then v := v || 'painter'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'برق ?کار|برق ?‌کار|سیم ?کش|وایرنگ|ویرنگ|ويرنګ|electric' and not ('electric' = any (v)) then v := v || 'electric'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'نل ?دوان|لوله ?کش|plumb' and not ('plumber' = any (v)) then v := v || 'plumber'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'نجار|ترکاڼ|carpenter' and not ('carpenter' = any (v)) then v := v || 'carpenter'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'جوش ?کار|ولدنگ|ویلدنگ|ویلدینگ|آهنگر|\mweld' and not ('welder' = any (v)) then v := v || 'welder'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'کاشی|سنگ ?کار|\mtile' and not ('tiler' = any (v)) then v := v || 'tiler'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'باغ ?بان|باغوان|دهقان|زراعت|\mgarden|\mfarm' and not ('garden' = any (v)) then v := v || 'garden'::text; end if;
+    if cardinality(v) < 16 and p_other ~* 'روز ?مزد|مزدور' and not ('labour' = any (v)) then v := v || 'labour'::text; end if;
   end if;
   return v;
 end;
@@ -3474,7 +3489,7 @@ begin
     raise exception 'job_closed';
   end if;
   if (v_details is not null and char_length(v_details) > 300) or (p_wage is not null and p_wage not between 1 and 1000000)
-     or coalesce(p_pay_unit, 'day') not in ('day', 'hour', 'job') or coalesce(p_workers_needed, 1) not between 1 and 50
+     or coalesce(p_pay_unit, 'day') not in ('day', 'hour', 'job', 'month') or coalesce(p_workers_needed, 1) not between 1 and 50
      or coalesce(p_contact_pref, 'both') not in ('both', 'call', 'whatsapp') then
     raise exception 'bad_edit';
   end if;
@@ -3622,3 +3637,45 @@ begin
 end;
 $$;
 revoke all on function private.send_signup_alert(text) from public;
+
+-- ===== 8.19: monthly pay (above), no phone numbers inside names, typed work sorted into every kind (above) =====
+create or replace function private.name_without_number(p text)
+returns text
+language sql
+immutable
+as $$
+  select nullif(btrim(regexp_replace(regexp_replace(coalesce(p, ''), '[+]?[0-9۰-۹٠-٩]([ .()-]?[0-9۰-۹٠-٩]){6,}', ' ', 'g'), '\s+', ' ', 'g'), ' -.,،:'), '');
+$$;
+
+create or replace function private.clean_worker_name()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  new.name := coalesce(private.name_without_number(new.name), 'کارگر');
+  return new;
+end;
+$$;
+drop trigger if exists aa_clean_worker_name on public.workers;
+create trigger aa_clean_worker_name before insert or update of name on public.workers for each row execute function private.clean_worker_name();
+
+create or replace function private.clean_job_names()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  new.employer_name := private.name_without_number(new.employer_name);
+  return new;
+end;
+$$;
+drop trigger if exists aa_clean_job_names on public.jobs;
+create trigger aa_clean_job_names before insert or update of employer_name on public.jobs for each row execute function private.clean_job_names();
+revoke execute on function private.name_without_number(text), private.clean_worker_name(), private.clean_job_names() from public, anon, authenticated;
+
+-- names already saved with a number inside
+update public.workers set name = coalesce(private.name_without_number(name), 'کارگر') where name is distinct from coalesce(private.name_without_number(name), 'کارگر') and name ~ '[0-9۰-۹٠-٩]([ .()-]?[0-9۰-۹٠-٩]){6,}';
+update public.jobs set employer_name = private.name_without_number(employer_name) where employer_name ~ '[0-9۰-۹٠-٩]([ .()-]?[0-9۰-۹٠-٩]){6,}';
