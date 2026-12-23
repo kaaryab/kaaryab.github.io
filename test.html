@@ -204,6 +204,7 @@ h2{font-size:1.15rem;margin:26px 0 10px}
 .job-more{flex-wrap:wrap}.w-more{justify-content:flex-end}.btn-ready{background:#1F8A4C !important;color:#fff !important;border-color:#1F8A4C !important;font-size:1.2rem;min-height:56px;width:100%}.ready{background:#EAF7EF;border:1.5px solid #1F8A4C;border-radius:14px;padding:12px 14px;margin:10px 0;color:#0E1726}.ready p{margin:0 0 8px;color:#0E1726 !important;line-height:1.75}.ready p:last-child{margin:0}.ready b{color:#14713C}.ready[data-ready=no]{background:#F3F4F6;border-color:#C9CEDA}.ready[data-ready=no] b{color:#4A5468}.ready .btn-show{width:100%}
 .cm-card,.er{background:var(--surface);border:1.5px solid var(--line-2);border-radius:18px;padding:14px;margin:12px 0}.cm-card h2,.er h2{margin:0 0 10px;font-size:1.15rem}.cm{display:block;width:100%;text-align:start;border:2px solid var(--line-2);border-radius:14px;background:var(--surface);color:var(--ink);padding:12px 14px;margin:8px 0 0;font:inherit;cursor:pointer}.cm b{display:block;font-size:1.05rem}.cm span{display:block;color:var(--ink-soft);font-size:.93rem;line-height:1.7;margin-top:2px}.cm.on{border-color:#1F8A4C;background:#EAF7EF}.cm.on b::after{content:' ✓';color:#14713C}
 .er{border-color:#1F8A4C}.er h2{color:#14713C;font-size:1.3rem}.er-item{border:1.5px solid var(--line-2);border-radius:16px;padding:12px;margin:10px 0 0}.er-item.no{opacity:.6}.er-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}.er-top b{font-size:1.15rem}.er-sub{margin:2px 0 0;color:var(--ink-soft);font-size:.93rem}.er-intro{margin:8px 0;line-height:1.8}.er-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.er-acts .er-no{grid-column:1/-1;min-height:44px}.er-said{font-weight:800;color:#14713C;margin:8px 0 0}.er-item.no .er-said{color:var(--ink-soft)}.er .reveal-num{color:var(--ink)}.er .tchip-mini{background:var(--lapis-tint) !important;color:var(--brand) !important;border-color:transparent !important}.er .tchip-mini *{color:inherit !important}.er .w-thumb,.er .er-top img,.er .er-top svg{border-radius:12px}
+.door-wrap{position:relative}.door-say{position:absolute;inset-inline-end:40px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;font-size:1.35rem;cursor:pointer;background:#14713C;z-index:1}.door-wrap:has(.door-hire) .door-say{background:#172F6E}.door-wrap:has(.door-say) .door-text{padding-inline-end:58px}@media(max-width:350px){.door-wrap:has(.door-say) .door-chev{display:none}.door-say{inset-inline-end:8px;width:42px;height:42px;font-size:1.15rem}.door-wrap:has(.door-say) .door-text{padding-inline-end:44px}}
 .btn-red{background:#B3202F !important;color:#fff !important;border-color:#B3202F !important}.mine .mine-manage,.mine-manage{display:flex !important;align-items:center;justify-content:center;min-height:46px;margin:10px 0;border:1.5px solid #172F6E;border-radius:12px;background:#fff !important;color:#172F6E !important;font-weight:800;text-decoration:none}.fb-follow{color:#0B57B0 !important;min-height:44px;display:inline-flex !important;align-items:center}.prov-link,.title-prov,.sec-head a{min-height:42px;display:inline-flex !important;align-items:center;gap:6px;padding-inline:8px}.brand{min-height:44px}
 .toast-btn{margin-inline-start:14px;background:none;border:0;color:#F2C14E;font:inherit;font-weight:800;text-decoration:underline;padding:6px;cursor:pointer}.bell{background:var(--surface);border:1.5px solid #F2C14E;border-radius:16px;padding:14px;margin:12px 0;text-align:center}.bell b{font-size:1.05rem}.bell p{margin:6px 0 10px;color:var(--ink-soft);line-height:1.8}.bell.on{display:flex;align-items:center;justify-content:space-between;gap:10px;border-color:#1F8A4C;background:#EAF7EF;padding:6px 14px;text-align:start}.bell.on b{font-size:.95rem;color:#14713C}
 .hidden-note{text-align:center;color:var(--ink-soft);font-size:.9rem;margin:6px 0}
@@ -4120,6 +4121,9 @@ const COIN = (x, y, r) => `<g transform="translate(${x},${y})"><circle r="${r}" 
 /* 8.21.2: real photos (the owner's own pictures); the coin shows who is paid and who pays */
 function roleArt(k, small) { return h('img', { class: 'role-art', src: 'img/role-' + k + (small ? '-s' : '') + '.jpg', alt: '', width: small ? 160 : 414, height: small ? 190 : 540, decoding: 'async' }); }
 function coinSign(k) { const c = k === 'work' ? '#14713C' : '#172F6E', d = new DOMParser().parseFromString('<svg xmlns="' + SVGNS + '" viewBox="0 0 86 34">' + COIN(18, 17, 14) + (k === 'work' ? '<path d="M40 17h38m-13-12l13 12-13 12"' : '<path d="M80 17H42m13-12L42 17l13 12"') + ' stroke="' + c + '" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>', 'image/svg+xml'), v = document.importNode(d.documentElement, true); v.setAttribute('class', 'role-coin'); v.setAttribute('aria-hidden', 'true'); return v; }
+/* 8.22.3: which side someone chose on this phone counts for one day, then the two pictures come again: phones are shared and people tap quickly */
+const roleFresh = k => { const v = ls.get('kara-role-' + k, 0); return typeof v === 'number' && Date.now() - v < 864e5; };
+const roleSet = k => { ls.set('kara-role-' + k, Date.now()); ls.del('kara-role-' + (k === 'work' ? 'hire' : 'work')); };
 function roleCards(onPick) {
   const card = (k, a, b) => h('div', { class: 'role role-' + k }, h('button', { class: 'role-main', type: 'button', 'data-role': k, onclick: () => { say(k); onPick(k); } }, roleArt(k), h('span', { class: 'role-t' }, h('b', null, t(a)), coinSign(k), h('span', null, t(b)))),
     lang === 'fa' ? h('button', { class: 'role-say', type: 'button', 'aria-label': t('roleHear') + ': ' + t(a), onclick: () => say(k) }, '🔊') : null);
@@ -4131,7 +4135,7 @@ function sideAsk(token, after) {
     let r = null; try { r = await store.answerJobSide(token, k); } catch (e) { toast(t('errNetwork')); return; }
     const res = r && r.result; toast(t(res === 'removed' ? 'sideWorkOk' : res === 'live' ? 'sideLive' : 'sideTeam')); jobsLoadedAt = 0; heldCheckedAt = 0;
     if (res === 'removed') { const m = myJobs().find(x => x.token === token); saveMyJobs(myJobs().filter(x => x.token !== token));
-      if (!(ls.get('kaaryab-my-worker', null) || {}).token) { const g = state.reg; if (m) { if (m.trade && g.trades.indexOf(m.trade) === -1) g.trades.push(m.trade); if (!g.area) { g.province = m.province || g.province; g.area = m.area; g.area_other = m.area_other || ''; } } const em = ls.get('kaaryab-employer', {}) || {}; if (!g.phone) g.phone = em.phone || ''; if (!g.name) g.name = em.name || ''; location.hash = '#register'; } else location.hash = '#mj'; return; }
+      if (!(ls.get('kaaryab-my-worker', null) || {}).token) { const g = state.reg; if (m) { if (m.trade && g.trades.indexOf(m.trade) === -1) g.trades.push(m.trade); if (!g.area) { g.province = m.province || g.province; g.area = m.area; g.area_other = m.area_other || ''; } } const em = ls.get('kaaryab-employer', {}) || {}; if (!g.phone) g.phone = em.phone || ''; if (!g.name) g.name = em.name || ''; roleSet('work'); location.hash = '#register'; } else location.hash = '#mj'; return; }
     saveMyJobs(myJobs().map(x => x.token === token ? Object.assign({}, x, { ask: false, held: res !== 'live' }) : x)); after(res);
   }));
 }
@@ -4468,11 +4472,11 @@ function viewHome() {
   const areasN = AREAS.filter(a => a.id !== 'other').length;
   const kpi = (v, label) => h('div', { class: 'kpi' }, h('b', null, v), h('span', null, label));
   const door = (cls, href, icon, title, sub, count, speakKey) => h('div', { class: 'door-wrap' },
-    h('a', { class: 'door ' + cls, href },
+    h('a', { class: 'door ' + cls, href, onclick: () => say(cls === 'door-work' ? 'work' : 'hire') },
       h('span', { class: 'door-icon door-art', 'aria-hidden': 'true' }, roleArt(cls === 'door-work' ? 'work' : 'hire', true)),
       h('span', { class: 'door-text' }, h('b', null, title), h('span', null, sub), count ? h('span', { class: 'door-count' }, count) : null),
       h('span', { class: 'door-chev', 'aria-hidden': 'true' }, svgIcon('chev'))),
-    speakBtn(() => [speakKey]));
+    lang === 'fa' ? h('button', { class: 'door-say', type: 'button', 'aria-label': t('roleHear') + ': ' + title, onclick: () => say(cls === 'door-work' ? 'work' : 'hire') }, '🔊') : speakBtn(() => [speakKey]));
   return frag(
     followupSheet('home'),   // 8.7: inside the page, so it appears as soon as the worker's own record arrives
     myJobsPanel(),
@@ -5036,9 +5040,9 @@ function viewPost() {
     ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null), state.postedToken), state.postedHeld ? null : bellCard('employer', state.postedToken), state.postedHeld ? null : modeCard(state.postedToken, state.postedMode || (state.postedMode = { contact_mode: 'direct', workers_needed: (state.post && state.post.count) || 1 }), r => { state.postedMode = r; jobsLoadedAt = 0; }), pausedNote);   // 8.17.3: manage link right under «done»
   }
   const p = state.post, e = state.postErrors, hints = payHints(p), step = p.step || 1;
-  if (step === 1 && !p.roleOk && (!ls.get('kara-role-hire', false) || ((ls.get('kaaryab-my-worker', null) || {}).token && !myJobs().length))) {   // 8.20: one tap on a picture, only the first time
+  if (step === 1 && !p.roleOk && !roleFresh('hire')) {   // 8.20: one tap on a picture, only the first time
     return frag(h('h1', { class: 'title role-q' }, t('roleQ')), roleCards(k => {
-      if (k === 'hire') { ls.set('kara-role-hire', true); p.roleOk = true; refreshMain(); window.scrollTo(0, 0); } else location.hash = (ls.get('kaaryab-my-worker', null) || {}).token ? '#mj' : '#register'; }));
+      roleSet(k); if (k === 'hire') { p.roleOk = true; refreshMain(); window.scrollTo(0, 0); } else location.hash = (ls.get('kaaryab-my-worker', null) || {}).token ? '#mj' : '#register'; }));
   }
   let body;
   if (step === 1) {
@@ -5203,6 +5207,10 @@ function viewRegister() {
       !state.regAlready && state.regNumber ? t('memberNo', { n: num(state.regNumber) }) : null,
       !state.regAlready && state.regNumber ? t('memberKeep') : null), !r.helper && (ls.get('kaaryab-my-worker', null) || {}).token ? ls.get('kaaryab-my-worker', null).token : null, 'worker'), !r.helper && !state.regAlready ? bellCard('worker', (ls.get('kaaryab-my-worker', null) || {}).token) : null, state.mediaPaused ? h('p', { class: 'note media-note' }, t('mediaPaused')) : null, safetyCard(null),
       state.regAlready ? lostLinkLine() : null);
+  }
+  const after = ls.get('kara-ready-after', null);   // someone who tapped «من آماده‌ام» is a worker: no question
+  if (!roleFresh('work') && !myWorkerToken() && !(after && Date.now() - after.at < 36e5) && !r.name && !r.phone && !r.trades.length) {
+    return frag(h('h1', { class: 'title role-q' }, t('roleQ')), roleCards(k => { roleSet(k); if (k === 'work') { refreshMain(); window.scrollTo(0, 0); } else { state.post.roleOk = true; location.hash = '#post'; } }));
   }
   return frag(
     h('h1', { class: 'title' }, t('regTitle')), titleProv(),
