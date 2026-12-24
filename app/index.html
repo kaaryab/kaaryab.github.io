@@ -23,6 +23,7 @@ h1{font-family:VB,V,sans-serif;font-size:1.75rem;line-height:1.35;margin:10px 0 
 .spin{width:44px;height:44px;border:5px solid #CFEBD8;border-top-color:#14713C;border-radius:50%;margin:0 auto 10px;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
 .play{border:2px solid #172F6E;border-radius:20px;padding:16px;margin:20px 0 0;text-align:start}.play h2{font-family:VB,V;font-size:1.15rem;margin:0 0 8px;text-align:center}.play p{margin:10px 0 0;font-size:.95rem;color:#3C475C}.play a{color:#172F6E;font-family:VB}
 #check{direction:ltr;text-align:left;font:13px/1.7 ui-monospace,Menlo,monospace;background:#0E1726;color:#DCE6FA;border-radius:14px;padding:12px 14px;margin:18px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.play a.big{color:#fff!important}.act{align-items:flex-start!important}.big.sm{min-height:54px;font-size:1.15rem;border-radius:14px;margin:0 0 8px;box-shadow:none}.steps li.act span{flex:1}
 </style>
 </head>
 <body><main>
@@ -44,14 +45,14 @@ h1{font-family:VB,V,sans-serif;font-size:1.75rem;line-height:1.35;margin:10px 0 
 <ul class="trust"><li>✅ رایگان</li><li>✅ بدون ایمیل و رمز</li><li>🛡️ کارا هیچ‌وقت پول نمی‌خواهد</li></ul>
 <img class="shot" src="../img/app-home.jpg" width="420" height="818" alt="صفحهٔ اول اپ کارا">
 
-<section id="s-play" class="play" hidden><h2>از گوگل‌پلی</h2>
-<ol class="steps" id="play-test" hidden><li><b>۱</b><span><a href="https://groups.google.com/g/kara-app-testers">این‌جا</a> <i>Join group</i> را بزنید</span></li><li><b>۲</b><span><a href="https://play.google.com/apps/testing/org.karajobs.app">این‌جا</a> <i>Become a tester</i> را بزنید</span></li><li><b>۳</b><span>در همان صفحه، اپ را نصب کنید</span></li></ol>
-<p id="play-note" hidden>گوگل جیمیل شما را می‌پرسد و کلمهٔ «tester» را نشان می‌دهد؛ یعنی شما از اولین کسانی هستید که اپ را دارید. ما فقط آدرس جیمیل را می‌بینیم، نه رمز و نه چیز دیگر.</p>
+<section id="s-play" class="play" hidden><h2>۳ قدم، با یک جیمیل</h2>
+<ol class="steps" id="play-test" hidden><li class="act"><b>۱</b><span><a class="big sm" href="https://groups.google.com/g/kara-app-testers">عضو گروه شوید</a>در صفحهٔ باز شده <i>Join group</i> را بزنید، بعد برگردید</span></li><li class="act"><b>۲</b><span><a class="big sm" href="https://play.google.com/apps/testing/org.karajobs.app">دعوت را قبول کنید</a><i>Become a tester</i> را بزنید</span></li><li><b>۳</b><span>در همان صفحه، اپ را از گوگل‌پلی نصب کنید و نگه دارید</span></li></ol>
+<p id="play-note" hidden>هر سه قدم را با یک جیمیل انجام بدهید. گوگل جیمیل شما را می‌پرسد و کلمهٔ «tester» را نشان می‌دهد؛ یعنی شما از اولین کسانی هستید که اپ را دارید. ما فقط آدرس جیمیل را می‌بینیم، نه رمز و نه چیز دیگر.</p>
 <a class="big" id="play-live" hidden href="https://play.google.com/store/apps/details?id=org.karajobs.app&referrer=utm_source%3Dkarajobs%26utm_campaign%3Dapp_page">نصب از گوگل‌پلی</a></section>
 <pre id="check" hidden></pre>
 </main>
 <script>
-// 'web' now · 'test' when Google opens the closed test · 'live' after the public launch
+// 'web' now · 'live' after the public launch. Testers have their own quiet link: karajobs.org/app/?tester
 var STAGE = 'web';
 (function () {
   var $ = function (id) { return document.getElementById(id); }, ua = navigator.userAgent, shown = null, evt = null, log = [], t0 = Date.now(), installed = false;
@@ -59,7 +60,8 @@ var STAGE = 'web';
   if (!/^[A-Za-z0-9_-]{1,40}$/.test(ad || '')) ad = null;
   try { if (ad) localStorage.setItem('kara-ad', JSON.stringify({ code: ad, at: Date.now() })); } catch (e) {}
   var app = !debug && ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone || document.referrer.indexOf('android-app://org.karajobs.app') === 0);
-  if (app && !check) { location.replace('../#home'); return; }   // already inside the app
+  if (app && !check && !q.has('tester')) { location.replace('../#home'); return; }   // already inside the app
+  var tester = q.has('tester');
   if (hire) { $('h').textContent = 'کارگر لازم دارید؟'; $('sub').textContent = 'اپ کارا را نصب کنید و مستقیم با کارگر گپ بزنید'; }
   var KEYS = ['install', 'chrome', 'busy', 'menu', 'ios', 'done', 'desk'];
   function show(id) { KEYS.forEach(function (k) { $('s-' + k).hidden = k !== id; }); shown = id; $('start').hidden = id === 'done'; note('screen: ' + id); }
@@ -70,8 +72,9 @@ var STAGE = 'web';
   var here = 'karajobs.org/app/' + (ad || hire || check ? '?' + [ad ? 'ad=' + encodeURIComponent(ad) : '', hire ? 'for=hire' : '', check ? 'check=1' : ''].filter(Boolean).join('&') : '');
   $('chrome').href = 'intent://' + here + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent('https://karajobs.org/' + (ad ? '?ad=' + ad : '')) + ';end';
   $('chrome').addEventListener('click', function () { note('asked to open Chrome'); });
-  if (ios) show('ios'); else if (android && inApp) show('chrome'); else if (android) show('install'); else show('desk');
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); evt = e; if (!installed && shown !== 'busy') show('install'); note('install window is ready'); });
+  if (tester) { $('h').textContent = 'از اولین کسان در گوگل‌پلی باشید'; $('sub').textContent = android ? 'کارا را از گوگل‌پلی نصب کنید و چند هفته نگه دارید' : 'برای این کار یک تلفن اندروید لازم است'; $('start').hidden = true; if (android) { $('s-play').hidden = $('play-test').hidden = $('play-note').hidden = false; $('sub').after($('s-play')); } note('tester page'); }
+  else if (ios) show('ios'); else if (android && inApp) show('chrome'); else if (android) show('install'); else show('desk');
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); evt = e; if (!installed && !tester && shown !== 'busy') show('install'); note('install window is ready'); });
   $('install').addEventListener('click', function () {
     note('tapped install'); if (!evt) { waitForPrompt(); return; } ask();
   });
@@ -81,7 +84,7 @@ var STAGE = 'web';
   }
   function finish(why) { installed = true; note('installed (' + why + ')'); show('done'); }
   window.addEventListener('appinstalled', function () { finish('phone says so'); });
-  if (android && !inApp && STAGE !== 'web') { $('s-play').hidden = false; $('play-test').hidden = $('play-note').hidden = STAGE !== 'test'; $('play-live').hidden = STAGE !== 'live'; if (STAGE === 'live') ['install', 'menu'].forEach(function (k) { $('s-' + k).hidden = true; }); }
+  if (android && !inApp && !tester && STAGE === 'live') { $('s-play').hidden = $('play-live').hidden = false; if (STAGE === 'live') ['install', 'menu'].forEach(function (k) { $('s-' + k).hidden = true; }); }
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('../sw.js').then(function () { note('service worker ok'); }).catch(function (e) { note('service worker: ' + e); });
 })();
 </script>
