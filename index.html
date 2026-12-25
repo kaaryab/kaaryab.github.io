@@ -224,7 +224,7 @@ article.job .job-pay small{color:#FFE3A1 !important;font-weight:700}.job-row .jo
 nav.bottom a{position:relative}.nav-n{position:absolute;top:4px;inset-inline-start:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#C81E33;color:#fff;font-style:normal;font-weight:800;font-size:.75rem;line-height:20px;text-align:center}
 /* 8.25.1: the header always fits, on any phone, in any language and text size; and nothing too wide can push the bottom menu away */
 html,body{overflow-x:clip}.top-inner{min-width:0;gap:8px}.top-inner .brand{flex:0 0 auto}.top-tools{flex:1 1 0;min-width:0;justify-content:flex-end}.top-tools>*{flex:0 0 auto}.top-tools .prov-pill{flex:0 1 auto;min-width:0;overflow:hidden}.prov-pill .ico{flex:none}.prov-pill span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-header.top.tight .brand-word{display:none}@media(max-width:368px){.top-tools{gap:6px}.top-tools .prov-pill,.prov-pill span{max-width:none !important}.prov-pill{padding-inline:8px !important;font-size:.86rem}.prov-pill .ico{width:14px;height:14px}}@media(max-width:345px){.top-tools{gap:6px}.lang-select{padding:0 4px 0 6px}}@media(max-width:300px){.top-tools .help{display:none}}
+header.top.tight .brand-word{display:none}header.top.snug .lang-select{position:relative;padding:0 9px;gap:5px;font-weight:700;font-size:.9rem}header.top.snug .lang-select::after{content:attr(data-short)}header.top.snug .lang-select select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}header.top.nopin .prov-pill .ico{display:none}@media(max-width:368px){.top-tools{gap:6px}.top-tools .prov-pill,.prov-pill span{max-width:none !important}.prov-pill{padding-inline:8px !important;font-size:.86rem}.prov-pill .ico{width:14px;height:14px}}@media(max-width:345px){.top-tools{gap:6px}.lang-select{padding:0 4px 0 6px}}@media(max-width:300px){.top-tools .help{display:none}}
 nav.bottom a{min-width:0}nav.bottom a span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 input[type=search]::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
 .btn-red{background:#B3202F !important;color:#fff !important;border-color:#B3202F !important}.mine .mine-manage,.mine-manage{display:flex !important;align-items:center;justify-content:center;min-height:46px;margin:10px 0;border:1.5px solid #172F6E;border-radius:12px;background:#fff !important;color:#172F6E !important;font-weight:800;text-decoration:none}.fb-follow{color:#0B57B0 !important;min-height:44px;display:inline-flex !important;align-items:center}.prov-link,.title-prov,.sec-head a{min-height:42px;display:inline-flex !important;align-items:center;gap:6px;padding-inline:8px}.brand{min-height:44px}
@@ -2714,7 +2714,7 @@ function bellNudge() {   // people who registered before: one friendly question 
   push.nudged = true;
   setTimeout(() => { if (state.sheet || route() !== 'home' || document.querySelector('.fu-sheet-wrap') || typingIn(document.getElementById('main'))) { push.nudged = false; return; } ls.set('kara-bell-ask', Date.now()); ls.set('kara-bell-n', ls.get('kara-bell-n', 0) + 1); state.sheet = { type: 'bell', w, j }; refreshMain(); }, 1500);
 }
-const MY_VERSION = 'app-v53'; let hiddenAt = 0;
+const MY_VERSION = 'app-v54'; let hiddenAt = 0;
 async function freshVersion() { try { const r = await fetch('sw.js?v=' + Date.now(), { cache: 'no-store' }); const m = r.ok ? (await r.text()).match(/app-v(\d+)/) : null; return !!m && +m[1] > +MY_VERSION.replace(/\D/g, ''); } catch (e) { return false; } }
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden) { hiddenAt = Date.now(); return; }
@@ -4161,7 +4161,7 @@ function header() {
         h('a', { class: 'help', href: '#help', 'aria-label': t('helpBtn') }, svgIcon('chat'), h('span', { class: 'help-lbl' }, t('helpBtn'))),
         h('div', { class: 'langs', role: 'group', 'aria-label': 'Language / زبان / ژبه' },
           ['fa', 'ps', 'en'].map(l => h('button', { type: 'button', lang: l, 'aria-pressed': l === lang ? 'true' : 'false', onclick: () => setLang(l) }, STR[l].langName))),
-        h('label', { class: 'lang-select' }, svgIcon('globe'),
+        h('label', { class: 'lang-select', 'data-short': { fa: 'فا', ps: 'پښ', en: 'EN' }[lang] }, svgIcon('globe'),
           h('select', { 'aria-label': 'Language / زبان / ژبه', value: lang, onchange: e => setLang(e.target.value) },
             ['fa', 'ps', 'en'].map(l => h('option', { value: l, lang: l }, STR[l].langName)))))));
 }
@@ -6382,9 +6382,10 @@ function swapKeeping(oldBox, newBox, keep) {   // 8.21
   }
   return true;
 }
-function fitHeader(force) {   // 8.26.1: shown first, measured, and hidden only if something would be cut off
-  const hd = document.querySelector('header.top'), box = hd && hd.querySelector('.top-inner'); if (!box) return; const key = innerWidth + '|' + lang + '|' + state.prov; if (!force && hd.dataset.fit === key) return; hd.dataset.fit = key; hd.classList.remove('tight');
-  const pill = hd.querySelector('.prov-pill span'), tools = hd.querySelector('.top-tools'); if (box.scrollWidth > box.clientWidth + 1 || (tools && tools.scrollWidth > tools.clientWidth + 1) || (pill && pill.scrollWidth > pill.clientWidth + 1)) hd.classList.add('tight');
+function fitHeader(force) {   // 8.26.2: measured in steps: everything, a shorter language button, no pin; only then is the name hidden
+  const hd = document.querySelector('header.top'), box = hd && hd.querySelector('.top-inner'); if (!box) return; const key = innerWidth + '|' + lang + '|' + state.prov; if (!force && hd.dataset.fit === key) return; hd.dataset.fit = key;
+  const pill = hd.querySelector('.prov-pill span'), tools = hd.querySelector('.top-tools'), cut = () => box.scrollWidth > box.clientWidth + 1 || (tools && tools.scrollWidth > tools.clientWidth + 1) || (pill && pill.scrollWidth > pill.clientWidth + 1);
+  for (const step of [[], ['snug'], ['snug', 'nopin'], ['tight']]) { hd.classList.remove('tight', 'snug', 'nopin'); hd.classList.add(...step); if (!cut()) break; }
 }
 addEventListener('resize', () => fitHeader()); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitHeader(true));
 const formOn = () => { fitHeader(); document.body.classList.toggle('form-on', !!document.querySelector('#main form .step-nav')); const n = document.querySelector('nav.bottom'); if (n) { const me = (myWorkerToken() || myJobs().length ? 1 : 0) + '-' + meCount(); if (n.dataset.me !== undefined && n.dataset.me !== me) { const x = bottomNav(route()); x.dataset.me = me; n.replaceWith(x); } else n.dataset.me = me; } };
