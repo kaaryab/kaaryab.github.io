@@ -221,7 +221,28 @@ article.job .job-pay small{color:#FFE3A1 !important;font-weight:700}.job-row .jo
 .me-bar{height:10px;border-radius:10px;background:#E1E8F5;overflow:hidden}.me-bar i{display:block;height:100%;background:#F2A900;border-radius:10px}.me-four{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.me-four span,.me-four button{font:inherit;font-size:.95rem;font-weight:700;border-radius:11px;padding:6px 10px;min-height:42px;display:flex;align-items:center;border:0;background:none;color:#14713C;text-align:start}.me-four button{background:#FFF1C9;color:#5B3F05;cursor:pointer}
 .me-more{background:var(--surface);border:1px solid var(--line-2);border-radius:18px;margin:10px 0;padding:0 14px}.me-more summary{list-style:none;cursor:pointer;font-weight:800;min-height:54px;display:flex;align-items:center;color:var(--brand)}.me-more summary::-webkit-details-marker{display:none}.me-more summary::after{content:'▾';margin-inline-start:auto}.me-more[open] summary::after{transform:rotate(180deg)}.me-more[open]{padding-bottom:14px}
 .me-foot,.me-links{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px;margin:14px 0}.me-foot button,.me-links a{background:none;border:0;font:inherit;font-weight:700;font-size:.95rem;color:var(--brand);min-height:44px;padding:0 10px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}.me-foot .red,.me-acts .red{color:#B3202F !important}
-.me-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.me-top b{font-size:1.08rem}.me-sub{margin:2px 0 8px;color:#4A5468;font-size:.9rem}.calls-closed{background:#FFF1C9;color:#5B3F05;border-radius:12px;padding:11px 14px;font-weight:700;line-height:1.7;text-align:center;margin:8px 0 0}.cm-pick{display:grid;gap:8px}
+.me-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.me-top b{font-size:1.08rem}.me-sub{margin:2px 0 8px;color:#4A5468;font-size:.9rem}/* 8.29: the team desk. Quiet paper, one ink, colour only where something needs a decision */
+.desk-on{background:#F4F5F8;font-size:16px;line-height:1.5}.desk-on header.top,.desk-on .demo{display:none}.desk-on main{padding:0}.desk-on main>.wrap{max-width:none;padding:0}
+.desk{--ink:#141C2B;--soft:#566074;--rule:#DFE3EB;--lapis:#172F6E;display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh;color:var(--ink)}
+.dk-side{position:sticky;top:0;height:100vh;background:#111B34;color:#C9D2E6;display:flex;flex-direction:column;padding:22px 12px 16px}.dk-logo{display:flex;align-items:center;gap:10px;padding:0 10px 22px}.dk-logo img{height:26px;width:auto;display:block}.dk-logo b{color:#fff;font-size:1.08rem}
+.dk-side nav{display:grid;gap:2px}.dk-side nav button,.dk-bar button{display:flex;align-items:center;gap:11px;border:0;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;border-radius:9px;padding:9px 11px;text-align:start}.dk-side nav .ico{width:19px;height:19px;flex:none}.dk-side nav button:hover{background:rgba(255,255,255,.06)}.dk-side nav [aria-current]{background:rgba(255,255,255,.12);color:#fff}.dk-side em{margin-inline-start:auto;font-style:normal;font-size:.8rem;font-weight:700;background:#F2C14E;color:#111B34;border-radius:99px;min-width:22px;text-align:center;padding:1px 7px}
+.dk-me{margin-top:auto;padding:14px 11px 0;border-top:1px solid rgba(255,255,255,.12);font-size:.86rem}.dk-me b{display:block;color:#fff;font-size:.95rem}.dk-me span{display:block;overflow:hidden;text-overflow:ellipsis}.dk-me div{display:flex;gap:14px;margin-top:10px}.dk-me a,.dk-me button{color:#C9D2E6;background:none;border:0;padding:4px 0;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dk-main{padding:26px clamp(18px,3vw,40px) 60px;max-width:1320px;min-width:0}.dk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 0 18px}.dk-head h1{font-size:1.7rem;line-height:1.2;margin:0}.dk-head p{margin:3px 0 0;color:var(--soft);font-size:.9rem}.dk-head>div:last-child{display:flex;gap:8px}.desk .dk-out{display:none}
+.desk .btn,.dk-login .btn{min-height:38px;border-radius:9px;font-size:.9rem;font-weight:650;padding:0 13px;line-height:1.3;box-shadow:none}.desk .btn-quiet{background:#fff;border:1px solid #C9D0DD;color:var(--ink)}.desk .btn-quiet:hover{border-color:#8D98AE}.desk .btn-danger{background:none;border:1px solid transparent;color:#A81E2D}.desk .btn-danger:hover{background:#FBECEE}.desk .btn-call,.desk .btn-primary{background:var(--lapis);border:1px solid var(--lapis);color:#fff}.desk .btn .ico{width:15px;height:15px}
+.dk-today{font-size:1.02rem;margin:0 0 20px;color:var(--soft)}.dk-today b{color:var(--ink)}.dk-today span{display:block;font-size:.88rem;text-align:left}.dk-clear,.dk-wait{color:var(--soft);padding:34px 0;font-size:1.05rem}
+.dk-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}.dk-tools input,.dk-add input{flex:1 1 240px;max-width:400px;min-height:40px;border:1px solid #C9D0DD;border-radius:9px;background:#fff;padding:0 13px;font:inherit;font-size:.95rem;color:var(--ink)}.dk-seg{display:inline-flex;background:#E7EAF1;border-radius:10px;padding:3px;max-width:100%;overflow-x:auto;scrollbar-width:none}.dk-seg button{border:0;background:none;font:inherit;font-size:.9rem;font-weight:650;color:var(--soft);padding:6px 13px;border-radius:8px;cursor:pointer;white-space:nowrap}.dk-seg [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,28,43,.14)}.dk-seg i{font-style:normal;font-weight:500;margin-inline-start:6px;opacity:.7}
+.dk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:14px;align-items:start}.dk-card{background:#fff;border:1px solid var(--rule);border-inline-start:3px solid var(--rule);border-radius:12px;padding:15px 17px 13px;min-width:0}.dk-card.ok{border-inline-start-color:#2E8B57}.dk-card.warn{border-inline-start-color:#D9A017}.dk-card.bad{border-inline-start-color:#C2303F}
+.dk-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:11px;align-items:start}.dk-ic{font-size:1.45rem;line-height:1.35}.dk-top h3{font-size:1.06rem;margin:0;line-height:1.35}.dk-top p{margin:1px 0 0;color:var(--soft);font-size:.84rem}.dk-state{font-size:.84rem;font-weight:700;color:var(--soft);padding-top:2px}.ok .dk-state{color:#1D6B40}.warn .dk-state{color:#7A5600}.bad .dk-state{color:#A81E2D}
+.dk-facts{margin:10px 0 0;font-size:.95rem}.dk-facts b{display:block}.dk-facts span{color:var(--soft);display:block;text-align:left}.dk-note{margin:9px 0 0;padding:7px 11px;background:#FFF6DC;border-radius:8px;font-size:.88rem;color:#5B4205}.bad .dk-note{background:#FBECEE;color:#7F1722}.dk-text{margin:9px 0 0;font-size:.95rem;line-height:1.7;overflow-wrap:anywhere}.dk-who{margin:9px 0 0;font-size:.95rem}.dk-tel{margin-inline-start:10px;font-weight:650;font-variant-numeric:tabular-nums}.dk-who .dk-tel:first-child{margin:0}.dk-small{margin:5px 0 0;font-size:.84rem;color:var(--soft)}
+.dk-acts .btn{flex:none !important;width:auto}.dk-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;align-items:flex-start}.dk-more{position:relative}.dk-more summary{list-style:none;cursor:pointer;min-height:38px;display:inline-flex;align-items:center;padding:0 12px;font-size:.9rem;font-weight:650;color:var(--soft);border-radius:9px}.dk-more summary::-webkit-details-marker{display:none}.dk-more summary::after{content:'▾';margin-inline-start:6px}.dk-more summary:hover{background:#EEF0F5}.dk-acts .dk-more[open]{flex:1 0 100%;order:9}.dk-more[open]>div{display:flex;flex-wrap:wrap;gap:7px;padding-top:7px}.dk-wide[open]>div{display:block}
+.dk-photo{display:flex;gap:12px;align-items:center;margin-top:10px;font-size:.86rem;color:var(--soft)}.dk-photo .admin-photo{width:92px;height:69px;margin:0}.dk-next{margin:18px 0 0}.dk-col{max-width:860px}.desk .todo-sec{margin:0 0 30px}.desk .todo-sec h2,.desk h2{font-size:1.12rem;margin:0 0 11px}.desk .todo-card,.desk .card{border:1px solid var(--rule);border-radius:12px;box-shadow:none;background:#fff;padding:14px 16px;margin:0 0 10px;max-width:760px}.desk .stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.desk .match{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+.dk-panel{background:#fff;border:1px solid var(--rule,#DFE3EB);border-radius:14px;padding:20px 22px}.dk-team{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:18px;align-items:start}.dk-team h3{font-size:.95rem;margin:18px 0 6px;color:var(--soft)}.dk-team ol{margin:0 0 12px;padding-inline-start:20px;font-size:.92rem;color:var(--soft)}.dk-line{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--rule);font-size:.95rem}.dk-line>div{flex:1;min-width:0}.dk-line span{color:var(--soft);font-size:.86rem;display:block;overflow:hidden;text-overflow:ellipsis}.dk-line .dk-av{width:36px;height:36px;border-radius:50%;background:#E7EAF1;color:var(--lapis);display:grid;place-items:center;font-weight:800;font-size:.95rem;flex:none}.dk-act time{color:var(--soft);font-size:.86rem;font-variant-numeric:tabular-nums}.dk-act bdi{margin-inline-start:4px}.dk-add{display:flex;gap:8px;flex-wrap:wrap}
+.dk-login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 16px;background:#111B34;font-size:16px}.dk-login .dk-logo{padding:0}.dk-login .dk-logo img{height:36px}.dk-login .dk-logo b{font-size:1.35rem}.dk-login .dk-panel{width:min(100%,400px);color:#141C2B}.dk-login .title{margin:0 0 12px;font-size:1.35rem}.dk-login>p a{color:#C9D2E6}.dk-login .btn-primary{width:100%;min-height:46px;font-size:1rem}
+.dk-bar{display:none}
+@media(max-width:860px){.desk .card,.desk .job{overflow-wrap:anywhere}.desk .arow,.desk .row-actions{flex-wrap:wrap}.desk .arow>div{min-width:0}.desk select,.desk textarea,.desk input{max-width:100%;min-width:0}.desk .card .btn,.desk .wa-team{white-space:normal;max-width:100%;flex:0 1 auto !important;padding-top:6px;padding-bottom:6px}.desk{display:block}.dk-side{display:none}.dk-main{padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(92px + env(safe-area-inset-bottom,0px))}.dk-head h1{font-size:1.45rem}.desk .dk-out{display:inline-flex}.dk-head .btn{white-space:nowrap;padding:0 11px}.dk-head p{font-size:.84rem}.dk-team{grid-template-columns:1fr}.dk-tools input{max-width:none;min-height:44px}.desk .btn,.dk-more summary{min-height:44px}
+.dk-bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;background:#111B34;color:#B6C1DA;padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px))}.dk-bar button{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;padding:6px 2px;font-size:.72rem;position:relative}.dk-bar .ico{width:21px;height:21px}.dk-bar [aria-current]{color:#fff;background:rgba(255,255,255,.12)}.dk-bar em{position:absolute;top:1px;inset-inline-start:calc(50% + 5px);font-style:normal;font-size:.68rem;font-weight:800;background:#F2C14E;color:#111B34;border-radius:99px;padding:0 6px}.desk-on .toast{bottom:86px}}
+
+.calls-closed{background:#FFF1C9;color:#5B3F05;border-radius:12px;padding:11px 14px;font-weight:700;line-height:1.7;text-align:center;margin:8px 0 0}.cm-pick{display:grid;gap:8px}
 .me-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.me-acts>*{border:1.5px solid #C3CEE6;border-radius:12px;background:var(--surface);color:var(--brand);font:inherit;font-weight:800;font-size:.92rem;min-height:46px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;cursor:pointer;padding:4px 6px;line-height:1.4}.me-jobs>.btn{margin:6px 0 4px}
 nav.bottom a{position:relative}.nav-n{position:absolute;top:4px;inset-inline-start:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#C81E33;color:#fff;font-style:normal;font-weight:800;font-size:.75rem;line-height:20px;text-align:center}
 /* 8.25.1: the header always fits, on any phone, in any language and text size; and nothing too wide can push the bottom menu away */
@@ -2719,7 +2740,7 @@ function bellNudge() {   // people who registered before: one friendly question 
   push.nudged = true;
   setTimeout(() => { if (state.sheet || route() !== 'home' || document.querySelector('.fu-sheet-wrap') || typingIn(document.getElementById('main'))) { push.nudged = false; return; } ls.set('kara-bell-ask', Date.now()); ls.set('kara-bell-n', ls.get('kara-bell-n', 0) + 1); state.sheet = { type: 'bell', w, j }; refreshMain(); }, 1500);
 }
-const MY_VERSION = 'app-v56'; let hiddenAt = 0;
+const MY_VERSION = 'app-v57'; let hiddenAt = 0;
 async function freshVersion() { try { const r = await fetch('sw.js?v=' + Date.now(), { cache: 'no-store' }); const m = r.ok ? (await r.text()).match(/app-v(\d+)/) : null; return !!m && +m[1] > +MY_VERSION.replace(/\D/g, ''); } catch (e) { return false; } }
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden) { hiddenAt = Date.now(); return; }
@@ -3444,6 +3465,8 @@ function liveStore() {
       mfaVerify: (tk, id, challengeId, code) => call('/auth/v1/factors/' + enc(id) + '/verify', { method: 'POST', body: { challenge_id: challengeId, code }, token: tk }),
       myRole: () => withAdmin(tk => call('/rest/v1/rpc/my_role', { method: 'POST', body: {}, token: tk })),
       health: () => withAdmin(tk => Promise.all([call('/rest/v1/rpc/team_health', { method: 'POST', body: {}, token: tk }), call('/rest/v1/rpc/team_push_count', { method: 'POST', body: {}, token: tk }).catch(() => null)]).then(([h, p]) => (h ? Object.assign(h, { push: p }) : h))),
+      teamPage: () => withAdmin(tk => Promise.all(['team_people', 'team_activity'].map(f => call('/rest/v1/rpc/' + f, { method: 'POST', body: {}, token: tk })))),
+      teamSet: (mail, on) => withAdmin(tk => call('/rest/v1/rpc/team_set', { method: 'POST', body: { p_email: mail, p_on: on }, token: tk })),
       listJobs: () => withAdmin(tk => allRows('/rest/v1/jobs?select=*&shown_at=gte.' + since(Math.max(14, (CONFIG.minShowDays || 0) + 1)) + '&order=shown_at.desc,id.desc', tk, 5000)),
       updateJob: (id, patch) => withAdmin(tk => call('/rest/v1/jobs?id=eq.' + enc(id), { method: 'PATCH', body: patch, prefer: 'return=minimal', token: tk })),
       listWorkers: () => withAdmin(async tk => { const l = await allRows('/rest/v1/workers?select=*&order=created_at.desc,id.desc', tk, 50000); return Array.isArray(l) ? Array.from(new Map(l.map(w => [w.id, w])).values()) : l; }),   // someone may register between two pages: nobody is counted twice
@@ -3497,7 +3520,7 @@ const state = {
   reg: freshReg(), regErrors: {}, regSending: false, regDone: false, regAlready: false, regFormError: ''
 };
 const admin = {
-  session: adminSavedSession(), mfa: null, role: null, tab: 'jobs', jobs: [], workers: [], reports: [], blocked: [], verified: [], views: [],
+  session: adminSavedSession(), mfa: null, role: null, tab: 'todo', team: null, jq: '', wmax: 60, jobs: [], workers: [], reports: [], blocked: [], verified: [], views: [],
   loaded: false, loading: false, error: '', matchFor: null, jobFilter: 'open', q: '', confirm: null,
   loginError: '', loggingIn: false
 };
@@ -5499,36 +5522,58 @@ function confirmBtn(key, label, confirmLabel, fn) {
   }, 'danger');
 }
 
+ICONS.bars = '<path d="M5 20V11M12 20V4M19 20v-6"/>'; ICONS.inbox = '<path d="M4 13 6.5 5h11L20 13v6H4zM4 13h5l1.5 2.5h3L15 13h5"/>'; ICONS.brief = '<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>'; ICONS.link2 = '<path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/>';
+const meMail = () => { try { return jwtClaims(admin.session.access_token).email || ''; } catch (e) { return ''; } };
+const nick = m => { const n = String(m || '').split('@')[0].split(/[._+-]/)[0].replace(/\d+$/, ''); return n ? n[0].toUpperCase() + n.slice(1) : 'Someone'; };
+function deskTabs() {   // 8.29: each login gets the desk that belongs to it
+  const base = [['todo', 'inbox', 'To do', todoCount()], ['jobs', 'brief', 'Jobs', 0], ['workers', 'people', 'Workers', 0], ['matches', 'link2', 'Matches', 0]];
+  return admin.role === 'owner' ? base.concat([['numbers', 'bars', 'Numbers', 0], ['team', 'user', 'Team', 0]]) : base;
+}
+function todoCount() { if (!admin.loaded) return 0; const L = todoLists(); return L.photos.length + L.check.length + reportItems().count; }
 function viewAdmin() {
-  const box = h('div', { class: 'admin', dir: 'ltr', lang: 'en' });
-  if (!admin.session) { box.append(admin.mfa ? adminMfa() : adminLogin()); return box; }
+  const box = h('div', { class: 'admin', dir: 'ltr', lang: 'en' }), mark = () => { return h('span', { class: 'dk-logo' }, h('img', { src: 'logo/kara-mark-white.svg', alt: '', width: '26', height: '26' }), h('b', null, 'Kara desk')); };
+  if (!admin.session) { box.append(h('div', { class: 'dk-login' }, mark(), h('div', { class: 'dk-panel' }, admin.mfa ? adminMfa() : adminLogin()), h('p', null, h('a', { href: '#home' }, 'Open Kara')))); return box; }
   if (!admin.loaded && !admin.loading && !admin.error) adminLoad();
-  if (admin.loaded && !admin.role) {
-    box.append(frag(
-      h('h1', { class: 'title' }, 'Not on the team list'),
-      h('p', null, 'This login works, but it hasn’t been added to the team. Ask the owner to add your email.'),
-      actionBtn('Sign out', adminLogout)));
-    return box;
-  }
-  box.append(frag(
-    h('div', { class: 'admin-head' },
-      h('h1', { class: 'title' }, 'Team view ', admin.role ? chip(admin.role === 'owner' ? 'Owner' : 'Team member', admin.role === 'owner' ? 'ok' : null) : null),
-      h('div', { class: 'row-actions' },
-        actionBtn('Reload', () => { admin.error = ''; adminLoad(); }),
-        actionBtn('Sign out', adminLogout))),
-    h('div', { class: 'tabs', role: 'group', 'aria-label': 'Sections' },
-      [['todo', 'To do' + todoBadge()], ['jobs', 'Jobs'], ['workers', 'Workers'], ['matches', 'Matches'], ['numbers', 'Numbers']].map(([id, label]) =>
-        h('button', { type: 'button', 'aria-pressed': admin.tab === id ? 'true' : 'false', onclick: () => { admin.tab = id; refreshMain(); } }, label))),
-    admin.error ? h('p', { class: 'form-error', role: 'alert' }, admin.error) : null,
-    admin.loading && !admin.loaded ? h('p', { class: 'muted' }, 'Loading…')
-      : admin.tab === 'todo' ? adminTodo() : admin.tab === 'jobs' ? adminJobs() : admin.tab === 'workers' ? adminWorkers() : admin.tab === 'matches' ? adminMatches() : adminNumbers(),
-    h('p', { class: 'small muted' }, h('a', { href: '#home' }, 'Open the public app'))));
+  if (admin.loaded && !admin.role) { box.append(h('div', { class: 'dk-login' }, mark(), h('div', { class: 'dk-panel' }, h('h1', { class: 'title' }, 'Almost there'), h('p', null, 'This login works, but it isn’t connected to the Kara desk yet. Please tell Kara which email you used.'), actionBtn('Sign out', adminLogout)))); return box; }
+  const tabs = deskTabs(); if (admin.loaded && !tabs.some(x => x[0] === admin.tab)) admin.tab = 'todo';
+  const go = id => () => { admin.tab = id; admin.wmax = 60; refreshMain(); window.scrollTo(0, 0); }, cur = tabs.find(x => x[0] === admin.tab) || tabs[0];
+  const items = () => tabs.map(([id, icon, label, n]) => h('button', { type: 'button', 'data-tab': id, 'aria-current': admin.tab === id ? 'page' : null, onclick: go(id) }, svgIcon(icon), h('span', null, label), n ? h('em', null, n > 99 ? '99+' : String(n)) : null));
+  const kabul = new Date(Date.now() + (new Date().getTimezoneOffset() + 270) * 6e4), when = kabul.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + String(kabul.getHours()).padStart(2, '0') + ':' + String(kabul.getMinutes()).padStart(2, '0') + ' in Kabul';
+  box.append(h('div', { class: 'desk' },
+    h('aside', { class: 'dk-side' }, mark(), h('nav', { 'aria-label': 'Desk' }, items()),
+      h('div', { class: 'dk-me' }, h('b', null, nick(meMail())), h('span', null, meMail()), h('div', null, h('a', { href: '#home' }, 'Open Kara'), h('button', { type: 'button', onclick: adminLogout }, 'Sign out')))),
+    h('div', { class: 'dk-main' },
+      h('header', { class: 'dk-head' }, h('div', null, h('h1', null, cur[2]), h('p', null, when)), h('div', null, h('button', { type: 'button', class: 'btn btn-quiet btn-s', onclick: () => { admin.error = ''; admin.team = null; adminLoad(); } }, admin.loading ? 'Loading…' : 'Reload'), h('button', { type: 'button', class: 'btn btn-quiet btn-s dk-out', onclick: adminLogout }, 'Sign out'))),
+      admin.error ? h('p', { class: 'form-error', role: 'alert' }, admin.error) : null,
+      admin.loading && !admin.loaded ? h('p', { class: 'dk-wait' }, 'Opening the desk…')
+        : !admin.loaded ? null : admin.tab === 'todo' ? adminTodo() : admin.tab === 'jobs' ? adminJobs() : admin.tab === 'workers' ? adminWorkers() : admin.tab === 'matches' ? h('div', { class: 'dk-col' }, adminMatches()) : admin.tab === 'team' ? adminTeam() : h('div', { class: 'dk-col dk-num' }, adminNumbers())),
+    h('nav', { class: 'dk-bar', 'aria-label': 'Desk' }, items())));
   return box;
+}
+const deskMore = (...x) => { const l = x.flat().filter(Boolean); return l.length ? h('details', { class: 'dk-more' }, h('summary', null, 'More'), h('div', null, l)) : null; };
+/* the owner's own page: who is on the team, and what was changed */
+function adminTeam() {
+  if (!admin.team) { admin.team = { wait: true }; store.admin.teamPage().then(r => { admin.team = { people: r[0] || [], acts: r[1] || [], mail: '' }; refreshMain(); }).catch(() => { admin.team = { error: true, people: [], acts: [] }; refreshMain(); }); }
+  const T = admin.team; if (T.wait) return h('p', { class: 'dk-wait' }, 'Loading…'); if (T.error) return h('p', { class: 'form-error' }, 'Could not load the team page. Press Reload.');
+  const set = async (mail, on) => { try { const r = await store.admin.teamSet(mail, on); T.people = r || T.people; T.mail = ''; toast(on ? nick(mail) + ' has access now' : nick(mail) + ' no longer has access'); } catch (e) { toast('That didn’t work. Check the email address.'); } refreshMain(); };
+  const day = d => { const x = new Date(d), n = new Date(); return x.toDateString() === n.toDateString() ? 'Today' : new Date(n - 864e5).toDateString() === x.toDateString() ? 'Yesterday' : x.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); };
+  const undo = a => { const j = a.what === 'job' && admin.jobs.find(x => x.id === a.target), w = a.what === 'worker' && admin.workers.find(x => x.id === a.target);
+    if (j && a.did === 'removed' && j.status === 'removed') return actionBtn('Put back', () => adminUpdateJob(j, { status: 'open', outcome: null, filled_at: null }, 'Job #' + j.job_no + ' is back'));
+    if (w && (a.did === 'hidden' && !w.listed || a.did === 'paused' && !w.active)) return actionBtn('Show again', () => { const p = a.did === 'hidden' ? { listed: true, last_active: new Date().toISOString() } : { active: true }; Object.assign(w, p); refreshMain(); adminSave(() => store.admin.updateWorker(w.id, p), w.name + ' is shown again'); });
+    if (a.what === 'number' && a.did === 'blocked' && admin.blocked.some(b => b.phone === a.target)) return actionBtn('Unblock', () => { admin.blocked = admin.blocked.filter(b => b.phone !== a.target); refreshMain(); adminSave(() => store.admin.unblockPhone(a.target), 'Number unblocked'); }); return null; };
+  let last = ''; const url = 'https://supabase.com/dashboard/project/' + ((CONFIG.supabaseUrl || '').match(/\/\/([a-z0-9]+)\./) || ['', '_'])[1] + '/auth/users';
+  return h('div', { class: 'dk-team' },
+    h('section', { class: 'dk-panel' }, h('h2', null, 'People'), T.people.map(p => h('div', { class: 'dk-line' }, h('span', { class: 'dk-av' }, nick(p.email)[0]), h('div', null, h('b', null, nick(p.email)), h('span', null, p.email)), p.role === 'owner' ? h('span', { class: 'dk-tag' }, 'Owner') : confirmBtn('team-' + p.email, 'Remove access', 'Tap again to remove', () => set(p.email, false)))),
+      h('h3', null, 'Add someone'), h('ol', null, h('li', null, 'Create their login: ', h('a', { href: url, target: '_blank', rel: 'noopener' }, 'open Supabase'), ', Add user, email and password, Auto Confirm on.'), h('li', null, 'Enter the same email here.')),
+      h('form', { class: 'dk-add', novalidate: true, onsubmit: ev => { ev.preventDefault(); if ((T.mail || '').trim()) set(T.mail, true); } }, h('input', { id: 'team-mail', type: 'email', 'aria-label': 'Their email', placeholder: 'name@example.com', value: T.mail || '', oninput: e => { T.mail = e.target.value; } }), h('button', { class: 'btn btn-primary btn-s', type: 'submit' }, 'Give access'))),
+    h('section', { class: 'dk-panel' }, h('h2', null, 'What was changed'), T.acts.length ? T.acts.map(a => { const d = day(a.at), head = d !== last ? h('h3', null, d) : null; last = d; const what = a.what === 'job' ? 'job #' + a.ref + (a.label ? ' (' + tradeById(a.label).en + ')' : '') : a.what === 'worker' ? 'worker No. ' + a.ref + (a.label ? ' ' : '') : 'the number ' + displayPhone(a.target, 'en');
+      const did = { shown: 'showed', hidden: 'hid', filled: 'marked as filled:', 'still looking': 'marked as still looking:', 'found work': 'marked as found work:', 'made active': 'made active:', 'photo removed': 'removed the photo of' }[a.did] || a.did;
+      return frag(head, h('div', { class: 'dk-line dk-act' }, h('time', null, new Date(a.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })), h('div', null, h('b', null, nick(a.who)), ' ' + did + ' ' + what, a.what === 'worker' && a.label ? h('bdi', null, a.label) : null), undo(a))); }) : h('p', { class: 'muted' }, 'Nothing yet. From now on, every change made in the desk appears here for 90 days.')));
 }
 function adminLogin() {
   let email = '', password = '';
   return frag(
-    h('h1', { class: 'title' }, 'Team sign in'),
+    h('h1', { class: 'title' }, 'Sign in'),
     !LIVE ? h('p', { class: 'note' }, 'Demo: type anything and press Sign in.') : null,
     admin.loginError ? h('p', { class: 'form-error', role: 'alert' }, admin.loginError) : null,
     h('form', {
@@ -5886,7 +5931,7 @@ function reportsSection() {
       h('p', null, h('b', null, 'A phone (' + String(d.device).slice(0, 6) + '…) can no longer open numbers')),
       h('p', { class: 'small muted' }, d.reason || ''),
       h('div', { class: 'row-actions' }, actionBtn('Unblock', () => { admin.blockedDevices = admin.blockedDevices.filter(x => x.device !== d.device); refreshMain(); adminSave(() => store.admin.unblockDevice(d.device), 'Phone unblocked'); })))));
-  return h('section', { class: 'todo-sec' }, h('h2', null, '🚩 Reports (' + rows.length + ')'),
+  return h('section', { class: 'todo-sec' }, h('h2', null, 'Reports (' + rows.length + ')'),
     rows.length ? rows : h('p', { class: 'muted' }, 'Nothing reported. Jobs and profiles hide themselves after 2 reports from different phones; you can undo it here.'));
 }
 function adminTodo() {
@@ -5895,10 +5940,10 @@ function adminTodo() {
   const one = (n, a, b) => n + ' ' + (n === 1 ? a : b);
   return frag(
     teamToday(),
-    h('p', { class: 'chips' }, chip('📷 ' + one(L.photos.length, 'photo', 'photos') + ' to check', L.photos.length ? 'warn' : 'ok'), chip('👀 ' + one(L.check.length, 'job', 'jobs') + ' to check', L.check.length ? 'warn' : 'ok')),
-    !L.photos.length && !L.check.length && !reportItems().count && !sideItems().decide.length ? h('p', { class: 'note' }, 'All done ✓ Nothing waits for you right now.') : null,
-    reportsSection(), sideSection(),
-    sec('📷 Work photos to check', L.photos.length, L.photos.length ? L.photos.slice(0, 50).map(w => h('div', { class: 'card todo-card', 'data-todo': 'photo' },
+    !L.photos.length && !L.check.length && !reportItems().count && !sideItems().decide.length ? h('p', { class: 'dk-clear' }, 'All clear. Nothing waits for you right now.') : null,
+    reportItems().count ? reportsSection() : null, sideItems().decide.length ? sideSection() : null,
+    L.check.length ? h('section', { class: 'todo-sec' }, h('h2', null, 'Jobs to check (' + L.check.length + ')'), h('div', { class: 'dk-list' }, L.check.slice(0, 6).map(j => adminJobCard(j, reportCounts()[j.id]))), L.check.length > 6 ? actionBtn('Show all ' + L.check.length, () => { admin.tab = 'jobs'; admin.jobFilter = 'check'; refreshMain(); window.scrollTo(0, 0); }) : null) : null,
+    L.photos.length ? sec('Work photos to check', L.photos.length, L.photos.length ? L.photos.slice(0, 50).map(w => h('div', { class: 'card todo-card', 'data-todo': 'photo' },
       h('div', null, w.member_no ? h('span', { class: 'chip' }, 'No. ' + w.member_no) : null, ' ', h('b', null, h('bdi', null, w.name || '')), ' · ' + tradesEn(w) + ' · ' + placeLabel(w, true)),
       photoEl(w.photo_id, 'admin-photo', store.admin.getPhoto), h('p', { class: 'small muted' }, 'Check: no faces, no documents, only their work.'),
       h('div', { class: 'row-actions' },
@@ -5906,104 +5951,62 @@ function adminTodo() {
           const ph = (admin.photos = admin.photos || []).find(x => x.id === w.photo_id); if (ph) ph.approved = true; else admin.photos.push({ id: w.photo_id, approved: true }); refreshMain();
           adminSave(() => store.admin.setPhotoApproved(w.photo_id, true), 'Photo approved: employers can see it');
         }),
-        actionBtn('Remove photo', () => { w.photo_id = null; refreshMain(); adminSave(() => store.admin.updateWorker(w.id, { photo_id: null }), 'Photo removed'); }, 'danger')))) : h('p', { class: 'muted' }, 'None waiting.')),
-    sec('👀 Jobs to check', L.check.length, L.check.length ? h('div', null, h('p', { class: 'small muted' }, 'Held, 👀-marked, unverified or reported jobs.'),
-      actionBtn('Open them in Jobs › To check', () => { admin.tab = 'jobs'; admin.jobFilter = 'check'; refreshMain(); })) : h('p', { class: 'muted' }, 'None waiting.')),
-    sec('✅ Found work through Kara: ready-made posts (anonymous)', L.wins.length, L.wins.length ? L.wins.slice(0, 5).map(w => h('div', { class: 'card todo-card', 'data-todo': 'win' },
-      postBox(winText(w)), h('div', { class: 'row-actions' }, copyBtn('Copy post text', winText(w), 'Post text copied'), actionBtn('Mark posted', () => markPosted(w))))) : h('p', { class: 'muted' }, 'None yet.')),
-    sec('💪 Ready workers: ready-made posts (anonymous)', L.spot.length, L.spot.length ? L.spot.slice(0, 3).map(w => h('div', { class: 'card todo-card', 'data-todo': 'spot' },
-      postBox(spotText(w)), h('div', { class: 'row-actions' }, copyBtn('Copy post text', spotText(w), 'Post text copied'), actionBtn('Mark posted', () => markPosted(w))))) : h('p', { class: 'muted' }, 'None yet.')),
-    sec('🔁 Possible duplicates', dups.length, dups.length ? dups.map(g => h('div', { class: 'card todo-card', 'data-todo': 'dup' },
+        actionBtn('Remove photo', () => { w.photo_id = null; refreshMain(); adminSave(() => store.admin.updateWorker(w.id, { photo_id: null }), 'Photo removed'); }, 'danger')))) : h('p', { class: 'muted' }, 'None waiting.')) : null,
+    L.wins.length ? sec('Found work through Kara: ready-made posts (anonymous)', L.wins.length, L.wins.length ? L.wins.slice(0, 5).map(w => h('div', { class: 'card todo-card', 'data-todo': 'win' },
+      postBox(winText(w)), h('div', { class: 'row-actions' }, copyBtn('Copy post text', winText(w), 'Post text copied'), actionBtn('Mark posted', () => markPosted(w))))) : h('p', { class: 'muted' }, 'None yet.')) : null,
+    L.spot.length ? sec('Ready workers: ready-made posts (anonymous)', L.spot.length, L.spot.length ? L.spot.slice(0, 3).map(w => h('div', { class: 'card todo-card', 'data-todo': 'spot' },
+      postBox(spotText(w)), h('div', { class: 'row-actions' }, copyBtn('Copy post text', spotText(w), 'Post text copied'), actionBtn('Mark posted', () => markPosted(w))))) : h('p', { class: 'muted' }, 'None yet.')) : null,
+    dups.length ? sec('Possible duplicates', dups.length, dups.length ? dups.map(g => h('div', { class: 'card todo-card', 'data-todo': 'dup' },
       h('p', null, g.map(w => 'No. ' + w.member_no).join(' & ') + ' · ', h('bdi', null, g[0].name), ' · ' + placeLabel(g[0], true) + ' · ' + tradesEn(g[0])),
       h('p', { class: 'small muted' }, 'Same name, province and kinds of work under different numbers. Check before deleting: it may be two people.'),
-      actionBtn('Show them in Workers', () => { admin.tab = 'workers'; admin.wf = 'all'; admin.q = g[0].name; refreshMain(); }))) : h('p', { class: 'muted' }, 'None found.')),
-    sec('➕ Typed “other work” (7 days)', null, typed.length ? h('p', { class: 'chips' }, typed.slice(0, 30).map(([k, n]) => chip(k + ' ×' + n))) : h('p', { class: 'muted' }, 'None.')),
-    sec('📝 Daily report for Claude', null, (() => {
+      actionBtn('Show them in Workers', () => { admin.tab = 'workers'; admin.wf = 'all'; admin.q = g[0].name; refreshMain(); }))) : h('p', { class: 'muted' }, 'None found.')) : null,
+    typed.length ? sec('Typed “other work” (7 days)', null, typed.length ? h('p', { class: 'chips' }, typed.slice(0, 30).map(([k, n]) => chip(k + ' ×' + n))) : h('p', { class: 'muted' }, 'None.')) : null,
+    admin.role === 'owner' ? sec('Daily report for Claude', null, (() => {
       const text = dailyReport();
       return h('div', null, h('p', { class: 'small muted' }, 'Copy this once a day and paste it to Claude to get the day’s posts. No names, no phone numbers.'),
         copyBtn('Copy today’s report', text, 'Report copied'),
         h('textarea', { id: 'todo-report', class: 'todo-report', readonly: 'readonly', rows: '12', dir: 'auto' }, text));
-    })()));
+    })()) : null,
+    admin.blocked.length ? h('details', { class: 'dk-more dk-wide' }, h('summary', null, 'Blocked numbers (' + admin.blocked.length + ')'), h('div', null, admin.blocked.map(b => h('div', { class: 'arow' }, h('div', null, h('bdi', null, displayPhone(b.phone, 'en')), h('div', { class: 'small muted' }, 'Blocked ' + enAgo(b.created_at))), actionBtn('Unblock', () => { admin.blocked = admin.blocked.filter(x => x.phone !== b.phone); refreshMain(); adminSave(() => store.admin.unblockPhone(b.phone), 'Number unblocked'); }))))) : null);
 }
 function adminJobs() {
-  const reps = reportCounts();
-  const list = admin.jobs.filter(j =>
-    admin.jobFilter === 'all' ? true :
-    admin.jobFilter === 'check' ? j.hold_reason !== 'paused' && ((j.status === 'open' && (j.held || j.check_words || !j.verified || reps[j.id])) || (j.status !== 'removed' && reps[j.id] && (reps[j.id].unpaid || reps[j.id].unsafe))) :
-    j.status === 'open');
+  const reps = reportCounts(), raw = (admin.jq || '').trim().toLowerCase(), qd = toLatin(raw).replace(/\D/g, '').replace(/^0+/, '');
+  const inF = (j, f) => f === 'all' ? true : f === 'check' ? j.hold_reason !== 'paused' && ((j.status === 'open' && (j.held || j.check_words || !j.verified || reps[j.id])) || (j.status !== 'removed' && reps[j.id] && (reps[j.id].unpaid || reps[j.id].unsafe))) : j.status === 'open';
+  const hit = j => !raw || (qd && (String(j.job_no) === qd || (qd.length > 3 && (j.employer_phone || '').replace(/\D/g, '').indexOf(qd) !== -1))) || [j.employer_name, j.company_name, j.details, j.other_work, tradeById(j.trade).en, tradeById(j.trade).fa, placeLabel(j, true)].join(' ').toLowerCase().indexOf(raw) !== -1;
+  const list = admin.jobs.filter(j => inF(j, raw ? 'all' : admin.jobFilter) && hit(j));
   return frag(
-    teamToday(),
-    h('div', { class: 'tabs', role: 'group', 'aria-label': 'Filter jobs' },
-      [['open', 'Open'], ['check', 'To check'], ['all', 'Last ' + Math.max(14, CONFIG.minShowDays || 0) + ' days']].map(([id, label]) =>
-        h('button', { type: 'button', 'aria-pressed': admin.jobFilter === id ? 'true' : 'false', onclick: () => { admin.jobFilter = id; refreshMain(); } }, label))),
-    list.length ? list.map(j => adminJobCard(j, reps[j.id])) : h('p', { class: 'muted' }, 'No jobs here.'));
+    h('div', { class: 'dk-tools' }, h('div', { class: 'dk-seg', role: 'group', 'aria-label': 'Filter jobs' }, [['open', 'Open'], ['check', 'To check'], ['all', 'All']].map(([id, label]) => h('button', { type: 'button', 'aria-pressed': !raw && admin.jobFilter === id ? 'true' : 'false', onclick: () => { admin.jobFilter = id; admin.jq = ''; refreshMain(); } }, label, h('i', null, String(admin.jobs.filter(j => inF(j, id)).length))))),
+      h('input', { id: 'admin-jq', type: 'search', 'aria-label': 'Search jobs', placeholder: 'Search: #80, name, phone, place', value: admin.jq || '', oninput: e => { admin.jq = e.target.value; refreshMain('admin-jq'); } })),
+    list.length ? h('div', { class: 'dk-list' }, list.slice(0, 200).map(j => adminJobCard(j, reps[j.id]))) : h('p', { class: 'dk-clear' }, raw ? 'No job matches this search.' : 'No jobs here.'));
 }
-function adminJobCard(j, rep) {
-  const tr = tradeById(j.trade);
-  const statusKind = j.status === 'open' ? 'ok' : j.status === 'removed' ? 'bad' : null;
-  const isBlocked = admin.blocked.some(b => b.phone === j.employer_phone);
-  const views = admin.views.filter(v => v.job_id === j.id).length;
-  const unit = j.pay_unit || 'day';
-  const isBiz = j.employer_type && j.employer_type !== 'person';
-  return h('article', { class: 'job' },
-    h('div', { class: 'job-top' },
-      h('div', { class: 'job-icon', 'aria-hidden': 'true' }, tr.icon),
-      h('div', { class: 'job-main' },
-        h('h3', { class: 'job-title' }, (j.job_no ? '#' + j.job_no + '  ' : '') + tr.en, j.trade === 'other' && j.other_work ? h('span', null, ': ', h('bdi', null, j.other_work)) : null, ' × ' + (j.workers_needed || 1)),
-        h('div', { class: 'chips' },
-          Date.now() - new Date(j.created_at).getTime() < 864e5 ? chip('🟢 New today', 'ok') : null,
-          j.held && j.hold_reason === 'money_words' ? chip('⚠️ Held: mentions fees, deposits, visas or work abroad. Check before releasing', 'bad') : null,
-          j.held && j.hold_reason === 'reports' ? chip('⚠️ Held: reported as scam or unsafe by 3+ different people', 'bad') : null,
-          j.held && SIDE_EN[j.hold_reason] ? chip(SIDE_EN[j.hold_reason], 'warn') : null, j.auto_removed ? chip('🤖 Kara took it down: ' + j.auto_removed) : null, j.calls_closed ? chip('📵 Number closed') : j.contact_mode === 'choose' ? chip('✋ Number hidden: employer chooses') : chip('📞 Up to 5 calls'),
-          !j.held && j.check_words ? chip('👀 Live, but mentions commission, passport, advance, deposit or fees: take a quick look', 'warn') : null,
-          j.ad_code ? chip('📣 Ad: ' + j.ad_code) : null,
-          msgChip(j), j.no_msg ? chip('🚫 No WhatsApp messages') : null,
-          !j.outcome && j.status === 'open' && Date.now() - new Date(j.created_at).getTime() > 2 * 864e5 ? chip('🟡 Asked in the app, no answer yet', 'warn') : null,
-          chip(placeLabel(j, true) + (j.landmark ? ' · ' + j.landmark : '')), chip(WHEN_EN[j.when_day] || 'Today'),
-          (j.times_shown || 1) > 1 ? chip('Shown again ×' + ((j.times_shown || 1) - 1)) : null,
-          j.status === 'open' && !stillValid(j) ? chip('No longer showing', 'warn') : null,
-          j.start_time ? chip('Starts ' + timeLabel(j.start_time, 'en')) : null,
-          j.hours ? chip(j.hours + ' h') : null,
-          chip(j.wage ? j.wage + ' AFN ' + (unit === 'hour' ? 'an hour' : unit === 'job' ? 'whole job' : unit === 'month' ? 'a month' : 'a day') : 'Pay by phone'),
-          chip(enAgo(j.created_at))))),
-    h('div', { class: 'chips' },
-      chip(j.status, statusKind),
-      j.outcome ? chip(OUTCOME_EN[j.outcome] || j.outcome) : null,
-      j.held ? chip('Hidden until checked (new number)', 'warn') : j.verified ? chip('Checked', 'ok') : chip('Not checked', 'warn'),
-      isBiz ? chip((j.employer_type === 'shop' ? 'Shop' : 'Company') + (j.company_verified ? ' ✓ verified' : ''), j.company_verified ? 'ok' : null) : null,
-      chip('👁 ' + views + (views === 1 ? ' number view' : ' number views')),
-      j.contact_pref && j.contact_pref !== 'both' ? chip(j.contact_pref === 'call' ? 'Calls only' : 'WhatsApp only') : null,
-      rep && rep.fake ? chip(rep.fake + ' scam report' + (rep.fake > 1 ? 's' : ''), 'bad') : null,
-      rep && rep.unpaid ? chip(rep.unpaid + ' unpaid report' + (rep.unpaid > 1 ? 's' : ''), 'bad') : null,
-      rep && rep.unsafe ? chip(rep.unsafe + ' unsafe-work report' + (rep.unsafe > 1 ? 's' : ''), 'bad') : null,
-      isBlocked ? chip('Number blocked', 'bad') : null),
-    j.details ? h('p', { class: 'job-details' }, j.details) : null,
-    h('p', { class: 'small' }, 'Employer: ', j.employer_name || 'no name', isBiz && j.company_name ? ' (' + j.company_name + ')' : '', ', ', h('bdi', null, displayPhone(j.employer_phone, 'en'))),
-    h('div', { class: 'row-actions' },
-      callLink(j.employer_phone, 'Call employer', 'btn-s'),
-      !j.verified ? actionBtn(j.held ? 'Checked: show this job' : 'Mark checked', () => {
+function adminJobCard(j, rep) {   // 8.29: what it is, what state it is in, the three usual steps; everything else under «More»
+  const tr = tradeById(j.trade), isBlocked = admin.blocked.some(b => b.phone === j.employer_phone), views = admin.views.filter(v => v.job_id === j.id).length, unit = j.pay_unit || 'day', isBiz = j.employer_type && j.employer_type !== 'person', bad = rep && (rep.fake || rep.unpaid || rep.unsafe);
+  const pay = j.wage ? Number(j.wage).toLocaleString('en-GB') + ' AFN ' + (unit === 'hour' ? 'an hour' : unit === 'job' ? 'for the job' : unit === 'month' ? 'a month' : 'a day') : 'Pay by phone';
+  const st = j.status !== 'open' ? ['', { filled: 'Filled', removed: 'Removed' }[j.status] || j.status] : j.held ? [j.hold_reason === 'money_words' || j.hold_reason === 'reports' ? 'bad' : 'warn', j.hold_reason === 'paused' ? 'Paused by the employer' : 'Hidden'] : bad ? ['bad', 'Reported'] : !j.verified ? ['warn', 'Not checked'] : !stillValid(j) ? ['', 'No longer showing'] : ['ok', 'Live'];
+  const note = j.held && j.hold_reason === 'money_words' ? 'Mentions fees, deposits, visas or work abroad. Check before showing it.' : j.held && j.hold_reason === 'reports' ? 'Several people reported it as scam or unsafe.' : j.held && SIDE_EN[j.hold_reason] ? SIDE_EN[j.hold_reason].replace(/^[^A-Za-z]+/, '').replace(/^Hidden: /, '').replace(/^./, c => c.toUpperCase()) : !j.held && j.check_words && j.status === 'open' ? 'Mentions commission, passport, advance, deposit or fees. Take a quick look.' : null;
+  const facts = [placeLabel(j, true) + (j.landmark ? ', ' + j.landmark : ''), WHEN_EN[j.when_day] || 'Today', j.start_time ? 'starts ' + timeLabel(j.start_time, 'en') : null, j.hours ? j.hours + ' h' : null].filter(Boolean);
+  const small = [bad ? [rep.fake ? rep.fake + ' scam' : null, rep.unpaid ? rep.unpaid + ' unpaid' : null, rep.unsafe ? rep.unsafe + ' unsafe' : null].filter(Boolean).join(', ') + ' reported' : null, j.outcome ? OUTCOME_EN[j.outcome] || j.outcome : j.status === 'open' && Date.now() - new Date(j.created_at).getTime() > 2 * 864e5 ? 'Asked, no answer yet' : null, j.auto_removed ? 'Taken down by Kara: ' + j.auto_removed : null,
+    j.status === 'open' ? (j.calls_closed ? 'Number closed' : j.contact_mode === 'choose' ? 'Number hidden' : 'Up to 5 calls') : null, views + (views === 1 ? ' view' : ' views'), j.contact_pref && j.contact_pref !== 'both' ? (j.contact_pref === 'call' ? 'Calls only' : 'WhatsApp only') : null, j.team_msg_at ? 'Messaged ' + enAgo(j.team_msg_at) : null, j.no_msg ? 'No WhatsApp messages' : null, (j.times_shown || 1) > 1 ? 'Shown again ' + ((j.times_shown || 1) - 1) + '×' : null, isBlocked ? 'Number blocked' : null, admin.role === 'owner' && j.ad_code ? 'Ad ' + j.ad_code : null].filter(Boolean);
+  return h('article', { class: 'dk-card' + (st[0] ? ' ' + st[0] : ''), 'data-job-no': j.job_no },
+    h('div', { class: 'dk-top' }, h('span', { class: 'dk-ic', 'aria-hidden': 'true' }, tr.icon), h('div', null, h('h3', null, tr.en, j.trade === 'other' && j.other_work ? h('span', null, ': ', h('bdi', null, j.other_work)) : null, (j.workers_needed || 1) > 1 ? ' × ' + j.workers_needed : ''), h('p', null, '#' + (j.job_no || '?') + ' · ' + enAgo(j.created_at))), h('span', { class: 'dk-state' }, st[1])),
+    h('p', { class: 'dk-facts' }, h('b', null, pay), h('span', { dir: 'auto' }, facts.join(' · '))),
+    note ? h('p', { class: 'dk-note' }, note) : null, j.details ? h('p', { class: 'dk-text', dir: 'auto' }, j.details) : null,
+    h('p', { class: 'dk-who' }, h('bdi', null, j.employer_name || 'No name'), isBiz ? ' · ' + (j.employer_type === 'shop' ? 'Shop' : 'Company') : '', isBiz && j.company_name ? frag(': ', h('bdi', null, j.company_name)) : null, isBiz && j.company_verified ? ' ✓' : '', h('bdi', { class: 'dk-tel' }, displayPhone(j.employer_phone, 'en'))),
+    h('p', { class: 'dk-small' }, small.join(' · ')),
+    h('div', { class: 'dk-acts' }, callLink(j.employer_phone, 'Call', 'btn-s'), !j.verified ? actionBtn(j.held ? 'Check and show' : 'Mark checked', () => {
         const others = admin.jobs.filter(x => x !== j && x.employer_phone === j.employer_phone && x.held);
         others.forEach(x => { x.held = false; });
         adminUpdateJob(j, { verified: true, held: false }, j.held ? 'Checked: the job is public now, and this number’s next jobs go live straight away' : 'Marked as checked');
         if (others.length) adminSave(() => store.admin.releaseHeld(j.employer_phone));
-      }) : null,
-      isBiz && !j.company_verified ? actionBtn('Verify company', () => {
+      }) : null, j.status === 'open' ? actionBtn(admin.matchFor === j.id ? 'Hide workers' : 'Find workers', () => { admin.matchFor = admin.matchFor === j.id ? null : j.id; refreshMain(); }) : null,
+      j.status === 'open' ? actionBtn('Remove', () => adminUpdateJob(j, { status: 'removed' }, 'Job removed'), 'danger') : actionBtn('Reopen', () => adminUpdateJob(j, { status: 'open', outcome: null, filled_at: null }, 'Job reopened')),
+      deskMore(j.owner_token && j.employer_phone && j.status !== 'removed' ? h('a', { class: 'btn btn-quiet', 'data-send-ml': 'job', target: '_blank', rel: 'noopener',         href: 'https://wa.me/' + j.employer_phone.replace(/^\+/, '') + '?text=' + encodeURIComponent(inFa(() => t('mlTeamMsgJob', { link: manageLink('job', j.owner_token) }))) }, 'Send manage link') : null, j.status === 'open' ? actionBtn('Mark filled', () => adminUpdateJob(j, { status: 'filled', outcome: 'team_filled', filled_at: new Date().toISOString() }, 'Marked as filled')) : null, j.status === 'open' && j.employer_phone ? h('a', { class: 'btn btn-quiet', 'data-wanted-work': '1', target: '_blank', rel: 'noopener', title: 'They are looking for work: removes the job and opens a friendly WhatsApp message with the sign-up link',
+            href: 'https://wa.me/' + j.employer_phone.replace(/^\+/, '') + '?text=' + encodeURIComponent(inFa(() => t('wantedWorkMsg'))), onclick: () => { setTimeout(() => adminUpdateJob(j, { status: 'removed' }, 'Job removed, message opened'), 300); } }, 'Wanted work') : null, j.status === 'open' ? actionBtn('Copy for WhatsApp', async () => { toast((await copyText(channelText(j))) ? 'Copied. Paste it in your WhatsApp channel.' : 'Couldn’t copy on this device.'); }) : null, isBiz && !j.company_verified ? actionBtn('Verify company', () => {
         admin.jobs.forEach(x => { if (x.employer_phone === j.employer_phone) x.company_verified = true; });
         if (!admin.verified.some(v => v.phone === j.employer_phone)) admin.verified.unshift({ phone: j.employer_phone, name: j.company_name, created_at: new Date().toISOString() });
         refreshMain();
         adminSave(() => store.admin.verifyCompany(j.employer_phone, j.company_name), 'Company verified: its future jobs show the badge');
-      }) : null,
-      j.status === 'open' ? actionBtn('Copy for WhatsApp', async () => { toast((await copyText(channelText(j))) ? 'Copied. Paste it in your WhatsApp channel.' : 'Couldn’t copy on this device.'); }) : null,
-      j.owner_token && j.employer_phone && j.status !== 'removed' ? h('a', { class: 'btn btn-quiet', 'data-send-ml': 'job', target: '_blank', rel: 'noopener',   // 8.17: only the number on the job receives it
-        href: 'https://wa.me/' + j.employer_phone.replace(/^\+/, '') + '?text=' + encodeURIComponent(inFa(() => t('mlTeamMsgJob', { link: manageLink('job', j.owner_token) }))) }, 'Send manage link') : null,
-      j.status === 'open' ? actionBtn(admin.matchFor === j.id ? 'Hide workers' : 'Find workers', () => { admin.matchFor = admin.matchFor === j.id ? null : j.id; refreshMain(); }) : null,
-      j.status === 'open' ? actionBtn('Mark filled', () => adminUpdateJob(j, { status: 'filled', outcome: 'team_filled', filled_at: new Date().toISOString() }, 'Marked as filled')) : null,
-      j.status === 'open'
-        ? frag(j.employer_phone ? h('a', { class: 'btn btn-quiet', 'data-wanted-work': '1', target: '_blank', rel: 'noopener', title: 'They are looking for work: removes the job and opens a friendly WhatsApp message with the sign-up link',
-            href: 'https://wa.me/' + j.employer_phone.replace(/^\+/, '') + '?text=' + encodeURIComponent(inFa(() => t('wantedWorkMsg'))), onclick: () => { setTimeout(() => adminUpdateJob(j, { status: 'removed' }, 'Job removed, message opened'), 300); } }, 'Wanted work') : null,
-          actionBtn('Remove', () => adminUpdateJob(j, { status: 'removed' }, 'Job removed'), 'danger'))
-        : actionBtn('Reopen', () => adminUpdateJob(j, { status: 'open', outcome: null, filled_at: null }, 'Job reopened')),
-      !isBlocked ? confirmBtn('block-' + j.id, 'Block number', 'Tap again to block', () => blockEmployer(j)) : null),
+      }) : null, !isBlocked ? confirmBtn('block-' + j.id, 'Block number', 'Tap again to block', () => blockEmployer(j)) : null)),
     admin.matchFor === j.id ? matchPanel(j) : null);
 }
 function matchPanel(j) {
@@ -6048,91 +6051,57 @@ function teamToday() {
   const byProv = {};
   nw.concat(nj).forEach(x => { const k = provName(provById(x.province || 'kabul')); byProv[k] = (byProv[k] || 0) + 1; });
   const where = Object.keys(byProv).sort((a, b) => byProv[b] - byProv[a]).map(k => k + ' ' + byProv[k]).join(' · ');
-  return h('div', { class: 'today-strip' },
-    h('div', null, h('b', null, String(nw.length)), h('span', null, 'new workers today')),
-    h('div', null, h('b', null, String(nj.length)), h('span', null, 'new jobs today')),
-    h('div', null, h('b', null, String(ans)), h('span', null, 'answers today')),
-    where ? h('p', { class: 'small muted' }, 'Where: ' + where) : null);
+  const pl = (n, a) => n + ' new ' + a + (n === 1 ? '' : 's');
+  return h('p', { class: 'dk-today' }, 'In the last 24 hours: ', h('b', null, pl(nw.length, 'worker')), ', ', h('b', null, pl(nj.length, 'job')), ' and ', h('b', null, ans + (ans === 1 ? ' answer' : ' answers')), where ? h('span', { dir: 'auto' }, where.split(' · ').slice(0, 6).join(' · ')) : null);
 }
 function adminWorkers() {
-  const raw = admin.q.trim().toLowerCase();
-  const qd = toLatin(raw).replace(/\D/g, '').replace(/^0+/, '');
-  const list = admin.workers.filter(w => !raw || (w.name || '').toLowerCase().indexOf(raw) !== -1 || (qd && (w.phone || '').replace(/\D/g, '').indexOf(qd) !== -1));
-  const photoOk = id => ((admin.photos || []).find(p => p.id === id) || {}).approved;
-  const waiting = admin.workers.filter(w => w.photo_id && !photoOk(w.photo_id)).length;
-  const shown = list.filter(w => wfMatch(w, admin.wf || 'all'));
+  const raw = admin.q.trim().toLowerCase(), qd = toLatin(raw).replace(/\D/g, '').replace(/^0+/, ''), photoOk = id => ((admin.photos || []).find(p => p.id === id) || {}).approved;
+  const list = admin.workers.filter(w => !raw || (w.name || '').toLowerCase().indexOf(raw) !== -1 || (qd && (String(w.member_no) === qd || (w.phone || '').replace(/\D/g, '').indexOf(qd) !== -1)) || (w.trades || []).some(id => (tradeById(id).en + ' ' + tradeById(id).fa).toLowerCase().indexOf(raw) !== -1) || placeLabel(w, true).toLowerCase().indexOf(raw) !== -1);
+  const shown = list.filter(w => raw || wfMatch(w, admin.wf || 'all')), max = admin.wmax || 60;
   return frag(
-    teamToday(),
-    h('div', { class: 'tabs', role: 'group', 'aria-label': 'Filter workers' },
-      [['all', 'All'], ['new', '🟢 New today'], ['noanswer', '🟡 No answer yet'], ['answered', '✅ Answered'], ['inactive', '⚪ Inactive']].map(([id, label]) =>
-        h('button', { type: 'button', 'data-wf': id, 'aria-pressed': (admin.wf || 'all') === id ? 'true' : 'false', onclick: () => { admin.wf = id; refreshMain(); } },
-          label + (id === 'all' ? '' : ' (' + admin.workers.filter(w => wfMatch(w, id)).length + ')')))),
-    field('Search by name or phone', h('input', { id: 'admin-q', type: 'search', value: admin.q, oninput: e => { admin.q = e.target.value; refreshMain('admin-q'); } }), { id: 'admin-q' }),
-    h('p', { class: 'small muted' }, shown.length + ' of ' + admin.workers.length + ' workers'),
-    waiting ? h('p', { class: 'chips' }, chip('📷 ' + waiting + (waiting === 1 ? ' work photo waits' : ' work photos wait') + ' for your check', 'warn')) : null,
-    shown.slice(0, 300).map(w => h('div', { class: 'card' },
-      h('div', null,
-        w.member_no ? h('span', { class: 'chip' }, 'No. ' + w.member_no) : null, ' ', h('b', null, w.name), ' ', h('bdi', { class: 'muted' }, displayPhone(w.phone, 'en')),
-        h('div', { class: 'chips' },
-          (w.trades || []).map(id => chip(tradeById(id).icon + ' ' + tradeById(id).en + (id === 'other' && w.other_work ? ': ' + w.other_work : ''))),
-          chip(placeLabel(w, true)),
-          w.source === 'helper' ? chip('Registered by helper') : null,
-          workerStatusChips(w),
-          w.ad_code ? chip('📣 Ad: ' + w.ad_code) : null,
-          msgChip(w), w.no_msg ? chip('🚫 No WhatsApp messages') : null,
-          w.listed ? chip('Public: employers can see', 'ok') : chip('Team only'),
-          (() => { const n = (admin.workerViews || []).filter(v => v.worker_id === w.id).length; return n ? chip('👁 ' + n + (n === 1 ? ' number view' : ' number views') + ' (14 days)', n >= 15 ? 'warn' : null) : null; })(),
-          w.active ? null : chip('Paused', 'warn'),
-          profileComplete(w) ? chip('✓ Complete profile badge (automatic)', 'ok') : chip('No badge yet: needs a short intro and a voice note'),
-          w.experience ? chip(({ lt1: 'Under 1 year', y1_3: '1–3 years', y3_10: '3–10 years', y10p: 'Over 10 years' })[w.experience] || w.experience) : null,
-          w.own_tools === true ? chip((w.trades || []).indexOf('driver') !== -1 ? 'Own vehicle' : 'Own tools') : w.own_tools === false ? chip('No own tools') : null),
-        w.intro ? h('p', { class: 'small' }, '“', h('bdi', null, w.intro), '”') : null,
-        w.photo_id ? h('div', null, photoEl(w.photo_id, 'admin-photo', store.admin.getPhoto),
-          photoOk(w.photo_id) ? chip('Photo approved: employers see it', 'ok') : chip('Photo waits for your check: no faces, no documents, only their work', 'warn')) : null,
-        h('div', { class: 'small muted' }, 'Joined ' + enAgo(w.created_at) + ', offered ' + (w.offers || 0) + (w.offers === 1 ? ' time' : ' times'))),
-      h('div', { class: 'row-actions' },
-        workerStatus(w) !== 'found' ? actionBtn('Mark: found work', () => {
-          const patch = { last_answer: 'found_elsewhere', last_answer_at: new Date().toISOString(), listed: false }; Object.assign(w, patch); refreshMain();
-          adminSave(() => store.admin.updateWorker(w.id, patch), (w.name || 'Worker') + ' marked as found work (hidden from the list)');
-        }) : null,
-        workerStatus(w) !== 'looking' ? actionBtn('Mark: still looking', () => {
-          const now = new Date().toISOString(), patch = { last_answer: 'still_looking', last_answer_at: now, last_active: now, listed: true }; Object.assign(w, patch); refreshMain();
-          adminSave(() => store.admin.updateWorker(w.id, patch), (w.name || 'Worker') + ' marked as still looking (listed again for 30 days)');
-        }) : null,
-        callLink(w.phone, 'Call', 'btn-s'),
-        actionBtn(w.active ? 'Pause' : 'Make active', () => {
-          const patch = { active: !w.active }; Object.assign(w, patch); refreshMain();
-          adminSave(() => store.admin.updateWorker(w.id, patch));
-        }),
-        w.photo_id && !photoOk(w.photo_id) ? actionBtn('Approve photo', () => {
+    h('div', { class: 'dk-tools' }, h('div', { class: 'dk-seg', role: 'group', 'aria-label': 'Filter workers' }, [['all', 'All'], ['new', 'New today'], ['noanswer', 'No answer'], ['answered', 'Answered'], ['inactive', 'Inactive']].map(([id, label]) => h('button', { type: 'button', 'data-wf': id, 'aria-pressed': !raw && (admin.wf || 'all') === id ? 'true' : 'false', onclick: () => { admin.wf = id; admin.q = ''; admin.wmax = 60; refreshMain(); } }, label, h('i', null, String(id === 'all' ? admin.workers.length : admin.workers.filter(w => wfMatch(w, id)).length))))),
+      h('input', { id: 'admin-q', type: 'search', 'aria-label': 'Search workers', placeholder: 'Search: name, phone, No., work, place', value: admin.q, oninput: e => { admin.q = e.target.value; admin.wmax = 60; refreshMain('admin-q'); } })),
+    raw ? h('p', { class: 'dk-small' }, shown.length + ' of ' + admin.workers.length + ' workers') : null,
+    h('div', { class: 'dk-list' }, shown.slice(0, max).map(w => { const n = (admin.workerViews || []).filter(v => v.worker_id === w.id).length, st = workerStatus(w), state = !w.active ? ['warn', 'Paused'] : !w.listed ? ['', 'Hidden'] : st === 'found' ? ['', 'Found work'] : st === 'inactive' ? ['', 'Inactive'] : ['ok', 'Visible'];
+      const small = [w.experience ? ({ lt1: 'Under 1 year', y1_3: '1 to 3 years', y3_10: '3 to 10 years', y10p: 'Over 10 years' })[w.experience] || w.experience : null, w.own_tools === true ? ((w.trades || []).indexOf('driver') !== -1 ? 'Own vehicle' : 'Own tools') : null, w.voice_id ? 'Voice note' : null, profileComplete(w) ? 'Complete profile' : null, n ? n + (n === 1 ? ' employer view' : ' employer views') : null, st === 'looking' ? 'Still looking' : st === 'noanswer' ? 'Asked, no answer yet' : null, w.team_msg_at ? 'Messaged ' + enAgo(w.team_msg_at) : null, w.no_msg ? 'No WhatsApp messages' : null, w.source === 'helper' ? 'Registered by a helper' : null, w.offers ? 'Offered ' + w.offers + '×' : null, admin.role === 'owner' && w.ad_code ? 'Ad ' + w.ad_code : null].filter(Boolean);
+      return h('article', { class: 'dk-card' + (state[0] === 'ok' ? '' : ' ' + state[0]), 'data-no': w.member_no },
+        h('div', { class: 'dk-top' }, h('span', { class: 'dk-ic', 'aria-hidden': 'true' }, tradeById((w.trades || [])[0]).icon), h('div', null, h('h3', null, h('bdi', null, w.name || 'No name')), h('p', null, 'No. ' + (w.member_no || '?') + ' · joined ' + enAgo(w.created_at))), h('span', { class: 'dk-state' }, state[1])),
+        h('p', { class: 'dk-facts' }, h('b', null, (w.trades || []).map(id => tradeById(id).en + (id === 'other' && w.other_work ? ': ' + w.other_work : '')).join(', ')), h('span', { dir: 'auto' }, placeLabel(w, true))),
+        w.intro ? h('p', { class: 'dk-text', dir: 'auto' }, w.intro) : null,
+        w.photo_id ? h('div', { class: 'dk-photo' }, photoEl(w.photo_id, 'admin-photo', store.admin.getPhoto), h('span', null, photoOk(w.photo_id) ? 'Photo approved' : 'Photo waits for your check: no faces, no documents, only their work')) : null,
+        h('p', { class: 'dk-who' }, h('bdi', { class: 'dk-tel' }, displayPhone(w.phone, 'en'))), small.length ? h('p', { class: 'dk-small' }, small.join(' · ')) : null,
+        h('div', { class: 'dk-acts' }, callLink(w.phone, 'Call', 'btn-s'), w.photo_id && !photoOk(w.photo_id) ? actionBtn('Approve photo', () => {
           const ph = (admin.photos = admin.photos || []).find(x => x.id === w.photo_id); if (ph) ph.approved = true; else admin.photos.push({ id: w.photo_id, approved: true }); refreshMain();
           adminSave(() => store.admin.setPhotoApproved(w.photo_id, true), 'Photo approved: employers can see it');
-        }) : null,
-        w.photo_id ? actionBtn('Remove photo', () => {
-          const id = w.photo_id; w.photo_id = null; refreshMain();
-          adminSave(() => store.admin.updateWorker(w.id, { photo_id: null }), 'Photo removed');
-        }, 'danger') : null,
-        w.intro ? actionBtn('Clear their line', () => {
-          const patch = { intro: null }; Object.assign(w, patch); refreshMain();
-          adminSave(() => store.admin.updateWorker(w.id, patch), 'Line cleared');
-        }) : null,
-        w.other_work ? actionBtn('Clear typed work', () => {
-          const patch = { other_work: null }; Object.assign(w, patch); refreshMain();
-          adminSave(() => store.admin.updateWorker(w.id, patch), 'Typed work cleared');
-        }) : null,
-        w.owner_token && w.phone ? h('a', { class: 'btn btn-quiet', 'data-send-ml': 'worker', target: '_blank', rel: 'noopener',   // 8.17
-          href: 'https://wa.me/' + w.phone.replace(/^\+/, '') + '?text=' + encodeURIComponent(inFa(() => t('mlTeamMsgWorker', { link: manageLink('worker', w.owner_token) }))) }, 'Send manage link') : null,
-        w.listed ? actionBtn('Hide from public', () => {
+        }) : null, w.listed ? actionBtn('Hide', () => {
           const patch = { listed: false }; Object.assign(w, patch); refreshMain();
           adminSave(() => store.admin.updateWorker(w.id, patch), w.name + ' is now hidden from employers');
-        }) : actionBtn('Show to employers', () => {
+        }) : actionBtn('Show', () => {
           const patch = { listed: true, last_active: new Date().toISOString() }; Object.assign(w, patch); refreshMain();
           adminSave(() => store.admin.updateWorker(w.id, patch), w.name + ' is now in the public workers list');
-        }),
-        admin.role === 'owner' && confirmBtn('del-' + w.id, 'Delete', 'Tap again to delete', () => {
+        }), deskMore(w.owner_token && w.phone ? h('a', { class: 'btn btn-quiet', 'data-send-ml': 'worker', target: '_blank', rel: 'noopener',           href: 'https://wa.me/' + w.phone.replace(/^\+/, '') + '?text=' + encodeURIComponent(inFa(() => t('mlTeamMsgWorker', { link: manageLink('worker', w.owner_token) }))) }, 'Send manage link') : null, workerStatus(w) !== 'looking' ? actionBtn('Still looking', () => {
+          const now = new Date().toISOString(), patch = { last_answer: 'still_looking', last_answer_at: now, last_active: now, listed: true }; Object.assign(w, patch); refreshMain();
+          adminSave(() => store.admin.updateWorker(w.id, patch), (w.name || 'Worker') + ' marked as still looking (listed again for 30 days)');
+        }) : null, workerStatus(w) !== 'found' ? actionBtn('Found work', () => {
+          const patch = { last_answer: 'found_elsewhere', last_answer_at: new Date().toISOString(), listed: false }; Object.assign(w, patch); refreshMain();
+          adminSave(() => store.admin.updateWorker(w.id, patch), (w.name || 'Worker') + ' marked as found work (hidden from the list)');
+        }) : null, actionBtn(w.active ? 'Pause' : 'Make active', () => {
+          const patch = { active: !w.active }; Object.assign(w, patch); refreshMain();
+          adminSave(() => store.admin.updateWorker(w.id, patch));
+        }), w.intro ? actionBtn('Clear their line', () => {
+          const patch = { intro: null }; Object.assign(w, patch); refreshMain();
+          adminSave(() => store.admin.updateWorker(w.id, patch), 'Line cleared');
+        }) : null, w.other_work ? actionBtn('Clear typed work', () => {
+          const patch = { other_work: null }; Object.assign(w, patch); refreshMain();
+          adminSave(() => store.admin.updateWorker(w.id, patch), 'Typed work cleared');
+        }) : null, w.photo_id ? actionBtn('Remove photo', () => {
+          const id = w.photo_id; w.photo_id = null; refreshMain();
+          adminSave(() => store.admin.updateWorker(w.id, { photo_id: null }), 'Photo removed');
+        }, 'danger') : null, admin.role === 'owner' && confirmBtn('del-' + w.id, 'Delete', 'Tap again to delete', () => {
           admin.workers = admin.workers.filter(x => x.id !== w.id); refreshMain();
           adminSave(() => store.admin.deleteWorker(w.id), 'Worker deleted');
-        })))));
+        })))); })),
+    shown.length > max ? h('button', { type: 'button', class: 'btn btn-quiet dk-next', onclick: () => { admin.wmax = max + 60; refreshMain(); } }, 'Show ' + Math.min(60, shown.length - max) + ' more of ' + (shown.length - max)) : null, shown.length ? null : h('p', { class: 'dk-clear' }, 'Nobody matches this.'));
 }
 function csvOf(rows, cols) {
   const esc = v => {
@@ -6401,7 +6370,7 @@ function fitHeader(force) {   // 8.26.2: measured in steps: everything, a shorte
   for (const step of [[], ['snug'], ['snug', 'nopin'], ['tight']]) { hd.classList.remove('tight', 'snug', 'nopin'); hd.classList.add(...step); if (!cut()) break; }
 }
 addEventListener('resize', () => fitHeader()); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitHeader(true));
-const formOn = () => { fitHeader(); document.body.classList.toggle('form-on', !!document.querySelector('#main form .step-nav')); const n = document.querySelector('nav.bottom'); if (n) { const me = (myWorkerToken() || myJobs().length ? 1 : 0) + '-' + meCount(); if (n.dataset.me !== undefined && n.dataset.me !== me) { const x = bottomNav(route()); x.dataset.me = me; n.replaceWith(x); } else n.dataset.me = me; } };
+const formOn = () => { fitHeader(); document.body.classList.toggle('desk-on', route() === 'admin'); document.body.classList.toggle('form-on', !!document.querySelector('#main form .step-nav')); const n = document.querySelector('nav.bottom'); if (n) { const me = (myWorkerToken() || myJobs().length ? 1 : 0) + '-' + meCount(); if (n.dataset.me !== undefined && n.dataset.me !== me) { const x = bottomNav(route()); x.dataset.me = me; n.replaceWith(x); } else n.dataset.me = me; } };
 function refreshMain(focusId) { refreshMain2(focusId); formOn(); }
 function refreshMain2(focusId) {
   const w = document.querySelector('#main > .wrap');
