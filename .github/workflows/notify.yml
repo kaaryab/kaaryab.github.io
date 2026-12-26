@@ -1,10 +1,16 @@
-# Sends Kara's notifications: every 10 minutes, day and night (silent at night in Kabul). Free on a public repository.
+# Sends Kara's notifications, day and night (silent at night in Kabul). Free on a public repository.
+# The database's own clock wakes this when a message is waiting (8.28); the schedule below is only a reserve, because GitHub often skips it.
 # Needs two secrets: SUPABASE_DB_URL (already used by «Update database») and VAPID_PRIVATE_KEY (made by kara-update.sh).
 name: Notifications
 on:
   schedule:
     - cron: '7,17,27,37,47,57 * * * *'
   workflow_dispatch:
+    inputs:
+      why:
+        description: 'test = also send the test message to profiles named «تست»'
+        required: false
+        default: test
 permissions:
   contents: read
 concurrency:
@@ -17,6 +23,7 @@ jobs:
     env:
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
       VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+      WHY: ${{ inputs.why }}
     steps:
       - uses: actions/checkout@v4
         with:
