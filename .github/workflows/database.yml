@@ -46,5 +46,20 @@ jobs:
           DB_URL="$(printf '%s' "$SUPABASE_DB_URL" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
           psql "$DB_URL" -v ON_ERROR_STOP=1 --single-transaction -q -f database/schema.sql
 
+      - name: Give the database's clock its key (only if there is one)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          CLOCK_KEY: ${{ secrets.CLOCK_KEY }}
+        run: |
+          if [ -z "$CLOCK_KEY" ]; then echo "clock: no key yet"; exit 0; fi
+          DB_URL="$(printf '%s' "$SUPABASE_DB_URL" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -q -At <<'SQL'
+          \getenv k CLOCK_KEY
+          select count(vault.update_secret(id, :'k')) as kept from vault.secrets where name = 'github_clock_key' \gset
+          select count(vault.create_secret(:'k', 'github_clock_key', 'Kara: wakes the notification sender')) as made where not exists (select 1 from vault.secrets where name = 'github_clock_key') \gset
+          update private.clock_state set fails = 0, last_status = null where id = 1;
+          select 'clock: ' || private.wake_sender();
+          SQL
+
       - name: Done
         run: echo "Database is up to date."
