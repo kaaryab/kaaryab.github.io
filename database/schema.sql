@@ -3717,7 +3717,7 @@ update public.jobs set employer_name = private.name_without_number(employer_name
 -- ===== 8.20: people who post on the wrong side, and people who disturb: found, asked, and tidied up automatically =====
 create or replace function private.seek_words(t text)   -- «I am looking for work» written in a job
 returns boolean language sql immutable as $$
-  select replace(coalesce(t, ''), '‌', ' ') ~* ('دنبال ?(ی ?)?(کار|وظیفه)(?! ?گر)|(کار|وظیفه) ?(می|مې) ?خواه[مي]|کار ?غواړم|بی ?کار ?(هستم|استم|می ?باشم|یم)|(کار|وظیفه) ?پیدا ?(کنم|شود)|به ?(کار|وظیفه)(?! ?گر) ?(نیاز|ضرورت|احتیاج)|(نیاز|ضرورت|احتیاج) ?به ?(کار|وظیفه)(?! ?گر)|استخدام ?شوم|هر ?(نوع )?کاری? ?باش[ده]'
+  select replace(coalesce(t, ''), '‌', ' ') ~* ('دنبال ?(ی ?)?(کار|وظیفه)(?! ?گر)|(کار|وظیفه) ?(می|مې) ?خواه[مي]|کار ?غواړم|بی ?کار ?(هستم|استم|می ?باشم|یم)|(کار|وظیفه) ?پیدا ?(کنم|شود)|به ?(کار|وظیفه)(?! ?گر) ?(نیاز|ضرورت|احتیاج)|(نیاز|ضرورت|احتیاج) ?به ?(کار|وظیفه)(?! ?گر)|استخدام ?شوم|هر ?(نوع )?(کار|وظیفه)[یي]?( ?ا[یي])? ?((هم|که) ?)*(باش[ده]|بود)'
     || '|i (need|want|am looking for|look for) (a |any )?(job|work)|looking for (a |any )?(job|work)|jobless');
 $$;
 create or replace function private.capital_words(t text)   -- asks the worker to bring money or become a partner: not a job
@@ -3840,6 +3840,13 @@ update public.jobs j set held = true, side_asked_at = now(), hold_reason = priva
 update public.workers set trades = private.auto_trades(trades, other_work) where 'other' = any (trades) and other_work is not null and private.auto_trades(trades, other_work) <> trades;
 
 -- ===== 8.21: notifications. A phone that said yes gets: new jobs in the worker's province and kinds of work; for employers, new matching workers and questions about their job =====
+-- 8.28: the database's own clock (the rest of it stands at the end of this file)
+create table if not exists private.clock_state (id int primary key default 1 check (id = 1), last_check timestamptz, last_wake timestamptz, req_id bigint, last_status int, fails int not null default 0);
+insert into private.clock_state (id) values (1) on conflict do nothing;
+alter table private.clock_state enable row level security; revoke all on private.clock_state from public, anon, authenticated;
+create or replace function private.clock_key() returns text language plpgsql stable security definer set search_path = public as $$   -- kept in the vault, like the email key: in no file and in no backup
+declare k text; begin execute 'select decrypted_secret from vault.decrypted_secrets where name = ''github_clock_key'' limit 1' into k; return nullif(k, ''); exception when others then return null; end; $$;
+revoke execute on function private.clock_key() from public, anon, authenticated;
 create table if not exists public.push_subs (
   id bigint generated always as identity primary key,
   endpoint text not null unique check (char_length(endpoint) between 20 and 1000 and endpoint ~ '^https://'),
@@ -3855,6 +3862,8 @@ create table if not exists public.push_subs (
   sent_day date,
   sent_today int not null default 0
 );
+alter table public.push_subs add column if not exists morning_on date;   -- 8.28
+alter table public.push_subs add column if not exists tip_at timestamptz;
 alter table public.push_subs enable row level security;
 revoke all on public.push_subs from public, anon, authenticated;
 create index if not exists push_subs_worker on public.push_subs (worker_id);
@@ -3885,7 +3894,7 @@ returns json language plpgsql security definer set search_path = public as $$
 declare s record; j record; o jsonb := '[]'::jsonb; v_hour int := extract(hour from p_now at time zone 'Asia/Kabul'); v_day date := (p_now at time zone 'Asia/Kabul')::date; n int := 0; m jsonb; v_calm boolean;
 begin
   -- 8.22.2: messages go out at any hour; from 22:00 to 6:00 Kabul time they arrive without sound
-  for s in select p.*, w.trades, w.province as wprov, w.phone as wphone, (w.active and coalesce(w.listed, true)) as wok, w.owner_token as wtoken from public.push_subs p left join public.workers w on w.id = p.worker_id order by p.last_sent_at nulls first, p.id loop
+  for s in select p.*, w.trades, w.province as wprov, w.phone as wphone, (w.active and coalesce(w.listed, true)) as wok, w.owner_token as wtoken, w.voice_id as wvoice, w.photo_id as wphoto from public.push_subs p left join public.workers w on w.id = p.worker_id order by p.last_sent_at nulls first, p.id loop
     exit when n >= p_max; m := null;
     v_calm := (s.last_sent_at is null or s.last_sent_at < p_now - interval '4 hours') and (s.sent_day is distinct from v_day or s.sent_today < 2);
     -- 1. a question about their own job
@@ -3925,8 +3934,17 @@ begin
          and not exists (select 1 from private.push_once where sub_id = s.id and kind = 'still' and ref = jobs.id::text) order by created_at desc limit 1;
       if found then insert into private.push_once (sub_id, kind, ref) values (s.id, 'still', j.id::text); m := jsonb_build_object('kind', 'still', 'trade', j.trade, 'province', coalesce(j.province, 'kabul'), 'url', '#my-job-' || j.owner_token); end if;
     end if;
+    -- 5. 8.28: good morning (8 to 11 o'clock in Kabul, once a day): what is really open near this worker; without news a small tip, every third day. It never delays a real job message
+    if m is null and v_hour between 8 and 10 and s.worker_id is not null and s.wok and s.morning_on is distinct from v_day and (s.last_sent_at is null or s.last_sent_at < p_now - interval '10 hours') then
+      select count(*) filter (where coalesce(x.province, 'kabul') = coalesce(s.wprov, 'kabul')) as near, count(*) filter (where x.created_at > p_now - interval '1 day') as fresh into j
+        from public.jobs x where x.status = 'open' and not x.held and not x.calls_closed and x.employer_phone is distinct from s.wphone and public.job_showing_until(x.shown_at, x.when_day) > p_now;
+      if j.near > 0 then m := jsonb_build_object('kind', 'morning', 'n', j.near, 'province', coalesce(s.wprov, 'kabul'), 'url', '#jobs');
+      elsif j.fresh > 0 then m := jsonb_build_object('kind', 'country', 'n', j.fresh, 'province', coalesce(s.wprov, 'kabul'), 'url', '#jobs');
+      elsif s.tip_at is null or s.tip_at < p_now - interval '70 hours' then m := jsonb_build_object('kind', 'tip', 'n', case when s.wvoice is null then 1 when s.wphoto is null then 2 else 3 end, 'province', coalesce(s.wprov, 'kabul'), 'url', '#me'); end if;
+      if m is not null then update public.push_subs set morning_on = v_day, tip_at = case when m ->> 'kind' = 'tip' then p_now else tip_at end where id = s.id; end if;
+    end if;
     if m is not null then
-      update public.push_subs set last_sent_at = p_now, sent_today = case when sent_day = v_day then sent_today + 1 else 1 end, sent_day = v_day where id = s.id;
+      if m ->> 'kind' not in ('morning', 'country', 'tip') then update public.push_subs set last_sent_at = p_now, sent_today = case when sent_day = v_day then sent_today + 1 else 1 end, sent_day = v_day where id = s.id; end if;
       o := o || jsonb_build_array(m || jsonb_build_object('quiet', v_hour >= 22 or v_hour < 6, 'id', s.id, 'endpoint', s.endpoint, 'p256dh', s.p256dh, 'auth', s.auth, 'lang', s.lang)); n := n + 1;
     end if;
   end loop;
@@ -3937,7 +3955,8 @@ returns int language plpgsql security definer set search_path = public as $$ dec
 revoke execute on function private.push_due(timestamptz, int), private.push_gone(bigint[]) from public, anon, authenticated;
 create or replace function public.team_push_count()
 returns json language sql stable security definer set search_path = public as $$
-  select case when private.is_admin() then (select json_build_object('phones', count(*), 'workers', count(worker_id), 'employers', count(employer_phone), 'today', coalesce(sum(sent_today) filter (where sent_day = (now() at time zone 'Asia/Kabul')::date), 0)) from public.push_subs) end;
+  select case when private.is_admin() then (select json_build_object('phones', count(*), 'workers', count(worker_id), 'employers', count(employer_phone), 'today', coalesce(sum(sent_today) filter (where sent_day = (now() at time zone 'Asia/Kabul')::date), 0), 'morning', count(*) filter (where morning_on = (now() at time zone 'Asia/Kabul')::date),
+    'clock', (select json_build_object('key', private.clock_key() is not null, 'check', last_check, 'wake', last_wake, 'status', last_status, 'fails', fails) from private.clock_state where id = 1)) from public.push_subs) end;
 $$;
 revoke all on function public.team_push_count() from public; grant execute on function public.team_push_count() to authenticated;
 
@@ -4095,3 +4114,51 @@ create or replace function public.full_jobs()
 returns json language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(j.id), '[]'::json) from public.jobs j where j.status = 'open' and not j.held and j.calls_closed;
 $$;
+
+-- =====================================================================
+-- Version 8.28 (26 Dec 2026): the reliable clock. Every two minutes the database looks whether a message is
+-- waiting, and only then wakes the sender on GitHub. GitHub's own schedule stays as a reserve.
+-- =====================================================================
+
+create or replace function private.push_waiting(p_now timestamptz default now())   -- asks the real rules, then takes everything back: nothing is marked as sent
+returns boolean language plpgsql security definer set search_path = public as $$
+declare r json;
+begin
+  if not exists (select 1 from public.push_subs) then return false; end if;
+  begin r := private.push_due(p_now, 1); raise exception 'only looking' using errcode = 'P8280';
+  exception when sqlstate 'P8280' then null; end;
+  return coalesce(json_array_length(r), 0) > 0;
+end; $$;
+
+create or replace function private.wake_sender(p_now timestamptz default now())
+returns text language plpgsql security definer set search_path = public as $$
+declare c record; k text; v_status int; v_req bigint;
+begin
+  select * into c from private.clock_state where id = 1 for update skip locked;
+  if not found then return 'busy'; end if;
+  update private.clock_state set last_check = p_now where id = 1;
+  if c.req_id is not null then   -- what did GitHub answer last time?
+    begin execute 'select status_code from net._http_response where id = $1' into v_status using c.req_id; exception when others then v_status := null; end;
+    if v_status is not null then
+      update private.clock_state set last_status = v_status, fails = case when v_status between 200 and 299 then 0 else fails + 1 end, req_id = null where id = 1 returning fails into c.fails;
+    end if;
+  end if;
+  if c.last_wake > p_now - interval '3 minutes' then return 'just woken'; end if;
+  if c.fails >= 5 and c.last_wake > p_now - interval '1 hour' then return 'resting'; end if;   -- GitHub says no: ask once an hour, not every two minutes
+  if not private.push_waiting(p_now) then return 'nothing waiting'; end if;
+  k := private.clock_key();
+  if k is null then return 'no key'; end if;
+  begin
+    v_req := net.http_post(url := 'https://api.github.com/repos/kaaryab/kaaryab.github.io/actions/workflows/notify.yml/dispatches', body := '{"ref":"main","inputs":{"why":"clock"}}'::jsonb,
+      headers := jsonb_build_object('Authorization', 'Bearer ' || k, 'Accept', 'application/vnd.github+json', 'X-GitHub-Api-Version', '2022-11-28', 'User-Agent', 'kara-clock', 'Content-Type', 'application/json'));
+  exception when others then return 'could not wake it'; end;
+  update private.clock_state set last_wake = p_now, req_id = v_req where id = 1;
+  return 'woken';
+end; $$;
+revoke execute on function private.push_waiting(timestamptz), private.wake_sender(timestamptz) from public, anon, authenticated;
+do $$ begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.schedule('kara-clock', '*/2 * * * *', 'select private.wake_sender()');
+    perform cron.schedule('kara-clock-tidy', '10 22 * * *', 'delete from cron.job_run_details where jobid in (select jobid from cron.job where jobname = ''kara-clock'') and start_time < now() - interval ''1 day''');
+  end if;
+end $$;
