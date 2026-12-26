@@ -1244,13 +1244,13 @@ declare
   j record;
   v_until timestamptz;
 begin
-  select id, contact_mode, job_no, status, held, hold_reason, when_day, shown_at, times_shown, created_at into j
+  select id, contact_mode, calls_closed, job_no, status, held, hold_reason, when_day, shown_at, times_shown, created_at into j
     from public.jobs where id = p_id and owner_token = p_token;
   if not found then
     return null;
   end if;
   v_until := public.job_showing_until(j.shown_at, j.when_day);
-  return json_build_object('contact_mode', j.contact_mode, 'ready', (select count(*) from public.job_ready r where r.job_id = j.id and r.answer is null), 'ready_all', (select count(*) from public.job_ready r where r.job_id = j.id), 'job_no', j.job_no, 'status', j.status, 'held', j.held, 'ask_side', j.held and coalesce(j.hold_reason, '') = 'maybe_worker',
+  return json_build_object('contact_mode', j.contact_mode, 'calls_closed', j.calls_closed, 'ready', (select count(*) from public.job_ready r where r.job_id = j.id and r.answer is null), 'ready_all', (select count(*) from public.job_ready r where r.job_id = j.id), 'job_no', j.job_no, 'status', j.status, 'held', j.held, 'ask_side', j.held and coalesce(j.hold_reason, '') = 'maybe_worker',
     'when_day', j.when_day, 'shown_at', j.shown_at, 'showing_until', v_until,
     'showing', j.status = 'open' and v_until > now(),
     'can_show_again', j.status = 'open' and v_until <= now() and j.times_shown < 10
@@ -1437,7 +1437,7 @@ revoke execute on function public.jobs_hold_new_numbers() from public, anon, aut
 
 -- With the switch off, jobs still waiting go live now, counted from now (they were never shown)
 update public.jobs set held = false, shown_at = now()
- where held and status = 'open' and coalesce(private.setting('hold_new_employers'), 'off') <> 'on';
+ where held and status = 'open' and coalesce(to_jsonb(jobs) ->> 'hold_reason', '') <> 'paused' and coalesce(private.setting('hold_new_employers'), 'off') <> 'on';   -- 8.27: a job its employer paused stays paused
 
 -- Until when a job shows: its own day, but at least min_show_days
 create or replace function public.job_showing_until(p_shown timestamptz, p_when text)
@@ -3459,13 +3459,13 @@ as $$
 declare
   j record;
 begin
-  select contact_mode, id, job_no, status, held, hold_reason, trade, other_work, area, area_other, province, when_day, workers_needed, wage, pay_unit,
+  select contact_mode, calls_closed, id, job_no, status, held, hold_reason, trade, other_work, area, area_other, province, when_day, workers_needed, wage, pay_unit,
          details, contact_pref, shown_at, created_at, times_shown
     into j from public.jobs where owner_token = p_token and p_token is not null;
   if not found then
     return null;
   end if;
-  return json_build_object('contact_mode', j.contact_mode, 'ready', (select count(*) from public.job_ready r where r.job_id = j.id and r.answer is null), 'ready_all', (select count(*) from public.job_ready r where r.job_id = j.id), 'id', j.id, 'job_no', j.job_no, 'status', j.status, 'paused', j.held and j.hold_reason = 'paused',
+  return json_build_object('contact_mode', j.contact_mode, 'calls_closed', j.calls_closed, 'ready', (select count(*) from public.job_ready r where r.job_id = j.id and r.answer is null), 'ready_all', (select count(*) from public.job_ready r where r.job_id = j.id), 'id', j.id, 'job_no', j.job_no, 'status', j.status, 'paused', j.held and j.hold_reason = 'paused',
     'held', j.held and coalesce(j.hold_reason, '') <> 'paused', 'ask_side', j.held and coalesce(j.hold_reason, '') = 'maybe_worker', 'trade', j.trade, 'other_work', j.other_work, 'area', j.area,
     'area_other', j.area_other, 'province', j.province, 'when_day', j.when_day, 'workers_needed', j.workers_needed, 'wage', j.wage,
     'pay_unit', j.pay_unit, 'details', j.details, 'contact_pref', j.contact_pref, 'shown_at', j.shown_at, 'created_at', j.created_at,
@@ -3909,7 +3909,7 @@ begin
     -- 2. a worker: new jobs of their kind in their province
     if m is null and v_calm and s.worker_id is not null and s.wok then
       select count(*) as c, (array_agg(x.trade order by x.created_at desc))[1] as trade, (array_agg(x.job_no order by x.created_at desc))[1] as job_no, max(x.created_at) as latest into j from public.jobs x
-       where x.status = 'open' and not x.held and x.created_at > greatest(s.jobs_seen_at, p_now - interval '2 days') and x.created_at < p_now - interval '3 minutes' and coalesce(x.province, 'kabul') = coalesce(s.wprov, 'kabul')
+       where x.status = 'open' and not x.held and not x.calls_closed and x.created_at > greatest(s.jobs_seen_at, p_now - interval '2 days') and x.created_at < p_now - interval '3 minutes' and coalesce(x.province, 'kabul') = coalesce(s.wprov, 'kabul')
          and x.trade <> 'other' and x.trade = any (s.trades) and x.employer_phone is distinct from s.wphone;
       if j.c > 0 then update public.push_subs set jobs_seen_at = j.latest where id = s.id; m := jsonb_build_object('kind', 'jobs', 'n', j.c, 'trade', j.trade, 'province', coalesce(s.wprov, 'kabul'), 'url', case when j.c = 1 and j.job_no is not null then '#j-' || j.job_no else '#mj' end); end if;
     end if;
@@ -4038,3 +4038,60 @@ end; $$;
 revoke all on function public.set_contact_mode(uuid, text), public.say_ready(uuid, uuid), public.my_ready(uuid), public.job_contact_ready(uuid, uuid, text), public.job_ready_list(uuid), public.answer_ready(uuid, uuid, text) from public;
 grant execute on function public.set_contact_mode(uuid, text), public.say_ready(uuid, uuid), public.my_ready(uuid), public.job_contact_ready(uuid, uuid, text), public.job_ready_list(uuid), public.answer_ready(uuid, uuid, text) to anon, authenticated;
 revoke execute on function private.ready_opens(timestamptz), private.choose_needs_bell() from public, anon, authenticated;
+
+-- =====================================================================
+-- Version 8.27 (26 Dec 2026): employers' numbers are hidden. The employer chooses among the workers;
+-- if they want calls, five different phones at most, then the number closes for good.
+-- =====================================================================
+do $$ begin
+  if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'calls_closed') then
+    alter table public.jobs add column calls_closed boolean not null default false;
+    -- once only: every job that was open before this version stays visible, but its number is closed
+    update public.jobs set held = false, hold_reason = null where status = 'open' and held and hold_reason = 'paused' and job_no in (8, 11, 12, 4, 10, 26, 18);
+    update public.jobs set calls_closed = true where status = 'open' and contact_mode = 'direct';
+  end if;
+end $$;
+alter table public.jobs alter column contact_mode set default 'choose';
+alter table public.push_subs alter column jobs_seen_at set default now() - interval '2 days';   -- a new 🔔 also hears about jobs of the last two days
+grant select (calls_closed) on public.jobs to anon, authenticated;
+
+create or replace function private.ready_opens(p timestamptz)   -- 8.27: a number never opens by itself any more, only when the employer says «call me»
+returns timestamptz language sql immutable as $$ select p + interval '10 years'; $$;
+create or replace function private.choose_needs_bell()   -- 8.27: «I choose» no longer needs the bell, so nothing falls back to open numbers
+returns void language plpgsql security definer set search_path = public as $$ begin return; end; $$;
+revoke execute on function private.ready_opens(timestamptz), private.choose_needs_bell() from public, anon, authenticated;
+
+create or replace function public.set_contact_mode(p_token uuid, p_mode text)
+returns json language plpgsql security definer set search_path = public as $$
+declare j record;
+begin
+  select id, status, calls_closed into j from public.jobs where owner_token = p_token and p_token is not null for update;
+  if not found or j.status <> 'open' then raise exception 'job_closed'; end if;
+  if p_mode not in ('direct', 'choose') then raise exception 'bad_mode'; end if;
+  if p_mode = 'direct' and (j.calls_closed or (select count(distinct coalesce(device, ip_hash)) from public.contact_reveals where job_id = j.id) >= private.job_daily_opens()) then raise exception 'calls_closed'; end if;
+  update public.jobs set contact_mode = p_mode, calls_closed = false where id = j.id;
+  return public.my_job_by_token(p_token);
+end; $$;
+
+create or replace function public.job_contact(p_job uuid, p_device text)
+returns json language plpgsql security definer set search_path = public as $$
+declare j record; v_dev text := left(nullif(p_device, ''), 64); v_ip text := public.client_ip_hash(); n int;
+begin
+  select id, employer_phone, contact_pref, contact_mode, calls_closed into j from public.jobs
+   where id = p_job and status = 'open' and not held and public.job_showing_until(shown_at, when_day) > now() for update;   -- one at a time: never a sixth
+  if not found then raise exception 'job_closed'; end if;
+  if j.contact_mode = 'choose' then raise exception 'choose_first'; end if;
+  if v_dev is not null and exists (select 1 from public.blocked_devices where device = v_dev) then raise exception 'blocked_device'; end if;
+  if j.calls_closed then raise exception 'job_full'; end if;
+  if (v_dev is not null and (select count(*) from public.contact_reveals where device = v_dev and created_at > now() - interval '1 hour') >= 40)
+     or (select count(*) from public.contact_reveals where ip_hash = v_ip and created_at > now() - interval '1 hour') >= 3000 then raise exception 'too_many_views'; end if;
+  insert into public.contact_reveals (job_id, device, ip_hash) values (p_job, v_dev, v_ip);
+  select count(distinct coalesce(device, ip_hash)) into n from public.contact_reveals where job_id = p_job;
+  if n >= private.job_daily_opens() then update public.jobs set calls_closed = true where id = p_job; end if;   -- the fifth phone still gets it, then it closes for good
+  if random() < 0.02 then delete from public.contact_reveals where created_at < now() - interval '30 days'; end if;
+  return json_build_object('phone', j.employer_phone, 'pref', j.contact_pref);
+end; $$;
+create or replace function public.full_jobs()
+returns json language sql stable security definer set search_path = public as $$
+  select coalesce(json_agg(j.id), '[]'::json) from public.jobs j where j.status = 'open' and not j.held and j.calls_closed;
+$$;
