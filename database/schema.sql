@@ -17,6 +17,13 @@ create table if not exists public.admins (
 create schema if not exists private;
 revoke all on schema private from public;
 grant usage on schema private to authenticated;
+-- 8.29.1: how long a worker without activity stays visible (6 months) and is kept (7 months). Two settings, changed in one place:
+--   update private.settings set value = '30' where key = 'worker_show_days';   update private.settings set value = '60' where key = 'worker_keep_days';
+create or replace function private.worker_show() returns interval language plpgsql stable security definer set search_path = public as $$
+begin return make_interval(days => greatest(7, (select value::int from private.settings where key = 'worker_show_days'))); exception when others then return interval '180 days'; end; $$;
+create or replace function private.worker_keep() returns interval language plpgsql stable security definer set search_path = public as $$
+begin return greatest(private.worker_show() + interval '10 days', make_interval(days => (select value::int from private.settings where key = 'worker_keep_days'))); exception when others then return interval '210 days'; end; $$;
+revoke execute on function private.worker_show(), private.worker_keep() from public, anon, authenticated;
 
 create or replace function private.is_admin()
 returns boolean
@@ -665,10 +672,10 @@ set search_path = public
 as $$
   select w.id, w.name, w.trades, w.area, w.created_at, w.last_active
     from public.workers w
-   where w.listed and w.active and w.last_active > now() - interval '30 days'
+   where w.listed and w.active and w.last_active > now() - (select private.worker_show())
      and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
      and (coalesce(p_area, '') = '' or w.area = p_area)
-   order by w.last_viewed_at asc nulls first, w.last_active desc
+   order by (w.last_active > now() - interval '30 days') desc, w.last_viewed_at asc nulls first, w.last_active desc
    limit 100;
 $$;
 revoke all on function public.list_workers(text, text) from public;
@@ -687,7 +694,7 @@ declare
   v_ip text := public.client_ip_hash();
 begin
   select id, phone into w from public.workers
-   where id = p_worker and listed and active and last_active > now() - interval '30 days';
+   where id = p_worker and listed and active and last_active > now() - (select private.worker_show());
   if not found then
     raise exception 'worker_gone';
   end if;
@@ -814,7 +821,7 @@ declare
   v_ip text := public.client_ip_hash();
 begin
   select id, phone into w from public.workers
-   where id = p_worker and listed and active and last_active > now() - interval '30 days';
+   where id = p_worker and listed and active and last_active > now() - (select private.worker_show());
   if not found then
     raise exception 'worker_gone';
   end if;
@@ -1028,7 +1035,7 @@ begin
   loop
     delete from public.workers where id in (
       select id from public.workers
-      where greatest(created_at, last_active, last_offered_at) < now() - interval '60 days'   -- 8.7: was 12 months
+      where greatest(created_at, last_active, last_offered_at) < now() - (select private.worker_keep())   -- 8.29.1: 7 months for now (was 60 days)
       limit 1000
       for update skip locked);
     get diagnostics n = row_count; n_workers := n_workers + n;
@@ -1332,10 +1339,10 @@ set search_path = public
 as $$
   select w.id, w.name, w.trades, w.area, w.created_at, w.last_active, w.other_work
     from public.workers w
-   where w.listed and w.active and w.last_active > now() - interval '30 days'
+   where w.listed and w.active and w.last_active > now() - (select private.worker_show())
      and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
      and (coalesce(p_area, '') = '' or w.area = p_area)
-   order by w.last_viewed_at asc nulls first, w.last_active desc
+   order by (w.last_active > now() - interval '30 days') desc, w.last_viewed_at asc nulls first, w.last_active desc
    limit 100;
 $$;
 revoke all on function public.list_workers(text, text) from public;
@@ -1537,7 +1544,7 @@ as $$
      and (exists (select 1 from public.jobs j where j.voice_id = n.id and j.status = 'open' and not j.held
                     and public.job_showing_until(j.shown_at, j.when_day) > now())
           or exists (select 1 from public.workers w where w.voice_id = n.id and w.listed and w.active
-                    and w.last_active > now() - interval '30 days')
+                    and w.last_active > now() - (select private.worker_show()))
           or private.is_admin());
 $$;
 revoke all on function public.get_voice_note(uuid) from public;
@@ -1582,10 +1589,10 @@ set search_path = public
 as $$
   select w.id, w.name, w.trades, w.area, w.created_at, w.last_active, w.other_work, w.voice_id
     from public.workers w
-   where w.listed and w.active and w.last_active > now() - interval '30 days'
+   where w.listed and w.active and w.last_active > now() - (select private.worker_show())
      and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
      and (coalesce(p_area, '') = '' or w.area = p_area)
-   order by w.last_viewed_at asc nulls first, w.last_active desc
+   order by (w.last_active > now() - interval '30 days') desc, w.last_viewed_at asc nulls first, w.last_active desc
    limit 100;
 $$;
 revoke all on function public.list_workers(text, text) from public;
@@ -1743,7 +1750,7 @@ as $$
     from public.work_photos p
    where p.id = p_id
      and ((p.approved and exists (select 1 from public.workers w where w.photo_id = p.id and w.listed and w.active
-                                   and w.last_active > now() - interval '30 days'))
+                                   and w.last_active > now() - (select private.worker_show())))
           or private.is_admin());
 $$;
 revoke all on function public.get_work_photo(uuid) from public;
@@ -1815,10 +1822,10 @@ as $$
          w.experience, w.intro, w.own_tools, w.kara_checked_at is not null,
          case when exists (select 1 from public.work_photos p where p.id = w.photo_id and p.approved) then w.photo_id end
     from public.workers w
-   where w.listed and w.active and w.last_active > now() - interval '30 days'
+   where w.listed and w.active and w.last_active > now() - (select private.worker_show())
      and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
      and (coalesce(p_area, '') = '' or w.area = p_area)
-   order by w.last_viewed_at asc nulls first, w.last_active desc
+   order by (w.last_active > now() - interval '30 days') desc, w.last_viewed_at asc nulls first, w.last_active desc
    limit 100;
 $$;
 revoke all on function public.list_workers(text, text) from public;
@@ -2003,11 +2010,11 @@ as $$
          case when exists (select 1 from public.work_photos p where p.id = w.photo_id and p.approved) then w.photo_id end,
          w.province, w.area_other
     from public.workers w
-   where w.listed and w.active and w.last_active > now() - interval '30 days'
+   where w.listed and w.active and w.last_active > now() - (select private.worker_show())
      and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
      and (coalesce(p_area, '') = '' or w.area = p_area)
      and (coalesce(p_province, '') = '' or w.province = p_province)
-   order by w.last_viewed_at asc nulls first, w.last_active desc
+   order by (w.last_active > now() - interval '30 days') desc, w.last_viewed_at asc nulls first, w.last_active desc
    limit 200;
 $$;
 revoke all on function public.list_workers(text, text, text) from public;
@@ -2134,7 +2141,7 @@ begin
   select bytes into before from private.media_meter where id = 1;
   -- media of workers inactive for 45 days (they left the public list after 30) and of jobs no longer showing
   update public.workers set voice_id = null, photo_id = null
-   where (voice_id is not null or photo_id is not null) and greatest(created_at, last_active) < now() - interval '45 days';
+   where (voice_id is not null or photo_id is not null) and greatest(created_at, last_active) < now() - (select private.worker_show());   -- 8.29.1: as long as the profile is visible
   update public.jobs set voice_id = null
    where voice_id is not null and (status <> 'open' or coalesce(shown_at, created_at) < now() - interval '60 days');
   -- media nobody uses any more (older than two hours, so uploads in progress are safe)
@@ -2801,7 +2808,7 @@ security definer
 set search_path = public
 as $$
   select count(*)::int from public.workers w
-   where w.listed and w.active and w.last_active > now() - interval '30 days'
+   where w.listed and w.active and w.last_active > now() - (select private.worker_show())
      and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
      and (coalesce(p_area, '') = '' or w.area = p_area)
      and (coalesce(p_province, '') = '' or w.province = p_province);
@@ -2822,11 +2829,11 @@ as $$
          case when exists (select 1 from public.work_photos p where p.id = w.photo_id and p.approved) then w.photo_id end,
          w.province, w.area_other
     from public.workers w
-   where w.listed and w.active and w.last_active > now() - interval '30 days'
+   where w.listed and w.active and w.last_active > now() - (select private.worker_show())
      and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
      and (coalesce(p_area, '') = '' or w.area = p_area)
      and (coalesce(p_province, '') = '' or w.province = p_province)
-   order by w.last_viewed_at asc nulls first, w.last_active desc, w.id
+   order by (w.last_active > now() - interval '30 days') desc, w.last_viewed_at asc nulls first, w.last_active desc, w.id
    limit least(greatest(coalesce(p_limit, 200), 1), 200) offset least(greatest(coalesce(p_offset, 0), 0), 10000);
 $$;
 revoke all on function public.list_workers(text, text, text, integer, integer) from public;
@@ -2910,7 +2917,7 @@ declare
   v_cap int := 3;
 begin
   select id, phone into w from public.workers
-   where id = p_worker and listed and active and last_active > now() - interval '30 days';
+   where id = p_worker and listed and active and last_active > now() - (select private.worker_show());
   if not found then
     raise exception 'worker_gone';
   end if;
@@ -3393,7 +3400,7 @@ security definer
 set search_path = public
 as $$
   select count(*)::int from public.workers w
-   where w.listed and w.active and w.last_active > now() - interval '30 days'
+   where w.listed and w.active and w.last_active > now() - (select private.worker_show())
      and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
      and (coalesce(p_area, '') = '' or w.area = p_area)
      and (coalesce(p_province, '') = '' or w.province = p_province)
@@ -3415,12 +3422,12 @@ as $$
          case when exists (select 1 from public.work_photos p where p.id = w.photo_id and p.approved) then w.photo_id end,
          w.province, w.area_other
     from public.workers w
-   where w.listed and w.active and w.last_active > now() - interval '30 days'
+   where w.listed and w.active and w.last_active > now() - (select private.worker_show())
      and (coalesce(p_trade, '') = '' or p_trade = any (w.trades))
      and (coalesce(p_area, '') = '' or w.area = p_area)
      and (coalesce(p_province, '') = '' or w.province = p_province)
      and private.worker_matches(w, p_trade_any[1:30], p_terms[1:60])
-   order by w.last_viewed_at asc nulls first, w.last_active desc, w.id
+   order by (w.last_active > now() - interval '30 days') desc, w.last_viewed_at asc nulls first, w.last_active desc, w.id
    limit least(greatest(coalesce(p_limit, 200), 1), 200) offset least(greatest(coalesce(p_offset, 0), 0), 10000);
 $$;
 revoke all on function public.list_workers(text, text, text, integer, integer, text[], text[]) from public;
@@ -4231,3 +4238,6 @@ begin
 end; $$;
 revoke execute on function private.team_log_it(), public.team_activity(int), public.team_people(), public.team_set(text, boolean) from public, anon;
 grant execute on function public.team_activity(int), public.team_people(), public.team_set(text, boolean) to authenticated;
+
+-- Version 8.29.1 (26 Dec 2026): the growth period
+insert into private.settings (key, value) values ('worker_show_days', '180'), ('worker_keep_days', '210') on conflict (key) do nothing;
