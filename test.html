@@ -221,7 +221,8 @@ article.job .job-pay small{color:#FFE3A1 !important;font-weight:700}.job-row .jo
 .me-bar{height:10px;border-radius:10px;background:#E1E8F5;overflow:hidden}.me-bar i{display:block;height:100%;background:#F2A900;border-radius:10px}.me-four{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.me-four span,.me-four button{font:inherit;font-size:.95rem;font-weight:700;border-radius:11px;padding:6px 10px;min-height:42px;display:flex;align-items:center;border:0;background:none;color:#14713C;text-align:start}.me-four button{background:#FFF1C9;color:#5B3F05;cursor:pointer}
 .me-more{background:var(--surface);border:1px solid var(--line-2);border-radius:18px;margin:10px 0;padding:0 14px}.me-more summary{list-style:none;cursor:pointer;font-weight:800;min-height:54px;display:flex;align-items:center;color:var(--brand)}.me-more summary::-webkit-details-marker{display:none}.me-more summary::after{content:'▾';margin-inline-start:auto}.me-more[open] summary::after{transform:rotate(180deg)}.me-more[open]{padding-bottom:14px}
 .me-foot,.me-links{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px;margin:14px 0}.me-foot button,.me-links a{background:none;border:0;font:inherit;font-weight:700;font-size:.95rem;color:var(--brand);min-height:44px;padding:0 10px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}.me-foot .red,.me-acts .red{color:#B3202F !important}
-.me-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.me-top b{font-size:1.08rem}.me-sub{margin:2px 0 8px;color:#4A5468;font-size:.9rem}.me-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.me-acts>*{border:1.5px solid #C3CEE6;border-radius:12px;background:var(--surface);color:var(--brand);font:inherit;font-weight:800;font-size:.92rem;min-height:46px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;cursor:pointer;padding:4px 6px;line-height:1.4}.me-jobs>.btn{margin:6px 0 4px}
+.me-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.me-top b{font-size:1.08rem}.me-sub{margin:2px 0 8px;color:#4A5468;font-size:.9rem}.calls-closed{background:#FFF1C9;color:#5B3F05;border-radius:12px;padding:11px 14px;font-weight:700;line-height:1.7;text-align:center;margin:8px 0 0}.cm-pick{display:grid;gap:8px}
+.me-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.me-acts>*{border:1.5px solid #C3CEE6;border-radius:12px;background:var(--surface);color:var(--brand);font:inherit;font-weight:800;font-size:.92rem;min-height:46px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;cursor:pointer;padding:4px 6px;line-height:1.4}.me-jobs>.btn{margin:6px 0 4px}
 nav.bottom a{position:relative}.nav-n{position:absolute;top:4px;inset-inline-start:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#C81E33;color:#fff;font-style:normal;font-weight:800;font-size:.75rem;line-height:20px;text-align:center}
 /* 8.25.1: the header always fits, on any phone, in any language and text size; and nothing too wide can push the bottom menu away */
 html,body{overflow-x:clip}.top-inner{min-width:0;gap:8px}.top-inner .brand{flex:0 0 auto}.top-tools{flex:1 1 0;min-width:0;justify-content:flex-end}.top-tools>*{flex:0 0 auto}.top-tools .prov-pill{flex:0 1 auto;min-width:0;overflow:hidden}.prov-pill .ico{flex:none}.prov-pill span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1036,7 +1037,7 @@ const STR = {
     botherHint: 'شماره‌اش را بنویسید. کارا آن را بررسی و بسته می‌کند. او نمی‌فهمد که شما گزارش دادید.',
     botherSend: '🚫 این شماره را ببندید',
     botherBad: 'شمارهٔ درست افغانستان بنویسید، مثلاً ۰۷۹۹ ۱۲۳ ۴۵۶',
-    nudgeQ: '👍 شماره را دیدید. می‌خواهید کارگرها خودشان به شما زنگ بزنند؟',
+    nudgeQ: '👍 شماره را دیدید. می‌خواهید کار خود را اعلان کنید تا کارگرهای آماده را ببینید؟',
     nudgePost: '📣 اعلان کار: {t}، {p} · ۲۰ ثانیه',
     nudgeLater: 'بعداً',
     limitQ: '👀 امروز ۳ شماره دیدید',
@@ -1078,7 +1079,7 @@ const STR = {
     mapLoadFail: 'نقشه باز نشد. انترنت را چک کنید.',
     tagline: 'کار نزدیک شما. رایگان و بدون واسطه.',
     iWantWork: 'دنبال کار هستید؟',
-    iWantWorkSub: 'کارها را ببینید و مستقیم زنگ بزنید',
+    iWantWorkSub: 'کارها را ببینید و بگویید: من آماده‌ام',
     iNeedWorkers: 'کارگر لازم دارید؟',
     iNeedWorkersSub: 'کارگرها را ببینید و مستقیم زنگ بزنید',
     jobsNew: '{n} کار تازه',
@@ -1226,10 +1227,11 @@ const STR = {
     seeAllJobs: 'دیدن همه کارها',
     unitPick: 'انتخاب کنید: این مزد روزانه است یا ماهانه؟', unitEx: 'مثال: روزانه ۵۰۰ · ماهانه ۱۲٬۰۰۰', payAskHigh: '{n} افغانی برای یک روز است یا برای یک ماه؟', payAskLow: '{n} افغانی برای یک ماه است یا برای یک روز؟', payIsMonth: '📅 برای یک ماه', payIsDay: '☀️ برای یک روز', roleQ: 'شما کدام هستید؟', roleWorkT: 'دنبال کار هستید؟', roleWorkS: 'مزد می‌گیرم', roleHireT: 'کارگر لازم دارید؟', roleHireS: 'مزد می‌دهم', roleHear: 'بشنوید', sideTitle: 'یک سوال، پیش از نشر', sideBody: 'این شماره یا نوشته مثل کسی است که خودش دنبال کار است. اعلان هنوز نشر نشده. شما کدام هستید؟', sideWorkOk: 'درست شد. اعلان برداشته شد؛ حالا کارها را ببینید.', sideTeam: 'تشکر. تیم کارا اول یک نگاه می‌کند، بعد اعلان نشر می‌شود.', sideLive: 'تشکر. اعلان شما نشر شد.', sideAsk: '⚠️ یک سوال دربارهٔ این اعلان: جواب بدهید تا نشر شود', rep_seeker: '👷 این شخص هم دنبال کار است', tgPick: 'اول بخش را انتخاب کنید، بعد کار را', tgN: '{n} انتخاب شد', maxTrades: 'حداکثر ۸ کار. مهم‌ترین‌ها را نگه دارید.', tg_build: 'ساختمان', tg_move: 'موتر و بار', tg_food: 'خوراک و خدمت', tg_craft: 'دکان و دوخت', tg_land: 'زمین و حیوان', tg_office: 'دفتر، درس و صحت',
     sureYes: 'بله', sureNo: 'نه، برگرد', undo: 'برگردان', hideQJ: 'این کار دیگر به شما نشان داده نشود؟', hideQW: 'این کارگر دیگر به شما نشان داده نشود؟', hideHint: 'فقط در تلفن شما پنهان می‌شود. هر وقت بخواهید می‌توانید برگردانید.', hideYes: 'بله، پنهان کن', closeQ: 'این اعلان بسته شود؟', closeHint: 'دیگر کسی آن را نمی‌بیند و زنگ نمی‌زند.', closeYes: 'بله، ببند', delJobQ: 'این اعلان حذف شود؟', delMeQ: 'ثبت نام شما حذف شود؟', delMeHint: 'نام، شماره، عکس و صدای شما پاک می‌شود و کارفرماها شما را نمی‌بینند.', delYes: 'بله، حذف کن', delPhotoQ: 'عکس کار حذف شود؟', delVoiceQ: 'پیام صوتی حذف شود؟', bellW: 'خبر کار تازه', bellWHint: 'وقتی در ولایت شما کار تازه‌ای از نوع کار شما آمد، تلفن خبر می‌دهد. حداکثر ۲ بار در روز؛ شب‌ها بی‌صدا.', bellE: 'خبر کارگر تازه', bellEHint: 'وقتی کارگر مناسب ثبت نام کرد یا دربارهٔ اعلان شما سوالی بود، تلفن خبر می‌دهد. شب‌ها بی‌صدا.', bellOn: '🔔 روشن کنید', bellIsOn: '🔔 روشن است', bellOff: 'خاموش', bellOnMsg: 'روشن شد. خبرها را از همین تلفن می‌گیرید.', bellOffMsg: 'خاموش شد.', bellNo: 'تلفن اجازه نداده است. در تنظیمات تلفن، Notifications را برای کارا روشن کنید.', bellIos: 'در آیفون، اول کارا را نصب کنید، بعد خبرها را روشن کنید.', bellInstall: 'نصب کارا',
-    rdBtn: '✋ من آماده‌ام', rdHint: 'کارفرما خودش انتخاب می‌کند. با یک لمس، پروفایل شما برایش می‌رود.', rdReg: '✋ من آماده‌ام: اول ثبت نام کنید', rdSent: '✓ پروفایل شما فرستاده شد', rdWait: 'اگر تا {t} جواب نداد، شماره باز می‌شود و خودتان زنگ می‌زنید.', rdCallMe: '👍 کارفرما گفت: به من زنگ بزنید!', rdOpened: 'کارفرما هنوز جواب نداده. حالا خودتان زنگ بزنید.', rdCalled: '📞 کارفرما خودش به شما زنگ می‌زند. تلفن را نزدیک نگه دارید.', rdNo: 'این بار نشد. کارهای دیگر را ببینید.', rdFull: 'برای این کار به اندازهٔ کافی نفر آماده است. کارهای دیگر را ببینید.', rdMany: 'امروز برای ۱۰ کار آماده شدید. فردا دوباره.', rdAfter: '✋ به کارفرما بگویید: من آماده‌ام', rdToday: 'امروز ساعت {h}', rdTomorrow: 'فردا ساعت {h}', cmQ: 'چه کسی زنگ بزند؟', cmDirect: '📞 همه مستقیم زنگ بزنند', cmDirectS: 'سریع‌تر. روزانه حداکثر {n} نفر زنگ می‌زنند.', cmChoose: '✋ اول خودم انتخاب می‌کنم', cmChooseS: 'کسی زنگ نمی‌زند. پروفایل‌ها می‌آید، شما انتخاب می‌کنید. 🔔 لازم است.', cmSaved: 'درست شد.', erTitle: '✋ {n} نفر آماده‌اند', erNone: 'هنوز کسی نگفته «من آماده‌ام». وقتی گفتند، تلفن خبر می‌دهد.', erHint: 'روی هر کدام یک دکمه بزنید. تا ۴ ساعت جواب ندهید، شماره‌تان برای آن‌ها باز می‌شود.', erCall: '📞 خودم زنگ می‌زنم', erCallMe: '👍 او به من زنگ بزند', erNo: 'نه', erSaidCallMe: '👍 به او گفتیم زنگ بزند', erSaidNo: 'گفتید نه', erBadge: '✋ {n} نفر آماده‌اند: ببینید',
+    rdBtn: '✋ من آماده‌ام', rdHint: 'شمارهٔ کارفرما پنهان است. «من آماده‌ام» را بزنید؛ پروفایل شما برایش می‌رود و او انتخاب می‌کند.', rdReg: '✋ من آماده‌ام: اول ثبت نام کنید', rdSent: '✓ پروفایل شما فرستاده شد', rdWait: 'کارفرما شما را در لیست می‌بیند. اگر شما را انتخاب کرد، خودش زنگ می‌زند یا به شما خبر می‌دهیم.', rdCallMe: '👍 کارفرما گفت: به من زنگ بزنید!', rdOpened: 'کارفرما هنوز جواب نداده. حالا خودتان زنگ بزنید.', rdCalled: '📞 کارفرما خودش به شما زنگ می‌زند. تلفن را نزدیک نگه دارید.', rdNo: 'این بار نشد. کارهای دیگر را ببینید.', rdFull: 'برای این کار به اندازهٔ کافی نفر آماده است. کارهای دیگر را ببینید.', rdMany: 'امروز برای ۱۰ کار آماده شدید. فردا دوباره.', rdAfter: '✋ به کارفرما بگویید: من آماده‌ام', rdToday: 'امروز ساعت {h}', rdTomorrow: 'فردا ساعت {h}', cmQ: 'شمارهٔ شما به کارگرها نشان داده شود؟', cmDirect: '📞 بله، نشان بده', cmDirectS: 'حداکثر {n} نفر آن را می‌بینند. بعد شماره برای همیشه بسته می‌شود.', cmChoose: '✋ نه، خودم انتخاب می‌کنم', cmChooseS: 'کسی به شما زنگ نمی‌زند. شما کارگر را انتخاب می‌کنید و خودتان زنگ می‌زنید.', cmSaved: 'درست شد.', erTitle: '✋ {n} نفر آماده‌اند', erNone: 'هنوز کسی نگفته «من آماده‌ام». وقتی گفتند، تلفن خبر می‌دهد.', erHint: 'شمارهٔ شما پنهان است. هر کس را خواستید، انتخاب کنید.', erCall: '📞 خودم زنگ می‌زنم', erCallMe: '👍 او به من زنگ بزند', erNo: 'نه', erSaidCallMe: '👍 به او گفتیم زنگ بزند', erSaidNo: 'گفتید نه', erBadge: '✋ {n} نفر آماده‌اند: ببینید',
     tapHere: 'اینجا را بزنید', cQwork: 'شما دنبال کار هستید؟', cSwork: 'شما کار می‌کنید و مزد می‌گیرید.', cYwork: 'بله، کار می‌خواهم', cQhire: 'شما کارگر لازم دارید؟', cShire: 'کسی برای شما کار می‌کند و شما مزد می‌دهید.', cYhire: 'بله، کارگر لازم دارم', hearIt: '🔊 بشنوید', voiceTg: '🔊 نام کارها را بشنوم', regH1: 'چه کار می‌کنید؟', regH2: 'نام و شمارهٔ شما', regOf: 'قدم {a} از {b}', regGo: '✓ ثبت نام', regNext: 'ادامه', regSee: 'کارفرماها نام و شمارهٔ شما را می‌بینند و زنگ می‌زنند. رایگان است.', regLater: 'حالا کارفرماها می‌توانند به شما زنگ بزنند.', strongBtn: '⭐ پروفایل خود را قوی‌تر کنید', strongSub: 'تجربه، صدا و عکس اضافه کنید: کارفرماها شما را بهتر می‌شناسند.',
     bhW: '🔔 بعد تلفن می‌پرسد: «Allow» را بزنید تا از کار تازه خبر شوید.', bhE: '🔔 بعد تلفن می‌پرسد: «Allow» را بزنید تا از کارگر آماده خبر شوید.', bellAsking: '👆 تلفن می‌پرسد: «Allow» را بزنید', bsW: 'وقتی کار تازه آمد، خبرتان کنیم؟', bsE: 'وقتی کارگر آماده بود، خبرتان کنیم؟', bsS: 'بعد تلفن می‌پرسد: «Allow» را بزنید. هر وقت خواستید، خاموشش می‌کنید.', bsY: '🔔 بله، خبرم کنید', bsN: 'حالا نه',
-    nav_me: 'صفحهٔ من', meHi: 'سلام {n} 👋', meReady: '🟢 آماده', meBusy: '⏸ مشغول', meMatch: '{n} کار مناسب', meNews: '{n} خبر تازه', meJobs: '{n} اعلان', meReadyN: '✋ {n} نفر آماده', meGo: 'صفحهٔ من ←', meOn: '🟢 آمادهٔ کار', meOff: '⏸ فعلاً مشغولم', meOnMsg: 'کارفرماها شما را می‌بینند.', meOffMsg: 'پنهان شدید. هر وقت آماده بودید، «آمادهٔ کار» را بزنید.', meOffNote: 'حالا کارفرماها شما را نمی‌بینند و خبر کار نمی‌آید.', meDays: '{d} روز دیگر یک بار «آمادهٔ کار» را بزنید تا در لیست بمانید.', meExpired: 'مدتی است نیامده‌اید و پنهان شدید. «آمادهٔ کار» را بزنید.', meNewsT: 'خبرهای من', meCallNow: '📞 زنگ بزنید', meWaitT: 'منتظر جواب تا {t}', meStrong: 'پروفایل شما', meStrongN: '{a} از ۴', meStrongAll: '✅ پروفایل شما کامل است', mExp: 'تجربه', mIntro: 'معرفی کوتاه', mVoice: 'صدا', mPhoto: 'عکس کار', meEdit: '✏️ ویرایش پروفایل', meTrades: '🔑 نوع کار، ساحه و لینک مدیریت', meJobsT: 'اعلان‌های من', mePause: '⏸ توقف', meResume: '▶ دوباره نشان بده', meEditJ: '✏️ ویرایش', meFound: '✅ پیدا شد', meDel: '🗑 حذف', meStLive: '🟢 نشان داده می‌شود', meStPause: '⏸ متوقف', meAnother: '📣 یک کار دیگر اعلان کنید', meReg: 'دنبال کار هم هستید؟ ثبت نام کنید', meHelp: '💬 پشتیبانی', meNone: 'هنوز ثبت نام نکرده‌اید', meAskQ: '⚠️ یک سوال دربارهٔ اعلان شما', someJob: 'کار',
+    nav_me: 'صفحهٔ من', meHi: 'سلام {n} 👋', meReady: '🟢 آماده', meBusy: '⏸ مشغول', meMatch: '{n} کار مناسب', meNews: '{n} خبر تازه', meJobs: '{n} اعلان', meReadyN: '✋ {n} نفر آماده', meGo: 'صفحهٔ من ←', meOn: '🟢 آمادهٔ کار', meOff: '⏸ فعلاً مشغولم', meOnMsg: 'کارفرماها شما را می‌بینند.', meOffMsg: 'پنهان شدید. هر وقت آماده بودید، «آمادهٔ کار» را بزنید.', meOffNote: 'حالا کارفرماها شما را نمی‌بینند و خبر کار نمی‌آید.', meDays: '{d} روز دیگر یک بار «آمادهٔ کار» را بزنید تا در لیست بمانید.', meExpired: 'مدتی است نیامده‌اید و پنهان شدید. «آمادهٔ کار» را بزنید.', meNewsT: 'خبرهای من', meCallNow: '📞 زنگ بزنید', meWaitT: 'منتظر انتخاب کارفرما', meStrong: 'پروفایل شما', meStrongN: '{a} از ۴', meStrongAll: '✅ پروفایل شما کامل است', mExp: 'تجربه', mIntro: 'معرفی کوتاه', mVoice: 'صدا', mPhoto: 'عکس کار', meEdit: '✏️ ویرایش پروفایل', meTrades: '🔑 نوع کار، ساحه و لینک مدیریت', meJobsT: 'اعلان‌های من', mePause: '⏸ توقف', meResume: '▶ دوباره نشان بده', meEditJ: '✏️ ویرایش', meFound: '✅ پیدا شد', meDel: '🗑 حذف', meStLive: '🟢 نشان داده می‌شود', meStPause: '⏸ متوقف', meAnother: '📣 یک کار دیگر اعلان کنید', meReg: 'دنبال کار هم هستید؟ ثبت نام کنید', meHelp: '💬 پشتیبانی', meNone: 'هنوز ثبت نام نکرده‌اید', meAskQ: '⚠️ یک سوال دربارهٔ اعلان شما', someJob: 'کار',
+    callsClosed: '📵 این کار تماس‌های زیادی گرفت. شماره بسته شد.', cmClosed: '📵 {n} نفر شمارهٔ شما را دیدند. شماره بسته شد.',
     nav_home: 'خانه',
     nav_jobs: 'کارها',
     nav_post: 'نفر لازم دارم',
@@ -1287,7 +1289,7 @@ const STR = {
     outNotYet: 'هنوز نه',
     myJobClosed: 'تشکر. اعلان بسته شد و دیگر کسی زنگ نمی‌زند.',
     postTitle: 'نفر لازم دارم',
-    postIntro: 'اعلان شما به کارگرها نشان داده می‌شود و آن‌ها مستقیم به شما زنگ می‌زنند.',
+    postIntro: 'اعلان شما به کارگرها نشان داده می‌شود. شمارهٔ شما پنهان می‌ماند، مگر خودتان بخواهید.',
     qTrade: 'چه کاری؟',
     qCount: 'چند کارگر؟',
     qArea: 'کجا؟',
@@ -1301,11 +1303,11 @@ const STR = {
     phoneHint: 'مثل ۰۷۰۰۱۲۳۴۵۶',
     qDetails: 'توضیحات',
     detailsPh: 'مثلاً: بردن خشت به منزل دوم، ساعت ۸ صبح',
-    phoneShownNote: 'شماره شما فقط وقتی نشان داده می‌شود که کارگر روی «نمایش شماره» بزند.',
+    phoneShownNote: 'شمارهٔ شما پنهان است، مگر خودتان پایین «بله» را بزنید.',
     postBtn: 'اعلان را نشر کنید',
     sending: 'در حال ارسال…',
     postedTitle: 'اعلان شما نشر شد',
-    postedBody: 'کارگرها به شما زنگ می‌زنند. وقتی کارگر کافی پیدا کردید، اعلان را در «صفحهٔ من» ببندید.',
+    postedBody: 'حالا کارگر مناسب را انتخاب کنید و خودتان زنگ بزنید. وقتی پیدا کردید، اعلان را در «صفحهٔ من» ببندید.',
     seeJobs: 'دیدن کارها',
     backHome: 'برگشت به خانه',
     postAnother: 'اعلان دیگر',
@@ -1343,7 +1345,7 @@ const STR = {
     demoCall: 'نمایشی: اینجا به {phone} زنگ زده می‌شد.',
     howTitle: 'چطور کار می‌کند',
     how1: 'کارفرما کار را اعلان می‌کند.',
-    how2: 'کارگرها اعلان را می‌بینند و زنگ می‌زنند.',
+    how2: 'کارگر مناسب را انتخاب می‌کنید و زنگ می‌زنید.',
     how3: 'خودتان سر کار و مزد توافق می‌کنید.',
     helpBtn: 'پشتیبانی',
     footerHelp: 'شماره کمک: {phone}',
@@ -1508,7 +1510,7 @@ const STR = {
     botherHint: 'شمېره یې ولیکئ. کارا یې ګوري او بندوي یې. هغه نه پوهېږي چې تاسو راپور ورکړی.',
     botherSend: '🚫 دا شمېره بنده کړئ',
     botherBad: 'سمه افغانۍ شمېره ولیکئ، لکه ۰۷۹۹ ۱۲۳ ۴۵۶',
-    nudgeQ: '👍 شمېره مو ولیده. غواړئ کارګران پخپله تاسو ته زنګ ووهي؟',
+    nudgeQ: '👍 شمېره مو ولیده. غواړئ خپل کار اعلان کړئ چې چمتو کارګر ووینئ؟',
     nudgePost: '📣 د کار اعلان: {t}، {p} · ۲۰ ثانیې',
     nudgeLater: 'وروسته',
     limitQ: '👀 نن مو ۳ شمېرې ولیدې',
@@ -1550,7 +1552,7 @@ const STR = {
     mapLoadFail: 'نقشه پرانیستل نشوه. انټرنیټ وګورئ.',
     tagline: 'ستاسو نږدې کار. وړیا او بې واسطې.',
     iWantWork: 'کار لټوئ؟',
-    iWantWorkSub: 'کارونه وګورئ او مستقیم زنګ ووهئ',
+    iWantWorkSub: 'کارونه وګورئ او ووایئ: زه چمتو یم',
     iNeedWorkers: 'کارګر ته اړتیا لرئ؟',
     iNeedWorkersSub: 'کارګران وګورئ او مستقیم زنګ ووهئ',
     jobsNew: '{n} تازه کارونه',
@@ -1698,10 +1700,11 @@ const STR = {
     seeAllJobs: 'ټول کارونه وګورئ',
     unitPick: 'وټاکئ: دا مزد ورځنی دی که میاشتنی؟', unitEx: 'بېلګه: ورځنی ۵۰۰ · میاشتنی ۱۲٬۰۰۰', payAskHigh: '{n} افغانۍ د یوې ورځې لپاره دي که د یوې میاشتې؟', payAskLow: '{n} افغانۍ د یوې میاشتې لپاره دي که د یوې ورځې؟', payIsMonth: '📅 د یوې میاشتې', payIsDay: '☀️ د یوې ورځې', roleQ: 'تاسو کوم یو یاست؟', roleWorkT: 'کار لټوئ؟', roleWorkS: 'مزد اخلم', roleHireT: 'کارګر ته اړتیا لرئ؟', roleHireS: 'مزد ورکوم', roleHear: 'واورئ', sideTitle: 'له خپرېدو مخکې یوه پوښتنه', sideBody: 'دا شمېره یا لیکنه د هغه چا په څېر ده چې پخپله کار لټوي. اعلان لا نه دی خپور شوی. تاسو کوم یو یاست؟', sideWorkOk: 'سمه شوه. اعلان لرې شو؛ اوس کارونه وګورئ.', sideTeam: 'مننه. د کارا ټیم به یې لومړی وګوري، بیا به خپور شي.', sideLive: 'مننه. ستاسو اعلان خپور شو.', sideAsk: '⚠️ د دې اعلان په اړه یوه پوښتنه: ځواب ورکړئ چې خپور شي', rep_seeker: '👷 دا کس هم کار لټوي', tgPick: 'لومړی برخه وټاکئ، بیا کار', tgN: '{n} وټاکل شول', maxTrades: 'تر ۸ کارونو پورې. تر ټولو مهم یې وساتئ.', tg_build: 'ودانۍ', tg_move: 'موټر او بار', tg_food: 'خواړه او خدمت', tg_craft: 'دوکان او ګنډل', tg_land: 'ځمکه او څاروي', tg_office: 'دفتر، درس او روغتیا',
     sureYes: 'هو', sureNo: 'نه، بېرته', undo: 'بېرته راوړئ', hideQJ: 'دا کار نور تاسو ته ونه ښودل شي؟', hideQW: 'دا کارګر نور تاسو ته ونه ښودل شي؟', hideHint: 'یوازې ستاسو په تلیفون کې پټېږي. هر وخت یې بېرته راوړلی شئ.', hideYes: 'هو، پټ یې کړئ', closeQ: 'دا اعلان وتړل شي؟', closeHint: 'نور به یې څوک نه ویني او زنګ به نه وهي.', closeYes: 'هو، وتړئ', delJobQ: 'دا اعلان ړنګ شي؟', delMeQ: 'ستاسو نوم لیکنه پاکه شي؟', delMeHint: 'ستاسو نوم، شمېره، انځور او غږ پاکېږي او کارفرمایان مو نه ویني.', delYes: 'هو، پاک یې کړئ', delPhotoQ: 'د کار انځور پاک شي؟', delVoiceQ: 'غږیز پیغام پاک شي؟', bellW: 'د نوي کار خبر', bellWHint: 'کله چې ستاسو په ولایت کې ستاسو د کار نوی اعلان راشي، تلیفون خبر درکوي. په ورځ کې تر ۲ ځلو؛ د شپې بې غږه.', bellE: 'د نوي کارګر خبر', bellEHint: 'کله چې مناسب کارګر نوم ولیکي یا ستاسو د اعلان په اړه پوښتنه وي، تلیفون خبر درکوي. د شپې بې غږه.', bellOn: '🔔 فعال یې کړئ', bellIsOn: '🔔 فعال دی', bellOff: 'بندول', bellOnMsg: 'فعال شو. خبرونه به په همدې تلیفون راځي.', bellOffMsg: 'بند شو.', bellNo: 'تلیفون اجازه نه ده ورکړې. د تلیفون په تنظیماتو کې د کارا لپاره Notifications فعال کړئ.', bellIos: 'په آیفون کې لومړی کارا نصب کړئ، بیا خبرونه فعال کړئ.', bellInstall: 'کارا نصب کړئ',
-    rdBtn: '✋ زه چمتو یم', rdHint: 'کارفرما پخپله ټاکي. په یوه لمس ستاسو پروفایل ورته ځي.', rdReg: '✋ زه چمتو یم: لومړی نوم ولیکئ', rdSent: '✓ ستاسو پروفایل ولېږل شو', rdWait: 'که تر {t} پورې ځواب ورنکړي، شمېره خلاصېږي او تاسو پخپله زنګ وهئ.', rdCallMe: '👍 کارفرما وویل: ما ته زنګ ووهئ!', rdOpened: 'کارفرما لا ځواب نه دی ورکړی. اوس پخپله زنګ ووهئ.', rdCalled: '📞 کارفرما به پخپله زنګ درووهي. تلیفون نږدې وساتئ.', rdNo: 'دا ځل ونه شو. نور کارونه وګورئ.', rdFull: 'د دې کار لپاره کافي کسان چمتو دي. نور کارونه وګورئ.', rdMany: 'نن مو ۱۰ کارونو ته «چمتو یم» وویل. سبا بیا.', rdAfter: '✋ کارفرما ته ووایئ: زه چمتو یم', rdToday: 'نن {h} بجې', rdTomorrow: 'سبا {h} بجې', cmQ: 'څوک دې زنګ ووهي؟', cmDirect: '📞 ټول دې نېغ زنګ ووهي', cmDirectS: 'چټک. په ورځ کې تر {n} کسانو زنګ وهي.', cmChoose: '✋ لومړی پخپله ټاکم', cmChooseS: 'څوک زنګ نه وهي. پروفایلونه راځي، تاسو یې ټاکئ. 🔔 ته اړتیا ده.', cmSaved: 'سمه شوه.', erTitle: '✋ {n} کسان چمتو دي', erNone: 'لا چا نه دي ویلي «زه چمتو یم». کله چې ووایي، تلیفون خبر درکوي.', erHint: 'پر هر یوه یوه تڼۍ ووهئ. که تر ۴ ساعتو ځواب ورنکړئ، ستاسو شمېره ورته خلاصېږي.', erCall: '📞 زه پخپله زنګ وهم', erCallMe: '👍 هغه دې ما ته زنګ ووهي', erNo: 'نه', erSaidCallMe: '👍 ورته مو وویل چې زنګ ووهي', erSaidNo: 'تاسو نه وویل', erBadge: '✋ {n} کسان چمتو دي: وګورئ',
+    rdBtn: '✋ زه چمتو یم', rdHint: 'د کارفرما شمېره پټه ده. «زه چمتو یم» ووهئ؛ ستاسو پروفایل ورته ځي او هغه یې ټاکي.', rdReg: '✋ زه چمتو یم: لومړی نوم ولیکئ', rdSent: '✓ ستاسو پروفایل ولېږل شو', rdWait: 'کارفرما مو په لېست کې ویني. که یې وټاکلئ، پخپله زنګ وهي یا موږ خبر درکوو.', rdCallMe: '👍 کارفرما وویل: ما ته زنګ ووهئ!', rdOpened: 'کارفرما لا ځواب نه دی ورکړی. اوس پخپله زنګ ووهئ.', rdCalled: '📞 کارفرما به پخپله زنګ درووهي. تلیفون نږدې وساتئ.', rdNo: 'دا ځل ونه شو. نور کارونه وګورئ.', rdFull: 'د دې کار لپاره کافي کسان چمتو دي. نور کارونه وګورئ.', rdMany: 'نن مو ۱۰ کارونو ته «چمتو یم» وویل. سبا بیا.', rdAfter: '✋ کارفرما ته ووایئ: زه چمتو یم', rdToday: 'نن {h} بجې', rdTomorrow: 'سبا {h} بجې', cmQ: 'ستاسو شمېره کارګرو ته وښودل شي؟', cmDirect: '📞 هو، ویې ښیئ', cmDirectS: 'ډېر تر ډېره {n} کسان یې ویني. بیا شمېره د تل لپاره تړل کېږي.', cmChoose: '✋ نه، پخپله یې ټاکم', cmChooseS: 'هېڅوک زنګ نه درته وهي. تاسو کارګر ټاکئ او پخپله زنګ وهئ.', cmSaved: 'سمه شوه.', erTitle: '✋ {n} کسان چمتو دي', erNone: 'لا چا نه دي ویلي «زه چمتو یم». کله چې ووایي، تلیفون خبر درکوي.', erHint: 'ستاسو شمېره پټه ده. هر څوک چې غواړئ، ویې ټاکئ.', erCall: '📞 زه پخپله زنګ وهم', erCallMe: '👍 هغه دې ما ته زنګ ووهي', erNo: 'نه', erSaidCallMe: '👍 ورته مو وویل چې زنګ ووهي', erSaidNo: 'تاسو نه وویل', erBadge: '✋ {n} کسان چمتو دي: وګورئ',
     tapHere: 'دلته ووهئ', cQwork: 'تاسو کار لټوئ؟', cSwork: 'تاسو کار کوئ او مزد اخلئ.', cYwork: 'هو، کار غواړم', cQhire: 'تاسو کارګر ته اړتیا لرئ؟', cShire: 'څوک ستاسو لپاره کار کوي او تاسو مزد ورکوئ.', cYhire: 'هو، کارګر غواړم', hearIt: '🔊 واورئ', voiceTg: '🔊 د کارونو نومونه واورم', regH1: 'څه کار کوئ؟', regH2: 'ستاسو نوم او شمېره', regOf: '{a} ګام له {b} څخه', regGo: '✓ نوم ولیکئ', regNext: 'دوام', regSee: 'کارفرمایان ستاسو نوم او شمېره ویني او زنګ وهي. وړیا دی.', regLater: 'اوس کارفرمایان درته زنګ وهلی شي.', strongBtn: '⭐ خپل پروفایل پیاوړی کړئ', strongSub: 'تجربه، غږ او انځور زیات کړئ: کارفرمایان مو ښه پېژني.',
     bhW: '🔔 بیا تلیفون پوښتي: «Allow» ووهئ چې د نوي کار خبر درشي.', bhE: '🔔 بیا تلیفون پوښتي: «Allow» ووهئ چې د چمتو کارګر خبر درشي.', bellAsking: '👆 تلیفون پوښتي: «Allow» ووهئ', bsW: 'کله چې نوی کار راشي، خبر درکړو؟', bsE: 'کله چې کارګر چمتو وي، خبر درکړو؟', bsS: 'بیا تلیفون پوښتي: «Allow» ووهئ. هر وخت یې بندولی شئ.', bsY: '🔔 هو، خبر راکړئ', bsN: 'اوس نه',
-    nav_me: 'زما پاڼه', meHi: 'سلام {n} 👋', meReady: '🟢 چمتو', meBusy: '⏸ بوخت', meMatch: '{n} مناسب کارونه', meNews: '{n} نوي خبرونه', meJobs: '{n} اعلانونه', meReadyN: '✋ {n} کسان چمتو', meGo: 'زما پاڼه ←', meOn: '🟢 کار ته چمتو', meOff: '⏸ اوس بوخت یم', meOnMsg: 'کارفرمایان مو ویني.', meOffMsg: 'پټ شوئ. کله چې چمتو یاست، «کار ته چمتو» ووهئ.', meOffNote: 'اوس مو کارفرمایان نه ویني او د کار خبر نه راځي.', meDays: '{d} ورځې وروسته یو ځل «کار ته چمتو» ووهئ چې په لېست کې پاتې شئ.', meExpired: 'ډېر وخت نه یاست راغلي او پټ شوئ. «کار ته چمتو» ووهئ.', meNewsT: 'زما خبرونه', meCallNow: '📞 زنګ ووهئ', meWaitT: 'تر {t} ځواب ته په تمه', meStrong: 'ستاسو پروفایل', meStrongN: '{a} له ۴ څخه', meStrongAll: '✅ ستاسو پروفایل بشپړ دی', mExp: 'تجربه', mIntro: 'لنډه پېژندنه', mVoice: 'غږ', mPhoto: 'د کار انځور', meEdit: '✏️ پروفایل سمول', meTrades: '🔑 د کار ډول، سیمه او د مدیریت لینک', meJobsT: 'زما اعلانونه', mePause: '⏸ درول', meResume: '▶ بیا یې وښیئ', meEditJ: '✏️ سمول', meFound: '✅ وموندل شو', meDel: '🗑 ړنګول', meStLive: '🟢 ښودل کېږي', meStPause: '⏸ درېدلی', meAnother: '📣 بل کار اعلان کړئ', meReg: 'پخپله هم کار لټوئ؟ نوم ولیکئ', meHelp: '💬 مرسته', meNone: 'لا مو نوم نه دی لیکلی', meAskQ: '⚠️ ستاسو د اعلان په اړه یوه پوښتنه', someJob: 'کار',
+    nav_me: 'زما پاڼه', meHi: 'سلام {n} 👋', meReady: '🟢 چمتو', meBusy: '⏸ بوخت', meMatch: '{n} مناسب کارونه', meNews: '{n} نوي خبرونه', meJobs: '{n} اعلانونه', meReadyN: '✋ {n} کسان چمتو', meGo: 'زما پاڼه ←', meOn: '🟢 کار ته چمتو', meOff: '⏸ اوس بوخت یم', meOnMsg: 'کارفرمایان مو ویني.', meOffMsg: 'پټ شوئ. کله چې چمتو یاست، «کار ته چمتو» ووهئ.', meOffNote: 'اوس مو کارفرمایان نه ویني او د کار خبر نه راځي.', meDays: '{d} ورځې وروسته یو ځل «کار ته چمتو» ووهئ چې په لېست کې پاتې شئ.', meExpired: 'ډېر وخت نه یاست راغلي او پټ شوئ. «کار ته چمتو» ووهئ.', meNewsT: 'زما خبرونه', meCallNow: '📞 زنګ ووهئ', meWaitT: 'د کارفرما انتخاب ته په تمه', meStrong: 'ستاسو پروفایل', meStrongN: '{a} له ۴ څخه', meStrongAll: '✅ ستاسو پروفایل بشپړ دی', mExp: 'تجربه', mIntro: 'لنډه پېژندنه', mVoice: 'غږ', mPhoto: 'د کار انځور', meEdit: '✏️ پروفایل سمول', meTrades: '🔑 د کار ډول، سیمه او د مدیریت لینک', meJobsT: 'زما اعلانونه', mePause: '⏸ درول', meResume: '▶ بیا یې وښیئ', meEditJ: '✏️ سمول', meFound: '✅ وموندل شو', meDel: '🗑 ړنګول', meStLive: '🟢 ښودل کېږي', meStPause: '⏸ درېدلی', meAnother: '📣 بل کار اعلان کړئ', meReg: 'پخپله هم کار لټوئ؟ نوم ولیکئ', meHelp: '💬 مرسته', meNone: 'لا مو نوم نه دی لیکلی', meAskQ: '⚠️ ستاسو د اعلان په اړه یوه پوښتنه', someJob: 'کار',
+    callsClosed: '📵 دې کار ته ډېر زنګونه راغلل. شمېره وتړل شوه.', cmClosed: '📵 {n} کسانو ستاسو شمېره ولیده. شمېره وتړل شوه.',
     nav_home: 'کور',
     nav_jobs: 'کارونه',
     nav_post: 'کسان پکار دي',
@@ -1759,7 +1762,7 @@ const STR = {
     outNotYet: 'لا نه',
     myJobClosed: 'مننه. اعلان وتړل شو او نور به څوک زنګ نه وهي.',
     postTitle: 'کسان پکار دي',
-    postIntro: 'ستاسو اعلان کارګرانو ته ښودل کېږي او هغوی مستقیم تاسو ته زنګ وهي.',
+    postIntro: 'ستاسو اعلان کارګرو ته ښودل کېږي. شمېره مو پټه پاتې کېږي، که پخپله ونه غواړئ.',
     qTrade: 'څه کار؟',
     qCount: 'څو کارګره؟',
     qArea: 'چېرته؟',
@@ -1773,11 +1776,11 @@ const STR = {
     phoneHint: 'لکه ۰۷۰۰۱۲۳۴۵۶',
     qDetails: 'نور معلومات',
     detailsPh: 'لکه: دویم پوړ ته د خښتو وړل، سهار ۸ بجې',
-    phoneShownNote: 'ستاسو شمېره یوازې هغه وخت ښکاري چې کارګر «شمېره ښکاره کړئ» کېکاږي.',
+    phoneShownNote: 'ستاسو شمېره پټه ده، که لاندې پخپله «هو» ونه وهئ.',
     postBtn: 'اعلان خپور کړئ',
     sending: 'لېږل کېږي…',
     postedTitle: 'ستاسو اعلان خپور شو',
-    postedBody: 'کارګران به تاسو ته زنګ ووهي. کله چې بس کارګران مو پیدا کړل، اعلان له کور پاڼې وتړئ.',
+    postedBody: 'اوس مناسب کارګر وټاکئ او پخپله زنګ ووهئ. کله چې مو وموند، اعلان په «زما پاڼه» کې وتړئ.',
     seeJobs: 'کارونه وګورئ',
     backHome: 'کور ته ستنېدل',
     postAnother: 'بل اعلان',
@@ -1815,7 +1818,7 @@ const STR = {
     demoCall: 'ازموینه: دلته به {phone} ته زنګ وهل کېده.',
     howTitle: 'دا څنګه کار کوي',
     how1: 'کارګمارونکی کار اعلانوي.',
-    how2: 'کارګران اعلان ګوري او زنګ وهي.',
+    how2: 'مناسب کارګر ټاکئ او زنګ وهئ.',
     how3: 'پخپله د کار او مزدورۍ پر سر جوړجاړی کوئ.',
     helpBtn: 'ملاتړ',
     footerHelp: 'د مرستې شمېره: {phone}',
@@ -1980,7 +1983,7 @@ const STR = {
     botherHint: 'Type their number. Kara checks it and blocks it. They won’t know it was you.',
     botherSend: '🚫 Block this number',
     botherBad: 'Type a valid Afghan number, e.g. 0799 123 456',
-    nudgeQ: '👍 You’ve seen a number. Want workers to call you themselves?',
+    nudgeQ: '👍 You saw the number. Post your job to see who is ready?',
     nudgePost: '📣 Post a job: {t}, {p} · 20 seconds',
     nudgeLater: 'Later',
     limitQ: '👀 You’ve seen 3 numbers today',
@@ -2022,7 +2025,7 @@ const STR = {
     mapLoadFail: "The map didn't load. Check your connection.",
     tagline: 'Work near you. Free, with no middleman.',
     iWantWork: 'Looking for work?',
-    iWantWorkSub: 'See jobs and call employers directly',
+    iWantWorkSub: 'See the jobs and say: I am ready',
     iNeedWorkers: 'Need a worker?',
     iNeedWorkersSub: 'See workers and call them directly',
     jobsNew: '{n} new jobs',
@@ -2170,10 +2173,11 @@ const STR = {
     seeAllJobs: 'See all jobs',
     unitPick: 'Choose: is this pay per day or per month?', unitEx: 'Example: 500 a day · 12,000 a month', payAskHigh: 'Is {n} AFN for one day or for one month?', payAskLow: 'Is {n} AFN for one month or for one day?', payIsMonth: '📅 For one month', payIsDay: '☀️ For one day', roleQ: 'Which one are you?', roleWorkT: 'Looking for work?', roleWorkS: 'I get paid', roleHireT: 'Need a worker?', roleHireS: 'I pay wages', roleHear: 'Listen', sideTitle: 'One question before it goes live', sideBody: 'This number or text looks like someone who is looking for work. The post is not live yet. Which one are you?', sideWorkOk: 'Done. The post was taken down; now see the jobs.', sideTeam: 'Thank you. Kara’s team takes a quick look first, then it goes live.', sideLive: 'Thank you. Your job is live.', sideAsk: '⚠️ One question about this post: answer it so it can go live', rep_seeker: '👷 This person is looking for work too', tgPick: 'Choose a group first, then the work', tgN: '{n} chosen', maxTrades: 'Up to 8 kinds of work. Keep the most important.', tg_build: 'Building', tg_move: 'Vehicles & loads', tg_food: 'Food & services', tg_craft: 'Shop & sewing', tg_land: 'Land & animals', tg_office: 'Office, teaching & health',
     sureYes: 'Yes', sureNo: 'No, go back', undo: 'Undo', hideQJ: 'Stop showing you this job?', hideQW: 'Stop showing you this worker?', hideHint: 'It is hidden only on your phone. You can bring it back any time.', hideYes: 'Yes, hide it', closeQ: 'Close this job?', closeHint: 'Nobody will see it or call you any more.', closeYes: 'Yes, close it', delJobQ: 'Delete this job?', delMeQ: 'Delete your registration?', delMeHint: 'Your name, number, photo and voice note are erased and employers no longer see you.', delYes: 'Yes, delete', delPhotoQ: 'Delete the work photo?', delVoiceQ: 'Delete the voice note?', bellW: 'New job alerts', bellWHint: 'Your phone tells you when a new job of your kind appears in your province. At most twice a day, silent at night.', bellE: 'New worker alerts', bellEHint: 'Your phone tells you when a suitable worker registers, or when there is a question about your job. Silent at night.', bellOn: '🔔 Turn on', bellIsOn: '🔔 On', bellOff: 'Turn off', bellOnMsg: 'Turned on. Alerts will come to this phone.', bellOffMsg: 'Turned off.', bellNo: 'Your phone has not allowed this. Turn on Notifications for Kara in the phone’s settings.', bellIos: 'On iPhone, install Kara first, then turn alerts on.', bellInstall: 'Install Kara',
-    rdBtn: '✋ I am ready', rdHint: 'The employer chooses. One tap sends them your profile.', rdReg: '✋ I am ready: register first', rdSent: '✓ Your profile was sent', rdWait: 'If there is no answer by {t}, the number opens and you can call.', rdCallMe: '👍 The employer says: call me!', rdOpened: 'No answer yet. You can call them yourself now.', rdCalled: '📞 The employer will call you. Keep your phone near.', rdNo: 'Not this time. Look at other jobs.', rdFull: 'Enough people are ready for this job. Look at other jobs.', rdMany: 'You said «ready» to 10 jobs today. Again tomorrow.', rdAfter: '✋ Tell the employer: I am ready', rdToday: 'today {h}', rdTomorrow: 'tomorrow {h}', cmQ: 'Who should call?', cmDirect: '📞 Everyone calls me directly', cmDirectS: 'Faster. At most {n} people a day.', cmChoose: '✋ I choose first', cmChooseS: 'Nobody calls. Profiles arrive and you choose. Needs 🔔.', cmSaved: 'Saved.', erTitle: '✋ {n} people are ready', erNone: 'Nobody has said «I am ready» yet. Your phone will tell you.', erHint: 'Tap one button for each. If you don’t answer within 4 hours, your number opens to them.', erCall: '📞 I’ll call him', erCallMe: '👍 Let him call me', erNo: 'No', erSaidCallMe: '👍 We told him to call you', erSaidNo: 'You said no', erBadge: '✋ {n} people are ready: see them',
+    rdBtn: '✋ I am ready', rdHint: 'The employer’s number is hidden. Tap “I am ready”: they see your profile and choose.', rdReg: '✋ I am ready: register first', rdSent: '✓ Your profile was sent', rdWait: 'The employer sees you in the list. If they choose you, they call you or we tell you.', rdCallMe: '👍 The employer says: call me!', rdOpened: 'No answer yet. You can call them yourself now.', rdCalled: '📞 The employer will call you. Keep your phone near.', rdNo: 'Not this time. Look at other jobs.', rdFull: 'Enough people are ready for this job. Look at other jobs.', rdMany: 'You said «ready» to 10 jobs today. Again tomorrow.', rdAfter: '✋ Tell the employer: I am ready', rdToday: 'today {h}', rdTomorrow: 'tomorrow {h}', cmQ: 'Show your number to workers?', cmDirect: '📞 Yes, show it', cmDirectS: 'At most {n} people see it. Then the number closes for good.', cmChoose: '✋ No, I choose myself', cmChooseS: 'Nobody calls you. You choose a worker and call them yourself.', cmSaved: 'Saved.', erTitle: '✋ {n} people are ready', erNone: 'Nobody has said «I am ready» yet. Your phone will tell you.', erHint: 'Your number is hidden. Choose whoever you like.', erCall: '📞 I’ll call him', erCallMe: '👍 Let him call me', erNo: 'No', erSaidCallMe: '👍 We told him to call you', erSaidNo: 'You said no', erBadge: '✋ {n} people are ready: see them',
     tapHere: 'Tap here', cQwork: 'Are you looking for work?', cSwork: 'You work and you get paid.', cYwork: 'Yes, I want work', cQhire: 'Do you need a worker?', cShire: 'Someone works for you and you pay them.', cYhire: 'Yes, I need a worker', hearIt: '🔊 Listen', voiceTg: '🔊 Say the names of the work', regH1: 'What work do you do?', regH2: 'Your name and number', regOf: 'Step {a} of {b}', regGo: '✓ Register', regNext: 'Continue', regSee: 'Employers see your name and number and call you. It is free.', regLater: 'Employers can call you now.', strongBtn: '⭐ Make your profile stronger', strongSub: 'Add experience, your voice and a photo: employers get to know you better.',
     bhW: '🔔 Then your phone asks: tap “Allow” to hear about new jobs.', bhE: '🔔 Then your phone asks: tap “Allow” to hear about ready workers.', bellAsking: '👆 Your phone is asking: tap “Allow”', bsW: 'Tell you when a new job comes?', bsE: 'Tell you when a worker is ready?', bsS: 'Then your phone asks: tap “Allow”. You can turn it off any time.', bsY: '🔔 Yes, tell me', bsN: 'Not now',
-    nav_me: 'My page', meHi: 'Hello {n} 👋', meReady: '🟢 Ready', meBusy: '⏸ Busy', meMatch: '{n} matching jobs', meNews: '{n} new', meJobs: '{n} jobs posted', meReadyN: '✋ {n} ready', meGo: 'My page →', meOn: '🟢 Ready for work', meOff: '⏸ Busy for now', meOnMsg: 'Employers can see you.', meOffMsg: 'You are hidden. Tap «Ready for work» when you are free.', meOffNote: 'Employers don’t see you now and you get no job alerts.', meDays: 'In {d} days tap «Ready for work» once to stay on the list.', meExpired: 'You haven’t been here for a while, so you were hidden. Tap «Ready for work».', meNewsT: 'My news', meCallNow: '📞 Call now', meWaitT: 'Waiting for an answer until {t}', meStrong: 'Your profile', meStrongN: '{a} of 4', meStrongAll: '✅ Your profile is complete', mExp: 'Experience', mIntro: 'Short intro', mVoice: 'Voice note', mPhoto: 'Work photo', meEdit: '✏️ Edit profile', meTrades: '🔑 Kind of work, area and manage link', meJobsT: 'My job posts', mePause: '⏸ Pause', meResume: '▶ Show again', meEditJ: '✏️ Edit', meFound: '✅ Found', meDel: '🗑 Delete', meStLive: '🟢 Showing', meStPause: '⏸ Paused', meAnother: '📣 Post another job', meReg: 'Looking for work too? Register', meHelp: '💬 Support', meNone: 'You haven’t registered yet', meAskQ: '⚠️ A question about your job post', someJob: 'Job',
+    nav_me: 'My page', meHi: 'Hello {n} 👋', meReady: '🟢 Ready', meBusy: '⏸ Busy', meMatch: '{n} matching jobs', meNews: '{n} new', meJobs: '{n} jobs posted', meReadyN: '✋ {n} ready', meGo: 'My page →', meOn: '🟢 Ready for work', meOff: '⏸ Busy for now', meOnMsg: 'Employers can see you.', meOffMsg: 'You are hidden. Tap «Ready for work» when you are free.', meOffNote: 'Employers don’t see you now and you get no job alerts.', meDays: 'In {d} days tap «Ready for work» once to stay on the list.', meExpired: 'You haven’t been here for a while, so you were hidden. Tap «Ready for work».', meNewsT: 'My news', meCallNow: '📞 Call now', meWaitT: 'Waiting for the employer to choose', meStrong: 'Your profile', meStrongN: '{a} of 4', meStrongAll: '✅ Your profile is complete', mExp: 'Experience', mIntro: 'Short intro', mVoice: 'Voice note', mPhoto: 'Work photo', meEdit: '✏️ Edit profile', meTrades: '🔑 Kind of work, area and manage link', meJobsT: 'My job posts', mePause: '⏸ Pause', meResume: '▶ Show again', meEditJ: '✏️ Edit', meFound: '✅ Found', meDel: '🗑 Delete', meStLive: '🟢 Showing', meStPause: '⏸ Paused', meAnother: '📣 Post another job', meReg: 'Looking for work too? Register', meHelp: '💬 Support', meNone: 'You haven’t registered yet', meAskQ: '⚠️ A question about your job post', someJob: 'Job',
+    callsClosed: '📵 This job received many calls. The number is closed.', cmClosed: '📵 {n} people saw your number. It is closed now.',
     nav_home: 'Home',
     nav_jobs: 'Jobs',
     nav_post: 'I need people',
@@ -2231,7 +2235,7 @@ const STR = {
     outNotYet: 'Not yet',
     myJobClosed: 'Thank you. The job is closed, so calls will stop.',
     postTitle: 'I need people',
-    postIntro: 'Workers will see your job and call you directly.',
+    postIntro: 'Workers see your job. Your number stays hidden unless you want to show it.',
     qTrade: 'What work?',
     qCount: 'How many workers?',
     qArea: 'Where?',
@@ -2245,11 +2249,11 @@ const STR = {
     phoneHint: 'Like 0700123456',
     qDetails: 'Details',
     detailsPh: 'Example: carry bricks to the second floor, 8 am',
-    phoneShownNote: 'Your number only shows when a worker taps “Show number”.',
+    phoneShownNote: 'Your number is hidden unless you tap “Yes” below.',
     postBtn: 'Post job',
     sending: 'Sending…',
     postedTitle: 'Your job is posted',
-    postedBody: 'Workers will call you. When you have enough workers, close the job on «My page».',
+    postedBody: 'Now choose a suitable worker and call them. When you have found someone, close the job on «My page».',
     seeJobs: 'See jobs',
     backHome: 'Back to home',
     postAnother: 'Post another job',
@@ -2287,7 +2291,7 @@ const STR = {
     demoCall: 'Demo: this would call {phone}.',
     howTitle: 'How it works',
     how1: 'An employer posts a job.',
-    how2: 'Workers see it and call.',
+    how2: 'You choose a suitable worker and call.',
     how3: 'You agree on the work and pay together.',
     helpBtn: 'Support',
     footerHelp: 'Help number: {phone}',
@@ -2715,7 +2719,7 @@ function bellNudge() {   // people who registered before: one friendly question 
   push.nudged = true;
   setTimeout(() => { if (state.sheet || route() !== 'home' || document.querySelector('.fu-sheet-wrap') || typingIn(document.getElementById('main'))) { push.nudged = false; return; } ls.set('kara-bell-ask', Date.now()); ls.set('kara-bell-n', ls.get('kara-bell-n', 0) + 1); state.sheet = { type: 'bell', w, j }; refreshMain(); }, 1500);
 }
-const MY_VERSION = 'app-v54'; let hiddenAt = 0;
+const MY_VERSION = 'app-v55'; let hiddenAt = 0;
 async function freshVersion() { try { const r = await fetch('sw.js?v=' + Date.now(), { cache: 'no-store' }); const m = r.ok ? (await r.text()).match(/app-v(\d+)/) : null; return !!m && +m[1] > +MY_VERSION.replace(/\D/g, ''); } catch (e) { return false; } }
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden) { hiddenAt = Date.now(); return; }
@@ -3059,8 +3063,9 @@ function demoStore() {
     async jobContact(id) {
       await wait(150);
       const d = demo.load(), j = d.jobs.find(x => x.id === id && x.status === 'open' && !x.held);
-      if (!j) throw { code: 'closed' };
-      d.views.push({ job_id: id, created_at: new Date().toISOString() }); demo.save();
+      if (!j) throw { code: 'closed' };   // demo8.27
+      if (j.contact_mode === 'choose') throw { code: 'choose_first' }; if (j.calls_closed) throw { code: 'full' };
+      d.views.push({ job_id: id, created_at: new Date().toISOString() }); j.calls = (j.calls || 0) + 1; if (j.calls >= 5) j.calls_closed = true; demo.save();
       return { phone: j.employer_phone, pref: j.contact_pref || 'both' };
     },
     async payGuide() { return []; },
@@ -3143,10 +3148,10 @@ function demoStore() {
       w.last_viewed_at = new Date().toISOString(); demo.save();
       return { phone: w.phone };
     },
-    async sayReady(id, tk) { await wait(120); const d = demo.load(), j = d.jobs.find(x => x.id === id), w = d.workers.find(x => x.owner_token === tk); if (!w) throw { code: 'not_worker' }; if (!j || j.status !== 'open') throw { code: 'closed' }; if (j.contact_mode !== 'choose') throw { code: 'direct' }; d.ready = d.ready || []; let r = d.ready.find(x => x.job_id === id && x.worker_id === w.id); if (!r) { r = { job_id: id, worker_id: w.id, at: new Date().toISOString(), opens_at: new Date(Date.now() + 4 * 36e5).toISOString(), answer: null }; d.ready.push(r); demo.save(); } return r; },
+    async sayReady(id, tk) { await wait(120); const d = demo.load(), j = d.jobs.find(x => x.id === id), w = d.workers.find(x => x.owner_token === tk); if (!w) throw { code: 'not_worker' }; if (!j || j.status !== 'open') throw { code: 'closed' }; if (j.contact_mode !== 'choose' || j.calls_closed) throw { code: 'direct' }; d.ready = d.ready || []; let r = d.ready.find(x => x.job_id === id && x.worker_id === w.id); if (!r) { r = { job_id: id, worker_id: w.id, at: new Date().toISOString(), opens_at: new Date(Date.now() + 3650 * 864e5).toISOString(), answer: null }; d.ready.push(r); demo.save(); } return r; },
     async myReady(tk) { await wait(60); const d = demo.load(), w = d.workers.find(x => x.owner_token === tk); return w ? (d.ready || []).filter(r => r.worker_id === w.id) : []; },
     async jobContactReady(id, tk) { await wait(120); const d = demo.load(), w = d.workers.find(x => x.owner_token === tk), r = w && (d.ready || []).find(x => x.job_id === id && x.worker_id === w.id); if (!r || !(r.answer === 'call_me' || (!r.answer && new Date(r.opens_at) <= new Date()))) throw { code: 'wait_answer' }; const j = d.jobs.find(x => x.id === id); return { phone: j.employer_phone, pref: 'both' }; },
-    async setContactMode(tk, m) { await wait(80); const j = demo.load().jobs.find(x => x.owner_token === tk); j.contact_mode = m; demo.save(); return this.myJobByToken(tk); },
+    async setContactMode(tk, m) { await wait(80); const j = demo.load().jobs.find(x => x.owner_token === tk); if (m === 'direct' && j.calls_closed) throw { code: 'calls_closed' }; j.contact_mode = m; j.calls_closed = false; demo.save(); return this.myJobByToken(tk); },
     async jobReadyList(tk) { await wait(80); const d = demo.load(), j = d.jobs.find(x => x.owner_token === tk); return j ? (d.ready || []).filter(r => r.job_id === j.id).map(r => { const w = Object.assign({}, d.workers.find(x => x.id === r.worker_id)); delete w.phone; delete w.owner_token; return Object.assign(w, { answer: r.answer, at: r.at }); }) : []; },
     async answerReady(tk, wid, a) { await wait(80); const d = demo.load(), j = d.jobs.find(x => x.owner_token === tk), r = (d.ready || []).find(x => x.job_id === j.id && x.worker_id === wid); r.answer = a; demo.save(); return { answer: a, phone: a === 'called' ? d.workers.find(w => w.id === wid).phone : null }; },
     async savePush(o) { await wait(50); (window.__saved = window.__saved || []).push(o); return { on: true }; }, async dropPush() { window.__dropped = true; return true; },
@@ -3167,7 +3172,7 @@ function demoStore() {
       if (!j) return null;
       const until = new Date(j.shown_at || j.created_at).getTime() + showWindowHours(j.when_day) * 3600000, paused = !!j.held && j.hold_reason === 'paused';
       const rdy = (demo.load().ready || []).filter(r => r.job_id === j.id);
-      return { contact_mode: j.contact_mode || 'direct', ready: rdy.filter(r => !r.answer).length, ready_all: rdy.length, id: j.id, job_no: j.job_no, status: j.status, paused, held: !!j.held && !paused, ask_side: !!j.held && j.hold_reason === 'maybe_worker', trade: j.trade, other_work: j.other_work || null, area: j.area, area_other: j.area_other || null,
+      return { contact_mode: j.contact_mode || 'direct', calls_closed: !!j.calls_closed, ready: rdy.filter(r => !r.answer).length, ready_all: rdy.length, id: j.id, job_no: j.job_no, status: j.status, paused, held: !!j.held && !paused, ask_side: !!j.held && j.hold_reason === 'maybe_worker', trade: j.trade, other_work: j.other_work || null, area: j.area, area_other: j.area_other || null,
         province: j.province || 'kabul', when_day: j.when_day, workers_needed: j.workers_needed || 1, wage: j.wage || null, pay_unit: j.pay_unit || 'day', details: j.details || null,
         contact_pref: j.contact_pref || 'both', shown_at: j.shown_at || j.created_at, created_at: j.created_at, showing: j.status === 'open' && !j.held && until > Date.now(),
         can_show_again: j.status === 'open' && !j.held && until <= Date.now() };
@@ -3335,7 +3340,7 @@ function liveStore() {
       if (msg.indexOf('need_job') !== -1) throw { code: 'needjob' };
       if (msg.indexOf('job_held') !== -1) throw { code: 'held' };
       if (msg.indexOf('bad_edit') !== -1) throw { code: 'badedit' };
-      { const k = ['wait_answer', 'choose_first', 'need_bell', 'too_many_ready', 'not_worker', 'own_job', 'direct_calls'].find(x => (typeof text === 'string' ? text : '').indexOf(x) !== -1); if (k) throw { code: k }; }
+      { const k = ['wait_answer', 'choose_first', 'need_bell', 'too_many_ready', 'not_worker', 'own_job', 'direct_calls', 'calls_closed'].find(x => (typeof text === 'string' ? text : '').indexOf(x) !== -1); if (k) throw { code: k }; }
       if (msg.indexOf('job_full') !== -1) throw { code: 'full' };
       if (msg.indexOf('blocked_device') !== -1) throw { code: 'blockeddev' };
       if (msg.indexOf('not_contacted') !== -1) throw { code: 'notcontacted' };
@@ -3371,7 +3376,7 @@ function liveStore() {
   }
   const since = days => encodeURIComponent(new Date(Date.now() - days * 864e5).toISOString());
   const enc = encodeURIComponent;
-  const PUBLIC_COLS = 'id,job_no,province,area_other,created_at,shown_at,voice_id,trade,other_work,workers_needed,area,when_day,wage,pay_unit,start_time,hours,landmark,employer_type,company_name,company_verified,contact_pref,contact_mode,employer_name,details,status,verified,approx_lat,approx_lng';
+  const PUBLIC_COLS = 'id,job_no,province,area_other,created_at,shown_at,voice_id,trade,other_work,workers_needed,area,when_day,wage,pay_unit,start_time,hours,landmark,employer_type,company_name,company_verified,contact_pref,contact_mode,calls_closed,employer_name,details,status,verified,approx_lat,approx_lng';
   // 8.24.1: the server never hands out more than 1,000 rows at once, so the team view asks page by page until it has them all
   const allRows = async (path, tk, max) => { const out = []; for (let off = 0; off < max; off += 1000) { const r = await call(path + '&limit=' + Math.min(1000, max - off) + '&offset=' + off, { token: tk }); if (!Array.isArray(r)) return off ? out : r; out.push(...r); if (r.length < 1000) break; } return out; };
   return {
@@ -4301,8 +4306,8 @@ async function revealNumber(job) {
     const r = await store.jobContact(job.id);
     state.revealed[job.id] = { phone: r.phone, pref: r.pref || 'both' };
   } catch (e) {
-    if (e && e.code === 'full') (state.fullSet = state.fullSet || new Set()).add(job.id);
-    toast(e && e.code === 'views' ? t('numberLimit') : e && e.code === 'closed' ? t('numberGone') : e && e.code === 'full' ? t('jobFull') : e && e.code === 'blockeddev' ? t('blockedDev') : t('errNetwork'));
+    if (e && e.code === 'full') job.calls_closed = true;
+    toast(e && e.code === 'views' ? t('numberLimit') : e && e.code === 'closed' ? t('numberGone') : e && e.code === 'full' ? t('callsClosed') : e && e.code === 'blockeddev' ? t('blockedDev') : t('errNetwork'));
     if (e && e.code === 'closed') jobsLoadedAt = 0;
     if (e && e.code === 'choose_first') { job.contact_mode = 'choose'; toast(t('rdHint')); }
   }
@@ -4330,18 +4335,16 @@ function readyActions(job) {
   if (!r) return h('div', { class: 'ready', 'data-ready': 'ask' }, h('p', null, t('rdHint')), h('button', { class: 'btn btn-ready', type: 'button', disabled: state.readySending === job.id, onclick: () => sayReady(job) }, t(tk ? 'rdBtn' : 'rdReg')));
   if (open) return h('div', { class: 'ready yes', 'data-ready': 'open' }, h('p', null, h('b', null, t(r.answer ? 'rdCallMe' : 'rdOpened'))), h('button', { class: 'btn btn-show', type: 'button', disabled: state.revealing === job.id, onclick: () => openReadyNumber(job) }, svgIcon('phone'), t('showNumber')));
   if (r.answer) return h('div', { class: 'ready', 'data-ready': r.answer }, h('p', null, h('b', null, t(r.answer === 'called' ? 'rdCalled' : 'rdNo'))));
-  return h('div', { class: 'ready', 'data-ready': 'wait' }, h('p', null, h('b', null, t('rdSent'))), h('p', null, t('rdWait', { t: opensText(r.opens_at) })));
+  return h('div', { class: 'ready', 'data-ready': 'wait' }, h('p', null, h('b', null, t('rdSent'))), h('p', null, t('rdWait')));
 }
 /* the employer: who should call, and the people who are ready */
-function modeCard(token, j, after) {
-  if (!j || (!LIVE && !window.__karaPushTest) || !pushOk() || (isIos() && !standalone())) return null;
-  if (push.key === undefined) { pushKey(); return null; } if (!push.key) return null;
-  const mode = j.contact_mode || 'direct', set = async m => {
-    if (m === mode || state.modeBusy) return; state.modeBusy = true; refreshMain();
-    try { if (m === 'choose' && !(pushOn() && (ls.get('kara-push', {}) || {}).job === token)) { const ok = await pushSave({ ask: !pushOn(), job: token }); if (!ok) { toast(t('bellNo')); state.modeBusy = false; refreshMain(); return; } } const r = await store.setContactMode(token, m); after(r); toast(t('cmSaved')); } catch (e) { toast(e && e.code === 'need_bell' ? t('bellNo') : t('errNetwork')); }
+const modeOpt = (m, on, pick, off) => h('button', { class: 'cm' + (on ? ' on' : ''), type: 'button', 'data-cm': m, 'aria-pressed': on ? 'true' : 'false', disabled: !!off, onclick: () => pick(m) }, h('b', null, t(m === 'choose' ? 'cmChoose' : 'cmDirect')), h('span', null, t(m === 'choose' ? 'cmChooseS' : 'cmDirectS', { n: num(5) })));
+function modeCard(token, j, after) {   // 8.27: hidden number by default; no bell needed
+  if (!j) return null; const mode = j.contact_mode || 'choose', set = async m => {
+    if ((m === mode && !j.calls_closed) || state.modeBusy) return; state.modeBusy = true; refreshMain();
+    try { const r = await store.setContactMode(token, m); jobsLoadedAt = 0; after(r); toast(t('cmSaved')); } catch (e) { toast(e && e.code === 'calls_closed' ? t('cmClosed', { n: num(5) }) : t('errNetwork')); }
     state.modeBusy = false; refreshMain(); };
-  const opt = (m, a, b) => h('button', { class: 'cm' + (mode === m ? ' on' : ''), type: 'button', 'data-cm': m, 'aria-pressed': mode === m ? 'true' : 'false', disabled: !!state.modeBusy, onclick: () => set(m) }, h('b', null, t(a)), h('span', null, t(b, { n: num(5 * (j.workers_needed || 1)) })));
-  return h('section', { class: 'cm-card' }, h('h2', null, t('cmQ')), opt('direct', 'cmDirect', 'cmDirectS'), opt('choose', 'cmChoose', 'cmChooseS'));
+  return h('section', { class: 'cm-card' }, h('h2', null, t('cmQ')), j.calls_closed ? h('p', { class: 'calls-closed' }, t('callsClosed')) : null, modeOpt('choose', mode === 'choose' && !j.calls_closed, set, state.modeBusy), j.calls_closed ? null : modeOpt('direct', mode === 'direct', set, state.modeBusy));
 }
 function readyList(token, j) {
   if (!j || (j.contact_mode !== 'choose' && !j.ready_all)) return null;
@@ -4357,10 +4360,9 @@ function readyList(token, j) {
 }
 function contactActions(job) {
   const rev = state.revealed[job.id];
-  if (!rev && job.contact_mode === 'choose' && !myJobs().some(m => m.id === job.id)) return readyActions(job);
-  if (!rev && state.fullSet && state.fullSet.has(job.id)) {
-    return h('div', { class: 'job-actions' }, h('button', { class: 'btn btn-show btn-full', type: 'button', disabled: true }, t('jobFullBtn')));
-  }
+  if (!rev && myJobs().some(m => m.id === job.id)) return h('div', { class: 'job-actions' }, h('a', { class: 'btn btn-show', href: '#me' }, t('meGo')));
+  if (!rev && (job.calls_closed || (job.contact_mode !== 'choose' && state.fullSet && state.fullSet.has(job.id)))) return h('div', { class: 'calls-closed', 'data-closed': '1' }, t('callsClosed'));   // 8.27
+  if (!rev && job.contact_mode === 'choose') return readyActions(job);
   if (!rev) {
     return h('div', { class: 'job-actions' },
       h('button', { class: 'btn btn-show', type: 'button', disabled: state.revealing === job.id, onclick: () => revealNumber(job) },
@@ -4683,6 +4685,7 @@ function withManage(done, token, kind) {   // puts the manage-link card right un
   const card = manageCard(kind || 'job', token);
   if (!card || !done || !done.querySelector) return done;
   const st = done.querySelector('.stack'); if (st) st.before(card); else done.append(card);
+  const pick = done.querySelector('.stack a[href^="#mw-"]'); if (pick) { pick.classList.add('wide'); card.before(pick); }   // 8.27: pick first: choosing a worker is the next step
   return done;
 }
 function finishFirst(done, bell) {   // 8.23: ⭐ and 🔔 come right under the confirmation, before the link card
@@ -4740,7 +4743,7 @@ function viewManageJob() {
       h('button', { class: 'btn btn-quiet big', type: 'button', 'data-mj': 'edit', onclick: () => { S.edit = { details: j.details || '', wage: j.wage, pay_unit: j.pay_unit || 'day', workers_needed: j.workers_needed || 1, contact_pref: j.contact_pref || 'both' }; refreshMain(); } }, '✏️ ' + t('mjEdit')),
       h('button', { class: 'btn btn-quiet big danger-text', type: 'button', 'data-mj': 'delete', disabled: !!S.busy, onclick: () => askSure(t('delJobQ'), t('delYes'), () => close('not_needed'), t('closeHint')) }, '🗑 ' + t('mjDelete'))) : h('a', { class: 'btn btn-primary', href: '#post' }, svgIcon('megaphone'), t('mjNewJob')),
     editForm,
-    open ? bellCard('employer', token) : null, open && !j.held ? modeCard(token, j, r => { if (r && r.id) { S.job = r; } }) : null, open ? manageCard('job', token) : null,
+    open ? bellCard('employer', token) : null, open && !j.held && j.trade !== 'other' ? h('a', { class: 'btn btn-primary wide', href: '#mw-' + j.id }, svgIcon('people'), t('matchWorkersBtn')) : null, open && !j.held ? modeCard(token, j, r => { if (r && r.id) { S.job = r; } }) : null, open ? manageCard('job', token) : null,
     h('a', { class: 'btn btn-quiet', href: '#me' }, t('meGo')));
 }
 function viewManageWorker() {
@@ -5066,7 +5069,7 @@ function myWorkerPanel() {
       h('div', { class: 'me-sw', role: 'group' }, h('button', { type: 'button', 'data-free': 'yes', 'aria-pressed': shown ? 'true' : 'false', onclick: () => act(() => store.updateMyWorker(mine.token, w.listed ? null : true), t('meOnMsg')) }, t('meOn')), h('button', { type: 'button', 'data-free': 'no', 'aria-pressed': shown ? 'false' : 'true', onclick: () => { if (w.listed) act(() => store.updateMyWorker(mine.token, false), t('meOffMsg')); } }, t('meOff'))),
       expired && w.listed ? h('p', { class: 'me-note' }, t('meExpired')) : !w.listed ? h('p', { class: 'me-note' }, t('meOffNote')) : days <= 7 ? h('p', { class: 'me-note' }, t('meDays', { d: num(days) })) : null,
       !ls.get('kara-safety-seen', 0) ? safetyCard(() => { ls.set('kara-safety-seen', Date.now()); refreshMain(); }) : null,
-      news.length ? h('section', { class: 'me-card' }, h('h2', null, t('meNewsT')), news.map(x => h('a', { class: 'me-row' + (x.open ? ' go' : ''), href: '#j-' + x.j.job_no }, h('b', null, tradeById(x.j.trade).icon + ' ' + tradeName(tradeById(x.j.trade)) + ' · ' + placeLabel(x.j, showProv())), x.open ? h('u', null, t('meCallNow')) : null, h('span', null, x.r.answer === 'call_me' ? t('rdCallMe') : x.open ? t('rdOpened') : x.r.answer === 'called' ? t('rdCalled') : t('meWaitT', { t: opensText(x.r.opens_at) }))))) : null,
+      news.length ? h('section', { class: 'me-card' }, h('h2', null, t('meNewsT')), news.map(x => h('a', { class: 'me-row' + (x.open ? ' go' : ''), href: '#j-' + x.j.job_no }, h('b', null, tradeById(x.j.trade).icon + ' ' + tradeName(tradeById(x.j.trade)) + ' · ' + placeLabel(x.j, showProv())), x.open ? h('u', null, t('meCallNow')) : null, h('span', null, x.r.answer === 'call_me' ? t('rdCallMe') : x.open ? t('rdOpened') : x.r.answer === 'called' ? t('rdCalled') : t('meWaitT'))))) : null,
       fuDue ? h('div', { class: 'fu-card' }, h('p', { class: 'fu-q' }, t('fuWorkerQ')), h('div', { class: 'fu-actions' }, [['found_here', 'fuYesHere', 'btn-primary'], ['found_elsewhere', 'fuYesElse', 'btn-quiet'], ['still_looking', 'fuStill', 'btn-quiet']].map(([a, k, c]) => h('button', { class: 'btn ' + c, type: 'button', 'data-fu': a, onclick: () => answerFu(a) }, t(k))))) : null,
       w.listed || w.active ? matchJobsLink(w) : null,
       w.active ? bellCard('worker', mine.token) : null,
@@ -5167,7 +5170,7 @@ function viewPost() {
       h('a', { class: 'btn btn-quiet', href: '#workers' }, t('workersTitle')),
       h('a', { class: 'btn btn-quiet', href: '#jobs' }, t('seeJobs')),
       h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => { state.post = freshPost(); state.postDone = false; state.postedCode = null; state.postedHeld = false; setHashQuietly('#post'); refreshMain(); window.scrollTo(0, 0); } }, t('postAnother'))
-    ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null), state.postedToken), state.postedHeld ? null : bellCard('employer', state.postedToken), state.postedHeld ? null : modeCard(state.postedToken, state.postedMode || (state.postedMode = { contact_mode: 'direct', workers_needed: (state.post && state.post.count) || 1 }), r => { state.postedMode = r; jobsLoadedAt = 0; }), pausedNote);   // 8.17.3: manage link right under «done»
+    ], 'posted_done', state.postedCode ? t('jobCode', { n: num(state.postedCode) }) : null, null), state.postedToken), state.postedHeld ? null : bellCard('employer', state.postedToken), pausedNote);   // 8.17.3: manage link right under «done»
   }
   const p = state.post, e = state.postErrors, hints = payHints(p), step = p.step || 1;
   if (step === 1 && !p.roleOk && !roleFresh('hire')) {   // 8.20: one tap on a picture, only the first time
@@ -5221,7 +5224,8 @@ function viewPost() {
       state.payAsk ? h('div', { class: 'note pay-ask', role: 'alert' }, h('p', null, h('b', null, t(state.payAsk.high ? 'payAskHigh' : 'payAskLow', { n: num(state.payAsk.n) }))), ['month', 'day'].map(u => h('button', { class: 'btn btn-quiet wide', type: 'button', 'data-payis': u, onclick: () => { p.unit = u; p.payOk = u + state.payAsk.n; state.payAsk = null; state.postErrors = {}; refreshMain(); } }, t(u === 'month' ? 'payIsMonth' : 'payIsDay')))) : null,
       field(t('qName'), h('input', { id: 'p-name', type: 'text', autocomplete: 'name', maxlength: 60, value: p.name, oninput: ev => { p.name = ev.target.value; } }), { id: 'p-name', optional: true }),
       field(t('qPhone'), h('input', { id: 'p-phone', type: 'tel', dir: 'ltr', inputmode: 'tel', autocomplete: 'tel', maxlength: 16, placeholder: lang === 'en' ? '07XX XXX XXX' : '۰۷۰۰ ۱۲۳ ۴۵۶', value: p.phone, oninput: ev => { p.phone = ev.target.value; } }), { id: 'p-phone', hint: t('phoneShownNote'), error: e.phone }),
-      field(t('contactPrefQ'), seg([['both', t('prefBoth')], ['call', t('prefCall')], ['whatsapp', t('prefWa')]], () => p.pref, v => { p.pref = v; }, 'p-pref-label'), { group: true, id: 'p-pref' }),
+      field(t('cmQ'), h('div', { class: 'cm-pick' }, ['choose', 'direct'].map(m => modeOpt(m, (p.mode || 'choose') === m, v => { p.mode = v; refreshMain(); }))), { group: true, id: 'p-mode' }),   // 8.27: hidden unless they say yes
+      p.mode === 'direct' ? field(t('contactPrefQ'), seg([['both', t('prefBoth')], ['call', t('prefCall')], ['whatsapp', t('prefWa')]], () => p.pref, v => { p.pref = v; }, 'p-pref-label'), { group: true, id: 'p-pref' }) : null,
       field(t('qDetails'), h('textarea', { id: 'p-details', maxlength: 300, placeholder: t('detailsPh'), oninput: ev => { p.details = ev.target.value; } }, p.details), { id: 'p-details', optional: true }),
       voiceBox(p.voice || (p.voice = {})),
       h('div', { class: 'hp', 'aria-hidden': 'true' }, h('label', null, 'Website', h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', oninput: ev => { p.hp = ev.target.value; } })))
@@ -5288,7 +5292,7 @@ async function submitPost(ev) {
       wage, pay_unit: p.unit || 'day', start_time: p.start || null, hours: p.hours ? parseInt(p.hours, 10) : null,
       landmark: p.province === 'kabul' ? (p.landmark.trim().slice(0, 80) || null) : null,
       employer_type: p.etype, company_name: p.etype !== 'person' ? (p.company.trim().slice(0, 80) || null) : null,
-      contact_pref: p.pref,
+      contact_pref: p.pref, contact_mode: p.mode === 'direct' ? 'direct' : 'choose',
       employer_name: p.name.trim().slice(0, 60) || null, employer_phone: phone,
       details: p.details.trim().slice(0, 300) || null, lang,
       approx_lat: p.province === 'kabul' && inKabul(p.lat, p.lng) ? snapGrid(p.lat) : null, approx_lng: p.province === 'kabul' && inKabul(p.lat, p.lng) ? snapGrid(p.lng) : null
@@ -5943,7 +5947,7 @@ function adminJobCard(j, rep) {
           Date.now() - new Date(j.created_at).getTime() < 864e5 ? chip('🟢 New today', 'ok') : null,
           j.held && j.hold_reason === 'money_words' ? chip('⚠️ Held: mentions fees, deposits, visas or work abroad. Check before releasing', 'bad') : null,
           j.held && j.hold_reason === 'reports' ? chip('⚠️ Held: reported as scam or unsafe by 3+ different people', 'bad') : null,
-          j.held && SIDE_EN[j.hold_reason] ? chip(SIDE_EN[j.hold_reason], 'warn') : null, j.auto_removed ? chip('🤖 Kara took it down: ' + j.auto_removed) : null, j.contact_mode === 'choose' ? chip('✋ Employer chooses first') : null,
+          j.held && SIDE_EN[j.hold_reason] ? chip(SIDE_EN[j.hold_reason], 'warn') : null, j.auto_removed ? chip('🤖 Kara took it down: ' + j.auto_removed) : null, j.calls_closed ? chip('📵 Number closed') : j.contact_mode === 'choose' ? chip('✋ Number hidden: employer chooses') : chip('📞 Up to 5 calls'),
           !j.held && j.check_words ? chip('👀 Live, but mentions commission, passport, advance, deposit or fees: take a quick look', 'warn') : null,
           j.ad_code ? chip('📣 Ad: ' + j.ad_code) : null,
           msgChip(j), j.no_msg ? chip('🚫 No WhatsApp messages') : null,
