@@ -1,3 +1,6 @@
+-- 8.28.1: one at a time. While this file is applied, the clock and the sender wait (or skip a turn), so they can never block each other.
+do $$ begin perform pg_advisory_xact_lock(828); end $$;
+
 -- =============================================================
 -- The whole database, in one file. GitHub applies it automatically
 -- (all or nothing) whenever this file changes. Safe to run any number of times.
@@ -3893,6 +3896,7 @@ create or replace function private.push_due(p_now timestamptz default now(), p_m
 returns json language plpgsql security definer set search_path = public as $$
 declare s record; j record; o jsonb := '[]'::jsonb; v_hour int := extract(hour from p_now at time zone 'Asia/Kabul'); v_day date := (p_now at time zone 'Asia/Kabul')::date; n int := 0; m jsonb; v_calm boolean;
 begin
+  perform pg_advisory_xact_lock(828);   -- 8.28.1: never at the same time as a database update
   -- 8.22.2: messages go out at any hour; from 22:00 to 6:00 Kabul time they arrive without sound
   for s in select p.*, w.trades, w.province as wprov, w.phone as wphone, (w.active and coalesce(w.listed, true)) as wok, w.owner_token as wtoken, w.voice_id as wvoice, w.photo_id as wphoto from public.push_subs p left join public.workers w on w.id = p.worker_id order by p.last_sent_at nulls first, p.id loop
     exit when n >= p_max; m := null;
@@ -4134,6 +4138,7 @@ create or replace function private.wake_sender(p_now timestamptz default now())
 returns text language plpgsql security definer set search_path = public as $$
 declare c record; k text; v_status int; v_req bigint;
 begin
+  if not pg_try_advisory_xact_lock(828) then return 'busy'; end if;   -- the database is being updated, or the sender is working: next time
   select * into c from private.clock_state where id = 1 for update skip locked;
   if not found then return 'busy'; end if;
   update private.clock_state set last_check = p_now where id = 1;
