@@ -2224,7 +2224,7 @@ as $$
 declare
   lim record; mm record; last_night timestamptz; cron_on boolean := false;
 begin
-  if not private.is_admin() then
+  if not private.is_owner() then
     raise exception 'not_team';
   end if;
   select * into lim from private.media_limits();
@@ -3959,7 +3959,7 @@ returns int language plpgsql security definer set search_path = public as $$ dec
 revoke execute on function private.push_due(timestamptz, int), private.push_gone(bigint[]) from public, anon, authenticated;
 create or replace function public.team_push_count()
 returns json language sql stable security definer set search_path = public as $$
-  select case when private.is_admin() then (select json_build_object('phones', count(*), 'workers', count(worker_id), 'employers', count(employer_phone), 'today', coalesce(sum(sent_today) filter (where sent_day = (now() at time zone 'Asia/Kabul')::date), 0), 'morning', count(*) filter (where morning_on = (now() at time zone 'Asia/Kabul')::date),
+  select case when private.is_owner() then (select json_build_object('phones', count(*), 'workers', count(worker_id), 'employers', count(employer_phone), 'today', coalesce(sum(sent_today) filter (where sent_day = (now() at time zone 'Asia/Kabul')::date), 0), 'morning', count(*) filter (where morning_on = (now() at time zone 'Asia/Kabul')::date),
     'clock', (select json_build_object('key', private.clock_key() is not null, 'check', last_check, 'wake', last_wake, 'status', last_status, 'fails', fails) from private.clock_state where id = 1)) from public.push_subs) end;
 $$;
 revoke all on function public.team_push_count() from public; grant execute on function public.team_push_count() to authenticated;
@@ -4167,3 +4167,67 @@ do $$ begin
     perform cron.schedule('kara-clock-tidy', '10 22 * * *', 'delete from cron.job_run_details where jobid in (select jobid from cron.job where jobname = ''kara-clock'') and start_time < now() - interval ''1 day''');
   end if;
 end $$;
+
+-- =====================================================================
+-- Version 8.29 (26 Dec 2026): the team desk. A team member runs the daily work (jobs, workers, reports, blocking and
+-- unblocking); limits, figures, downloads, the team list and the activity list belong to the owner.
+-- =====================================================================
+drop policy if exists "team manages jobs" on public.jobs;
+drop policy if exists "team reads jobs" on public.jobs; drop policy if exists "team adds jobs" on public.jobs; drop policy if exists "team updates jobs" on public.jobs; drop policy if exists "owner erases jobs" on public.jobs;
+create policy "team reads jobs" on public.jobs for select to authenticated using (private.is_admin());
+create policy "team adds jobs" on public.jobs for insert to authenticated with check (private.is_admin());
+create policy "team updates jobs" on public.jobs for update to authenticated using (private.is_admin()) with check (private.is_admin());
+create policy "owner erases jobs" on public.jobs for delete to authenticated using (private.is_owner());
+drop policy if exists "owner unblocks numbers" on public.blocked_phones; drop policy if exists "team unblocks numbers" on public.blocked_phones;
+create policy "team unblocks numbers" on public.blocked_phones for delete to authenticated using (private.is_admin());
+
+create table if not exists private.team_log (id bigint generated always as identity primary key, at timestamptz not null default now(), who text not null, what text not null, ref int, target text, label text, did text not null);
+create index if not exists team_log_at on private.team_log (at desc);
+alter table private.team_log enable row level security; revoke all on private.team_log from public, anon, authenticated;
+create or replace function private.team_log_it()   -- writes down what a signed-in team member changes; people using the public site are never logged here
+returns trigger language plpgsql security definer set search_path = public as $$
+declare em text := lower(coalesce(auth.jwt() ->> 'email', '')); d text; r int; t text; l text;
+begin
+  if em = '' then return null; end if;
+  if tg_table_name = 'jobs' then
+    r := coalesce(new.job_no, old.job_no); t := coalesce(new.id, old.id)::text; l := coalesce(new.trade, old.trade);
+    d := case when tg_op = 'INSERT' then 'added' when tg_op = 'DELETE' then 'erased'
+      when new.status is distinct from old.status then case new.status when 'open' then 'reopened' else new.status end
+      when old.held and not new.held then 'shown' when new.held and not old.held then 'hidden' when new.verified and not old.verified then 'checked'
+      when (new.details, new.wage, new.pay_unit, new.trade, new.area, new.province) is distinct from (old.details, old.wage, old.pay_unit, old.trade, old.area, old.province) then 'edited' end;
+  elsif tg_table_name = 'workers' then
+    r := coalesce(new.member_no, old.member_no); t := coalesce(new.id, old.id)::text; l := coalesce(new.name, old.name);
+    d := case when tg_op = 'INSERT' then 'added' when tg_op = 'DELETE' then 'erased'
+      when new.last_answer_at is distinct from old.last_answer_at then case new.last_answer when 'still_looking' then 'still looking' else 'found work' end
+      when old.active and not new.active then 'paused' when new.active and not old.active then 'made active'
+      when old.listed and not new.listed then 'hidden' when new.listed and not old.listed then 'shown'
+      when old.photo_id is not null and new.photo_id is null then 'photo removed' when (new.intro, new.other_work, new.name) is distinct from (old.intro, old.other_work, old.name) then 'edited' end;
+  else
+    t := coalesce(new.phone, old.phone); l := t; d := case when tg_op = 'INSERT' then 'blocked' when tg_op = 'DELETE' then 'unblocked' end;
+  end if;
+  if d is not null then insert into private.team_log (who, what, ref, target, label, did) values (em, case tg_table_name when 'jobs' then 'job' when 'workers' then 'worker' else 'number' end, r, t, left(l, 60), d); end if;
+  if random() < 0.02 then delete from private.team_log where at < now() - interval '90 days'; end if;
+  return null;
+end; $$;
+drop trigger if exists team_log_jobs on public.jobs; create trigger team_log_jobs after insert or update or delete on public.jobs for each row execute function private.team_log_it();
+drop trigger if exists team_log_workers on public.workers; create trigger team_log_workers after insert or update or delete on public.workers for each row execute function private.team_log_it();
+drop trigger if exists team_log_blocked on public.blocked_phones; create trigger team_log_blocked after insert or delete on public.blocked_phones for each row execute function private.team_log_it();
+
+create or replace function public.team_activity(p_n int default 150)
+returns json language sql stable security definer set search_path = public as $$
+  select case when private.is_owner() then (select coalesce(json_agg(x), '[]'::json) from (select at, who, what, ref, target, label, did from private.team_log order by at desc limit least(greatest(p_n, 1), 500)) x) end; $$;
+create or replace function public.team_people()
+returns json language sql stable security definer set search_path = public as $$
+  select case when private.is_owner() then (select coalesce(json_agg(json_build_object('email', email, 'role', role) order by role, email), '[]'::json) from public.admins) end; $$;
+create or replace function public.team_set(p_email text, p_on boolean)   -- the owner adds or removes a team member; an owner can never be changed here
+returns json language plpgsql security definer set search_path = public as $$
+declare e text := lower(btrim(coalesce(p_email, '')));
+begin
+  if not private.is_owner() then raise exception 'not_team'; end if;
+  if e !~ '^[^@[:space:]]+@[^@[:space:]]+\.[a-z]{2,}$' then raise exception 'bad_email'; end if;
+  if p_on then insert into public.admins (email, role) select e, 'team' where not exists (select 1 from public.admins where lower(email) = e);
+  else delete from public.admins where lower(email) = e and role <> 'owner'; end if;
+  return public.team_people();
+end; $$;
+revoke execute on function private.team_log_it(), public.team_activity(int), public.team_people(), public.team_set(text, boolean) from public, anon;
+grant execute on function public.team_activity(int), public.team_people(), public.team_set(text, boolean) to authenticated;
