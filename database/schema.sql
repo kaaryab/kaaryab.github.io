@@ -4249,3 +4249,77 @@ grant execute on function public.team_activity(int), public.team_people(), publi
 
 -- Version 8.29.1 (26 Dec 2026): the growth period
 insert into private.settings (key, value) values ('worker_show_days', '180'), ('worker_keep_days', '210') on conflict (key) do nothing;
+
+-- =====================================================================
+-- Version 8.32 (30 Dec 2026): data we can rely on. Neutral questions, anonymous counts, one row per day, and matches that need two sides.
+-- =====================================================================
+alter table public.workers add column if not exists found_how text;                                   -- only filled by the neutral question of 8.32
+alter table public.jobs add column if not exists outcome_asked boolean not null default false;        -- true: the employer was asked where, without a hint
+create or replace function public.answer_work(p_token uuid, p_answer text, p_how text default null)
+returns json language plpgsql security definer set search_path = public as $$
+begin
+  if public.answer_worker_followup(p_token, p_answer) is null then return null; end if;
+  update public.workers set found_how = case when p_answer = 'found_here' and p_how in ('called_me', 'i_called') then p_how when p_answer = 'found_elsewhere' then 'elsewhere' end where owner_token = p_token;
+  return public.my_worker(p_token);
+end; $$;
+create or replace function public.close_my_job2(p_id uuid, p_token uuid, p_outcome text)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  if not public.close_my_job(p_id, p_token, p_outcome) then return false; end if;
+  update public.jobs set outcome_asked = true where id = p_id; return true;
+end; $$;
+revoke execute on function public.answer_work(uuid, text, text), public.close_my_job2(uuid, uuid, text) from public;
+grant execute on function public.answer_work(uuid, text, text), public.close_my_job2(uuid, uuid, text) to anon, authenticated;
+
+-- anonymous counts: only a day, what happened and the ad code. No phone, no address, no person
+create table if not exists private.counts (day date not null, what text not null, ad text not null default '', n int not null default 0, primary key (day, what, ad));
+alter table private.counts enable row level security; revoke all on private.counts from public, anon, authenticated;
+create or replace function public.count_it(p_what text, p_ad text default null)
+returns void language plpgsql security definer set search_path = public as $$
+declare d date := (now() at time zone 'Asia/Kabul')::date; a text := case when p_ad ~ '^[A-Za-z0-9_-]{1,30}$' then p_ad else '' end;
+begin
+  if p_what is null or p_what not in ('visit', 'reg_open', 'post_open', 'push_open') then return; end if;
+  if a <> '' and not exists (select 1 from private.counts where day = d and what = p_what and ad = a) and (select count(*) from private.counts where day = d) >= 400 then a := 'other'; end if;
+  insert into private.counts (day, what, ad, n) values (d, p_what, a, 1) on conflict (day, what, ad) do update set n = private.counts.n + 1;
+end; $$;
+revoke execute on function public.count_it(text, text) from public; grant execute on function public.count_it(text, text) to anon, authenticated;
+
+-- a proven match needs the trail: the worker said «I am ready», the employer tapped call, and afterwards one of them says «found through Kara» to the neutral question
+create or replace function private.matches_on(p_day date) returns int language sql stable security definer set search_path = public as $$
+  with c as (select r.job_id, r.worker_id, r.answered_at from public.job_ready r where r.answer = 'called'),
+  w as (select distinct c.worker_id, c.job_id from c join public.workers x on x.id = c.worker_id where x.found_how in ('called_me', 'i_called') and x.last_answer = 'found_here' and x.last_answer_at > c.answered_at and (x.last_answer_at at time zone 'Asia/Kabul')::date = p_day),
+  j as (select distinct c.job_id from c join public.jobs x on x.id = c.job_id where x.outcome = 'found_here' and x.outcome_asked and (x.filled_at at time zone 'Asia/Kabul')::date = p_day
+         and not exists (select 1 from c c2 join public.workers y on y.id = c2.worker_id where c2.job_id = c.job_id and y.found_how in ('called_me', 'i_called') and y.last_answer = 'found_here' and y.last_answer_at > c2.answered_at))
+  select (select count(distinct worker_id) from w)::int + (select count(*) from j)::int; $$;
+create or replace function private.day_stats(p_day date) returns jsonb language sql stable security definer set search_path = public as $$
+  select jsonb_build_object('day', p_day,
+    'visits', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'visit'), 'reg_open', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'reg_open'),
+    'workers', (select count(*) from public.workers where (created_at at time zone 'Asia/Kabul')::date = p_day), 'post_open', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'post_open'),
+    'jobs', (select count(*) from public.jobs where (created_at at time zone 'Asia/Kabul')::date = p_day), 'ready', (select count(*) from public.job_ready where (created_at at time zone 'Asia/Kabul')::date = p_day),
+    'called', (select count(*) from public.job_ready where answer = 'called' and (answered_at at time zone 'Asia/Kabul')::date = p_day),
+    'w_kara', (select count(*) from public.workers where found_how in ('called_me', 'i_called') and (last_answer_at at time zone 'Asia/Kabul')::date = p_day), 'w_else', (select count(*) from public.workers where found_how = 'elsewhere' and (last_answer_at at time zone 'Asia/Kabul')::date = p_day),
+    'j_kara', (select count(*) from public.jobs where outcome = 'found_here' and outcome_asked and (filled_at at time zone 'Asia/Kabul')::date = p_day), 'j_else', (select count(*) from public.jobs where outcome = 'found_elsewhere' and outcome_asked and (filled_at at time zone 'Asia/Kabul')::date = p_day),
+    'matches', private.matches_on(p_day), 'push_open', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'push_open')); $$;
+create table if not exists private.daily (day date primary key, s jsonb not null, at timestamptz not null default now());   -- kept, even when workers or jobs are deleted later
+alter table private.daily enable row level security; revoke all on private.daily from public, anon, authenticated;
+create or replace function private.keep_days() returns int language plpgsql security definer set search_path = public as $$
+declare d date := (now() at time zone 'Asia/Kabul')::date; n int;
+begin
+  insert into private.daily (day, s) select x::date, private.day_stats(x::date) from generate_series(d - 20, d - 1, interval '1 day') x where not exists (select 1 from private.daily k where k.day = x::date and k.at > (x::date + 2)::timestamp at time zone 'Asia/Kabul')
+    on conflict (day) do update set s = excluded.s, at = now();
+  get diagnostics n = row_count; delete from private.counts where day < d - 400; return n;
+end; $$;
+create or replace function public.team_daily(p_days int default 14) returns json language sql stable security definer set search_path = public as $$
+  select case when private.is_owner() then (select coalesce(json_agg(coalesce((select k.s from private.daily k where k.day = x::date and k.day < (now() at time zone 'Asia/Kabul')::date - 1), private.day_stats(x::date)) order by x desc), '[]'::json)
+    from generate_series((now() at time zone 'Asia/Kabul')::date - least(greatest(p_days, 1), 60) + 1, (now() at time zone 'Asia/Kabul')::date, interval '1 day') x) end; $$;
+revoke execute on function private.matches_on(date), private.day_stats(date), private.keep_days(), public.team_daily(int) from public, anon; revoke execute on function private.matches_on(date), private.day_stats(date), private.keep_days() from authenticated; grant execute on function public.team_daily(int) to authenticated;
+do $$ begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then perform cron.schedule('kara-daily', '40 21 * * *', 'select private.keep_days()'); end if;   -- 2:10 at night in Kabul, before the clean-up
+end $$;
+select private.keep_days() is not null as kept;
+
+-- Version 8.32.1: the team sees how many workers said «I am ready» for each job (numbers only)
+create or replace function public.team_ready() returns json language sql stable security definer set search_path = public as $$
+  select case when private.is_admin() then (select coalesce(json_object_agg(job_id, json_build_object('n', n, 'today', today, 'called', called, 'wait', waiting, 'last', last)), '{}'::json) from (
+    select job_id, count(*) as n, count(*) filter (where (created_at at time zone 'Asia/Kabul')::date = (now() at time zone 'Asia/Kabul')::date) as today, count(*) filter (where answer = 'called') as called, count(*) filter (where answer is null) as waiting, max(created_at) as last from public.job_ready group by job_id) x) end; $$;
+revoke execute on function public.team_ready() from public, anon; grant execute on function public.team_ready() to authenticated;
