@@ -244,6 +244,7 @@ article.job .job-pay small{color:#FFE3A1 !important;font-weight:700}.job-row .jo
 
 .calls-closed{background:#FFF1C9;color:#5B3F05;border-radius:12px;padding:11px 14px;font-weight:700;line-height:1.7;text-align:center;margin:8px 0 0}.cm-pick{display:grid;gap:8px}
 .peers,.want-card{background:#EAF0FB;border:1px solid #C9D8F5;border-radius:16px;padding:16px;margin:0 0 16px;text-align:center;display:grid;gap:10px;justify-items:center}.peers p,.want-card p{margin:0;font-weight:600;line-height:1.7}.want-card{background:#E8F6EE;border-color:#BFE3CD}.want-card h2{margin:0;font-size:1.15rem}.want-card .want-n{font-size:1.3rem;font-weight:800}.want-card .reveal{width:100%}
+.daily-wrap{overflow-x:auto;margin:0 0 12px}.daily-wrap table{font-size:.86rem;font-variant-numeric:tabular-nums}.daily-wrap th{font-size:.78rem;line-height:1.3;vertical-align:bottom;min-width:74px}.daily-wrap td:first-child,.daily-wrap th:first-child{position:sticky;left:0;background:#fff;white-space:nowrap}.desk .fu-actions .btn,.fu-actions .btn-quiet{white-space:normal}
 .me-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.me-acts>*{border:1.5px solid #C3CEE6;border-radius:12px;background:var(--surface);color:var(--brand);font:inherit;font-weight:800;font-size:.92rem;min-height:46px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;cursor:pointer;padding:4px 6px;line-height:1.4}.me-jobs>.btn{margin:6px 0 4px}
 nav.bottom a{position:relative}.nav-n{position:absolute;top:4px;inset-inline-start:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#C81E33;color:#fff;font-style:normal;font-weight:800;font-size:.75rem;line-height:20px;text-align:center}
 /* 8.25.1: the header always fits, on any phone, in any language and text size; and nothing too wide can push the bottom menu away */
@@ -1177,12 +1178,12 @@ const STR = {
     badgeDone: 'عالی! نشان «پروفایل کامل» را می‌گیرید.',
     myBadgeMissing: 'برای نشان «پروفایل کامل»، معرفی کوتاه و صدای خود را اضافه کنید.',
     fuJobQ: 'کارگر پیدا کردید؟',
-    fuWorkerQ: 'از طریق کارا کار پیدا کردید؟',
+    fuWorkerQ: 'کار پیدا کردید؟',
     fuYesHere: 'بله، از کارا',
     fuYesElse: 'بله، از جای دیگر',
-    fuStill: 'هنوز می‌گردم',
+    fuStill: 'هنوز دنبال کار هستم',
     fuThanks: 'ممنون! جواب شما به کارا کمک می‌کند.',
-    fuHint: 'فقط یک لمس؛ کمک می‌کند کارا بهتر شود.',
+    fuHint: 'فقط یک لمس. هر جواب درست است.',
     eyebrowKabul: 'کابل · رایگان و بدون واسطه',
     kpiWorkers: 'کارگر آماده',
     kpiJobs: 'کار باز',
@@ -1257,6 +1258,8 @@ const STR = {
     callsClosed: '📵 این کار تماس‌های زیادی گرفت. شماره بسته شد.', cmClosed: '📵 {n} نفر شمارهٔ شما را دیدند. شماره بسته شد.',
     limitWork: '👷 خودم دنبال کار هستم', peers: '👷 این‌ها هم مثل شما دنبال کار هستند. شماره‌ها فقط برای کارفرماها باز می‌شوند.', peersJobs: 'کارها را ببینید', peersHire: 'خودتان کارگر لازم دارید؟ کار را اعلان کنید', jobWaiting: 'اعلان شما هنوز بررسی می‌شود. بعد از تأیید، شماره‌ها باز می‌شوند.', wantT: '📞 شماره برای شما باز شد',
     erCalled: '✓ زنگ زدید',
+    fuYes: 'بله، کار پیدا کردم', fuWhereQ: 'از کجا پیدا کردید؟', fuWhereH: 'بعد از این، شمارهٔ شما پنهان می‌شود تا کسی بی‌جا زنگ نزند. هر وقت خواستید، در «صفحهٔ من» دوباره «آمادهٔ کار» را بزنید.', fuElse: 'از دوست، فامیل یا جای دیگر', fuCalled: 'کارفرما شمارهٔ مرا در کارا دید و زنگ زد', fuICalled: 'خودم در کارا یک کار را دیدم', whereQ: 'کارگر را از کجا پیدا کردید؟', whereH: 'بعد از این، اعلان بسته می‌شود و دیگر کسی آن را نمی‌بیند.',
+    fuYes2: 'بله، پیدا کردم',
     nav_home: 'خانه',
     nav_jobs: 'کارها',
     nav_post: 'نفر لازم دارم',
@@ -1308,8 +1311,8 @@ const STR = {
     myJobsTitle: 'اعلان‌های شما',
     myJobHint: 'وقتی کارگر کافی پیدا کردید، اعلان را ببندید تا زنگ‌ها قطع شود.',
     myJobQ: 'کارگر پیدا کردید؟',
-    outHere: 'بلی، از طریق {app}',
-    outElsewhere: 'بلی، از راه دیگر',
+    outHere: 'از کارا',
+    outElsewhere: 'از دوست، فامیل یا جای دیگر',
     outNotNeeded: 'دیگر لازم نیست',
     outNotYet: 'هنوز نه',
     myJobClosed: 'تشکر. اعلان بسته شد و دیگر کسی زنگ نمی‌زند.',
@@ -1652,12 +1655,12 @@ const STR = {
     badgeDone: 'ښه! د «بشپړ پروفایل» نښه به ترلاسه کړئ.',
     myBadgeMissing: 'د «بشپړ پروفایل» نښې لپاره، لنډه پېژندنه او خپل غږ ورزیات کړئ.',
     fuJobQ: 'کارګر مو پیدا کړ؟',
-    fuWorkerQ: 'د کارا له لارې مو کار پیدا کړ؟',
+    fuWorkerQ: 'کار مو وموند؟',
     fuYesHere: 'هو، له کارا',
     fuYesElse: 'هو، له بل ځای',
-    fuStill: 'لا لټوم',
+    fuStill: 'لا هم کار لټوم',
     fuThanks: 'مننه! ستاسو ځواب له کارا سره مرسته کوي.',
-    fuHint: 'یوازې یو ټک؛ کارا ښه کوي.',
+    fuHint: 'یوازې یو ټچ. هر ځواب سم دی.',
     eyebrowKabul: 'کابل · وړیا او بې واسطې',
     kpiWorkers: 'چمتو کارګران',
     kpiJobs: 'پرانیستي کارونه',
@@ -1732,6 +1735,8 @@ const STR = {
     callsClosed: '📵 دې کار ته ډېر زنګونه راغلل. شمېره وتړل شوه.', cmClosed: '📵 {n} کسانو ستاسو شمېره ولیده. شمېره وتړل شوه.',
     limitWork: '👷 پخپله کار لټوم', peers: '👷 دوی هم ستاسو په څېر کار لټوي. شمېرې یوازې کارفرمایانو ته خلاصېږي.', peersJobs: 'کارونه وګورئ', peersHire: 'پخپله کارګر ته اړتیا لرئ؟ کار اعلان کړئ', jobWaiting: 'ستاسو اعلان لا کتل کېږي. له تایید وروسته شمېرې خلاصېږي.', wantT: '📞 شمېره درته خلاصه شوه',
     erCalled: '✓ زنګ مو ووهه',
+    fuYes: 'هو، کار مې وموند', fuWhereQ: 'له کومه مو وموند؟', fuWhereH: 'له دې وروسته ستاسو شمېره پټېږي چې څوک بې ځایه زنګ ونه وهي. هر وخت چې وغواړئ، په «زما پاڼه» کې بیا «کار ته چمتو» ووهئ.', fuElse: 'له ملګري، کورنۍ یا بل ځایه', fuCalled: 'کارفرما زما شمېره په کارا کې ولیده او زنګ یې وواهه', fuICalled: 'ما پخپله په کارا کې یو کار ولید', whereQ: 'کارګر مو له کومه وموند؟', whereH: 'له دې وروسته اعلان تړل کېږي او نور یې څوک نه ویني.',
+    fuYes2: 'هو، ومې موند',
     nav_home: 'کور',
     nav_jobs: 'کارونه',
     nav_post: 'کسان پکار دي',
@@ -1783,8 +1788,8 @@ const STR = {
     myJobsTitle: 'ستاسو اعلانونه',
     myJobHint: 'کله چې بس کارګران مو پیدا کړل، اعلان وتړئ چې زنګونه ودرېږي.',
     myJobQ: 'کارګر مو پیدا کړ؟',
-    outHere: 'هو، د {app} له لارې',
-    outElsewhere: 'هو، له بلې لارې',
+    outHere: 'له کارا څخه',
+    outElsewhere: 'له ملګري، کورنۍ یا بل ځایه',
     outNotNeeded: 'نور اړتیا نشته',
     outNotYet: 'لا نه',
     myJobClosed: 'مننه. اعلان وتړل شو او نور به څوک زنګ نه وهي.',
@@ -2127,12 +2132,12 @@ const STR = {
     badgeDone: 'Great! You’ll get the “Complete profile” badge.',
     myBadgeMissing: 'For the “Complete profile” badge, add a short intro and your voice.',
     fuJobQ: 'Did you find a worker?',
-    fuWorkerQ: 'Did you find work through Kara?',
+    fuWorkerQ: 'Have you found work?',
     fuYesHere: 'Yes, through Kara',
     fuYesElse: 'Yes, somewhere else',
-    fuStill: 'Still looking',
+    fuStill: 'I’m still looking',
     fuThanks: 'Thank you! Your answer helps Kara.',
-    fuHint: 'Just one tap; it helps make Kara better.',
+    fuHint: 'Just one tap. Every answer is fine.',
     eyebrowKabul: 'Kabul · free, no middlemen',
     kpiWorkers: 'workers ready',
     kpiJobs: 'open jobs',
@@ -2207,6 +2212,8 @@ const STR = {
     callsClosed: '📵 This job received many calls. The number is closed.', cmClosed: '📵 {n} people saw your number. It is closed now.',
     limitWork: '👷 I am looking for work', peers: '👷 These people are looking for work, just like you. Numbers open only for employers.', peersJobs: 'See the jobs', peersHire: 'Do you need a worker yourself? Post the job', jobWaiting: 'Your job is still being checked. The numbers open once it is approved.', wantT: '📞 The number is open for you',
     erCalled: '✓ You called',
+    fuYes: 'Yes, I found work', fuWhereQ: 'How did you find it?', fuWhereH: 'After this your number is hidden, so nobody calls for nothing. Whenever you like, tap “Ready for work” again on “My page”.', fuElse: 'Through friends, family or somewhere else', fuCalled: 'An employer saw my number on Kara and called', fuICalled: 'I saw a job on Kara myself', whereQ: 'How did you find the worker?', whereH: 'After this the job is closed and nobody sees it any more.',
+    fuYes2: 'Yes, I found someone',
     nav_home: 'Home',
     nav_jobs: 'Jobs',
     nav_post: 'I need people',
@@ -2258,8 +2265,8 @@ const STR = {
     myJobsTitle: 'Your jobs',
     myJobHint: 'When you have enough workers, close the job so the calls stop.',
     myJobQ: 'Did you find workers?',
-    outHere: 'Yes, through {app}',
-    outElsewhere: 'Yes, another way',
+    outHere: 'Through Kara',
+    outElsewhere: 'Through friends, family or somewhere else',
     outNotNeeded: 'No longer needed',
     outNotYet: 'Not yet',
     myJobClosed: 'Thank you. The job is closed, so calls will stop.',
@@ -2748,7 +2755,7 @@ function bellNudge() {   // people who registered before: one friendly question 
   push.nudged = true;
   setTimeout(() => { if (state.sheet || route() !== 'home' || document.querySelector('.fu-sheet-wrap') || typingIn(document.getElementById('main'))) { push.nudged = false; return; } ls.set('kara-bell-ask', Date.now()); ls.set('kara-bell-n', ls.get('kara-bell-n', 0) + 1); state.sheet = { type: 'bell', w, j }; refreshMain(); }, 1500);
 }
-const MY_VERSION = 'app-v60'; let hiddenAt = 0;
+const MY_VERSION = 'app-v62'; let hiddenAt = 0;
 async function freshVersion() { try { const r = await fetch('sw.js?v=' + Date.now(), { cache: 'no-store' }); const m = r.ok ? (await r.text()).match(/app-v(\d+)/) : null; return !!m && +m[1] > +MY_VERSION.replace(/\D/g, ''); } catch (e) { return false; } }
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden) { hiddenAt = Date.now(); return; }
@@ -3260,11 +3267,12 @@ function demoStore() {
         experience: w.experience || null, intro: w.intro || null, own_tools: w.own_tools === undefined ? null : w.own_tools, kara_checked: !!w.kara_checked_at,
         photo_id: w.photo_id || null, photo_approved: !!(w.photo_id && d.photos && d.photos[w.photo_id] && d.photos[w.photo_id].approved) } : null;
     },
-    async answerWorkerFollowup(token, answer) {
+    async countIt(what) { (window.__counts || (window.__counts = [])).push(what); },
+    async answerWorkerFollowup(token, answer, how) {
       await wait(120);
       const d = demo.load(), w = token && d.workers.find(x => x.owner_token === token);
       if (!w) return null;
-      (d.workerAnswers || (d.workerAnswers = [])).push({ worker_id: w.id, answer, created_at: new Date().toISOString() });
+      w.found_how = how || null; (d.workerAnswers || (d.workerAnswers = [])).push({ worker_id: w.id, answer, created_at: new Date().toISOString() });
       w.last_active = new Date().toISOString(); w.last_answer = answer; w.last_answer_at = w.last_active;
       if (answer === 'found_here' || answer === 'found_elsewhere') w.listed = false;
       demo.save();
@@ -3424,7 +3432,7 @@ function liveStore() {
     addJob: job => call('/rest/v1/jobs', { method: 'POST', body: job, prefer: 'return=minimal' }),
     jobNo: async id => { const r = await call('/rest/v1/jobs?select=job_no&id=eq.' + enc(id)); return r && r[0] ? r[0].job_no : null; },
     myJob: (id, token) => call('/rest/v1/rpc/my_job', { method: 'POST', body: { p_id: id, p_token: token } }),
-    closeMyJob: (id, token, outcome) => call('/rest/v1/rpc/close_my_job', { method: 'POST', body: { p_id: id, p_token: token, p_outcome: outcome } }),
+    closeMyJob: (id, token, outcome) => call('/rest/v1/rpc/close_my_job2', { method: 'POST', body: { p_id: id, p_token: token, p_outcome: outcome } }),
     showMyJobAgain: (id, token) => call('/rest/v1/rpc/show_my_job_again', { method: 'POST', body: { p_id: id, p_token: token } }),
     registerWorker: w => call('/rest/v1/rpc/register_worker2', { method: 'POST', body: { p_name: w.name, p_phone: w.phone, p_trades: w.trades, p_area: w.area, p_province: w.province || 'kabul', p_area_other: w.area === 'other' ? (w.area_other || null) : null, p_ad: w.ad_code || null, p_source: w.source, p_lang: w.lang, p_device: deviceId(), p_listed: !!w.listed, p_token: w.owner_token || null, p_other_work: w.other_work || null, p_voice_id: w.voice_id || null , p_experience: w.experience || null, p_intro: w.intro || null, p_own_tools: w.own_tools === undefined ? null : w.own_tools, p_photo_id: w.photo_id || null} }),
     listWorkersPublic: (trade, area, prov, offset, limit, plan) => (plan
@@ -3436,7 +3444,8 @@ function liveStore() {
       ? call('/rest/v1/rpc/count_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null, p_trade_any: plan.ids.length ? plan.ids : null, p_terms: plan.terms } })
       : call('/rest/v1/rpc/count_workers', { method: 'POST', body: { p_trade: trade || null, p_area: area || null, p_province: prov || null } }),
     fullJobs: () => call('/rest/v1/rpc/full_jobs', { method: 'POST', body: {} }),
-    answerWorkerFollowup: (token, answer) => call('/rest/v1/rpc/answer_worker_followup', { method: 'POST', body: { p_token: token, p_answer: answer } }),
+    answerWorkerFollowup: (token, answer, how) => call('/rest/v1/rpc/answer_work', { method: 'POST', body: { p_token: token, p_answer: answer, p_how: how || null } }),
+    countIt: what => call('/rest/v1/rpc/count_it', { method: 'POST', body: { p_what: what, p_ad: adCode() } }),
     workerContact: async id => {   // 8.30: any open job of this phone counts
         let last = { code: 'needjob' }; for (const tk of jobTokens()) { try { return await call('/rest/v1/rpc/worker_contact', { method: 'POST', body: { p_worker: id, p_device: deviceId(), p_job_token: tk } }); } catch (e) { if (!e || e.code !== 'needjob') throw e; last = e; } } throw last; },
     sayReady: (id, tk) => call('/rest/v1/rpc/say_ready', { method: 'POST', body: { p_job: id, p_worker_token: tk } }), myReady: tk => call('/rest/v1/rpc/my_ready', { method: 'POST', body: { p_worker_token: tk } }),
@@ -3474,6 +3483,8 @@ function liveStore() {
       mfaVerify: (tk, id, challengeId, code) => call('/auth/v1/factors/' + enc(id) + '/verify', { method: 'POST', body: { challenge_id: challengeId, code }, token: tk }),
       myRole: () => withAdmin(tk => call('/rest/v1/rpc/my_role', { method: 'POST', body: {}, token: tk })),
       health: () => withAdmin(tk => Promise.all([call('/rest/v1/rpc/team_health', { method: 'POST', body: {}, token: tk }), call('/rest/v1/rpc/team_push_count', { method: 'POST', body: {}, token: tk }).catch(() => null)]).then(([h, p]) => (h ? Object.assign(h, { push: p }) : h))),
+      ready: () => withAdmin(tk => call('/rest/v1/rpc/team_ready', { method: 'POST', body: {}, token: tk })),
+      daily: () => withAdmin(tk => call('/rest/v1/rpc/team_daily', { method: 'POST', body: { p_days: 21 }, token: tk })),
       teamPage: () => withAdmin(tk => Promise.all(['team_people', 'team_activity'].map(f => call('/rest/v1/rpc/' + f, { method: 'POST', body: {}, token: tk })))),
       teamSet: (mail, on) => withAdmin(tk => call('/rest/v1/rpc/team_set', { method: 'POST', body: { p_email: mail, p_on: on }, token: tk })),
       listJobs: () => withAdmin(tk => allRows('/rest/v1/jobs?select=*&shown_at=gte.' + since(Math.max(14, (CONFIG.minShowDays || 0) + 1)) + '&order=shown_at.desc,id.desc', tk, 5000)),
@@ -3593,6 +3604,7 @@ function ensureJobs(force) {
 /* ---------- shared pieces ---------- */
 const toastEl = h('div', { class: 'toast', role: 'status', 'aria-live': 'polite', hidden: true });
 let toastTimer;
+function askWhere(fn) { state.sheet = { type: 'where', fn }; refreshMain(); }   // 8.32: «found» is followed by «where», both answers look the same
 function askSure(text, yes, fn, hint) { state.sheet = { type: 'sure', text, yes, fn, hint }; refreshMain(); }
 function toast(msg, action) {
   toastEl.textContent = msg;
@@ -3971,7 +3983,7 @@ function meJobs() {
     const tr = tradeById(m.trade), off = !m.held && (m.showing === false || (m.showing === undefined && !stillValid({ status: 'open', shown_at: m.shown_at, created_at: m.created_at, when_day: m.when }))), st = m.paused ? ['meStPause', ''] : m.held ? ['myJobWaiting', ' warn'] : off ? ['notShowing', ''] : ['meStLive', ' ok'];
     return h('article', { class: 'me-card me-job', 'data-job': m.id }, h('div', { class: 'me-top' }, h('b', null, tr.icon + ' ', m.trade === 'other' && m.other ? h('bdi', null, m.other) : tradeName(tr), ' · ' + placeLabel(m, showProv())), h('span', { class: 'me-chip' + st[1] }, t(st[0]))), h('p', { class: 'me-sub' }, workersText(m.count || 1) + ' · ' + ago(m.shown_at || m.created_at) + (m.code ? ' · ' + t('jobCode', { n: num(m.code) }) : '')),
       m.held && m.ask && m.token ? h('a', { class: 'btn btn-primary wide side-link', href: '#my-job-' + m.token }, t('sideAsk')) : null, !m.held && m.ready && m.token ? h('a', { class: 'btn btn-ready', href: '#my-job-' + m.token }, t('erBadge', { n: num(m.ready) })) : !m.held && !off ? matchWorkersLink(m) : null, off && m.canAgain ? h('button', { class: 'btn btn-primary wide', type: 'button', 'data-again': '1', onclick: () => again(m) }, t('showAgainBtn')) : null,
-      m.token ? h('div', { class: 'me-acts' }, m.paused ? h('button', { type: 'button', 'data-act': 'resume', onclick: () => pause(m, false) }, t('meResume')) : !m.held && !off ? h('button', { type: 'button', 'data-act': 'pause', onclick: () => pause(m, true) }, t('mePause')) : null, h('a', { href: '#my-job-' + m.token, 'data-act': 'edit' }, t('meEditJ')), h('button', { type: 'button', 'data-act': 'found', onclick: () => askSure(t('closeQ'), t('closeYes'), () => answerMyJob(m, 'found_here'), t('closeHint')) }, t('meFound')), h('button', { type: 'button', class: 'red', 'data-act': 'delete', onclick: () => askSure(t('delJobQ'), t('delYes'), () => answerMyJob(m, 'not_needed'), t('closeHint')) }, t('meDel'))) : null);
+      m.token ? h('div', { class: 'me-acts' }, m.paused ? h('button', { type: 'button', 'data-act': 'resume', onclick: () => pause(m, false) }, t('meResume')) : !m.held && !off ? h('button', { type: 'button', 'data-act': 'pause', onclick: () => pause(m, true) }, t('mePause')) : null, h('a', { href: '#my-job-' + m.token, 'data-act': 'edit' }, t('meEditJ')), h('button', { type: 'button', 'data-act': 'found', onclick: () => askWhere(o => answerMyJob(m, o)) }, t('meFound')), h('button', { type: 'button', class: 'red', 'data-act': 'delete', onclick: () => askSure(t('delJobQ'), t('delYes'), () => answerMyJob(m, 'not_needed'), t('closeHint')) }, t('meDel'))) : null);
   }), h('a', { class: 'btn btn-quiet wide', href: '#post' }, t('meAnother')));
 }
 function meCount() {   // the red number: only things that wait for this person, from what the phone already knows
@@ -4539,16 +4551,16 @@ function followupSheet(r) {
     body = [h('p', { class: 'fu-q', id: 'fu-title' }, t('fuJobQ')),
       h('p', { class: 'fu-what' }, t('fuYourJob') + ' ', h('b', null, tr.icon + ' ', job.trade === 'other' && job.other ? h('bdi', null, job.other) : tradeName(tr)), ' · ' + placeLabel(job, true) + (job.code ? ' · ' + t('jobCode', { n: num(job.code) }) : '')),
       h('div', { class: 'fu-actions' },
-        btn(t('outHere'), 'btn-primary', () => answerMyJob(job, 'found_here'), 'found_here'),
-        btn(t('outElsewhere'), 'btn-quiet', () => answerMyJob(job, 'found_elsewhere'), 'found_elsewhere'),
+        btn(t('fuYes2'), 'btn-quiet', () => askWhere(o => answerMyJob(job, o)), 'yes'),
         btn(t('outNotYet'), 'btn-quiet', () => answerMyJob(job, 'not_yet'), 'not_yet'),
         btn(t('outNotNeeded'), 'btn-quiet', () => answerMyJob(job, 'not_needed'), 'not_needed')),
       h('button', { type: 'button', class: 'linkish fu-later', onclick: later }, t('fuLater'))];
   } else {
     const mine = ls.get('kaaryab-my-worker', null);
-    const answerW = async a => {
+    const answerW = async (a, how) => {
+      state.fuWhere = false;
       try {
-        const res = await store.answerWorkerFollowup(mine.token, a);
+        const res = await store.answerWorkerFollowup(mine.token, a, how);
         if (res) state.myWorker = res;
         ls.set('kara-wfu', Date.now()); workersLoadedAt = 0;
         toast(a === 'still_looking' ? t('fuStillThanks') : t('fuHidden'));
@@ -4556,11 +4568,16 @@ function followupSheet(r) {
       refreshMain();
     };
     const later = () => { ls.set('kara-wfu-later', Date.now()); close(); };
-    body = [h('p', { class: 'fu-q', id: 'fu-title' }, t('fuWorkerQ')), h('p', { class: 'fu-what' }, t('fuHint')),
+    body = state.fuWhere ? [h('p', { class: 'fu-q', id: 'fu-title' }, t('fuWhereQ')), h('p', { class: 'fu-what' }, t('fuWhereH')),   // 8.32: where, without a hint
       h('div', { class: 'fu-actions' },
-        btn(t('fuYesHere'), 'btn-primary', () => answerW('found_here'), 'found_here'),
-        btn(t('fuYesElse'), 'btn-quiet', () => answerW('found_elsewhere'), 'found_elsewhere'),
-        btn(t('fuStill'), 'btn-quiet', () => answerW('still_looking'), 'still_looking')),
+        btn(t('fuElse'), 'btn-quiet', () => answerW('found_elsewhere', 'elsewhere'), 'found_elsewhere'),
+        btn(t('fuCalled'), 'btn-quiet', () => answerW('found_here', 'called_me'), 'called_me'),
+        btn(t('fuICalled'), 'btn-quiet', () => answerW('found_here', 'i_called'), 'i_called')),
+      h('button', { type: 'button', class: 'linkish fu-later', onclick: () => { state.fuWhere = false; refreshMain(); } }, t('back'))]
+      : [h('p', { class: 'fu-q', id: 'fu-title' }, t('fuWorkerQ')), h('p', { class: 'fu-what' }, t('fuHint')),
+      h('div', { class: 'fu-actions' },
+        btn(t('fuStill'), 'btn-quiet', () => answerW('still_looking'), 'still_looking'),
+        btn(t('fuYes'), 'btn-quiet', () => { state.fuWhere = true; refreshMain(); }, 'yes')),
       h('button', { type: 'button', class: 'linkish fu-later', onclick: later }, t('fuLater'))];
   }
   return h('div', { class: 'fu-sheet-wrap', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'fu-title' },
@@ -4605,8 +4622,7 @@ function myJobsPanel() {
         m.token ? h('a', { class: 'mine-manage', href: '#my-job-' + m.token }, '🔑 ' + t('mlOpen')) : null,   // 8.17
         h('p', { class: 'label' }, t('myJobQ')),
         h('div', { class: 'mine-actions' },
-          h('button', { class: 'btn btn-primary', type: 'button', onclick: () => askSure(t('closeQ'), t('closeYes'), () => answer(m, 'found_here'), t('closeHint')) }, t('outHere')),
-          h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => askSure(t('closeQ'), t('closeYes'), () => answer(m, 'found_elsewhere'), t('closeHint')) }, t('outElsewhere')),
+          h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => askWhere(o => answer(m, o)) }, t('fuYes2')),
           h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => askSure(t('closeQ'), t('closeYes'), () => answer(m, 'not_needed'), t('closeHint')) }, t('outNotNeeded')),
           h('button', { class: 'btn btn-quiet', type: 'button', onclick: () => answer(m, 'not_yet') }, t('outNotYet'))));
     }));
@@ -4791,7 +4807,7 @@ function viewManageJob() {
       j.held ? null : j.paused
         ? h('button', { class: 'btn btn-primary big', type: 'button', 'data-mj': 'resume', disabled: !!S.busy, onclick: () => act(() => store.pauseMyJob(token, false), t('mjResumed')) }, '▶ ' + t('mjResume'))
         : h('button', { class: 'btn btn-primary big', type: 'button', 'data-mj': 'pause', disabled: !!S.busy, onclick: () => act(() => store.pauseMyJob(token, true), t('mjPausedMsg')) }, '⏸ ' + t('mjPause')),
-      h('button', { class: 'btn btn-quiet big', type: 'button', 'data-mj': 'found', disabled: !!S.busy, onclick: () => askSure(t('closeQ'), t('closeYes'), () => close('found_here'), t('closeHint')) }, '✅ ' + t('mjFound')),
+      h('button', { class: 'btn btn-quiet big', type: 'button', 'data-mj': 'found', disabled: !!S.busy, onclick: () => askWhere(close) }, '✅ ' + t('mjFound')),
       h('button', { class: 'btn btn-quiet big', type: 'button', 'data-mj': 'edit', onclick: () => { S.edit = { details: j.details || '', wage: j.wage, pay_unit: j.pay_unit || 'day', workers_needed: j.workers_needed || 1, contact_pref: j.contact_pref || 'both' }; refreshMain(); } }, '✏️ ' + t('mjEdit')),
       h('button', { class: 'btn btn-quiet big danger-text', type: 'button', 'data-mj': 'delete', disabled: !!S.busy, onclick: () => askSure(t('delJobQ'), t('delYes'), () => close('not_needed'), t('closeHint')) }, '🗑 ' + t('mjDelete'))) : h('a', { class: 'btn btn-primary', href: '#post' }, svgIcon('megaphone'), t('mjNewJob')),
     editForm,
@@ -4885,6 +4901,12 @@ function safetySheet() {
   if (s.type === 'bell') {
     return wrap(h('p', { class: 'bell-big', 'aria-hidden': 'true' }, '🔔'), h('p', { class: 'fu-q' }, t(s.w ? 'bsW' : 'bsE')), h('p', { class: 'fu-what' }, t('bsS')), h('div', { class: 'fu-actions' },
       h('button', { class: 'btn btn-go', type: 'button', 'data-bs': 'yes', onclick: () => { bellConnect(bellAsk(), { worker: s.w, job: s.j }); state.sheet = null; refreshMain(); } }, t('bsY')), h('button', { class: 'btn btn-quiet', type: 'button', 'data-bs': 'no', onclick: close }, t('bsN'))));
+  }
+  if (s.type === 'where') {
+    const say = o => { const fn = s.fn; state.sheet = null; refreshMain(); fn(o); };
+    return wrap(h('p', { class: 'fu-q' }, t('whereQ')), h('p', { class: 'fu-what' }, t('whereH')), h('div', { class: 'fu-actions' },
+      h('button', { class: 'btn btn-quiet', type: 'button', 'data-where': 'else', onclick: () => say('found_elsewhere') }, t('outElsewhere')), h('button', { class: 'btn btn-quiet', type: 'button', 'data-where': 'kara', onclick: () => say('found_here') }, t('outHere')),
+      h('button', { class: 'linkish', type: 'button', 'data-where': 'no', onclick: close }, t('sureNo'))));
   }
   if (s.type === 'sure') {
     return wrap(h('p', { class: 'fu-q' }, s.text), s.hint ? h('p', { class: 'fu-what' }, s.hint) : null, h('div', { class: 'fu-actions' },
@@ -5537,7 +5559,7 @@ function viewSingleJob() {
 
 /* ---------- team view (#admin), English only ---------- */
 const WHEN_EN = { today: 'Today', tomorrow: 'Tomorrow', week: 'This week' };
-const OUTCOME_EN = { found_here: 'Found through Kaaryab', found_elsewhere: 'Found another way', not_needed: 'No longer needed', team_filled: 'Filled by team' };
+const OUTCOME_EN = { found_here: 'Found through Kara', found_elsewhere: 'Found another way', not_needed: 'No longer needed', team_filled: 'Filled by team' };
 const chip = (text, kind) => h('span', { class: 'chip' + (kind ? ' ' + kind : '') }, text);
 const actionBtn = (label, fn, kind) => h('button', { class: 'btn btn-s ' + (kind === 'danger' ? 'btn-danger' : 'btn-quiet'), type: 'button', onclick: fn }, label);
 function confirmBtn(key, label, confirmLabel, fn) {
@@ -5569,7 +5591,7 @@ function viewAdmin() {
     h('aside', { class: 'dk-side' }, mark(), h('nav', { 'aria-label': 'Desk' }, items()),
       h('div', { class: 'dk-me' }, h('b', null, nick(meMail())), h('span', null, meMail()), h('div', null, h('a', { href: '#home' }, 'Open Kara'), h('button', { type: 'button', onclick: adminLogout }, 'Sign out')))),
     h('div', { class: 'dk-main' },
-      h('header', { class: 'dk-head' }, h('div', null, h('h1', null, cur[2]), h('p', null, when)), h('div', null, h('button', { type: 'button', class: 'btn btn-quiet btn-s', onclick: () => { admin.error = ''; admin.team = null; adminLoad(); } }, admin.loading ? 'Loading…' : 'Reload'), h('button', { type: 'button', class: 'btn btn-quiet btn-s dk-out', onclick: adminLogout }, 'Sign out'))),
+      h('header', { class: 'dk-head' }, h('div', null, h('h1', null, cur[2]), h('p', null, when)), h('div', null, h('button', { type: 'button', class: 'btn btn-quiet btn-s', onclick: () => { admin.error = ''; admin.team = null; admin.daily = null; admin.rd = null; adminLoad(); } }, admin.loading ? 'Loading…' : 'Reload'), h('button', { type: 'button', class: 'btn btn-quiet btn-s dk-out', onclick: adminLogout }, 'Sign out'))),
       admin.error ? h('p', { class: 'form-error', role: 'alert' }, admin.error) : null,
       admin.loading && !admin.loaded ? h('p', { class: 'dk-wait' }, 'Opening the desk…')
         : !admin.loaded ? null : admin.tab === 'todo' ? adminTodo() : admin.tab === 'jobs' ? adminJobs() : admin.tab === 'workers' ? adminWorkers() : admin.tab === 'matches' ? h('div', { class: 'dk-col' }, adminMatches()) : admin.tab === 'team' ? adminTeam() : h('div', { class: 'dk-col dk-num' }, adminNumbers())),
@@ -5995,14 +6017,20 @@ function adminTodo() {
     })()) : null,
     admin.blocked.length ? h('details', { class: 'dk-more dk-wide' }, h('summary', null, 'Blocked numbers (' + admin.blocked.length + ')'), h('div', null, admin.blocked.map(b => h('div', { class: 'arow' }, h('div', null, h('bdi', null, displayPhone(b.phone, 'en')), h('div', { class: 'small muted' }, 'Blocked ' + enAgo(b.created_at))), actionBtn('Unblock', () => { admin.blocked = admin.blocked.filter(x => x.phone !== b.phone); refreshMain(); adminSave(() => store.admin.unblockPhone(b.phone), 'Number unblocked'); }))))) : null);
 }
+function readyOf(j) {   // 8.32.1: how many workers said «I am ready» for this job
+  if (!admin.rd) { admin.rd = {}; store.admin.ready().then(r => { admin.rd = r || {}; admin.rd.ok = true; refreshMain(); }).catch(() => {}); }
+  return admin.rd[j.id] || { n: 0, today: 0, called: 0, wait: 0 };
+}
 function adminJobs() {
   const reps = reportCounts(), raw = (admin.jq || '').trim().toLowerCase(), qd = toLatin(raw).replace(/\D/g, '').replace(/^0+/, '');
-  const inF = (j, f) => f === 'all' ? true : f === 'check' ? j.hold_reason !== 'paused' && ((j.status === 'open' && (j.held || j.check_words || !j.verified || reps[j.id])) || (j.status !== 'removed' && reps[j.id] && (reps[j.id].unpaid || reps[j.id].unsafe))) : j.status === 'open';
+  const inF = (j, f) => f === 'all' ? true : f === 'ready' ? readyOf(j).n > 0 && j.status === 'open' : f === 'check' ? j.hold_reason !== 'paused' && ((j.status === 'open' && (j.held || j.check_words || !j.verified || reps[j.id])) || (j.status !== 'removed' && reps[j.id] && (reps[j.id].unpaid || reps[j.id].unsafe))) : j.status === 'open';
   const hit = j => !raw || (qd && (String(j.job_no) === qd || (qd.length > 3 && (j.employer_phone || '').replace(/\D/g, '').indexOf(qd) !== -1))) || [j.employer_name, j.company_name, j.details, j.other_work, tradeById(j.trade).en, tradeById(j.trade).fa, placeLabel(j, true)].join(' ').toLowerCase().indexOf(raw) !== -1;
-  const list = admin.jobs.filter(j => inF(j, raw ? 'all' : admin.jobFilter) && hit(j));
+  const list = admin.jobs.filter(j => inF(j, raw ? 'all' : admin.jobFilter) && hit(j)), sum = k => admin.jobs.reduce((n, j) => n + readyOf(j)[k], 0);
+  if (!raw && admin.jobFilter === 'ready') list.sort((a, b) => readyOf(b).wait - readyOf(a).wait || readyOf(b).n - readyOf(a).n);   // where most people wait comes first
   return frag(
-    h('div', { class: 'dk-tools' }, h('div', { class: 'dk-seg', role: 'group', 'aria-label': 'Filter jobs' }, [['open', 'Open'], ['check', 'To check'], ['all', 'All']].map(([id, label]) => h('button', { type: 'button', 'aria-pressed': !raw && admin.jobFilter === id ? 'true' : 'false', onclick: () => { admin.jobFilter = id; admin.jq = ''; refreshMain(); } }, label, h('i', null, String(admin.jobs.filter(j => inF(j, id)).length))))),
+    h('div', { class: 'dk-tools' }, h('div', { class: 'dk-seg', role: 'group', 'aria-label': 'Filter jobs' }, [['open', 'Open'], ['ready', '✋ Ready'], ['check', 'To check'], ['all', 'All']].map(([id, label]) => h('button', { type: 'button', 'aria-pressed': !raw && admin.jobFilter === id ? 'true' : 'false', onclick: () => { admin.jobFilter = id; admin.jq = ''; refreshMain(); } }, label, h('i', null, String(admin.jobs.filter(j => inF(j, id)).length))))),
       h('input', { id: 'admin-jq', type: 'search', 'aria-label': 'Search jobs', placeholder: 'Search: #80, name, phone, place', value: admin.jq || '', oninput: e => { admin.jq = e.target.value; refreshMain('admin-jq'); } })),
+    !raw && admin.jobFilter === 'ready' ? h('p', { class: 'dk-today', 'data-rsum': '1' }, 'Workers tapped “I am ready” ', h('b', null, sum('today') + (sum('today') === 1 ? ' time' : ' times') + ' today'), ' and ', h('b', null, sum('n') + ' times'), ' in total. Employers called ', h('b', null, String(sum('called'))), ' of them; ', h('b', null, String(sum('wait'))), ' have no answer yet.') : null,
     list.length ? h('div', { class: 'dk-list' }, list.slice(0, 200).map(j => adminJobCard(j, reps[j.id]))) : h('p', { class: 'dk-clear' }, raw ? 'No job matches this search.' : 'No jobs here.'));
 }
 function adminJobCard(j, rep) {   // 8.29: what it is, what state it is in, the three usual steps; everything else under «More»
@@ -6018,6 +6046,7 @@ function adminJobCard(j, rep) {   // 8.29: what it is, what state it is in, the 
     h('p', { class: 'dk-facts' }, h('b', null, pay), h('span', { dir: 'auto' }, facts.join(' · '))),
     note ? h('p', { class: 'dk-note' }, note) : null, j.details ? h('p', { class: 'dk-text', dir: 'auto' }, j.details) : null,
     h('p', { class: 'dk-who' }, h('bdi', null, j.employer_name || 'No name'), isBiz ? ' · ' + (j.employer_type === 'shop' ? 'Shop' : 'Company') : '', isBiz && j.company_name ? frag(': ', h('bdi', null, j.company_name)) : null, isBiz && j.company_verified ? ' ✓' : '', h('bdi', { class: 'dk-tel' }, displayPhone(j.employer_phone, 'en'))),
+    readyOf(j).n ? h('p', { class: 'dk-said' + (readyOf(j).wait ? '' : ' found'), 'data-rd': readyOf(j).n }, h('b', null, '✋ ' + readyOf(j).n + ' ready'), (readyOf(j).today ? ', ' + readyOf(j).today + ' of them today' : ''), h('span', null, 'Employer called ' + readyOf(j).called + ' · ' + readyOf(j).wait + ' waiting')) : null,
     h('p', { class: 'dk-small' }, small.join(' · ')),
     h('div', { class: 'dk-acts' }, callLink(j.employer_phone, 'Call', 'btn-s'), !j.verified ? actionBtn(j.held ? 'Check and show' : 'Mark checked', () => {
         const others = admin.jobs.filter(x => x !== j && x.employer_phone === j.employer_phone && x.held);
@@ -6092,8 +6121,8 @@ function adminWorkers() {
       h('input', { id: 'admin-q', type: 'search', 'aria-label': 'Search workers', placeholder: 'Search: name, phone, No., work, place', value: admin.q, oninput: e => { admin.q = e.target.value; admin.wmax = 60; refreshMain('admin-q'); } })),
     raw ? h('p', { class: 'dk-small' }, shown.length + ' of ' + admin.workers.length + ' workers') : null,
     h('div', { class: 'dk-list' }, shown.slice(0, max).map(w => { const n = (admin.workerViews || []).filter(v => v.worker_id === w.id).length, st = workerStatus(w), state = !w.active ? ['warn', 'Paused'] : st === 'found' ? ['', 'Found work'] : !w.listed ? ['', 'Hidden'] : st === 'inactive' ? ['', 'Quiet'] : ['ok', 'Visible'], back = workerBack(w);
-      const said = w.last_answer_at ? ({ found_here: 'Found work through Kara', found_elsewhere: 'Found work elsewhere', still_looking: 'Still looking for work' })[w.last_answer] : null;
-      const small = [w.experience ? ({ lt1: 'Under 1 year', y1_3: '1 to 3 years', y3_10: '3 to 10 years', y10p: 'Over 10 years' })[w.experience] || w.experience : null, w.own_tools === true ? ((w.trades || []).indexOf('driver') !== -1 ? 'Own vehicle' : 'Own tools') : null, w.voice_id ? 'Voice note' : null, profileComplete(w) ? 'Complete profile' : null, n ? n + (n === 1 ? ' employer view' : ' employer views') : null, st === 'noanswer' ? 'Asked, no answer yet' : null, w.team_msg_at ? 'Messaged ' + enAgo(w.team_msg_at) : null, w.no_msg ? 'No WhatsApp messages' : null, w.source === 'helper' ? 'Registered by a helper' : null, w.offers ? 'Offered ' + w.offers + '×' : null, admin.role === 'owner' && w.ad_code ? 'Ad ' + w.ad_code : null].filter(Boolean);
+      const said = w.last_answer_at ? ({ found_here: w.found_how === 'called_me' ? 'Found work: an employer from Kara called' : w.found_how === 'i_called' ? 'Found work: saw the job on Kara' : 'Said “through Kara” (old question, not proven)', found_elsewhere: 'Found work elsewhere', still_looking: 'Still looking for work' })[w.last_answer] : null;
+      const small = [w.experience ? ({ lt1: 'Under 1 year', y1_3: '1 to 3 years', y3_10: '3 to 10 years', y10p: 'Over 10 years' })[w.experience] || w.experience : null, w.own_tools === true ? ((w.trades || []).indexOf('driver') !== -1 ? 'Own vehicle' : 'Own tools') : null, w.voice_id ? 'Voice note' : null, profileComplete(w) ? 'Complete profile' : null, n ? n + (n === 1 ? '× number opened' : '× number opened') : null, st === 'noanswer' ? 'Asked, no answer yet' : null, w.team_msg_at ? 'Messaged ' + enAgo(w.team_msg_at) : null, w.no_msg ? 'No WhatsApp messages' : null, w.source === 'helper' ? 'Registered by a helper' : null, w.offers ? 'Offered ' + w.offers + '×' : null, admin.role === 'owner' && w.ad_code ? 'Ad ' + w.ad_code : null].filter(Boolean);
       return h('article', { class: 'dk-card' + (state[0] === 'ok' ? '' : ' ' + state[0]), 'data-no': w.member_no },
         h('div', { class: 'dk-top' }, h('span', { class: 'dk-ic', 'aria-hidden': 'true' }, tradeById((w.trades || [])[0]).icon), h('div', null, h('h3', null, h('bdi', null, w.name || 'No name')), h('p', null, 'No. ' + (w.member_no || '?') + ' · joined ' + enAgo(w.created_at))), h('span', { class: 'dk-state' }, state[1])),
         h('p', { class: 'dk-facts' }, h('b', null, (w.trades || []).map(id => tradeById(id).en + (id === 'other' && w.other_work ? ': ' + w.other_work : '')).join(', ')), h('span', { dir: 'auto' }, placeLabel(w, true))),
@@ -6252,6 +6281,16 @@ function adminMatches() {
         m.length > 8 ? h('p', { class: 'small muted' }, '+ ' + (m.length - 8) + ' more in this province') : null);
     }) : h('p', { class: 'muted' }, 'No open jobs right now.'));
 }
+const DAILY = [['visits', 'Visits'], ['reg_open', 'Opened sign-up'], ['workers', 'New workers'], ['post_open', 'Opened job form'], ['jobs', 'New jobs'], ['ready', '“I am ready”'], ['called', 'Employer called'], ['w_kara', 'Workers: found via Kara'], ['w_else', 'Workers: elsewhere'], ['j_kara', 'Employers: found via Kara'], ['j_else', 'Employers: elsewhere'], ['matches', 'Proven matches'], ['push_open', '🔔 opened']];
+function adminDaily() {   // 8.32: one line per day, to read and to copy
+  if (!admin.daily) { admin.daily = { wait: true }; store.admin.daily().then(r => { admin.daily = { list: Array.isArray(r) ? r : [] }; refreshMain(); }).catch(() => { admin.daily = { list: [], error: true }; refreshMain(); }); }
+  const D = admin.daily, zero = (d, k) => d.visits || ['workers', 'jobs', 'ready', 'called'].indexOf(k) !== -1 ? String(d[k]) : '–';   // before 30 December these were not counted
+  const tsv = () => [['Day'].concat(DAILY.map(x => x[1])).join('\t')].concat(D.list.map(d => [d.day].concat(DAILY.map(x => zero(d, x[0]))).join('\t'))).join('\n');
+  return h('section', { class: 'ads-table', 'data-daily': '1' }, h('h2', null, 'Every day (Kabul time)'), D.wait ? h('p', { class: 'muted' }, 'Loading…') : D.error ? h('p', { class: 'form-error' }, 'Could not load the days. Press Reload.') : frag(
+    h('p', { class: 'small muted' }, 'A proven match: the worker said “I am ready”, the employer tapped call, and afterwards one of them said they found it through Kara. Visits: phones per day, without knowing whose.'),
+    h('div', { class: 'daily-wrap' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Day'), DAILY.map(x => h('th', null, x[1])))), h('tbody', null, D.list.map(d => h('tr', { 'data-day': d.day }, h('td', null, new Date(d.day + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })), DAILY.map(x => h('td', null, zero(d, x[0])))))))),
+    actionBtn('Copy the table', async () => { try { await navigator.clipboard.writeText(tsv()); toast('Copied. Paste it to Claude.'); } catch (e) { toast('Copying didn’t work'); } })));
+}
 function adminAds() {
   const since = Date.now() - 30 * 864e5, recent = x => new Date(x.created_at).getTime() > since;
   const c = {};
@@ -6272,8 +6311,8 @@ function adminNumbers() {
   const jobs14 = admin.jobs.filter(j => t0(j.created_at) >= d14), reports14 = admin.reports.filter(r => t0(r.created_at) >= d14);
   const owner = admin.role === 'owner';
   const jobs7 = jobs14.filter(j => t0(j.created_at) >= weekAgo);
-  const viaApp7 = jobs7.filter(j => j.outcome === 'found_here' || j.outcome === 'team_filled').length;
-  const answered7 = jobs7.filter(j => j.outcome).length;
+  const viaApp7 = jobs7.filter(j => j.outcome_asked && j.outcome === 'found_here').length;
+  const answered7 = jobs7.filter(j => j.outcome && j.outcome_asked).length;
   const workers7 = admin.workers.filter(w => t0(w.created_at) >= weekAgo).length;
   const active = admin.workers.filter(w => w.active).length;
   const offers = admin.workers.reduce((s2, w) => s2 + (w.offers || 0), 0);
@@ -6296,6 +6335,7 @@ function adminNumbers() {
   const day = new Date().toISOString().slice(0, 10);
   return frag(
     adminHealth(),
+    adminDaily(),
     adminAds(),
     h('div', { class: 'stats' },
       stat(admin.workers.length, 'Workers registered (total)'),
@@ -6459,8 +6499,14 @@ function viewProvinceGate() {
     h('h2', { class: 'prov-h' }, t('otherProvinces')),
     h('div', { class: 'prov-grid' }, provSorted().map(x => btn(x.id, provName(x)))));
 }
+function countIt(what) {   // 8.32: once a day per phone, without anything about the person; the team's own visits don't count
+  if (admin.session || route() === 'admin') return; const day = new Date(Date.now() + 162e5).toISOString().slice(0, 10), c = ls.get('kara-counted', null), m = c && c.day === day ? c : { day };
+  if (m[what]) return; m[what] = 1; ls.set('kara-counted', m); Promise.resolve(store.countIt(what)).catch(() => {});
+}
+function countRoute(r) { countIt('visit'); if (r === 'register') countIt('reg_open'); if (r === 'post') countIt('post_open'); if (/[?&]n=1(&|$)/.test(location.search)) countIt('push_open'); }
 function renderAll(routeChanged) {
   const r = route();
+  setTimeout(() => countRoute(r), 1500);
   if (routeChanged) stopAudio();
   if (routeChanged && lastRoute && lastRoute !== r) {
     if (lastRoute === 'post' && state.postDone) { state.postDone = false; state.post = freshPost(); }
