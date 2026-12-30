@@ -3902,7 +3902,7 @@ grant execute on function public.save_push(text, text, text, text, uuid, uuid), 
 -- What should be sent now. Each answer is marked as sent here, so nothing is ever sent twice. Sent at any hour, silent at night; at most 2 a day per phone, 4 hours apart (a question about someone's own job may come once at any time of day)
 create or replace function private.push_due(p_now timestamptz default now(), p_max int default 500)
 returns json language plpgsql security definer set search_path = public as $$
-declare s record; j record; o jsonb := '[]'::jsonb; v_hour int := extract(hour from p_now at time zone 'Asia/Kabul'); v_day date := (p_now at time zone 'Asia/Kabul')::date; n int := 0; m jsonb; v_calm boolean;
+declare s record; j record; o jsonb := '[]'::jsonb; v_hour int := extract(hour from p_now at time zone 'Asia/Kabul'); v_day date := (p_now at time zone 'Asia/Kabul')::date; n int := 0; m jsonb; v_calm boolean; v_last timestamptz; v_today int; v_silent int;
 begin
   perform pg_advisory_xact_lock(828);   -- 8.28.1: never at the same time as a database update
   -- 8.22.2: messages go out at any hour; from 22:00 to 6:00 Kabul time they arrive without sound
@@ -3921,8 +3921,13 @@ begin
          and not exists (select 1 from private.push_once where sub_id = s.id and kind = 'callme' and ref = r.id::text) order by r.answered_at desc limit 1;
       if found then insert into private.push_once (sub_id, kind, ref) values (s.id, 'callme', j.id::text); m := jsonb_build_object('kind', 'callme', 'trade', j.trade, 'province', coalesce(j.province, 'kabul'), 'url', '#j-' || j.job_no); end if;
     end if;
-    -- 8.22: people are ready for the employer's job: one message for all of them, at most every two hours
-    if m is null and s.employer_phone is not null and not exists (select 1 from private.push_once where sub_id = s.id and kind = 'ready' and at > p_now - interval '2 hours') then
+    -- 8.31.1: people are ready for the employer's job. The first message at once; then in the daytime only, at least six hours apart, two a day; after three without any reaction one a day
+    v_last := null; v_today := 0; v_silent := 0;
+    if m is null and s.employer_phone is not null then
+      select max(at), count(*) filter (where (at at time zone 'Asia/Kabul')::date = v_day), count(*) filter (where at > coalesce((select max(a.answered_at) from public.job_ready a join public.jobs y on y.id = a.job_id where y.employer_phone = s.employer_phone), '-infinity'::timestamptz))
+        into v_last, v_today, v_silent from private.push_once where sub_id = s.id and kind = 'ready';
+    end if;
+    if m is null and s.employer_phone is not null and (v_last is null or (v_last < p_now - interval '24 hours' and (v_silent < 3 or v_hour between 8 and 20)) or (v_silent < 3 and v_today < 2 and v_hour between 8 and 20 and v_last < p_now - interval '6 hours')) then
       select x.owner_token, x.trade, x.province, count(*) as c, max(r.id) as top into j from public.job_ready r join public.jobs x on x.id = r.job_id where x.employer_phone = s.employer_phone and x.status = 'open' and not x.held and r.answer is null and r.created_at <= p_now
          and r.id > coalesce((select max(ref::bigint) from private.push_once where sub_id = s.id and kind = 'ready'), 0) group by x.id, x.owner_token, x.trade, x.province order by max(r.id) desc limit 1;
       if found then insert into private.push_once (sub_id, kind, ref, at) values (s.id, 'ready', j.top::text, p_now) on conflict do nothing; m := jsonb_build_object('kind', 'ready', 'n', j.c, 'trade', j.trade, 'province', coalesce(j.province, 'kabul'), 'url', '#my-job-' || j.owner_token); end if;
