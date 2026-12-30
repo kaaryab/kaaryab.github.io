@@ -2914,7 +2914,7 @@ declare
   w record;
   v_dev text := left(nullif(p_device, ''), 64);
   v_ip text := public.client_ip_hash();
-  v_cap int := 3;
+  v_cap int := 0;   -- 8.30: workers' numbers are for employers. No job, no number (was 3 a day for anyone)
 begin
   select id, phone into w from public.workers
    where id = p_worker and listed and active and last_active > now() - (select private.worker_show());
@@ -2924,17 +2924,18 @@ begin
   if v_dev is not null and exists (select 1 from public.blocked_devices where device = v_dev) then
     raise exception 'blocked_device';
   end if;
-  if p_job_token is not null and exists (select 1 from public.jobs where owner_token = p_job_token and status = 'open'
+  if p_job_token is not null and exists (select 1 from public.jobs where owner_token = p_job_token and status = 'open' and (not held or hold_reason = 'paused')
                                              and created_at > now() - interval '30 days') then
     v_cap := 20;
   end if;
+  if v_cap = 0 then raise exception 'need_job'; end if;   -- also when the job is held for checking: a job seeker who posted by mistake gets no numbers
   if (select count(*) from public.worker_reveals where ip_hash = v_ip and created_at > now() - interval '1 hour') >= 1500
      or (v_dev is not null and (select count(*) from public.worker_reveals where device = v_dev and created_at > now() - interval '1 hour') >= 20) then
     raise exception 'too_many_views';
   end if;
   if v_dev is null or not exists (select 1 from public.worker_reveals where device = v_dev and worker_id = p_worker and created_at > now() - interval '1 day') then
     if v_dev is null or (select count(distinct worker_id) from public.worker_reveals where device = v_dev and created_at > now() - interval '1 day') >= v_cap then
-      raise exception '%', case when v_cap = 3 then 'need_job' else 'too_many_views' end;
+      raise exception 'too_many_views';
     end if;
   end if;
   insert into public.worker_reveals (worker_id, device, ip_hash, with_job) values (p_worker, v_dev, v_ip, v_cap = 20);
@@ -4052,7 +4053,9 @@ end; $$;
 create or replace function public.job_ready_list(p_token uuid)
 returns json language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(json_build_object('id', w.id, 'member_no', w.member_no, 'name', w.name, 'trades', w.trades, 'other_work', w.other_work, 'area', w.area, 'area_other', w.area_other, 'province', w.province, 'experience', w.experience, 'intro', w.intro, 'own_tools', w.own_tools,
-      'voice_id', w.voice_id, 'photo_id', (select ph.id from public.work_photos ph where ph.id = w.photo_id and ph.approved), 'last_active', w.last_active, 'joined', w.created_at, 'at', r.created_at, 'answer', r.answer) order by (r.answer is not null), r.created_at), '[]'::json)
+      'voice_id', w.voice_id, 'photo_id', (select ph.id from public.work_photos ph where ph.id = w.photo_id and ph.approved), 'last_active', w.last_active, 'joined', w.created_at, 'at', r.created_at, 'answer', r.answer,
+      'phone', case when j.status = 'open' and (not j.held or j.hold_reason = 'paused') then w.phone end)   -- 8.31: they offered themselves for this very job, so its employer sees the number at once
+      order by (r.answer is not null), r.created_at), '[]'::json)
     from public.job_ready r join public.jobs j on j.id = r.job_id join public.workers w on w.id = r.worker_id and w.active where j.owner_token = p_token and p_token is not null;
 $$;
 create or replace function public.answer_ready(p_token uuid, p_worker uuid, p_answer text)
