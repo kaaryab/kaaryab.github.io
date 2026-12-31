@@ -4289,7 +4289,7 @@ create or replace function public.count_it(p_what text, p_ad text default null)
 returns void language plpgsql security definer set search_path = public as $$
 declare d date := (now() at time zone 'Asia/Kabul')::date; a text := case when p_ad ~ '^[A-Za-z0-9_-]{1,30}$' then p_ad else '' end;
 begin
-  if p_what is null or p_what not in ('visit', 'reg_open', 'post_open', 'post_2', 'post_3', 'list_open', 'push_open') then return; end if;
+  if p_what is null or p_what not in ('visit', 'reg_open', 'post_open', 'post_2', 'post_3', 'list_open', 'channel', 'push_open') then return; end if;
   if a <> '' and not exists (select 1 from private.counts where day = d and what = p_what and ad = a) and (select count(*) from private.counts where day = d) >= 400 then a := 'other'; end if;
   insert into private.counts (day, what, ad, n) values (d, p_what, a, 1) on conflict (day, what, ad) do update set n = private.counts.n + 1;
 end; $$;
@@ -4312,6 +4312,7 @@ create or replace function private.day_stats(p_day date) returns jsonb language 
     'j_kara', (select count(*) from public.jobs where outcome = 'found_here' and outcome_asked and (filled_at at time zone 'Asia/Kabul')::date = p_day), 'j_else', (select count(*) from public.jobs where outcome = 'found_elsewhere' and outcome_asked and (filled_at at time zone 'Asia/Kabul')::date = p_day),
     'post_2', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'post_2'), 'post_3', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'post_3'), 'list_open', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'list_open'),
     'with_exp', (select count(*) from public.workers where experience is not null and (created_at at time zone 'Asia/Kabul')::date = p_day),
+    'channel', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'channel'),   -- 8.33.1
     'matches', private.matches_on(p_day), 'push_open', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'push_open')); $$;
 create table if not exists private.daily (day date primary key, s jsonb not null, at timestamptz not null default now());   -- kept, even when workers or jobs are deleted later
 alter table private.daily enable row level security; revoke all on private.daily from public, anon, authenticated;
