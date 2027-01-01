@@ -2905,48 +2905,54 @@ as $$
 $$;
 
 -- worker numbers: the new rule (3 a day; 20 with an active job's token)
+alter table public.worker_reveals add column if not exists job_id uuid references public.jobs(id) on delete cascade;   -- 8.34: which job opened which number
+alter table public.worker_reveals add column if not exists called_at timestamptz;
+alter table public.worker_reveals add column if not exists said text check (said in ('real', 'no_call', 'asked_money'));          -- 8.34: what the worker says about it
+alter table public.worker_reveals add column if not exists said_at timestamptz;
+create index if not exists worker_reveals_job on public.worker_reveals (job_id, created_at);
+alter table public.jobs add column if not exists numbers_stopped_at timestamptz;   -- 8.34: no more numbers for this job
+alter table public.jobs add column if not exists stop_reason text;                 -- asked_money, risk
+alter table public.jobs add column if not exists moved_after_open int not null default 0;   -- trade or province changed after numbers were opened
+-- trust only comes from other people: two different workers, registered for at least three days, whose number this job opened and called
+create or replace function private.job_trust(p_job uuid) returns int language sql stable security definer set search_path = public as $$
+  select count(distinct r.worker_id)::int from public.worker_reveals r join public.workers w on w.id = r.worker_id where r.job_id = p_job and r.said = 'real' and r.called_at is not null and w.created_at < r.created_at - interval '3 days'; $$;
+create or replace function private.job_cap(p_job uuid) returns int language sql stable security definer set search_path = public as $$
+  select case when j.verified or private.job_trust(j.id) >= 2 then 30 when j.trade = 'other' then 5 else 10 end from public.jobs j where j.id = p_job; $$;
+-- behaviour can only make Kara more careful, never more trusting
+create or replace function private.job_risk(p_job uuid) returns int language sql stable security definer set search_path = public as $$
+  select case when j.verified or private.job_trust(j.id) >= 2 then 0 else
+      least(j.moved_after_open, 2) * 2   -- new trade or province after numbers were opened
+    + (case when (select count(*) from public.worker_reveals r where r.job_id = j.id and r.called_at < r.created_at + interval '4 seconds') >= 3 then 2 else 0 end)   -- taps «call» faster than anyone can read a profile
+    + (case when (select count(distinct x.employer_phone) from public.worker_reveals r join public.worker_reveals o on o.device = r.device and o.created_at > now() - interval '1 day' join public.jobs x on x.id = o.job_id where r.job_id = j.id and r.created_at > now() - interval '1 day') >= 3 then 2 else 0 end)   -- three employers' numbers on one phone in a day
+    + (case when (select count(*) from public.worker_reveals r where r.job_id = j.id and r.said = 'no_call') >= 3 then 2 else 0 end) end   -- collected, but nobody was called
+  from public.jobs j where j.id = p_job; $$;
+revoke execute on function private.job_trust(uuid), private.job_cap(uuid), private.job_risk(uuid) from public, anon, authenticated;
 create or replace function public.worker_contact(p_worker uuid, p_device text, p_job_token uuid)
-returns json
-language plpgsql
-security definer
-set search_path = public
-as $$
-declare
-  w record;
-  v_dev text := left(nullif(p_device, ''), 64);
-  v_ip text := public.client_ip_hash();
-  v_cap int := 0;   -- 8.30: workers' numbers are for employers. No job, no number (was 3 a day for anyone)
-begin
-  select id, phone into w from public.workers
-   where id = p_worker and listed and active and last_active > now() - (select private.worker_show());
-  if not found then
-    raise exception 'worker_gone';
-  end if;
-  if v_dev is not null and exists (select 1 from public.blocked_devices where device = v_dev) then
-    raise exception 'blocked_device';
-  end if;
-  if p_job_token is not null and exists (select 1 from public.jobs where owner_token = p_job_token and status = 'open' and (not held or hold_reason = 'paused')
-                                             and created_at > now() - interval '30 days') then
-    v_cap := 20;
-  end if;
-  if v_cap = 0 then raise exception 'need_job'; end if;   -- also when the job is held for checking: a job seeker who posted by mistake gets no numbers
-  if (select count(*) from public.worker_reveals where ip_hash = v_ip and created_at > now() - interval '1 hour') >= 1500
-     or (v_dev is not null and (select count(*) from public.worker_reveals where device = v_dev and created_at > now() - interval '1 hour') >= 20) then
-    raise exception 'too_many_views';
-  end if;
-  if v_dev is null or not exists (select 1 from public.worker_reveals where device = v_dev and worker_id = p_worker and created_at > now() - interval '1 day') then
-    if v_dev is null or (select count(distinct worker_id) from public.worker_reveals where device = v_dev and created_at > now() - interval '1 day') >= v_cap then
-      raise exception 'too_many_views';
-    end if;
-  end if;
-  insert into public.worker_reveals (worker_id, device, ip_hash, with_job) values (p_worker, v_dev, v_ip, v_cap = 20);
-  update public.workers set last_viewed_at = now() where id = p_worker;
-  if random() < 0.02 then
-    delete from public.worker_reveals where created_at < now() - interval '60 days';
-  end if;
+returns json language plpgsql security definer set search_path = public as $$
+declare v_dev text := left(nullif(p_device, ''), 64); v_ip text := public.client_ip_hash(); j record; w record; l record; v_cap int; v_risk int; v_ready boolean; v_wait interval := interval '60 seconds';
+begin   -- 8.34: the one gate for every worker's number
+  if v_dev is not null and exists (select 1 from public.blocked_devices where device = v_dev) then raise exception 'blocked_device'; end if;
+  select * into j from public.jobs where owner_token = p_job_token and p_job_token is not null and status = 'open' and (not held or hold_reason = 'paused') and created_at > now() - interval '30 days' for update;
+  if not found then raise exception 'need_job'; end if;
+  select id, phone, trades, coalesce(province, 'kabul') as province into w from public.workers where id = p_worker and listed and active and last_active > now() - (select private.worker_show());
+  if not found then raise exception 'worker_gone'; end if;
+  if exists (select 1 from public.worker_reveals where job_id = j.id and worker_id = w.id) then return json_build_object('phone', w.phone); end if;   -- already opened for this job
+  if j.numbers_stopped_at is not null then raise exception 'numbers_stopped'; end if;
+  v_ready := exists (select 1 from public.job_ready where job_id = j.id and worker_id = w.id);
+  if not v_ready and (w.province <> coalesce(j.province, 'kabul') or (j.trade <> 'other' and not j.trade = any (w.trades))) then raise exception 'not_fitting'; end if;
+  v_cap := private.job_cap(j.id); v_risk := private.job_risk(j.id);
+  if v_risk >= 4 then update public.jobs set numbers_stopped_at = now(), stop_reason = 'risk' where id = j.id; return json_build_object('stopped', true); end if;
+  if v_risk >= 2 then v_wait := interval '5 minutes'; end if;
+  select r.created_at, r.called_at, exists (select 1 from public.job_ready a where a.job_id = j.id and a.worker_id = r.worker_id and a.answer = 'no') as passed into l from public.worker_reveals r where r.job_id = j.id order by r.created_at desc limit 1;
+  -- someone may dial on another phone or decide against a person: «not suitable» or ten minutes also open the way
+  if found and l.called_at is null and not l.passed and l.created_at > now() - interval '10 minutes' then raise exception 'call_first'; end if;
+  if found and l.created_at > now() - v_wait then raise exception 'wait'; end if;
+  -- the day's limit counts the job, and every other job of the same number or the same phone with it
+  if (select count(distinct r.worker_id) from public.worker_reveals r join public.jobs x on x.id = r.job_id where r.created_at > now() - interval '1 day' and (r.job_id = j.id or x.employer_phone = j.employer_phone or (v_dev is not null and r.device = v_dev))) >= v_cap then raise exception 'too_many_views'; end if;
+  insert into public.worker_reveals (worker_id, device, ip_hash, with_job, job_id) values (w.id, v_dev, v_ip, true, j.id);
+  update public.workers set last_viewed_at = now() where id = w.id;
   return json_build_object('phone', w.phone);
-end;
-$$;
+end; $$;
 revoke all on function public.worker_contact(uuid, text, uuid) from public;
 grant execute on function public.worker_contact(uuid, text, uuid) to anon, authenticated;
 -- the old call (phones with the previous app, or anyone calling the API directly) follows the same rule, without a job
@@ -3927,6 +3933,16 @@ begin
          and not exists (select 1 from private.push_once where sub_id = s.id and kind = 'callme' and ref = r.id::text) order by r.answered_at desc limit 1;
       if found then insert into private.push_once (sub_id, kind, ref) values (s.id, 'callme', j.id::text); m := jsonb_build_object('kind', 'callme', 'trade', j.trade, 'province', coalesce(j.province, 'kabul'), 'url', '#j-' || j.job_no); end if;
     end if;
+    -- 8.34: a worker reported this employer for asking for money: warn the others he reached, once and at once
+    if m is null and s.worker_id is not null then
+      insert into private.push_once (sub_id, kind, ref) select s.id, 'warn', r.id::text from public.worker_reveals r join public.jobs y on y.id = r.job_id where r.worker_id = s.worker_id and y.stop_reason = 'asked_money' and r.said is distinct from 'asked_money' and r.created_at > p_now - interval '14 days' order by r.id desc limit 1 on conflict do nothing;
+      if found then m := jsonb_build_object('kind', 'warn', 'n', 1, 'province', coalesce(s.wprov, 'kabul'), 'url', '#me'); end if;
+    end if;
+    -- 8.34: the day after, in the daytime: did he call? This shows real contact and catches scams
+    if m is null and s.worker_id is not null and v_hour between 9 and 19 then
+      insert into private.push_once (sub_id, kind, ref) select s.id, 'asked', r.id::text from public.worker_reveals r join public.jobs y on y.id = r.job_id where r.worker_id = s.worker_id and r.said is null and y.stop_reason is distinct from 'asked_money' and r.created_at < p_now - interval '18 hours' and r.created_at > p_now - interval '3 days' order by r.id desc limit 1 on conflict do nothing;
+      if found then m := jsonb_build_object('kind', 'asked', 'n', 1, 'province', coalesce(s.wprov, 'kabul'), 'url', '#me'); end if;
+    end if;
     -- 8.33: two employers said this worker's number is wrong: tell them once, their profile is paused until they confirm
     if m is null and s.worker_id is not null then
       insert into private.push_once (sub_id, kind, ref) select s.id, 'number', x.number_doubt_at::text from public.workers x where x.id = s.worker_id and x.number_doubt_at is not null on conflict do nothing;
@@ -4070,7 +4086,7 @@ create or replace function public.job_ready_list(p_token uuid)
 returns json language sql stable security definer set search_path = public as $$
   select coalesce(json_agg(json_build_object('id', w.id, 'member_no', w.member_no, 'name', w.name, 'trades', w.trades, 'other_work', w.other_work, 'area', w.area, 'area_other', w.area_other, 'province', w.province, 'experience', w.experience, 'intro', w.intro, 'own_tools', w.own_tools, 'wage', w.wage_want, 'days', w.free_days,
       'voice_id', w.voice_id, 'photo_id', (select ph.id from public.work_photos ph where ph.id = w.photo_id and ph.approved), 'last_active', w.last_active, 'joined', w.created_at, 'at', r.created_at, 'answer', r.answer,
-      'phone', case when j.status = 'open' and (not j.held or j.hold_reason = 'paused') then w.phone end)   -- 8.31: they offered themselves for this very job, so its employer sees the number at once
+      'phone', case when j.status = 'open' and (not j.held or j.hold_reason = 'paused') and exists (select 1 from public.worker_reveals o where o.job_id = j.id and o.worker_id = w.id) then w.phone end)   -- 8.31: they offered themselves for this very job, so its employer sees the number at once
       order by (r.answer is not null), private.worker_level(w.experience, w.own_tools, w.free_days) desc, (w.area = j.area) desc, r.created_at), '[]'::json)
     from public.job_ready r join public.jobs j on j.id = r.job_id join public.workers w on w.id = r.worker_id and w.active where j.owner_token = p_token and p_token is not null;
 $$;
@@ -4082,7 +4098,7 @@ begin
   select x.id, w.phone into r from public.job_ready x join public.jobs j on j.id = x.job_id join public.workers w on w.id = x.worker_id where j.owner_token = p_token and p_token is not null and j.status = 'open' and x.worker_id = p_worker for update of x;
   if not found then raise exception 'job_closed'; end if;
   update public.job_ready set answer = p_answer, answered_at = now() where id = r.id;
-  return json_build_object('answer', p_answer, 'phone', case when p_answer = 'called' then r.phone end);   -- the worker offered themselves: their number does not count against the daily limit
+  return json_build_object('answer', p_answer, 'phone', null);   -- 8.34: numbers only come through the one gate
 end; $$;
 revoke all on function public.set_contact_mode(uuid, text), public.say_ready(uuid, uuid), public.my_ready(uuid), public.job_contact_ready(uuid, uuid, text), public.job_ready_list(uuid), public.answer_ready(uuid, uuid, text) from public;
 grant execute on function public.set_contact_mode(uuid, text), public.say_ready(uuid, uuid), public.my_ready(uuid), public.job_contact_ready(uuid, uuid, text), public.job_ready_list(uuid), public.answer_ready(uuid, uuid, text) to anon, authenticated;
@@ -4408,4 +4424,45 @@ revoke execute on function public.tell_more(uuid, text, text), public.wrong_numb
 grant execute on function public.tell_more(uuid, text, text), public.wrong_number(uuid, uuid), public.confirm_number(uuid, text) to anon, authenticated;
 -- jobs posted since the five-call rule and already closed by it: open for «I am ready» again (the older ones stay as they are)
 update public.jobs set contact_mode = 'choose', calls_closed = false where status = 'open' and calls_closed and contact_mode = 'direct' and created_at > '2026-12-26 19:00+00';
+
+-- =====================================================================
+-- Version 8.34 (1 Jan 2027): one gate for workers' numbers. Only fitting workers, one at a time, and one alarm stops everything
+-- =====================================================================
+create or replace function private.job_moved() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if (new.trade is distinct from old.trade or coalesce(new.province, 'kabul') is distinct from coalesce(old.province, 'kabul')) and not coalesce(private.is_admin(), false) and exists (select 1 from public.worker_reveals where job_id = old.id) then new.moved_after_open := old.moved_after_open + 1; end if;
+  return new;
+end; $$;
+drop trigger if exists jobs_moved on public.jobs; create trigger jobs_moved before update of trade, province on public.jobs for each row execute function private.job_moved();
+create or replace function public.number_called(p_token uuid, p_worker uuid) returns boolean language plpgsql security definer set search_path = public as $$
+declare v_job uuid;
+begin
+  select id into v_job from public.jobs where owner_token = p_token and p_token is not null; if not found then return false; end if;
+  update public.worker_reveals set called_at = now() where job_id = v_job and worker_id = p_worker and called_at is null;
+  update public.job_ready set answer = 'called', answered_at = now() where job_id = v_job and worker_id = p_worker and answer is null;
+  return true;
+end; $$;
+create or replace function public.my_opened(p_token uuid) returns json language sql stable security definer set search_path = public as $$   -- who opened my number? never the employer's own number or name
+  select coalesce(json_agg(json_build_object('id', r.id, 'at', r.created_at, 'job_no', j.job_no, 'trade', j.trade, 'province', coalesce(j.province, 'kabul'), 'said', r.said, 'ask', r.said is null and r.created_at < now() - interval '3 hours', 'warn', j.stop_reason = 'asked_money') order by (j.stop_reason = 'asked_money') desc nulls last, r.created_at desc), '[]'::json)
+  from public.worker_reveals r join public.jobs j on j.id = r.job_id join public.workers w on w.id = r.worker_id where w.owner_token = p_token and p_token is not null and r.created_at > now() - interval '14 days'; $$;
+create or replace function public.say_opened(p_token uuid, p_id bigint, p_answer text) returns json language plpgsql security definer set search_path = public as $$
+declare r record; n int;
+begin
+  if p_answer not in ('real', 'no_call', 'asked_money') then raise exception 'bad_answer'; end if;
+  select o.id, o.job_id, o.said, j.employer_phone into r from public.worker_reveals o join public.workers w on w.id = o.worker_id join public.jobs j on j.id = o.job_id where o.id = p_id and w.owner_token = p_token and p_token is not null for update of o;
+  if not found then raise exception 'not_seen'; end if;
+  update public.worker_reveals set said = p_answer, said_at = now() where id = r.id;
+  if p_answer = 'asked_money' and r.said is distinct from 'asked_money' then
+    update public.jobs set numbers_stopped_at = coalesce(numbers_stopped_at, now()), stop_reason = 'asked_money' where id = r.job_id;
+    select count(distinct o.worker_id) into n from public.worker_reveals o join public.jobs x on x.id = o.job_id where o.said = 'asked_money' and x.employer_phone = r.employer_phone;
+    if n >= 2 then   -- a second, different worker says the same: the jobs of this number disappear and it can post no more
+      update public.jobs set held = true, hold_reason = 'reports', numbers_stopped_at = coalesce(numbers_stopped_at, now()), stop_reason = 'asked_money' where employer_phone = r.employer_phone and status = 'open';
+      insert into public.blocked_phones (phone) values (r.employer_phone) on conflict do nothing;
+    end if;
+  end if;
+  return public.my_opened(p_token);
+end; $$;
+create or replace function public.trusted_jobs() returns json language sql stable security definer set search_path = public as $$ select coalesce(json_agg(j.id), '[]'::json) from public.jobs j where j.status = 'open' and not j.held and exists (select 1 from public.worker_reveals r where r.job_id = j.id and r.said = 'real') and private.job_trust(j.id) >= 2; $$;   -- the green badge: only other people can give it
+revoke execute on function public.number_called(uuid, uuid), public.my_opened(uuid), public.say_opened(uuid, bigint, text), public.trusted_jobs() from public;
+grant execute on function public.number_called(uuid, uuid), public.my_opened(uuid), public.say_opened(uuid, bigint, text), public.trusted_jobs() to anon, authenticated;
 
