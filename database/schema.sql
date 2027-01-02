@@ -4305,7 +4305,7 @@ create or replace function public.count_it(p_what text, p_ad text default null)
 returns void language plpgsql security definer set search_path = public as $$
 declare d date := (now() at time zone 'Asia/Kabul')::date; a text := case when p_ad ~ '^[A-Za-z0-9_-]{1,30}$' then p_ad else '' end;
 begin
-  if p_what is null or p_what not in ('visit', 'reg_open', 'post_open', 'post_2', 'post_3', 'list_open', 'channel', 'push_open') then return; end if;
+  if p_what is null or p_what not in ('visit', 'reg_open', 'post_open', 'post_2', 'post_3', 'list_open', 'channel', 'push_open', 'inapp', 'came_over', 'wa_self', 'wa_notify') then return; end if;
   if a <> '' and not exists (select 1 from private.counts where day = d and what = p_what and ad = a) and (select count(*) from private.counts where day = d) >= 400 then a := 'other'; end if;
   insert into private.counts (day, what, ad, n) values (d, p_what, a, 1) on conflict (day, what, ad) do update set n = private.counts.n + 1;
 end; $$;
@@ -4329,6 +4329,10 @@ create or replace function private.day_stats(p_day date) returns jsonb language 
     'post_2', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'post_2'), 'post_3', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'post_3'), 'list_open', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'list_open'),
     'with_exp', (select count(*) from public.workers where experience is not null and (created_at at time zone 'Asia/Kabul')::date = p_day),
     'channel', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'channel'),   -- 8.33.1
+    'inapp', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'inapp'),
+    'came_over', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'came_over'),
+    'wa_self', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'wa_self'),
+    'wa_notify', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'wa_notify'),   -- 8.35
     'matches', private.matches_on(p_day), 'push_open', (select coalesce(sum(n), 0) from private.counts where day = p_day and what = 'push_open')); $$;
 create table if not exists private.daily (day date primary key, s jsonb not null, at timestamptz not null default now());   -- kept, even when workers or jobs are deleted later
 alter table private.daily enable row level security; revoke all on private.daily from public, anon, authenticated;
@@ -4465,4 +4469,28 @@ end; $$;
 create or replace function public.trusted_jobs() returns json language sql stable security definer set search_path = public as $$ select coalesce(json_agg(j.id), '[]'::json) from public.jobs j where j.status = 'open' and not j.held and exists (select 1 from public.worker_reveals r where r.job_id = j.id and r.said = 'real') and private.job_trust(j.id) >= 2; $$;   -- the green badge: only other people can give it
 revoke execute on function public.number_called(uuid, uuid), public.my_opened(uuid), public.say_opened(uuid, bigint, text), public.trusted_jobs() from public;
 grant execute on function public.number_called(uuid, uuid), public.my_opened(uuid), public.say_opened(uuid, bigint, text), public.trusted_jobs() to anon, authenticated;
+
+-- =====================================================================
+-- Version 8.35 (2 Jan 2027): from Facebook's own browser into the phone's real one. A code for one use, valid fifteen minutes; the private key never stands in a web address
+-- =====================================================================
+create table if not exists private.handoff (code text primary key, kind text not null check (kind in ('job', 'worker')), token uuid not null, at timestamptz not null default now());
+create index if not exists handoff_token on private.handoff (token); alter table private.handoff enable row level security; revoke all on private.handoff from public, anon, authenticated;
+create or replace function public.make_handoff(p_kind text, p_token uuid) returns text language plpgsql security definer set search_path = public as $$
+declare v text;
+begin
+  if p_kind = 'job' and not exists (select 1 from public.jobs where owner_token = p_token) then return null; end if;
+  if p_kind = 'worker' and not exists (select 1 from public.workers where owner_token = p_token) then return null; end if;
+  if p_token is null or p_kind is null or p_kind not in ('job', 'worker') then return null; end if;
+  delete from private.handoff where token = p_token or at < now() - interval '15 minutes';   -- only the newest code of a person works
+  v := replace(gen_random_uuid()::text, '-', ''); insert into private.handoff (code, kind, token) values (v, p_kind, p_token); return v;
+end; $$;
+create or replace function public.claim_handoff(p_code text) returns json language plpgsql security definer set search_path = public as $$
+declare r record;
+begin
+  delete from private.handoff where code = p_code and at > now() - interval '15 minutes' returning kind, token into r;
+  if not found then return null; end if;
+  if r.kind = 'worker' then return json_build_object('kind', 'worker', 'token', r.token, 'worker', public.my_worker(r.token)); end if;
+  return json_build_object('kind', 'job', 'token', r.token, 'job', public.my_job_by_token(r.token));
+end; $$;
+revoke execute on function public.make_handoff(text, uuid), public.claim_handoff(text) from public; grant execute on function public.make_handoff(text, uuid), public.claim_handoff(text) to anon, authenticated;
 
